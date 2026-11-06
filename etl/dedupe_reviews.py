@@ -1,10 +1,11 @@
 r"""任务 8：逻辑评论去重与 ReviewMapping 重建（可重入）。
 
-规则（review-dedup-v1，保守）：
-  同 asin + 同 reviewer_id + 同规范化文本（md5(lower(btrim(review_text)))）的
-  多条 raw_review 视为同一逻辑评论；组内最早的（source_file_id, record_no）
-  为主记录，其余映射到同一 logical_review_id（reason='exact_duplicate'）。
-  其余每条 raw_review 自成逻辑评论（reason='unique'）。
+规则（review-dedup-v2，保守，作业口径）：
+  仅当 asin + reviewer_id（非空）+ 规范化文本 + review_time_unix + score 全部一致
+  时折叠为同一逻辑评论；组内最早的（source_file_id, record_no）为主记录，其余
+  映射到同一 logical_review_id（reason='exact_duplicate'）。
+  reviewer_id 为空的记录缺身份证据，一律保留为独立逻辑评论（reason='unique'）。
+  其余每条 raw_review 自成逻辑评论。
 
 logical_review_id 确定性生成：md5('review-logical:' || 'sfid:recno'（组内最小键）)
 的十六进制转 uuid。全量重建：TRUNCATE review_mapping 后重算，幂等。
@@ -19,7 +20,7 @@ from psycopg.types.json import Jsonb
 
 from .local_db import dsn
 
-RULE = 'review-dedup-v1'
+RULE = 'review-dedup-v2'
 
 BUILD_SQL = '''
 INSERT INTO review_mapping(logical_review_id, source_file_id, record_no,
@@ -34,17 +35,19 @@ SELECT md5('review-logical:' || g.min_key)::uuid,
        CASE WHEN g.n = 1 THEN 1.00 ELSE 0.90 END
 FROM raw_review r
 JOIN (SELECT COALESCE(asin, '') AS asin_key,
-             COALESCE(NULLIF(reviewer_id, ''), '') AS reviewer_key,
-             text_norm_hash,
+             NULLIF(reviewer_id, '') AS reviewer_key,
+             text_norm_hash, review_time_unix, score,
              count(*) AS n,
              (array_agg(source_file_id::text || ':' || record_no::text
                         ORDER BY source_file_id, record_no))[1] AS min_key
       FROM raw_review
-      WHERE text_norm_hash IS NOT NULL
-      GROUP BY 1, 2, 3) g
+      WHERE text_norm_hash IS NOT NULL AND NULLIF(reviewer_id, '') IS NOT NULL
+      GROUP BY 1, 2, 3, 4, 5) g
   ON COALESCE(r.asin, '') = g.asin_key
- AND COALESCE(NULLIF(r.reviewer_id, ''), '') = g.reviewer_key
+ AND NULLIF(r.reviewer_id, '') = g.reviewer_key
  AND r.text_norm_hash = g.text_norm_hash
+ AND r.review_time_unix IS NOT DISTINCT FROM g.review_time_unix
+ AND r.score IS NOT DISTINCT FROM g.score
 '''
 
 

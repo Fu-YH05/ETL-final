@@ -67,11 +67,35 @@ def checks(conn):
     bad_primary = conn.execute('''SELECT count(*) FROM (SELECT logical_review_id FROM review_mapping
         GROUP BY logical_review_id HAVING count(*) FILTER (WHERE is_primary) <> 1) x''').fetchone()[0]
     check('review_mapping_single_primary', bad_primary == 0, f'groups with !=1 primary: {bad_primary}')
-    # Product classification: every titled product carries recorded evidence.
+    # Product classification: every product (titled or not) carries recorded evidence.
     unclassified = conn.execute('''SELECT count(*) FROM product_edition
-        WHERE title_raw IS NOT NULL AND classification_evidence IS NULL''').fetchone()[0]
-    check('titled_products_have_classification_evidence', unclassified == 0,
+        WHERE classification_evidence IS NULL''').fetchone()[0]
+    check('all_products_have_classification_evidence', unclassified == 0,
           f'without evidence: {unclassified}')
+    # 作业口径：载体词（DVD/VHS/Blu-ray/video）不能单独支撑 movie 分类。
+    carrier_only = conn.execute('''SELECT count(*) FROM product_edition
+        WHERE classification='movie'
+          AND classification_evidence->>'basis'='title_heuristics_no_external_confirmation' ''').fetchone()[0]
+    check('no_movie_classification_from_carrier_words_only', carrier_only == 0,
+          f'carrier-word movies: {carrier_only}')
+    # Review dedup (compact-006): every raw review maps to exactly one logical
+    # review, and every logical review has exactly one primary record.
+    unmapped = conn.execute('''SELECT count(*) FROM raw_review r
+        WHERE NOT EXISTS (SELECT 1 FROM review_mapping rm
+        WHERE rm.source_file_id=r.source_file_id AND rm.record_no=r.record_no)''').fetchone()[0]
+    check('review_mapping_complete', unmapped == 0, f'unmapped raw reviews: {unmapped}')
+    bad_primary = conn.execute('''SELECT count(*) FROM (SELECT logical_review_id FROM review_mapping
+        GROUP BY logical_review_id HAVING count(*) FILTER (WHERE is_primary) <> 1) x''').fetchone()[0]
+    check('review_mapping_single_primary', bad_primary == 0, f'groups with !=1 primary: {bad_primary}')
+    # Dedup groups must agree on time and score (review-dedup-v2 key).
+    inconsistent = conn.execute('''SELECT count(*) FROM (
+        SELECT rm.logical_review_id, count(DISTINCT (r.review_time_unix, r.score)) AS variants
+        FROM review_mapping rm JOIN raw_review r
+          ON r.source_file_id=rm.source_file_id AND r.record_no=rm.record_no
+        WHERE rm.reason='exact_duplicate'
+        GROUP BY rm.logical_review_id HAVING count(DISTINCT (r.review_time_unix, r.score)) > 1) x''').fetchone()[0]
+    check('dedup_groups_consistent_time_score', inconsistent == 0,
+          f'inconsistent groups: {inconsistent}')
     return results
 
 

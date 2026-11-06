@@ -25,7 +25,7 @@ Get-Content .local/compact-full-load.err.log -Tail 20
 
 ```powershell
 python -m unittest discover -s tests -v
-python -m tests.verify_merge_select          # 生产库不变量验收（32 项）
+python -m tests.verify_merge_select          # 生产库不变量验收（36 项）
 python -m tests.verify_fresh_acceptance      # 全新建库+快照+故障注入验收（20 项）
 python -m etl.quality_gate                   # 只读质量门（Airflow DAG 的最终任务）
 python -m etl.classify_products             # 任务3：产品页面分类（623 个有标题产品）

@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-11-06T17:01:22.677154+00:00",
+  "examples": {
+    "query1_movie_field": {
+      "movie_id": "6af43cd8-d0a5-59f3-9cc1-914731a0d38f",
+      "field_name": "genres",
+      "rows": [
+        {
+          "field_name": "genres",
+          "final_value": [
+            "Drama"
+          ],
+          "rationale": "multi_value_union; each member retains its own source records; role semantics not mixed",
+          "rule_version": "field-select-v2",
+          "disposition": "selected",
+          "reason": "union_member",
+          "raw_value": [
+            "Drama"
+          ],
+          "normalized_value": [
+            "Drama"
+          ],
+          "confidence": "0.65",
+          "quality_status": "observed",
+          "assertion_rule": "imdb-materialize-v1",
+          "source_record_id": "7665ae69-29ef-51d5-b18e-fdc7c576d89c",
+          "source_type": "reference_product_page",
+          "locator": {
+            "asin": "ASIN000001",
+            "page": 1,
+            "fixture": true
+          },
+          "raw_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "acquired_at": null,
+          "snapshot_path": null,
+          "source_review_record_no": null
+        },
+        {
+          "field_name": "genres",
+          "final_value": [
+            "Drama"
+          ],
+          "rationale": "multi_value_union; each member retains its own source records; role semantics not mixed",
+          "rule_version": "field-select-v2",
+          "disposition": "selected",
+          "reason": "union_member",
+          "raw_value": [
+            "Drama"
+          ],
+          "normalized_value": [
+            "Drama"
+          ],
+          "confidence": "0.65",
+          "quality_status": "observed",
+          "assertion_rule": "imdb-materialize-v1",
+          "source_record_id": "59f1df34-54c6-5ffb-929f-05486c63a6ad",
+          "source_type": "reference_product_page",
+          "locator": {
+            "asin": "ASIN000002",
+            "page": 1,
+            "fixture": true
+          },
+          "raw_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "acquired_at": null,
+          "snapshot_path": null,
+          "source_review_record_no": null
+        }
+      ]
+    },
+    "query2_asin": {
+      "asin": "ASIN000001",
+      "rows": [
+        {
+          "product_id": "ASIN000001",
+          "title_raw": "Letters From a Killer",
+          "media_format": null,
+          "product_release_date": null,
+          "product_release_precision": null,
+          "classification": "pending",
+          "movie_id": "6af43cd8-d0a5-59f3-9cc1-914731a0d38f",
+          "canonical_title": "tt0119522",
+          "relation_type": "edition_of",
+          "confidence": "0.65",
+          "rule_version": "movie-merge-v2",
+          "crawl_status": "pending",
+          "crawl_reason": null,
+          "external_id": "tt0119522",
+          "score": "0.65",
+          "decision_status": "candidate"
+        }
+      ]
+    },
+    "query3_source_record": {
+      "source_record_id": "12a9e646-78cd-5dc7-8ecb-785593c67f58",
+      "rows": []
+    }
+  }
+}

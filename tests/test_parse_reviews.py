@@ -9,7 +9,10 @@ from tests.fixtures.build_fixture import build
 
 class ParserAcceptance(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
+        # F: scratch keeps the 8 GiB free-space guard from tripping on C: temp.
+        scratch = Path('F:/ETL/.runtime/test-temp')
+        scratch.mkdir(parents=True, exist_ok=True)
+        self.tmp = tempfile.TemporaryDirectory(dir=scratch)
         self.root = Path(self.tmp.name)
         build(self.root/'fixture')
         self.source = self.root/'fixture/reviews.txt.gz'

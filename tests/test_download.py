@@ -5,11 +5,25 @@ from pathlib import Path
 import tempfile
 import threading
 import unittest
+import socket
 from etl.download import download
 from etl.download_ranges import download_ranges
 
 
+
+def loopback_available():
+    probe = socket.socket()
+    try:
+        probe.bind(('127.0.0.1', 0))
+        return True
+    except OSError:
+        return False
+    finally:
+        probe.close()
+
+
 class DownloadAcceptance(unittest.TestCase):
+    @unittest.skipUnless(loopback_available(), 'loopback sockets unavailable in this environment')
     def test_resume_and_existing_hash_validation(self):
         content=b'fictional download evidence\n'*100
         class Handler(BaseHTTPRequestHandler):
