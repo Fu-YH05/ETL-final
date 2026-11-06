@@ -36,24 +36,35 @@ def movie_decision(conn, asin, candidate_tconst):
     return 'match' if row and row[0] == target else 'not_match'
 
 
-def person_decision(conn, asin, candidate_nconst):
-    """System prediction for a person pair: is there a v2 merge decision for this
-    ASIN merging any raw entity into the candidate's IMDb person?"""
+def person_decision(conn, asin, raw_name, role, candidate_nconst):
+    """System prediction for a person PAIR: is there a v2 merge decision for this
+    ASIN + raw_name + role merging the raw entity into the candidate's IMDb person?
+    (Pair-level matching — never borrow another person's outcome from the same ASIN.)"""
     target = uuid5(NAMESPACE_URL, f'imdb:{candidate_nconst}')
     row = conn.execute('''SELECT 1 FROM merge_decision md
         WHERE md.rule_version='person-merge-v2' AND md.decision='merge'
-          AND md.evidence->>'asin'=%s AND md.entity_b=%s LIMIT 1''', (asin, target)).fetchone()
+          AND md.evidence->>'asin'=%s AND md.evidence->>'raw_name'=%s
+          AND md.evidence->>'role'=%s AND md.entity_b=%s LIMIT 1''',
+        (asin, raw_name, role, target)).fetchone()
     return 'match' if row else 'not_match'
 
 
-def human_review_flag(conn, asin, table):
-    """Did the system itself flag this ASIN's pair for human review?"""
-    field = 'movie_id' if table == 'movie' else 'person_id'
-    row = conn.execute('''SELECT 1 FROM merge_decision md
-        WHERE md.rule_version=%s AND md.decision='needs_review'
-          AND md.evidence->>'asin'=%s LIMIT 1''',
-        (f"{'movie' if table == 'movie' else 'person'}-merge-v2", asin)).fetchone()
-    return bool(row)
+def human_review_flag(conn, row, table):
+    """Did the system flag THIS candidate pair for human review?
+
+    Movies are one pair per product, so ASIN-level matching is exact.  Persons are
+    matched on asin + raw_name + role + candidate nconst so that one flagged person
+    on a multi-person product does not inflate the review rate of the others."""
+    if table == 'movie':
+        return bool(conn.execute('''SELECT 1 FROM merge_decision md
+            WHERE md.rule_version='movie-merge-v2' AND md.decision='needs_review'
+              AND md.evidence->>'asin'=%s LIMIT 1''', (row['asin'],)).fetchone())
+    return bool(conn.execute('''SELECT 1 FROM merge_decision md
+        WHERE md.rule_version='person-merge-v2' AND md.decision='needs_review'
+          AND md.evidence->>'asin'=%s AND md.evidence->>'raw_name'=%s
+          AND md.evidence->>'role'=%s AND md.evidence->>'nconst'=%s LIMIT 1''',
+        (row['asin'], row['amazon_raw_name'], row['role'],
+         row['candidate_nconst'])).fetchone())
 
 
 def score(rows):
@@ -112,9 +123,10 @@ def main():
                     if table == 'movie':
                         system = movie_decision(conn, asin, row['candidate_tconst'])
                     else:
-                        system = person_decision(conn, asin, row['candidate_nconst'])
+                        system = person_decision(conn, asin, row['amazon_raw_name'],
+                                                 row['role'], row['candidate_nconst'])
                     row['_system'] = system
-                    row['_reviewed'] = human_review_flag(conn, asin, table)
+                    row['_reviewed'] = human_review_flag(conn, row, table)
                     rows.append(row)
             results[table] = score(rows)
     import json
