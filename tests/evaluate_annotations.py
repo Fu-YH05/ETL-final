@@ -52,9 +52,12 @@ def person_decision(conn, asin, raw_name, role, candidate_nconst):
 def human_review_flag(conn, row, table):
     """Did the system flag THIS candidate pair for human review?
 
-    Movies are one pair per product, so ASIN-level matching is exact.  Persons are
-    matched on asin + raw_name + role + candidate nconst so that one flagged person
-    on a multi-person product does not inflate the review rate of the others."""
+    Movies: the review queue is per product (ASIN-level needs_review), and one
+    product can carry several candidate pairs, so a flagged ASIN marks all of its
+    candidate rows — the candidate-level rate and the work-item-level rate
+    (distinct ASINs) are reported separately by score().  Persons are matched on
+    asin + raw_name + role + candidate nconst so that one flagged person on a
+    multi-person product does not inflate the review rate of the others."""
     if table == 'movie':
         return bool(conn.execute('''SELECT 1 FROM merge_decision md
             WHERE md.rule_version='movie-merge-v2' AND md.decision='needs_review'
@@ -67,8 +70,13 @@ def human_review_flag(conn, row, table):
          row['candidate_nconst'])).fetchone())
 
 
-def score(rows):
-    """Metrics over rows that carry a valid gold label."""
+def score(rows, table):
+    """Metrics over rows that carry a valid gold label.
+
+    P/R/F1 are candidate-pair-level (correct per the evaluation design).  The
+    human-review rate is reported twice: candidate-level (rows) and work-item-level
+    (movies: distinct ASIN; persons: distinct (asin, role, raw_name)) so that
+    multi-candidate products are not double-weighted."""
     tp = fp = fn = tn = 0
     uncertain = 0
     pending = 0
@@ -100,12 +108,20 @@ def score(rows):
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    if table == 'movie':
+        item_key = lambda row: (row['asin'],)
+    else:
+        item_key = lambda row: (row['asin'], row['role'], row['amazon_raw_name'])
+    items = {item_key(row) for row in rows}
+    flagged_items = {item_key(row) for row in rows if row['_reviewed']}
     return dict(labeled=labeled, pending=pending, uncertain=uncertain,
                 uncertain_rate=uncertain / (labeled + uncertain) if labeled + uncertain else None,
                 tp=tp, fp=fp, fn=fn, tn=tn, confusion=confusion,
                 precision=round(precision, 4), recall=round(recall, 4), f1=round(f1, 4),
                 human_reviewed=reviewed,
-                human_review_rate=reviewed / labeled if labeled else None)
+                human_review_rate=reviewed / labeled if labeled else None,
+                work_items=len(items), work_items_flagged=len(flagged_items),
+                work_item_human_review_rate=len(flagged_items) / len(items) if items else None)
 
 
 def main():
@@ -128,7 +144,7 @@ def main():
                     row['_system'] = system
                     row['_reviewed'] = human_review_flag(conn, row, table)
                     rows.append(row)
-            results[table] = score(rows)
+            results[table] = score(rows, table)
     import json
     print(json.dumps({name: {k: (round(v, 4) if isinstance(v, float) else v)
                              for k, v in metrics.items()}
