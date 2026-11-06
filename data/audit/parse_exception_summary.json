@@ -1,0 +1,166 @@
+{
+  "quarantined_records": 62186,
+  "error_counts": {
+    "invalid_utf8": 62085,
+    "invalid_helpfulness": 55,
+    "unrecognized_line": 47,
+    "missing_field:review/helpfulness": 12,
+    "missing_field:review/score": 12,
+    "missing_field:review/time": 12,
+    "missing_field:review/summary": 12,
+    "missing_field:review/text": 12,
+    "invalid_score": 12,
+    "invalid_time": 12,
+    "missing_field:product/productId": 12,
+    "missing_field:review/userId": 12,
+    "missing_field:review/profileName": 12,
+    "invalid_asin": 12
+  },
+  "missing_product_records": [
+    {
+      "record_no": 1106517,
+      "line_start": 9958644,
+      "line_end": 9958649,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 1137006,
+      "line_start": 10233038,
+      "line_end": 10233043,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 1552154,
+      "line_start": 13969365,
+      "line_end": 13969370,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 1832939,
+      "line_start": 16496424,
+      "line_end": 16496429,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 2207609,
+      "line_start": 19868449,
+      "line_end": 19868454,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 3171569,
+      "line_start": 28544089,
+      "line_end": 28544094,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 3569708,
+      "line_start": 32127335,
+      "line_end": 32127340,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 4228945,
+      "line_start": 38060464,
+      "line_end": 38060469,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 5610577,
+      "line_start": 50495152,
+      "line_end": 50495157,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 5805794,
+      "line_start": 52252099,
+      "line_end": 52252104,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 6592107,
+      "line_start": 59328910,
+      "line_end": 59328915,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    },
+    {
+      "record_no": 7462412,
+      "line_start": 67161651,
+      "line_end": 67161656,
+      "errors": [
+        "unrecognized_line",
+        "missing_field:product/productId",
+        "missing_field:review/userId",
+        "missing_field:review/profileName",
+        "invalid_asin"
+      ]
+    }
+  ],
+  "note": "Counts are diagnostic only; no records reclassified or removed"
+}

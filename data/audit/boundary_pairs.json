@@ -1,0 +1,234 @@
+{
+  "pairs": [
+    {
+      "head_record": 1106516,
+      "tail_record": 1106517,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 9958642,
+      "tail_line_start": 9958644,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 1137005,
+      "tail_record": 1137006,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 10233036,
+      "tail_line_start": 10233038,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 1552153,
+      "tail_record": 1552154,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 13969363,
+      "tail_line_start": 13969365,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 1832938,
+      "tail_record": 1832939,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 16496422,
+      "tail_line_start": 16496424,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 2207608,
+      "tail_record": 2207609,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 19868447,
+      "tail_line_start": 19868449,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 3171568,
+      "tail_record": 3171569,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 28544087,
+      "tail_line_start": 28544089,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 3569707,
+      "tail_record": 3569708,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 32127333,
+      "tail_line_start": 32127335,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 4228944,
+      "tail_record": 4228945,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 38060462,
+      "tail_line_start": 38060464,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 5610576,
+      "tail_record": 5610577,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 50495150,
+      "tail_line_start": 50495152,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 5805793,
+      "tail_record": 5805794,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 52252097,
+      "tail_line_start": 52252099,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 6592106,
+      "tail_record": 6592107,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 59328908,
+      "tail_line_start": 59328910,
+      "field_sets_complementary": true
+    },
+    {
+      "head_record": 7462411,
+      "tail_record": 7462412,
+      "head_fields": [
+        "product/productId",
+        "review/userId",
+        "review/profileName"
+      ],
+      "tail_fields": [
+        "review/helpfulness",
+        "review/score",
+        "review/time",
+        "review/summary",
+        "review/text"
+      ],
+      "head_line_end": 67161649,
+      "tail_line_start": 67161651,
+      "field_sets_complementary": true
+    }
+  ],
+  "complementary_pairs": 12,
+  "status": "boundary_split_evidence_found; parser_v2_and_full_reconciliation_still_required"
+}

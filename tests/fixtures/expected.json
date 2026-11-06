@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "read_records": 12,
+  "valid_records": 9,
+  "quarantined_records": 3,
+  "distinct_products": 11,
+  "distinct_nonempty_users": 6,
+  "same_raw_content_records": [
+    [
+      1,
+      2
+    ]
+  ],
+  "invalid_records": {
+    "10": "invalid_score",
+    "11": "invalid_helpfulness",
+    "12": "invalid_utf8"
+  }
+}

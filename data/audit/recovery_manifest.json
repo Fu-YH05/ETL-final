@@ -1,0 +1,94 @@
+{
+  "created_at": "2026-11-04T15:37:26.107678+00:00",
+  "files": [
+    {
+      "path": "F:\\ETL\\data\\raw\\movies.txt.gz",
+      "size_bytes": 3321791660,
+      "sha256": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715"
+    },
+    {
+      "path": "F:\\ETL\\data\\raw\\movies.txt.gz.download.json",
+      "size_bytes": 568,
+      "sha256": "90f73538a33b79dbf6e1128b013bb795cae288ec9ab633ecf782f40598415ee1"
+    },
+    {
+      "path": "F:\\ETL\\data\\parsed\\amazon-v1\\summary.json",
+      "size_bytes": 239,
+      "sha256": "0979ad42b5c97921ebff7d75a778f7fa8902a9f7be1995ea034b8262ef12f147"
+    },
+    {
+      "path": "F:\\ETL\\data\\reconciliation-v2\\full_reconciliation.json",
+      "size_bytes": 6780,
+      "sha256": "e2f38b2c6c05a2948b99d93c345ec09e75152f279217604af7a1c01bd6a12207"
+    },
+    {
+      "path": "F:\\ETL\\data\\reconciliation-v2\\product_manifest.csv.gz",
+      "size_bytes": 1518879,
+      "sha256": "a071ccd4befdde6330af553bb78ae2ddf1e0caed93bbdc3a4df4b0ea07dc65c2"
+    },
+    {
+      "path": "F:\\ETL\\sql\\schema.sql",
+      "size_bytes": 11103,
+      "sha256": "b70ce2a1fdf9d1af99ab5242787088223b486d66ba5ccb0e293a3f98a88623a2"
+    },
+    {
+      "path": "F:\\ETL\\sql\\compact_schema.sql",
+      "size_bytes": 9764,
+      "sha256": "81f60c92a0bf6e0808107ddb92ad975e665abf397f08cad126ce0d658175e814"
+    },
+    {
+      "path": "F:\\ETL\\data\\audit\\storage_audit.json",
+      "size_bytes": 6939,
+      "sha256": "83ff375ae6bba492f1ec53c98a16246370efec3969c4e48ac0af89418814db72"
+    },
+    {
+      "path": "F:\\ETL\\data\\audit\\legacy_database_snapshot.json",
+      "size_bytes": 253359,
+      "sha256": "27ed4af2bd75bdc143a520fa4dcc600a8c1685b823999bba875980cf22bef899"
+    },
+    {
+      "path": "F:\\ETL\\data\\external\\name.basics.tsv.gz",
+      "size_bytes": 312374951,
+      "sha256": "eeff9e11fc02984cb52e9836bad414f0768fbff5b73476173374d6e1482a6406",
+      "verified_by": "F:\\ETL\\data\\external\\name.basics.tsv.gz.download.json"
+    },
+    {
+      "path": "F:\\ETL\\data\\external\\title.akas.tsv.gz",
+      "size_bytes": 520717957,
+      "sha256": "03f8228e4f22b85bbc0cb1f1ecee63643cbd8e6388afb3696d876766d70cbd4a",
+      "verified_by": "F:\\ETL\\data\\external\\title.akas.tsv.gz.download.json"
+    },
+    {
+      "path": "F:\\ETL\\data\\external\\title.basics.tsv.gz",
+      "size_bytes": 229740736,
+      "sha256": "b21a800d45e56eb07f8f8eb87053c63e828b71532cb1b31948c426acd3562c13",
+      "verified_by": "F:\\ETL\\data\\external\\title.basics.tsv.gz.download.json"
+    },
+    {
+      "path": "F:\\ETL\\data\\external\\title.crew.tsv.gz",
+      "size_bytes": 83893376,
+      "sha256": "d9944c1ca2fd5d947dbc5f7469b4beea7a0b90ac47bcf805a647010ebad4c974",
+      "verified_by": "F:\\ETL\\data\\external\\title.crew.tsv.gz.download.json"
+    },
+    {
+      "path": "F:\\ETL\\data\\external\\title.principals.tsv.gz",
+      "size_bytes": 789444352,
+      "sha256": "f7708df297ebef213dcd386dff5002132fd14a26fc9e119ca781969c5c535067",
+      "verified_by": "F:\\ETL\\data\\external\\title.principals.tsv.gz.download.json"
+    }
+  ],
+  "amazon_v2_counts": {
+    "read_records": 7911684,
+    "valid_records": 7911595,
+    "quarantined_records": 89,
+    "distinct_products": 253059,
+    "distinct_nonempty_users": 889176
+  },
+  "legacy_batches": {
+    "count": 0,
+    "last_record": null,
+    "cleanup_status": "removed_after_compact_full_verification"
+  },
+  "destructive_migration_scope": "F:\\ETL\\.local\\pgdata",
+  "recovery_statement": "Legacy database is rebuildable from listed immutable files and parsers; compact acceptance passed."
+}

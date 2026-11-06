@@ -1,0 +1,14 @@
+{
+  "records": [
+    {
+      "asin": "0123456789",
+      "original_url": "https://www.amazon.com/dp/0123456789",
+      "final_url": "https://www.amazon.com/dp/0123456789",
+      "http_status": 200,
+      "fetched_at": "2026-11-06T10:00:00+08:00",
+      "snapshot_path": "data/snapshots/example.html.gz",
+      "content_sha256": "CHANGE_ME_TO_64_CHARACTER_SHA256",
+      "crawl_mode": "authorized_snapshot"
+    }
+  ]
+}

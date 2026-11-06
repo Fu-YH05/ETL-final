@@ -1,0 +1,24 @@
+[2026-11-05T19:07:12.175+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags
+digraph amazon_movies_enrichment {
+	graph [label=amazon_movies_enrichment labelloc=t rankdir=LR]
+	db_health [color="#000000" fillcolor="#f0ede4" label=db_health shape=rectangle style="filled,rounded"]
+	generate_candidates [color="#000000" fillcolor="#f0ede4" label=generate_candidates shape=rectangle style="filled,rounded"]
+	import_evidence [color="#000000" fillcolor="#f0ede4" label=import_evidence shape=rectangle style="filled,rounded"]
+	lineage_report [color="#000000" fillcolor="#f0ede4" label=lineage_report shape=rectangle style="filled,rounded"]
+	merge_movies [color="#000000" fillcolor="#f0ede4" label=merge_movies shape=rectangle style="filled,rounded"]
+	merge_people [color="#000000" fillcolor="#f0ede4" label=merge_people shape=rectangle style="filled,rounded"]
+	migrate_check [color="#000000" fillcolor="#f0ede4" label=migrate_check shape=rectangle style="filled,rounded"]
+	quality_gate [color="#000000" fillcolor="#f0ede4" label=quality_gate shape=rectangle style="filled,rounded"]
+	run_summary [color="#000000" fillcolor="#f0ede4" label=run_summary shape=rectangle style="filled,rounded"]
+	select_fields [color="#000000" fillcolor="#f0ede4" label=select_fields shape=rectangle style="filled,rounded"]
+	db_health -> migrate_check
+	generate_candidates -> merge_movies
+	import_evidence -> generate_candidates
+	lineage_report -> quality_gate
+	merge_movies -> merge_people
+	merge_people -> select_fields
+	migrate_check -> import_evidence
+	quality_gate -> run_summary
+	select_fields -> lineage_report
+}
+

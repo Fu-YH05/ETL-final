@@ -1,0 +1,30 @@
+[2026-11-05T19:07:14.406+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags
+digraph amazon_movies_full_rebuild {
+	graph [label=amazon_movies_full_rebuild labelloc=t rankdir=LR]
+	count_reconciliation [color="#000000" fillcolor="#f0ede4" label=count_reconciliation shape=rectangle style="filled,rounded"]
+	env_check [color="#000000" fillcolor="#f0ede4" label=env_check shape=rectangle style="filled,rounded"]
+	generate_candidates [color="#000000" fillcolor="#f0ede4" label=generate_candidates shape=rectangle style="filled,rounded"]
+	lineage_report [color="#000000" fillcolor="#f0ede4" label=lineage_report shape=rectangle style="filled,rounded"]
+	load_reviews [color="#000000" fillcolor="#f0ede4" label=load_reviews shape=rectangle style="filled,rounded"]
+	merge_movies [color="#000000" fillcolor="#f0ede4" label=merge_movies shape=rectangle style="filled,rounded"]
+	merge_people [color="#000000" fillcolor="#f0ede4" label=merge_people shape=rectangle style="filled,rounded"]
+	migrate_check [color="#000000" fillcolor="#f0ede4" label=migrate_check shape=rectangle style="filled,rounded"]
+	product_list [color="#000000" fillcolor="#f0ede4" label=product_list shape=rectangle style="filled,rounded"]
+	quality_gate [color="#000000" fillcolor="#f0ede4" label=quality_gate shape=rectangle style="filled,rounded"]
+	raw_hash_verify [color="#000000" fillcolor="#f0ede4" label=raw_hash_verify shape=rectangle style="filled,rounded"]
+	run_summary [color="#000000" fillcolor="#f0ede4" label=run_summary shape=rectangle style="filled,rounded"]
+	select_fields [color="#000000" fillcolor="#f0ede4" label=select_fields shape=rectangle style="filled,rounded"]
+	count_reconciliation -> product_list
+	env_check -> migrate_check
+	generate_candidates -> merge_movies
+	lineage_report -> quality_gate
+	load_reviews -> count_reconciliation
+	merge_movies -> merge_people
+	merge_people -> select_fields
+	migrate_check -> raw_hash_verify
+	product_list -> generate_candidates
+	quality_gate -> run_summary
+	raw_hash_verify -> load_reviews
+	select_fields -> lineage_report
+}
+

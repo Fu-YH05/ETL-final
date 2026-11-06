@@ -1,0 +1,25 @@
+# ETL 大作业本地环境：PostgreSQL 16
+# 所有数据卷均落在 F 盘（相对路径 ../docker-data），不使用 C 盘
+# 运行方式（在 WSL 内）：cd /mnt/f/ETL/docker && docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: etl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-etl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-etl}
+      POSTGRES_DB: ${POSTGRES_DB:-etl}
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      # PG 数据目录 → F:\ETL\docker-data\postgres
+      - ../docker-data/postgres:/var/lib/postgresql/data
+      # 首次启动自动执行建表脚本（目录挂载只读）
+      - ../sql/schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-etl} -d ${POSTGRES_DB:-etl}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

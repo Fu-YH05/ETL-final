@@ -1,0 +1,100 @@
+{
+  "synthetic": true,
+  "notice": "教学假设，非真实页面或外部数据；只定义集成验收输入和预期，不代表匹配程序已实现。",
+  "products": [
+    {
+      "asin": "B000000001",
+      "title": "Harbor Light",
+      "year": 1999,
+      "format": "DVD",
+      "work": "W1",
+      "director": "N1"
+    },
+    {
+      "asin": "B000000002",
+      "title": "Harbor Light",
+      "year": 1999,
+      "format": "Blu-ray",
+      "work": "W1",
+      "director": "N1"
+    },
+    {
+      "asin": "B000000003",
+      "title": "Harbor Light",
+      "year": 2010,
+      "work": "W2",
+      "director": "N2",
+      "case": "remake_do_not_merge"
+    },
+    {
+      "asin": "B000000004",
+      "classification": "non_movie",
+      "case": "DVD_cleaning_disc"
+    },
+    {
+      "asin": "B000000005",
+      "classification": "boxset",
+      "works": [
+        "W1",
+        "W2"
+      ],
+      "case": "do_not_duplicate_review"
+    },
+    {
+      "asin": "B000000006",
+      "work": "W3",
+      "release_year": null,
+      "case": "missing_date_keep_null"
+    },
+    {
+      "asin": "B000000007",
+      "work": "W4",
+      "year_candidates": [
+        2001,
+        2002
+      ],
+      "case": "unresolved_conflict"
+    },
+    {
+      "asin": "B000000008",
+      "classification": "pending",
+      "crawl_status": "access_denied",
+      "http_status": 200,
+      "case": "verification_page"
+    },
+    {
+      "asin": "B000000009",
+      "crawl_status": "not_found",
+      "http_status": 404
+    },
+    {
+      "asin": "B000000010",
+      "crawl_status": "timeout"
+    },
+    {
+      "asin": "B000000011",
+      "crawl_status": "pending"
+    }
+  ],
+  "persons": [
+    {
+      "raw_names": [
+        "Alex Chen",
+        "A. Chen"
+      ],
+      "external_id": "synthetic:N1",
+      "expected": "merge_with_shared_identity"
+    },
+    {
+      "raw_names": [
+        "Alex Chen",
+        "Alex Chen"
+      ],
+      "external_ids": [
+        "synthetic:N1",
+        "synthetic:N2"
+      ],
+      "expected": "do_not_merge"
+    }
+  ]
+}

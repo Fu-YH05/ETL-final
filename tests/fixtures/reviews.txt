@@ -1,0 +1,109 @@
+product/productId: B000000001
+review/userId: U001
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+Continuation: retain this line.
+
+product/productId: B000000001
+review/userId: U001
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+Continuation: retain this line.
+
+product/productId: B000000002
+review/userId: U001
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+
+product/productId: B000000003
+review/userId: U002
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+
+product/productId: B000000004
+review/userId: U003
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+
+product/productId: B000000005
+review/userId: U004
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+
+product/productId: B000000006
+review/userId: 
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+
+product/productId: B000000007
+review/userId: U005
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+
+product/productId: B000000008
+review/userId: U006
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+
+product/productId: B000000009
+review/userId: U001
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 6
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+
+product/productId: B000000010
+review/userId: U001
+review/profileName: 同名显示名
+review/helpfulness: 3/2
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: A: good movie.
+
+product/productId: B000000011
+review/userId: U001
+review/profileName: 同名显示名
+review/helpfulness: 0/0
+review/score: 5.0
+review/time: 946684800
+review/summary: 标题: 冒号保留
+review/text: bad bytes�

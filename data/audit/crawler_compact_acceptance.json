@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "database": "etl_compact_acceptance",
+  "asin": "B000000001",
+  "crawl_attempts": 1,
+  "source_records": 1,
+  "compact_schema_write": "passed"
+}

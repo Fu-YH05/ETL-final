@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "verified_at": "2026-11-04T10:26:14.209764+00:00",
+  "expected": {
+    "records": 7911684,
+    "valid": 7911595,
+    "quarantined": 89,
+    "products": 253059,
+    "users": 889176,
+    "fallback": 62085
+  },
+  "actual": {
+    "records": 7911684,
+    "valid": 7911595,
+    "quarantined": 89,
+    "products": 253059,
+    "manifest": 253059,
+    "users": 889176,
+    "fallback": 62085,
+    "checkpoint": 7911684,
+    "database_size_bytes": 9200630807
+  },
+  "error_counts": {
+    "invalid_helpfulness": 43,
+    "unrecognized_line": 46
+  },
+  "checks": {
+    "records": true,
+    "valid": true,
+    "quarantined": true,
+    "products": true,
+    "users": true,
+    "fallback": true,
+    "manifest": true,
+    "checkpoint": true,
+    "source_hash": true,
+    "source_restore": true
+  },
+  "source_sha256": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715",
+  "restored_samples": 100,
+  "restoration_failures": []
+}

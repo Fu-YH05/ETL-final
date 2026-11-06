@@ -1,0 +1,10 @@
+dag_id,run_id,state,start_date,end_date
+amazon_movies_enrichment,manual__2026-11-05T18:34:55+00:00,failed,2026-11-05 18:34:56.030962+00,2026-11-05 18:36:13.99145+00
+amazon_movies_enrichment,manual__2026-11-05T18:43:24+00:00,success,2026-11-05 18:43:25.164544+00,2026-11-05 18:52:46.967141+00
+amazon_movies_full_rebuild,manual__2026-11-05T18:53:24+00:00,success,2026-11-05 18:53:25.462818+00,2026-11-05 19:06:05.533747+00
+amazon_movies_full_replay,fix_validation_20261106T1453,success,2026-11-06 06:52:22.520628+00,2026-11-06 07:05:52.703568+00
+amazon_movies_empty_db_acceptance,manual__2026-11-06T12:49:00+00:00,failed,2026-11-06 12:49:01.294973+00,2026-11-06 12:49:06.283255+00
+amazon_movies_empty_db_acceptance,manual__2026-11-06T12:52:50+00:00,failed,2026-11-06 12:52:51.405583+00,2026-11-06 12:54:00.814045+00
+amazon_movies_empty_db_acceptance,manual__2026-11-06T12:54:57+00:00,failed,2026-11-06 12:54:58.551669+00,2026-11-06 12:56:16.430844+00
+amazon_movies_empty_db_acceptance,manual__2026-11-06T12:58:12+00:00,success,2026-11-06 12:58:12.958978+00,2026-11-06 12:58:29.925427+00
+amazon_movies_enrichment,manual__2026-11-06T12:59:21+00:00,success,2026-11-06 12:59:22.330695+00,2026-11-06 13:12:21.118386+00

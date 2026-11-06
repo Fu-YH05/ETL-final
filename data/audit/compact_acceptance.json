@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "reviews": 12,
+  "products": 11,
+  "idempotence": "passed",
+  "resume": "passed",
+  "database_size_bytes": 9051159
+}

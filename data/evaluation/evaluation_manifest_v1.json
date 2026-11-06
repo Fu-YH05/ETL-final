@@ -1,0 +1,15 @@
+{
+  "rule_version": "independent-eval-v1",
+  "development_asins": 40,
+  "evaluation_products": 130,
+  "development_overlap": 0,
+  "movie_pairs": 100,
+  "person_pairs": 100,
+  "gold_label_status": "pending_independent_human_annotation",
+  "label_values": [
+    "match",
+    "not_match",
+    "uncertain"
+  ],
+  "instruction": "Annotators must not consult system_score when deciding; label from source evidence and record rationale."
+}

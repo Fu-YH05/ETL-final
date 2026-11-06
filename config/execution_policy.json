@@ -1,0 +1,8 @@
+{
+  "revision": "2026-11-04-scope-correction",
+  "legacy_pipeline_enabled": false,
+  "external_scope": "matched_amazon_entities_only",
+  "raw_source_retention": "immutable",
+  "next_phase": "parse_and_storage_audit",
+  "plan": "docs/作业要求对照与执行方案.md"
+}

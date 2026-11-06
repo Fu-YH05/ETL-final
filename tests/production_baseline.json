@@ -1,0 +1,11 @@
+{
+  "result_state_sha256": "b56aaf2c7247c9af7a93f2852a1fd69d1d9f5eeeab57c2ae7c499dc127e15073",
+  "recorded_at": "2026-11-05T14:18:26.276671+00:00",
+  "counts": {
+    "active_movie_promotions": 35,
+    "active_cross_product_rows": 2,
+    "distinct_cross_product_targets": 1,
+    "undo_events": 4,
+    "retired_movies": 2
+  }
+}

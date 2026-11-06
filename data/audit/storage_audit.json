@@ -1,0 +1,310 @@
+{
+  "database_size_bytes": 46735342615,
+  "committed_review_checkpoint": 7120000,
+  "relations": [
+    {
+      "name": "raw_review",
+      "heap_bytes": 10480230400,
+      "index_bytes": 2117599232,
+      "total_bytes": 29452746752,
+      "live_rows": 560000,
+      "dead_rows": 0
+    },
+    {
+      "name": "source_record",
+      "heap_bytes": 8904892416,
+      "index_bytes": 4253835264,
+      "total_bytes": 13161160704,
+      "live_rows": 1524919,
+      "dead_rows": 18835
+    },
+    {
+      "name": "external_credit",
+      "heap_bytes": 1794965504,
+      "index_bytes": 364838912,
+      "total_bytes": 2160328704,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "external_title",
+      "heap_bytes": 712204288,
+      "index_bytes": 178585600,
+      "total_bytes": 891019264,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "external_person",
+      "heap_bytes": 679665664,
+      "index_bytes": 87777280,
+      "total_bytes": 767664128,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "external_title_alias",
+      "heap_bytes": 189325312,
+      "index_bytes": 31072256,
+      "total_bytes": 220479488,
+      "live_rows": 912075,
+      "dead_rows": 18835
+    },
+    {
+      "name": "crawl_manifest",
+      "heap_bytes": 21192704,
+      "index_bytes": 9486336,
+      "total_bytes": 30720000,
+      "live_rows": 18323,
+      "dead_rows": 0
+    },
+    {
+      "name": "product_edition",
+      "heap_bytes": 13713408,
+      "index_bytes": 9388032,
+      "total_bytes": 23142400,
+      "live_rows": 18323,
+      "dead_rows": 0
+    },
+    {
+      "name": "quarantine_record",
+      "heap_bytes": 7528448,
+      "index_bytes": 10158080,
+      "total_bytes": 17727488,
+      "live_rows": 4336,
+      "dead_rows": 0
+    },
+    {
+      "name": "batch_checkpoint",
+      "heap_bytes": 163840,
+      "index_bytes": 98304,
+      "total_bytes": 294912,
+      "live_rows": 56,
+      "dead_rows": 0
+    },
+    {
+      "name": "external_checkpoint",
+      "heap_bytes": 73728,
+      "index_bytes": 16384,
+      "total_bytes": 131072,
+      "live_rows": 5,
+      "dead_rows": 0
+    },
+    {
+      "name": "schema_version",
+      "heap_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 32768,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "source_file_version",
+      "heap_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 32768,
+      "live_rows": 1,
+      "dead_rows": 0
+    },
+    {
+      "name": "etl_run",
+      "heap_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 32768,
+      "live_rows": 6,
+      "dead_rows": 4
+    },
+    {
+      "name": "review",
+      "heap_bytes": 0,
+      "index_bytes": 24576,
+      "total_bytes": 32768,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "field_assertion",
+      "heap_bytes": 0,
+      "index_bytes": 24576,
+      "total_bytes": 32768,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "field_selection",
+      "heap_bytes": 0,
+      "index_bytes": 16384,
+      "total_bytes": 24576,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "product_movie",
+      "heap_bytes": 0,
+      "index_bytes": 16384,
+      "total_bytes": 24576,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "evaluation_pair",
+      "heap_bytes": 0,
+      "index_bytes": 16384,
+      "total_bytes": 24576,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "external_identity",
+      "heap_bytes": 0,
+      "index_bytes": 16384,
+      "total_bytes": 24576,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "crawl_attempt",
+      "heap_bytes": 0,
+      "index_bytes": 16384,
+      "total_bytes": 24576,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "movie_person",
+      "heap_bytes": 0,
+      "index_bytes": 16384,
+      "total_bytes": 24576,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "genre",
+      "heap_bytes": 0,
+      "index_bytes": 16384,
+      "total_bytes": 24576,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "merge_decision",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "entity_mapping_history",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "quality_issue",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "movie_alias",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "assertion_dependency",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "field_selection_member",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "movie",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "movie_release",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "movie_genre",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "person",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "person_alias",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "reviewer_name_observation",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "reviewer",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "edition_language",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    },
+    {
+      "name": "review_mapping",
+      "heap_bytes": 0,
+      "index_bytes": 8192,
+      "total_bytes": 16384,
+      "live_rows": 0,
+      "dead_rows": 0
+    }
+  ]
+}
