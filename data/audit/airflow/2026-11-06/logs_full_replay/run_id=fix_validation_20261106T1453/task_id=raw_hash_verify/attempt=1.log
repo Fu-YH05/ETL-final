@@ -1,0 +1,22 @@
+[2026-11-06T06:52:28.088+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-06T06:52:28.165+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: amazon_movies_full_replay.raw_hash_verify fix_validation_20261106T1453 [queued]>
+[2026-11-06T06:52:28.180+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: amazon_movies_full_replay.raw_hash_verify fix_validation_20261106T1453 [queued]>
+[2026-11-06T06:52:28.180+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 1
+[2026-11-06T06:52:28.196+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): raw_hash_verify> on 2026-11-06 06:52:22+00:00
+[2026-11-06T06:52:28.202+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'amazon_movies_full_replay', 'raw_hash_verify', 'fix_validation_20261106T1453', '--job-id', '33', '--raw', '--subdir', 'DAGS_FOLDER/amazon_movies_full_replay.py', '--cfg-path', '/tmp/tmpm0qmc9kk']
+[2026-11-06T06:52:28.204+0000] {standard_task_runner.py:105} INFO - Job 33: Subtask raw_hash_verify
+[2026-11-06T06:52:28.205+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=281) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-11-06T06:52:28.205+0000] {standard_task_runner.py:72} INFO - Started process 282 to run task
+[2026-11-06T06:52:28.392+0000] {task_command.py:467} INFO - Running <TaskInstance: amazon_movies_full_replay.raw_hash_verify fix_validation_20261106T1453 [running]> on host a9264788d9c0
+[2026-11-06T06:52:28.650+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='etl' AIRFLOW_CTX_DAG_ID='amazon_movies_full_replay' AIRFLOW_CTX_TASK_ID='raw_hash_verify' AIRFLOW_CTX_EXECUTION_DATE='2026-11-06T06:52:22+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='fix_validation_20261106T1453'
+[2026-11-06T06:52:28.651+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-06T06:52:28.663+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-06T06:52:28.664+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/etl && python -m etl.raw_hash_verify ']
+[2026-11-06T06:52:28.669+0000] {subprocess.py:99} INFO - Output:
+[2026-11-06T06:52:53.097+0000] {subprocess.py:106} INFO - {"status": "verified", "path": "data/raw/movies.txt.gz", "size_bytes": 3321791660, "sha256": "4b6ee09ea4880f3fb197b1407d45dfb08a892fbb48a9e7a2d74aa0572cdcc715"}
+[2026-11-06T06:52:53.101+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-11-06T06:52:53.252+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-06T06:52:53.252+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=amazon_movies_full_replay, task_id=raw_hash_verify, run_id=fix_validation_20261106T1453, execution_date=20261106T065222, start_date=20261106T065228, end_date=20261106T065253
+[2026-11-06T06:52:53.410+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-06T06:52:53.504+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-11-06T06:52:53.507+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

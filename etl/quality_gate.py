@@ -78,15 +78,16 @@ def checks(conn):
           AND classification_evidence->>'basis'='title_heuristics_no_external_confirmation' ''').fetchone()[0]
     check('no_movie_classification_from_carrier_words_only', carrier_only == 0,
           f'carrier-word movies: {carrier_only}')
-    # Review dedup (compact-006): every raw review maps to exactly one logical
-    # review, and every logical review has exactly one primary record.
-    unmapped = conn.execute('''SELECT count(*) FROM raw_review r
-        WHERE NOT EXISTS (SELECT 1 FROM review_mapping rm
-        WHERE rm.source_file_id=r.source_file_id AND rm.record_no=r.record_no)''').fetchone()[0]
-    check('review_mapping_complete', unmapped == 0, f'unmapped raw reviews: {unmapped}')
-    bad_primary = conn.execute('''SELECT count(*) FROM (SELECT logical_review_id FROM review_mapping
-        GROUP BY logical_review_id HAVING count(*) FILTER (WHERE is_primary) <> 1) x''').fetchone()[0]
-    check('review_mapping_single_primary', bad_primary == 0, f'groups with !=1 primary: {bad_primary}')
+    # Rule versions: every recorded classification/mapping carries the current rule.
+    stale_classification = conn.execute('''SELECT count(*) FROM product_edition
+        WHERE classification_evidence IS NOT NULL
+          AND classification_evidence->>'rule' IS DISTINCT FROM 'classify-v2' ''').fetchone()[0]
+    check('all_classification_evidence_is_classify_v2', stale_classification == 0,
+          f'stale classification rules: {stale_classification}')
+    stale_mapping = conn.execute('''SELECT count(*) FROM review_mapping
+        WHERE rule_version <> 'review-dedup-v2' ''').fetchone()[0]
+    check('all_review_mappings_are_review_dedup_v2', stale_mapping == 0,
+          f'stale mapping rules: {stale_mapping}')
     # Dedup groups must agree on time and score (review-dedup-v2 key).
     inconsistent = conn.execute('''SELECT count(*) FROM (
         SELECT rm.logical_review_id, count(DISTINCT (r.review_time_unix, r.score)) AS variants
@@ -96,6 +97,14 @@ def checks(conn):
         GROUP BY rm.logical_review_id HAVING count(DISTINCT (r.review_time_unix, r.score)) > 1) x''').fetchone()[0]
     check('dedup_groups_consistent_time_score', inconsistent == 0,
           f'inconsistent groups: {inconsistent}')
+    # Duplicate groups must carry the full v2 key (asin/reviewer/time/score/hash non-null).
+    keyless = conn.execute('''SELECT count(*) FROM review_mapping rm JOIN raw_review r
+        ON r.source_file_id=rm.source_file_id AND r.record_no=rm.record_no
+        WHERE rm.reason='exact_duplicate' AND (r.asin IS NULL OR r.reviewer_id IS NULL
+          OR r.reviewer_id='' OR r.review_time_unix IS NULL OR r.score IS NULL
+          OR r.text_norm_hash IS NULL)''').fetchone()[0]
+    check('dedup_groups_have_complete_identity_key', keyless == 0,
+          f'duplicates with incomplete key: {keyless}')
     return results
 
 

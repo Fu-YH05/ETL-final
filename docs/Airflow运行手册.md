@@ -32,7 +32,7 @@ Web UI：http://localhost:8080。用户名和密码取自本机 `.env`；DAG 默
 
 - 增量 DAG：**10/10 任务成功**（run_id `manual__2026-11-05T18:43:24+00:00`，merge 链各模块耗时 <2s，implementation_version=compact-006 全链路一致）。
 - 旧 ID `amazon_movies_full_rebuild` 的历史验证：**13/13 任务成功**（含 3.32GB 原始文件流式 SHA-256、断点续装、对账）。审计后已准确改名为 `amazon_movies_full_replay`；原历史日志保留，不改写运行事实。
-- 旧 DAG 运行后生产验收 `verify_merge_select` **36/36**、只读质量门 **16/16**；本轮修复后单元测试 **37/37**、空库验收 **20/20**。数据不变量未被破坏。
+- 旧 DAG 运行后生产验收 `verify_merge_select` **36/36**、只读质量门 **17/17**；本轮修复后单元测试 **43/43**、空库验收 **20/20**。数据不变量未被破坏。
 - 证据材料：`data/audit/airflow/2026-11-06/`（两条 DAG 的 dot 图、dag_runs.csv、task_instances.csv、27 份任务日志）。
 
 ## 环境注意事项

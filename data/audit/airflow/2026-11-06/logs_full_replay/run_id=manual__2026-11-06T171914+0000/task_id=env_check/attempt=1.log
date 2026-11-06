@@ -1,0 +1,22 @@
+[2026-11-06T17:19:15.546+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-06T17:19:15.627+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: amazon_movies_full_replay.env_check manual__2026-11-06T17:19:14+00:00 [queued]>
+[2026-11-06T17:19:15.641+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: amazon_movies_full_replay.env_check manual__2026-11-06T17:19:14+00:00 [queued]>
+[2026-11-06T17:19:15.641+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-11-06T17:19:15.655+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): env_check> on 2026-11-06 17:19:14+00:00
+[2026-11-06T17:19:15.662+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'amazon_movies_full_replay', 'env_check', 'manual__2026-11-06T17:19:14+00:00', '--job-id', '63', '--raw', '--subdir', 'DAGS_FOLDER/amazon_movies_full_replay.py', '--cfg-path', '/tmp/tmpyhvxp6xa']
+[2026-11-06T17:19:15.663+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=18875) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-11-06T17:19:15.663+0000] {standard_task_runner.py:105} INFO - Job 63: Subtask env_check
+[2026-11-06T17:19:15.663+0000] {standard_task_runner.py:72} INFO - Started process 18876 to run task
+[2026-11-06T17:19:15.940+0000] {task_command.py:467} INFO - Running <TaskInstance: amazon_movies_full_replay.env_check manual__2026-11-06T17:19:14+00:00 [running]> on host a9264788d9c0
+[2026-11-06T17:19:16.270+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='etl' AIRFLOW_CTX_DAG_ID='amazon_movies_full_replay' AIRFLOW_CTX_TASK_ID='env_check' AIRFLOW_CTX_EXECUTION_DATE='2026-11-06T17:19:14+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-06T17:19:14+00:00'
+[2026-11-06T17:19:16.270+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-06T17:19:16.282+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-06T17:19:16.283+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/etl && python -c "import shutil; d=shutil.disk_usage(\'.\');print(\'disk free GB:\', round(d.free/2**30,1));assert d.free > 4*2**30, \'less than 4 GB free\'"']
+[2026-11-06T17:19:16.290+0000] {subprocess.py:99} INFO - Output:
+[2026-11-06T17:19:16.411+0000] {subprocess.py:106} INFO - disk free GB: 37.1
+[2026-11-06T17:19:16.414+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-11-06T17:19:16.576+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-06T17:19:16.577+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=amazon_movies_full_replay, task_id=env_check, run_id=manual__2026-11-06T17:19:14+00:00, execution_date=20261106T171914, start_date=20261106T171915, end_date=20261106T171916
+[2026-11-06T17:19:16.767+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-06T17:19:16.863+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-11-06T17:19:16.866+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

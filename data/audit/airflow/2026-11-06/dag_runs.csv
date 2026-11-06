@@ -8,3 +8,6 @@ amazon_movies_empty_db_acceptance,manual__2026-11-06T12:52:50+00:00,failed,2026-
 amazon_movies_empty_db_acceptance,manual__2026-11-06T12:54:57+00:00,failed,2026-11-06 12:54:58.551669+00,2026-11-06 12:56:16.430844+00
 amazon_movies_empty_db_acceptance,manual__2026-11-06T12:58:12+00:00,success,2026-11-06 12:58:12.958978+00,2026-11-06 12:58:29.925427+00
 amazon_movies_enrichment,manual__2026-11-06T12:59:21+00:00,success,2026-11-06 12:59:22.330695+00,2026-11-06 13:12:21.118386+00
+amazon_movies_enrichment,manual__2026-11-06T17:19:11+00:00,success,2026-11-06 17:19:11.493371+00,2026-11-06 18:05:57.911311+00
+amazon_movies_full_replay,manual__2026-11-06T17:19:14+00:00,success,2026-11-06 17:19:14.897662+00,2026-11-06 18:05:59.244103+00
+amazon_movies_empty_db_acceptance,manual__2026-11-06T17:19:17+00:00,success,2026-11-06 17:19:17.777251+00,2026-11-06 17:19:36.444361+00

@@ -1,0 +1,22 @@
+[2026-11-06T17:19:12.352+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-06T17:19:12.538+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: amazon_movies_enrichment.classify_products manual__2026-11-06T17:19:11+00:00 [queued]>
+[2026-11-06T17:19:12.549+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: amazon_movies_enrichment.classify_products manual__2026-11-06T17:19:11+00:00 [queued]>
+[2026-11-06T17:19:12.549+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-11-06T17:19:12.562+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): classify_products> on 2026-11-06 17:19:11+00:00
+[2026-11-06T17:19:12.568+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'amazon_movies_enrichment', 'classify_products', 'manual__2026-11-06T17:19:11+00:00', '--job-id', '61', '--raw', '--subdir', 'DAGS_FOLDER/amazon_movies_enrichment.py', '--cfg-path', '/tmp/tmpdgq7f25z']
+[2026-11-06T17:19:12.570+0000] {standard_task_runner.py:105} INFO - Job 61: Subtask classify_products
+[2026-11-06T17:19:12.570+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=18820) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-11-06T17:19:12.571+0000] {standard_task_runner.py:72} INFO - Started process 18829 to run task
+[2026-11-06T17:19:12.809+0000] {task_command.py:467} INFO - Running <TaskInstance: amazon_movies_enrichment.classify_products manual__2026-11-06T17:19:11+00:00 [running]> on host a9264788d9c0
+[2026-11-06T17:19:13.226+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='etl' AIRFLOW_CTX_DAG_ID='amazon_movies_enrichment' AIRFLOW_CTX_TASK_ID='classify_products' AIRFLOW_CTX_EXECUTION_DATE='2026-11-06T17:19:11+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-06T17:19:11+00:00'
+[2026-11-06T17:19:13.227+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-06T17:19:13.238+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-06T17:19:13.238+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/etl && python -m etl.classify_products ']
+[2026-11-06T17:19:13.245+0000] {subprocess.py:99} INFO - Output:
+[2026-11-06T17:19:22.562+0000] {subprocess.py:106} INFO - {"confirmed_by_imdb": {"movie": 41}, "counts_ok": true, "distribution": {"movie": 41, "non_movie": 3, "pending": 555, "series": 24}, "rows_without_evidence": 0, "rule_version": "classify-v2", "titled": 623, "total": 253059}
+[2026-11-06T17:19:22.596+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-11-06T17:19:22.741+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-06T17:19:22.741+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=amazon_movies_enrichment, task_id=classify_products, run_id=manual__2026-11-06T17:19:11+00:00, execution_date=20261106T171911, start_date=20261106T171912, end_date=20261106T171922
+[2026-11-06T17:19:22.983+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-06T17:19:23.081+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-11-06T17:19:23.083+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

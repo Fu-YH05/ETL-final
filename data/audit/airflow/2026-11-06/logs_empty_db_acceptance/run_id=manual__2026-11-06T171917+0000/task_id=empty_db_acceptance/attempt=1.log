@@ -1,0 +1,43 @@
+[2026-11-06T17:19:18.421+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-06T17:19:18.502+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: amazon_movies_empty_db_acceptance.empty_db_acceptance manual__2026-11-06T17:19:17+00:00 [queued]>
+[2026-11-06T17:19:18.513+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: amazon_movies_empty_db_acceptance.empty_db_acceptance manual__2026-11-06T17:19:17+00:00 [queued]>
+[2026-11-06T17:19:18.514+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-11-06T17:19:18.528+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): empty_db_acceptance> on 2026-11-06 17:19:17+00:00
+[2026-11-06T17:19:18.538+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=18917) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-11-06T17:19:18.538+0000] {standard_task_runner.py:72} INFO - Started process 18919 to run task
+[2026-11-06T17:19:18.537+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'amazon_movies_empty_db_acceptance', 'empty_db_acceptance', 'manual__2026-11-06T17:19:17+00:00', '--job-id', '68', '--raw', '--subdir', 'DAGS_FOLDER/amazon_movies_empty_db_acceptance.py', '--cfg-path', '/tmp/tmp76de42om']
+[2026-11-06T17:19:18.539+0000] {standard_task_runner.py:105} INFO - Job 68: Subtask empty_db_acceptance
+[2026-11-06T17:19:18.824+0000] {task_command.py:467} INFO - Running <TaskInstance: amazon_movies_empty_db_acceptance.empty_db_acceptance manual__2026-11-06T17:19:17+00:00 [running]> on host a9264788d9c0
+[2026-11-06T17:19:19.166+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='etl' AIRFLOW_CTX_DAG_ID='amazon_movies_empty_db_acceptance' AIRFLOW_CTX_TASK_ID='empty_db_acceptance' AIRFLOW_CTX_EXECUTION_DATE='2026-11-06T17:19:17+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-06T17:19:17+00:00'
+[2026-11-06T17:19:19.166+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-06T17:19:19.179+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-06T17:19:19.180+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/etl && python -c "import os,sys;print(\'cwd\',os.getcwd(),\'exe\',sys.executable,\'tmpdir\',os.environ.get(\'TMPDIR\'),\'uid\',os.getuid())" && python -m tests.verify_fresh_acceptance']
+[2026-11-06T17:19:19.187+0000] {subprocess.py:99} INFO - Output:
+[2026-11-06T17:19:19.231+0000] {subprocess.py:106} INFO - cwd /opt/etl exe /usr/local/bin/python tmpdir None uid 50000
+[2026-11-06T17:19:35.127+0000] {subprocess.py:106} INFO - PASS fresh_migration_applies_all ['compact-003', 'compact-004', 'compact-005', 'compact-006']
+[2026-11-06T17:19:35.127+0000] {subprocess.py:106} INFO - PASS chain_merge_movies_ok
+[2026-11-06T17:19:35.127+0000] {subprocess.py:106} INFO - PASS chain_merge_people_ok
+[2026-11-06T17:19:35.127+0000] {subprocess.py:106} INFO - PASS chain_select_fields_ok
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS chain_lineage_report_ok
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS chain_dedupe_reviews_ok
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS snapshot_matches_expected keys equal: True; diff keys: []
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS rerun_snapshot_stable
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS active_movies_have_links
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS one_active_mapping_per_entity
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS no_duplicate_assertion_groups
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS every_merged_entity_has_exactly_one_active_mapping missing=0
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS letters_cross_product_active_shared_target rows=2 targets=1
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS undo_records_both_restore_targets undos=2 demoted=1
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS demoted_canonicals_retired retired=1
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS demoted_products_restored_to_distinct_tentatives distinct=2
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS acceptance_reports_isolated_and_traceable all three reports isolated and traceable
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS fault_injection_rollback_merge_movies crashed=True unchanged=True
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS fault_injection_rollback_merge_people crashed=True unchanged=True
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - PASS fault_injection_rollback_select_fields crashed=True unchanged=True
+[2026-11-06T17:19:35.128+0000] {subprocess.py:106} INFO - 20/20 checks passed
+[2026-11-06T17:19:35.145+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-11-06T17:19:35.291+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-06T17:19:35.292+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=amazon_movies_empty_db_acceptance, task_id=empty_db_acceptance, run_id=manual__2026-11-06T17:19:17+00:00, execution_date=20261106T171917, start_date=20261106T171918, end_date=20261106T171935
+[2026-11-06T17:19:35.471+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-06T17:19:35.552+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-11-06T17:19:35.553+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

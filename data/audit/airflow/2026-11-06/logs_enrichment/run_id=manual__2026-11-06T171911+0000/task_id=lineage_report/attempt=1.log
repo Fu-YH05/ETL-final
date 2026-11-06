@@ -1,0 +1,22 @@
+[2026-11-06T17:29:20.114+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-06T17:29:20.208+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: amazon_movies_enrichment.lineage_report manual__2026-11-06T17:19:11+00:00 [queued]>
+[2026-11-06T17:29:20.249+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: amazon_movies_enrichment.lineage_report manual__2026-11-06T17:19:11+00:00 [queued]>
+[2026-11-06T17:29:20.249+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-11-06T17:29:20.268+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): lineage_report> on 2026-11-06 17:19:11+00:00
+[2026-11-06T17:29:20.274+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'amazon_movies_enrichment', 'lineage_report', 'manual__2026-11-06T17:19:11+00:00', '--job-id', '79', '--raw', '--subdir', 'DAGS_FOLDER/amazon_movies_enrichment.py', '--cfg-path', '/tmp/tmpz64r26v5']
+[2026-11-06T17:29:20.275+0000] {logging_mixin.py:190} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=19371) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-11-06T17:29:20.276+0000] {standard_task_runner.py:105} INFO - Job 79: Subtask lineage_report
+[2026-11-06T17:29:20.276+0000] {standard_task_runner.py:72} INFO - Started process 19372 to run task
+[2026-11-06T17:29:20.597+0000] {task_command.py:467} INFO - Running <TaskInstance: amazon_movies_enrichment.lineage_report manual__2026-11-06T17:19:11+00:00 [running]> on host a9264788d9c0
+[2026-11-06T17:29:20.890+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='etl' AIRFLOW_CTX_DAG_ID='amazon_movies_enrichment' AIRFLOW_CTX_TASK_ID='lineage_report' AIRFLOW_CTX_EXECUTION_DATE='2026-11-06T17:19:11+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-11-06T17:19:11+00:00'
+[2026-11-06T17:29:20.890+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-06T17:29:20.901+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-06T17:29:20.902+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/etl && python -m etl.lineage_report ']
+[2026-11-06T17:29:20.908+0000] {subprocess.py:99} INFO - Output:
+[2026-11-06T17:29:22.792+0000] {subprocess.py:106} INFO - {"query1_movie_field": 1, "query2_asin": 1, "query3_source_record": 3, "query4_person": 1}
+[2026-11-06T17:29:22.817+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-11-06T17:29:23.030+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-06T17:29:23.030+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=amazon_movies_enrichment, task_id=lineage_report, run_id=manual__2026-11-06T17:19:11+00:00, execution_date=20261106T171911, start_date=20261106T172920, end_date=20261106T172923
+[2026-11-06T17:29:23.220+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-06T17:29:23.324+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-11-06T17:29:23.329+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
