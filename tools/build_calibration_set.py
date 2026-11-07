@@ -28,6 +28,7 @@ OUT = ROOT / 'data/evaluation'
 HTML = ROOT / '.reference/ETL-amazon-movies/data/crawled_html'
 SEED = 'calibration-v1'
 TARGET = 10
+UNKNOWN = '\\N'  # IMDb's literal "missing value" marker
 
 
 def _id(*parts):
@@ -247,7 +248,12 @@ def write_sheet(name, picked, fields):
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         for _stratum, row in picked:
-            writer.writerow({k: row.get(k, '') for k in fields})
+            out = {k: row.get(k, '') for k in fields}
+            # IMDb writes '\\N' for unknown; an empty cell is unambiguous.
+            for key, value in out.items():
+                if value == UNKNOWN:
+                    out[key] = ''
+            writer.writerow(out)
 
 
 def assert_isolation(movie_pick, person_pick):
@@ -269,41 +275,53 @@ def assert_isolation(movie_pick, person_pick):
         f'calibration pair overlaps formal: {sorted(set(cal_ids) & formal_ids)}'
 
 
-def enrich_formal_person_sheet():
+def ensure_formal_person_evidence():
     """Give the formal person sheet the same source-evidence columns.
 
     The formal queue is annotated after calibration with the same guideline, so it
     must offer the same context (product title, IMDb profession, birth year).
-    Idempotent: re-running leaves an already-enriched sheet untouched.
+    IMDb uses the literal '\\N' for unknown, which reads like a valid value in a
+    spreadsheet — normalise it to an empty cell so nobody annotates against it.
+
+    Returns (has_evidence, changed): has_evidence describes the sheet after this
+    call (stable across reruns), changed says whether this run rewrote the file.
     """
     path = OUT / 'person_pairs_v1.csv'
     with path.open(encoding='utf-8-sig') as stream:
         reader = csv.DictReader(stream)
         fields = list(reader.fieldnames)
         rows = list(reader)
-    if 'candidate_profession' in fields:
-        return False
-    titles = {p['asin']: p['title'] for p in json.loads(
-        (OUT / 'evaluation_products_v1.json').read_text(encoding='utf-8'))}
-    needed = {row['candidate_nconst'] for row in rows}
-    profile = {}
-    with gzip.open(ROOT / 'data/external/name.basics.tsv.gz', 'rt',
-                   encoding='utf-8', errors='replace', newline='') as stream:
-        for rec in csv.DictReader(stream, delimiter='\t'):
-            if rec['nconst'] in needed:
-                profile[rec['nconst']] = (rec['primaryProfession'], rec['birthYear'])
+    evidence = ['amazon_title', 'candidate_profession', 'candidate_birth_year']
+    changed = False
+    if not set(evidence) <= set(fields):
+        titles = {p['asin']: p['title'] for p in json.loads(
+            (OUT / 'evaluation_products_v1.json').read_text(encoding='utf-8'))}
+        needed = {row['candidate_nconst'] for row in rows}
+        profile = {}
+        with gzip.open(ROOT / 'data/external/name.basics.tsv.gz', 'rt',
+                       encoding='utf-8', errors='replace', newline='') as stream:
+            for rec in csv.DictReader(stream, delimiter='\t'):
+                if rec['nconst'] in needed:
+                    profile[rec['nconst']] = (rec['primaryProfession'], rec['birthYear'])
+        for row in rows:
+            row['amazon_title'] = titles.get(row['asin'], '')
+            row['candidate_profession'], row['candidate_birth_year'] = \
+                profile.get(row['candidate_nconst'], ('', ''))
+        fields += evidence
+        changed = True
     for row in rows:
-        row['amazon_title'] = titles.get(row['asin'], '')
-        row['candidate_profession'], row['candidate_birth_year'] = \
-            profile.get(row['candidate_nconst'], ('', ''))
-    tmp = path.with_suffix('.csv.tmp')
-    with tmp.open('w', newline='', encoding='utf-8-sig') as stream:
-        writer = csv.DictWriter(stream,
-            fieldnames=fields + ['amazon_title', 'candidate_profession', 'candidate_birth_year'])
-        writer.writeheader()
-        writer.writerows(rows)
-    tmp.replace(path)
-    return True
+        for column in evidence:
+            if row.get(column) == UNKNOWN:
+                row[column] = ''
+                changed = True
+    if changed:
+        tmp = path.with_suffix('.csv.tmp')
+        with tmp.open('w', newline='', encoding='utf-8-sig') as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(rows)
+        tmp.replace(path)
+    return True, changed
 
 
 def main():
@@ -316,7 +334,7 @@ def main():
 
     write_sheet('calibration_movie_v1.csv', movie_pick, MOVIE_FIELDS)
     write_sheet('calibration_person_v1.csv', person_pick, PERSON_FIELDS)
-    enriched = enrich_formal_person_sheet()
+    has_evidence, changed = ensure_formal_person_evidence()
 
     # Audit-only file: stratum names hint at the expected label, so this must
     # never be opened by the annotator before the sheets are frozen.
@@ -343,7 +361,8 @@ def main():
                        calibration_asins=len({r['asin'] for _s, r in movie_pick + person_pick}),
                        asin_overlap=0, pair_id_overlap=0),
         annotator_visible_columns=dict(movie=MOVIE_FIELDS, person=PERSON_FIELDS),
-        formal_person_sheet_enriched=enriched,
+        formal_person_sheet_has_source_evidence=has_evidence,
+        formal_person_sheet_changed_this_run=changed,
         withheld_columns=['system_score', 'candidate_rank', 'features', 'calibration_stratum'],
         strata_audit_file='calibration_strata_v1.json (do not open before labelling)')
     (OUT / 'calibration_manifest_v1.json').write_text(

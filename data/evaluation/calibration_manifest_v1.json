@@ -54,7 +54,8 @@
       "annotation_rationale"
     ]
   },
-  "formal_person_sheet_enriched": true,
+  "formal_person_sheet_has_source_evidence": true,
+  "formal_person_sheet_changed_this_run": false,
   "withheld_columns": [
     "system_score",
     "candidate_rank",

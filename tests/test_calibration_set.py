@@ -73,6 +73,24 @@ class CalibrationSetTests(unittest.TestCase):
         self.assertEqual(overlap, set(),
             f'calibration reuses formal evaluation pairs: {sorted(overlap)}')
 
+    def test_evidence_columns_have_no_imdb_null_marker(self):
+        """IMDb's '\\N' looks like a real value in a spreadsheet and would be
+        mistaken for evidence; every visible evidence cell must be blank instead."""
+        formal_person = read(EVAL / 'person_pairs_v1.csv')
+        evidence = ('candidate_profession', 'candidate_birth_year', 'amazon_title')
+        for name, rows in (('calibration_person', self.person),
+                           ('formal_person', formal_person)):
+            for column in evidence:
+                bad = [row['evaluation_id'] for row in rows if row[column] == '\\N']
+                self.assertEqual(bad, [], f'{name}.{column} still holds \\N: {bad[:3]}')
+
+    def test_manifest_evidence_flag_is_stable_across_reruns(self):
+        """The flag describes the sheet, not this run's mutation, so it must stay
+        true on an idempotent second run."""
+        manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
+        self.assertTrue(manifest['formal_person_sheet_has_source_evidence'])
+        self.assertIn('formal_person_sheet_changed_this_run', manifest)
+
     def test_manifest_strata_sum_to_target(self):
         manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
         for name in ('movie_strata', 'person_strata'):
