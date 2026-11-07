@@ -85,6 +85,11 @@ def score(rows, table):
     confusion = {'match': {'match': 0, 'not_match': 0},
                  'not_match': {'match': 0, 'not_match': 0}}
     for row in rows:
+        # The review queue is a property of the system, not of the gold label:
+        # count flagged candidate rows regardless of annotation outcome so the
+        # candidate-level rate uses the same population as the work-item rate.
+        if row['_reviewed']:
+            reviewed += 1
         label = (row.get('gold_label') or '').strip().lower()
         system = row['_system']
         if label not in LABELS:
@@ -102,8 +107,6 @@ def score(rows, table):
             fn += 1
         else:
             tn += 1
-        if row['_reviewed']:
-            reviewed += 1
     labeled = tp + fp + fn + tn
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
@@ -119,7 +122,7 @@ def score(rows, table):
                 tp=tp, fp=fp, fn=fn, tn=tn, confusion=confusion,
                 precision=round(precision, 4), recall=round(recall, 4), f1=round(f1, 4),
                 human_reviewed=reviewed,
-                human_review_rate=reviewed / labeled if labeled else None,
+                human_review_rate=reviewed / len(rows) if rows else None,
                 work_items=len(items), work_items_flagged=len(flagged_items),
                 work_item_human_review_rate=len(flagged_items) / len(items) if items else None)
 

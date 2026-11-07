@@ -1,0 +1,11 @@
+﻿evaluation_id,asin,amazon_title,candidate_tconst,candidate_title,candidate_year,candidate_type,calibration_stratum,gold_label,annotation_rationale
+0941f2ee1e29d53d,B00004RUPI,The Devil's Brother [VHS],tt6944780,The Devil's Brother,,movie,clear_same_work,,
+095fe547d53a36c8,B00000FBJF,Hindsight [VHS],tt42487750,Hindsight,,movie,clear_same_work,,
+0acfd4902af5b661,6300149560,M [VHS],tt18568314,M,,movie,clear_same_work,,
+007649e9404f65cd,6300149560,M [VHS],tt33048659,M,2023,tvEpisode,type_conflict_episode,,
+01ff3c7a2011380f,B00005BH25,Coming Out,tt7638266,Coming Out,2015,tvEpisode,type_conflict_episode,,
+028589a1ba6377c8,B007P9HWQ4,Best Laid Plans [Blu-ray / DVD],tt8098274,Best Laid Plans,2015,tvEpisode,type_conflict_episode,,
+0162e11d1791708f,B00005BH25,Coming Out,tt4294920,Coming Out,2014,short,type_conflict_short_video,,
+04dac0217cbc52e8,B00005BH25,Coming Out,tt2208384,Coming Out,2012,short,type_conflict_short_video,,
+0fca3e3778965ef0,6305759324,Contract,tt7281200,Contract,,short,thin_evidence,,
+0375863234c52916,B000006QUL,Rockets!,tt9734534,Rockets,2018,tvEpisode,spillover,,

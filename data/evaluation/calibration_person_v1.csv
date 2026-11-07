@@ -1,0 +1,11 @@
+﻿evaluation_id,asin,role,amazon_raw_name,candidate_nconst,candidate_name,calibration_stratum,gold_label,annotation_rationale
+007944c096706f6b,B00004Y7CX,cast,Fanny Ardant,nm0000272,Fanny Ardant,exact_name_context_match,,
+017a0a01330639c0,B001GE2CF0,cast,Ingrid Thulin,nm0862026,Ingrid Thulin,exact_name_context_match,,
+01cbceda8162fa45,B004BF0DBQ,cast,Sameera Reddy,nm1213820,Sameera Reddy,exact_name_context_match,,
+004021c55567911d,6304239386,director,Spotton,nm0819501,John Spotton,surname_only_negative,,
+00639d62b839b856,B004AC6PU8,cast,Rachel Miner,nm3076944,Andrew Miner,surname_only_negative,,
+0267cc9d6feb428c,B000DN5W2A,director,Katherine Jeans,nm0419977,Ian Jeans,surname_only_negative,,
+84748326ceb4c227,B00000CQX1,director,William A. Wellman,nm0920074,William A. Wellman,abbreviated_credit,,
+002162a72fae820b,B00005ASS8,director,David,nm13243378,David,role_conflict,,
+0008c2f232968b1b,B0017CW5QM,cast,Jeff,nm18172196,Jeff,same_name_disambiguation,,
+001edddbfc696b30,B00005ASS8,cast,Frank,nm16981217,Frank,spillover,,

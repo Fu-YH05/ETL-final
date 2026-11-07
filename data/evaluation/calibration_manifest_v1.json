@@ -1,0 +1,22 @@
+{
+  "rule_version": "calibration-v1",
+  "purpose": "calibration only — excluded from the formal 200-pair evaluation",
+  "formal_pairs_excluded": 200,
+  "movie_pairs": 10,
+  "person_pairs": 10,
+  "movie_strata": {
+    "clear_same_work": 3,
+    "type_conflict_episode": 3,
+    "type_conflict_short_video": 2,
+    "boxset_or_bundle": 0,
+    "thin_evidence": 1
+  },
+  "person_strata": {
+    "exact_name_context_match": 3,
+    "surname_only_negative": 3,
+    "abbreviated_credit": 1,
+    "role_conflict": 1,
+    "same_name_disambiguation": 1
+  },
+  "note": "system_score / candidate_rank / features are intentionally omitted"
+}

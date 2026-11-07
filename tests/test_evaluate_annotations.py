@@ -59,6 +59,27 @@ class ReviewFlagTests(unittest.TestCase):
         self.assertEqual(metrics['recall'], 1.0)
         self.assertEqual(metrics['f1'], 1.0)
 
+    def test_uncertain_reviewed_still_counted(self):
+        """The review queue must not shrink because the annotator could not decide:
+        uncertain and pending rows still count toward the candidate-level review
+        rate, whose denominator is all rows. P/R/F1 still ignore uncertain."""
+        rows = [
+            dict(asin='X', _system='match', gold_label='match', _reviewed=True),
+            dict(asin='X', _system='not_match', gold_label='uncertain', _reviewed=True),
+            dict(asin='Y', _system='match', gold_label='', _reviewed=True),  # pending
+            dict(asin='Z', _system='not_match', gold_label='not_match', _reviewed=False),
+        ]
+        metrics = score(rows, 'movie')
+        self.assertEqual(metrics['human_reviewed'], 3)          # all flagged rows
+        self.assertEqual(metrics['human_review_rate'], 3 / 4)   # denominator: len(rows)
+        self.assertEqual(metrics['uncertain'], 1)
+        self.assertEqual(metrics['pending'], 1)
+        self.assertEqual(metrics['labeled'], 2)
+        self.assertEqual(metrics['tp'], 1)
+        self.assertEqual(metrics['tn'], 1)
+        self.assertEqual(metrics['precision'], 1.0)
+        self.assertEqual(metrics['recall'], 1.0)
+
 
 if __name__ == '__main__':
     unittest.main()
