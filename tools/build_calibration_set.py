@@ -123,7 +123,8 @@ def person_pool(products):
                 key = norm(raw_name)
                 if not key:
                     continue
-                item = dict(asin=product['asin'], role=role, raw_name=raw_name, key=key)
+                item = dict(asin=product['asin'], amazon_title=product['title'],
+                            role=role, raw_name=raw_name, key=key)
                 raw_people.append(item)
                 targets[key].append(item)
                 surname_targets[key.split()[-1]].add(key)
@@ -134,7 +135,8 @@ def person_pool(products):
         for row in csv.DictReader(stream, delimiter='\t'):
             key = norm(row['primaryName'])
             if key in targets:
-                exact[key].append((row['nconst'], row['primaryName']))
+                exact[key].append((row['nconst'], row['primaryName'],
+                                   row['primaryProfession'], row['birthYear']))
             tokens = key.split()
             if not tokens or tokens[-1] not in surname_targets:
                 continue
@@ -143,25 +145,29 @@ def person_pool(products):
                     continue
                 rank = hashlib.sha256(f'{target}:{row["nconst"]}'.encode()).hexdigest()
                 if target not in hard or rank < hard[target][0]:
-                    hard[target] = (rank, row['nconst'], row['primaryName'])
+                    hard[target] = (rank, row['nconst'], row['primaryName'],
+                                    row['primaryProfession'], row['birthYear'])
     roles_by_name = defaultdict(set)
     for item in raw_people:
         roles_by_name[item['key']].add(item['role'])
     rows = []
     for item in raw_people:
-        alternatives = [(nconst, name, True) for nconst, name in exact.get(item['key'], [])]
+        alternatives = [(nconst, name, prof, born, True)
+                        for nconst, name, prof, born in exact.get(item['key'], [])]
         if item['key'] in hard:
-            _r, nconst, name = hard[item['key']]
-            alternatives.append((nconst, name, False))
+            _r, nconst, name, prof, born = hard[item['key']]
+            alternatives.append((nconst, name, prof, born, False))
         seen = set()
-        for nconst, candidate_name, is_exact in alternatives:
+        for nconst, candidate_name, prof, born, is_exact in alternatives:
             if nconst in seen:
                 continue
             seen.add(nconst)
             rows.append(dict(evaluation_id=_id('person', item['asin'], item['role'],
                                                item['raw_name'], nconst),
-                asin=item['asin'], role=item['role'], amazon_raw_name=item['raw_name'],
+                asin=item['asin'], amazon_title=item['amazon_title'], role=item['role'],
+                amazon_raw_name=item['raw_name'],
                 candidate_nconst=nconst, candidate_name=candidate_name,
+                candidate_profession=prof, candidate_birth_year=born,
                 exact=is_exact, multi_exact=len(exact.get(item['key'], [])) > 1,
                 abbreviated=bool(re.search(r'\b[A-Za-z]\.?(?=\s|$)', item['raw_name'])),
                 role_clash=len(roles_by_name[item['key']]) > 1))
@@ -227,8 +233,13 @@ PERSON_QUOTA = [('exact_name_context_match', 3), ('surname_only_negative', 3),
 MOVIE_FIELDS = ['evaluation_id', 'asin', 'amazon_title', 'candidate_tconst',
                 'candidate_title', 'candidate_year', 'candidate_type',
                 'gold_label', 'annotator', 'annotation_rationale']
-PERSON_FIELDS = ['evaluation_id', 'asin', 'role', 'amazon_raw_name', 'candidate_nconst',
-                 'candidate_name', 'gold_label', 'annotator', 'annotation_rationale']
+# amazon_title / profession / birth year are pure source evidence: the annotator
+# cannot judge "same name == same person" without knowing which work the credit
+# belongs to and roughly when the candidate was active.
+PERSON_FIELDS = ['evaluation_id', 'asin', 'amazon_title', 'role', 'amazon_raw_name',
+                 'candidate_nconst', 'candidate_name', 'candidate_profession',
+                 'candidate_birth_year', 'gold_label', 'annotator',
+                 'annotation_rationale']
 
 
 def write_sheet(name, picked, fields):
@@ -258,6 +269,43 @@ def assert_isolation(movie_pick, person_pick):
         f'calibration pair overlaps formal: {sorted(set(cal_ids) & formal_ids)}'
 
 
+def enrich_formal_person_sheet():
+    """Give the formal person sheet the same source-evidence columns.
+
+    The formal queue is annotated after calibration with the same guideline, so it
+    must offer the same context (product title, IMDb profession, birth year).
+    Idempotent: re-running leaves an already-enriched sheet untouched.
+    """
+    path = OUT / 'person_pairs_v1.csv'
+    with path.open(encoding='utf-8-sig') as stream:
+        reader = csv.DictReader(stream)
+        fields = list(reader.fieldnames)
+        rows = list(reader)
+    if 'candidate_profession' in fields:
+        return False
+    titles = {p['asin']: p['title'] for p in json.loads(
+        (OUT / 'evaluation_products_v1.json').read_text(encoding='utf-8'))}
+    needed = {row['candidate_nconst'] for row in rows}
+    profile = {}
+    with gzip.open(ROOT / 'data/external/name.basics.tsv.gz', 'rt',
+                   encoding='utf-8', errors='replace', newline='') as stream:
+        for rec in csv.DictReader(stream, delimiter='\t'):
+            if rec['nconst'] in needed:
+                profile[rec['nconst']] = (rec['primaryProfession'], rec['birthYear'])
+    for row in rows:
+        row['amazon_title'] = titles.get(row['asin'], '')
+        row['candidate_profession'], row['candidate_birth_year'] = \
+            profile.get(row['candidate_nconst'], ('', ''))
+    tmp = path.with_suffix('.csv.tmp')
+    with tmp.open('w', newline='', encoding='utf-8-sig') as stream:
+        writer = csv.DictWriter(stream,
+            fieldnames=fields + ['amazon_title', 'candidate_profession', 'candidate_birth_year'])
+        writer.writeheader()
+        writer.writerows(rows)
+    tmp.replace(path)
+    return True
+
+
 def main():
     products = calibration_products()
     movies = movie_pool(products)
@@ -268,6 +316,7 @@ def main():
 
     write_sheet('calibration_movie_v1.csv', movie_pick, MOVIE_FIELDS)
     write_sheet('calibration_person_v1.csv', person_pick, PERSON_FIELDS)
+    enriched = enrich_formal_person_sheet()
 
     # Audit-only file: stratum names hint at the expected label, so this must
     # never be opened by the annotator before the sheets are frozen.
@@ -294,6 +343,7 @@ def main():
                        calibration_asins=len({r['asin'] for _s, r in movie_pick + person_pick}),
                        asin_overlap=0, pair_id_overlap=0),
         annotator_visible_columns=dict(movie=MOVIE_FIELDS, person=PERSON_FIELDS),
+        formal_person_sheet_enriched=enriched,
         withheld_columns=['system_score', 'candidate_rank', 'features', 'calibration_stratum'],
         strata_audit_file='calibration_strata_v1.json (do not open before labelling)')
     (OUT / 'calibration_manifest_v1.json').write_text(

@@ -39,6 +39,20 @@ class CalibrationSetTests(unittest.TestCase):
             self.assertEqual(leaked, set(), f'{name} sheet leaks hint columns: {sorted(leaked)}')
             self.assertIn('annotator', rows[0], f'{name} sheet must carry an annotator column')
 
+    def test_person_sheet_carries_source_evidence(self):
+        """Without the product title and IMDb context a person pair cannot be
+        judged: same name alone never proves identity."""
+        row = self.person[0]
+        for column in ('amazon_title', 'candidate_profession', 'candidate_birth_year'):
+            self.assertIn(column, row, f'person sheet missing evidence column {column}')
+        self.assertTrue(row['amazon_title'], 'amazon_title must be populated')
+
+    def test_formal_person_sheet_carries_source_evidence(self):
+        formal_person = read(EVAL / 'person_pairs_v1.csv')
+        row = formal_person[0]
+        for column in ('amazon_title', 'candidate_profession', 'candidate_birth_year'):
+            self.assertIn(column, row, f'formal person sheet missing {column}')
+
     def test_exact_row_count_and_unique_ids(self):
         for name, rows in (('movie', self.movie), ('person', self.person)):
             self.assertEqual(len(rows), TARGET, f'{name} sheet must hold {TARGET} rows')

@@ -42,15 +42,19 @@
     "person": [
       "evaluation_id",
       "asin",
+      "amazon_title",
       "role",
       "amazon_raw_name",
       "candidate_nconst",
       "candidate_name",
+      "candidate_profession",
+      "candidate_birth_year",
       "gold_label",
       "annotator",
       "annotation_rationale"
     ]
   },
+  "formal_person_sheet_enriched": true,
   "withheld_columns": [
     "system_score",
     "candidate_rank",
