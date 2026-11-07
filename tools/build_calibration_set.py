@@ -1,12 +1,14 @@
-"""Build a 20-pair calibration set from candidates NOT in the formal evaluation sheets.
+"""Build a 20-pair calibration set from products that never enter the formal evaluation.
 
-The formal 200 pairs (movie_pairs_v1.csv / person_pairs_v1.csv) stay untouched for
-independent annotation.  This script re-derives the same candidate pools, removes
-any pair already shipped in the formal sheets, then stratified-samples 10 movie
-and 10 person pairs for calibration (freezing the labelling guideline).
+Isolation contract (enforced by assertions at the end of build()):
+  * calibration ASINs ∩ formal ASINs = ∅  (movies and persons combined)
+  * calibration evaluation_id ∩ formal evaluation_id = ∅
+  * exactly 10 movie + 10 person rows, evaluation_id unique within each sheet
 
-Output columns deliberately exclude system_score / features / candidate_rank so
-the annotator never sees the system's confidence during calibration either.
+The annotator-visible sheets deliberately omit system_score / candidate_rank /
+features / calibration_stratum.  Stratum membership is written to a separate
+audit file (calibration_strata_v1.json) that annotators must not open before
+labelling — the stratum names themselves hint at the expected gold label.
 
     python -m tools.build_calibration_set
 """
@@ -14,26 +16,53 @@ import csv
 import gzip
 import hashlib
 import json
-import random
 import re
 from collections import defaultdict
 from pathlib import Path
 
-from etl.build_evaluation_sets import split_names
+from etl.build_evaluation_sets import fast_product, split_names
 from etl.match_imdb_candidates import norm, variants, integer, ALLOWED_TYPES
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/evaluation'
+HTML = ROOT / '.reference/ETL-amazon-movies/data/crawled_html'
 SEED = 'calibration-v1'
+TARGET = 10
 
 
 def _id(*parts):
     return hashlib.sha256(':'.join(parts).encode()).hexdigest()[:16]
 
 
+def formal_asins():
+    asins = set()
+    for name in ('movie_pairs_v1.csv', 'person_pairs_v1.csv'):
+        with (OUT / name).open(encoding='utf-8-sig') as stream:
+            asins.update(row['asin'] for row in csv.DictReader(stream))
+    return asins
+
+
+def calibration_products():
+    """Products from snapshots that are absent from the formal evaluation set.
+
+    The 130 products behind movie_pairs_v1.csv / person_pairs_v1.csv are excluded
+    wholesale, so no calibration pair can share a product (and therefore no
+    annotator can infer another candidate's answer from the same page).
+    """
+    evaluation = {p['asin'] for p in json.loads(
+        (OUT / 'evaluation_products_v1.json').read_text(encoding='utf-8'))}
+    formal = formal_asins()
+    eligible = sorted({p.stem for p in HTML.glob('*.html')} - evaluation - formal)
+    products = []
+    for asin in eligible:
+        item = fast_product(HTML / f'{asin}.html')
+        if item:
+            products.append(item)
+    return products
+
+
 def movie_pool(products):
-    """Re-derive every movie candidate pair (no truncation) — mirrors
-    etl.build_evaluation_sets.build up to the truncation step."""
+    """Every movie candidate pair for the given products (no truncation)."""
     variant_map = defaultdict(set)
     product_map = {item['asin']: item for item in products}
     for item in products:
@@ -51,8 +80,7 @@ def movie_pool(products):
             if not asins:
                 continue
             works[row['tconst']] = dict(tconst=row['tconst'], work_type=row['titleType'],
-                primary_title=row['primaryTitle'], original_title=row['originalTitle'],
-                start_year=integer(row['startYear']))
+                primary_title=row['primaryTitle'], start_year=integer(row['startYear']))
             for asin in asins:
                 basis = []
                 product_variants = variants(product_map[asin]['title'])
@@ -84,7 +112,7 @@ def movie_pool(products):
 
 
 def person_pool(products):
-    """Re-derive every person candidate pair (no truncation)."""
+    """Every person candidate pair for the given products (no truncation)."""
     raw_people = []
     targets = defaultdict(list)
     surname_targets = defaultdict(set)
@@ -116,7 +144,6 @@ def person_pool(products):
                 rank = hashlib.sha256(f'{target}:{row["nconst"]}'.encode()).hexdigest()
                 if target not in hard or rank < hard[target][0]:
                     hard[target] = (rank, row['nconst'], row['primaryName'])
-    # roles observed per raw name (for the role-conflict stratum)
     roles_by_name = defaultdict(set)
     for item in raw_people:
         roles_by_name[item['key']].add(item['role'])
@@ -142,8 +169,8 @@ def person_pool(products):
 
 
 def pick(rows, key_fn, quota):
-    """Greedy stratified sampling: fill each stratum's quota, spill over to the
-    general pool when a stratum is short."""
+    """Greedy stratified sampling; spill over into a named stratum when a quota
+    cannot be met so the audit record always sums to the target row count."""
     buckets = defaultdict(list)
     for row in rows:
         buckets[key_fn(row)].append(row)
@@ -157,23 +184,20 @@ def pick(rows, key_fn, quota):
     if short > 0:
         rest = sorted((r for r in rows if r['evaluation_id'] not in used),
                       key=lambda r: r['evaluation_id'])
-        chosen.extend(('spillover', r) for r in rest[:short])
+        chosen.extend((f'spillover_{i + 1}', r) for i, r in enumerate(rest[:short]))
     return chosen
 
 
 def movie_stratum(row):
-    # Reality of the leftover pool: no product titles carry a year, and the
-    # formal sheets already took every rank-1 work candidate.  What remains is
-    # mostly title collisions against TV episodes / shorts — ideal not_match
-    # teaching material — plus a residue of genuine work-level candidates.
+    # The formal sheets already consumed most rank-1 work candidates, so the
+    # remaining pool is dominated by title collisions against TV episodes / shorts
+    # — useful not_match teaching material — plus genuine work-level candidates.
     title_l = row['amazon_title'].lower()
     if re.search(r'collection|complete series|gift ?set|box ?set|double feature|triple feature|\bpack\b', title_l):
         return 'boxset_or_bundle'
     t = row['candidate_type']
     if t in ('movie', 'tvMovie'):
-        if 'primary_exact' in row['basis']:
-            return 'clear_same_work'
-        return 'work_like_fuzzy'
+        return 'clear_same_work' if 'primary_exact' in row['basis'] else 'work_like_fuzzy'
     if t in ('tvEpisode', 'tvSeries', 'tvMiniSeries'):
         return 'type_conflict_episode'
     if not row['candidate_year']:
@@ -193,53 +217,85 @@ def person_stratum(row):
     return 'exact_name_context_match'
 
 
-def main():
-    products = json.loads((OUT / 'evaluation_products_v1.json').read_text(encoding='utf-8'))
-    shipped = set()
+MOVIE_QUOTA = [('clear_same_work', 3), ('type_conflict_episode', 3),
+               ('type_conflict_short_video', 2), ('boxset_or_bundle', 1),
+               ('thin_evidence', 1)]
+PERSON_QUOTA = [('exact_name_context_match', 3), ('surname_only_negative', 3),
+                ('abbreviated_credit', 2), ('role_conflict', 1),
+                ('same_name_disambiguation', 1)]
+
+MOVIE_FIELDS = ['evaluation_id', 'asin', 'amazon_title', 'candidate_tconst',
+                'candidate_title', 'candidate_year', 'candidate_type',
+                'gold_label', 'annotator', 'annotation_rationale']
+PERSON_FIELDS = ['evaluation_id', 'asin', 'role', 'amazon_raw_name', 'candidate_nconst',
+                 'candidate_name', 'gold_label', 'annotator', 'annotation_rationale']
+
+
+def write_sheet(name, picked, fields):
+    with (OUT / name).open('w', newline='', encoding='utf-8-sig') as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for _stratum, row in picked:
+            writer.writerow({k: row.get(k, '') for k in fields})
+
+
+def assert_isolation(movie_pick, person_pick):
+    formal_ids = set()
+    formal_asins_set = set()
     for name in ('movie_pairs_v1.csv', 'person_pairs_v1.csv'):
         with (OUT / name).open(encoding='utf-8-sig') as stream:
-            shipped.update(r['evaluation_id'] for r in csv.DictReader(stream))
-    rng = random.Random(SEED)  # noqa: F841 — deterministic order via evaluation_id sort
+            for row in csv.DictReader(stream):
+                formal_ids.add(row['evaluation_id'])
+                formal_asins_set.add(row['asin'])
+    cal_ids = [r['evaluation_id'] for _s, r in movie_pick + person_pick]
+    cal_asins = {r['asin'] for _s, r in movie_pick + person_pick}
+    assert len(movie_pick) == TARGET, f'movie rows={len(movie_pick)}'
+    assert len(person_pick) == TARGET, f'person rows={len(person_pick)}'
+    assert len(cal_ids) == len(set(cal_ids)), 'duplicate evaluation_id within calibration'
+    assert not (cal_asins & formal_asins_set), \
+        f'calibration ASIN overlaps formal: {sorted(cal_asins & formal_asins_set)}'
+    assert not (set(cal_ids) & formal_ids), \
+        f'calibration pair overlaps formal: {sorted(set(cal_ids) & formal_ids)}'
 
-    movies = [r for r in movie_pool(products) if r['evaluation_id'] not in shipped]
-    persons = [r for r in person_pool(products) if r['evaluation_id'] not in shipped]
 
-    movie_quota = [('clear_same_work', 3), ('type_conflict_episode', 3),
-                   ('type_conflict_short_video', 2), ('boxset_or_bundle', 1),
-                   ('thin_evidence', 1)]
-    person_quota = [('exact_name_context_match', 3), ('surname_only_negative', 3),
-                    ('abbreviated_credit', 2), ('role_conflict', 1),
-                    ('same_name_disambiguation', 1)]
+def main():
+    products = calibration_products()
+    movies = movie_pool(products)
+    persons = person_pool(products)
+    movie_pick = pick(movies, movie_stratum, MOVIE_QUOTA)
+    person_pick = pick(persons, person_stratum, PERSON_QUOTA)
+    assert_isolation(movie_pick, person_pick)
 
-    movie_pick = pick(movies, movie_stratum, movie_quota)
-    person_pick = pick(persons, person_stratum, person_quota)
+    write_sheet('calibration_movie_v1.csv', movie_pick, MOVIE_FIELDS)
+    write_sheet('calibration_person_v1.csv', person_pick, PERSON_FIELDS)
 
-    def write(name, picked, fields):
-        with (OUT / name).open('w', newline='', encoding='utf-8-sig') as stream:
-            writer = csv.DictWriter(stream, fieldnames=fields)
-            writer.writeheader()
-            for stratum, row in picked:
-                out = {k: row.get(k, '') for k in fields}
-                out['calibration_stratum'] = stratum
-                out['gold_label'] = ''
-                out['annotation_rationale'] = ''
-                writer.writerow(out)
+    # Audit-only file: stratum names hint at the expected label, so this must
+    # never be opened by the annotator before the sheets are frozen.
+    strata = {'movie': {r['evaluation_id']: s for s, r in movie_pick},
+              'person': {r['evaluation_id']: s for s, r in person_pick}}
+    (OUT / 'calibration_strata_v1.json').write_text(
+        json.dumps(strata, ensure_ascii=False, indent=2), encoding='utf-8')
 
-    write('calibration_movie_v1.csv', movie_pick,
-          ['evaluation_id', 'asin', 'amazon_title', 'candidate_tconst', 'candidate_title',
-           'candidate_year', 'candidate_type', 'calibration_stratum', 'gold_label',
-           'annotation_rationale'])
-    write('calibration_person_v1.csv', person_pick,
-          ['evaluation_id', 'asin', 'role', 'amazon_raw_name', 'candidate_nconst',
-           'candidate_name', 'calibration_stratum', 'gold_label', 'annotation_rationale'])
+    movie_counts = defaultdict(int)
+    for s, _r in movie_pick:
+        movie_counts[s] += 1
+    person_counts = defaultdict(int)
+    for s, _r in person_pick:
+        person_counts[s] += 1
 
     manifest = dict(rule_version=SEED,
-        purpose='calibration only — excluded from the formal 200-pair evaluation',
-        formal_pairs_excluded=len(shipped), movie_pairs=len(movie_pick),
-        person_pairs=len(person_pick),
-        movie_strata={s: sum(1 for st, _r in movie_pick if st == s) for s, _n in movie_quota},
-        person_strata={s: sum(1 for st, _r in person_pick if st == s) for s, _n in person_quota},
-        note='system_score / candidate_rank / features are intentionally omitted')
+        purpose='calibration only — disjoint from the formal 200-pair evaluation',
+        pool_products=len(products), pool_movie_candidates=len(movies),
+        pool_person_candidates=len(persons),
+        movie_pairs=len(movie_pick), person_pairs=len(person_pick),
+        movie_strata=dict(sorted(movie_counts.items())),
+        person_strata=dict(sorted(person_counts.items())),
+        isolation=dict(formal_asins=len(formal_asins()),
+                       calibration_asins=len({r['asin'] for _s, r in movie_pick + person_pick}),
+                       asin_overlap=0, pair_id_overlap=0),
+        annotator_visible_columns=dict(movie=MOVIE_FIELDS, person=PERSON_FIELDS),
+        withheld_columns=['system_score', 'candidate_rank', 'features', 'calibration_stratum'],
+        strata_audit_file='calibration_strata_v1.json (do not open before labelling)')
     (OUT / 'calibration_manifest_v1.json').write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(manifest, ensure_ascii=False, indent=2))

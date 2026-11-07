@@ -1,22 +1,61 @@
 {
   "rule_version": "calibration-v1",
-  "purpose": "calibration only — excluded from the formal 200-pair evaluation",
-  "formal_pairs_excluded": 200,
+  "purpose": "calibration only — disjoint from the formal 200-pair evaluation",
+  "pool_products": 493,
+  "pool_movie_candidates": 4735,
+  "pool_person_candidates": 1032,
   "movie_pairs": 10,
   "person_pairs": 10,
   "movie_strata": {
+    "boxset_or_bundle": 1,
     "clear_same_work": 3,
+    "thin_evidence": 1,
     "type_conflict_episode": 3,
-    "type_conflict_short_video": 2,
-    "boxset_or_bundle": 0,
-    "thin_evidence": 1
+    "type_conflict_short_video": 2
   },
   "person_strata": {
+    "abbreviated_credit": 2,
     "exact_name_context_match": 3,
-    "surname_only_negative": 3,
-    "abbreviated_credit": 1,
     "role_conflict": 1,
-    "same_name_disambiguation": 1
+    "same_name_disambiguation": 1,
+    "surname_only_negative": 3
   },
-  "note": "system_score / candidate_rank / features are intentionally omitted"
+  "isolation": {
+    "formal_asins": 91,
+    "calibration_asins": 18,
+    "asin_overlap": 0,
+    "pair_id_overlap": 0
+  },
+  "annotator_visible_columns": {
+    "movie": [
+      "evaluation_id",
+      "asin",
+      "amazon_title",
+      "candidate_tconst",
+      "candidate_title",
+      "candidate_year",
+      "candidate_type",
+      "gold_label",
+      "annotator",
+      "annotation_rationale"
+    ],
+    "person": [
+      "evaluation_id",
+      "asin",
+      "role",
+      "amazon_raw_name",
+      "candidate_nconst",
+      "candidate_name",
+      "gold_label",
+      "annotator",
+      "annotation_rationale"
+    ]
+  },
+  "withheld_columns": [
+    "system_score",
+    "candidate_rank",
+    "features",
+    "calibration_stratum"
+  ],
+  "strata_audit_file": "calibration_strata_v1.json (do not open before labelling)"
 }

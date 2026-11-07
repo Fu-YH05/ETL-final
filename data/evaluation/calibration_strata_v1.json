@@ -1,0 +1,26 @@
+{
+  "movie": {
+    "001e6a323abc558f": "clear_same_work",
+    "0040abda62ce92a1": "clear_same_work",
+    "011903b58848ee60": "clear_same_work",
+    "0028254b8937e4f1": "type_conflict_episode",
+    "004c3d85669b3864": "type_conflict_episode",
+    "005fd8fa61ad4071": "type_conflict_episode",
+    "000eb1197b5ff20e": "type_conflict_short_video",
+    "0048da74c3829b40": "type_conflict_short_video",
+    "16a7d12aecd16601": "boxset_or_bundle",
+    "0241de3e375b9acc": "thin_evidence"
+  },
+  "person": {
+    "144d60263024ae0d": "exact_name_context_match",
+    "15bcb9a3a281c499": "exact_name_context_match",
+    "1d2029cbc8543985": "exact_name_context_match",
+    "03e5e356ff084858": "surname_only_negative",
+    "049850805f48718f": "surname_only_negative",
+    "0e0ef9086b681017": "surname_only_negative",
+    "7ff89f7bfd52dfc2": "abbreviated_credit",
+    "82c274ec36268178": "abbreviated_credit",
+    "1a5019b330491cdb": "role_conflict",
+    "005d4f2032a574d5": "same_name_disambiguation"
+  }
+}
