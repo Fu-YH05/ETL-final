@@ -84,9 +84,9 @@ class CalibrationSetTests(unittest.TestCase):
                 bad = [row['evaluation_id'] for row in rows if row[column] == '\\N']
                 self.assertEqual(bad, [], f'{name}.{column} still holds \\N: {bad[:3]}')
 
-    def test_manifest_evidence_flag_is_stable_across_reruns(self):
-        """The flag describes the sheet, not this run's mutation, so it must stay
-        true on an idempotent second run."""
+    def test_manifest_records_formal_person_evidence_status(self):
+        """Guards the manifest schema: the status field describes the sheet itself
+        and is separate from whether this particular run modified anything."""
         manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
         self.assertTrue(manifest['formal_person_sheet_has_source_evidence'])
         self.assertIn('formal_person_sheet_changed_this_run', manifest)
