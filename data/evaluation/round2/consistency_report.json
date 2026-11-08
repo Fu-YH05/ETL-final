@@ -1,0 +1,93 @@
+{
+  "calibration_movie": {
+    "agreement_count": 10,
+    "agreement_rate": 1.0,
+    "completed": 10,
+    "disagreements": [],
+    "missing_first_round_ids": [],
+    "pending": 0,
+    "total": 10,
+    "transition_counts": {
+      "match->match": 3,
+      "not_match->not_match": 7
+    }
+  },
+  "calibration_person": {
+    "agreement_count": 8,
+    "agreement_rate": 0.8,
+    "completed": 10,
+    "disagreements": [
+      {
+        "evaluation_id": "144d60263024ae0d",
+        "round1": "match",
+        "round2": "not_match"
+      },
+      {
+        "evaluation_id": "005d4f2032a574d5",
+        "round1": "uncertain",
+        "round2": "not_match"
+      }
+    ],
+    "missing_first_round_ids": [],
+    "pending": 0,
+    "total": 10,
+    "transition_counts": {
+      "match->match": 5,
+      "match->not_match": 1,
+      "not_match->not_match": 3,
+      "uncertain->not_match": 1
+    }
+  },
+  "formal_combined": {
+    "agreement_count": 17,
+    "agreement_rate": 0.85,
+    "completed": 20,
+    "pending": 0
+  },
+  "formal_movie": {
+    "agreement_count": 9,
+    "agreement_rate": 0.9,
+    "completed": 10,
+    "disagreements": [
+      {
+        "evaluation_id": "a8ae750a3c87b7ba",
+        "round1": "match",
+        "round2": "not_match"
+      }
+    ],
+    "missing_first_round_ids": [],
+    "pending": 0,
+    "total": 10,
+    "transition_counts": {
+      "match->match": 3,
+      "match->not_match": 1,
+      "not_match->not_match": 6
+    }
+  },
+  "formal_person": {
+    "agreement_count": 8,
+    "agreement_rate": 0.8,
+    "completed": 10,
+    "disagreements": [
+      {
+        "evaluation_id": "45873468140b2747",
+        "round1": "uncertain",
+        "round2": "not_match"
+      },
+      {
+        "evaluation_id": "081d2c680fb36599",
+        "round1": "not_match",
+        "round2": "uncertain"
+      }
+    ],
+    "missing_first_round_ids": [],
+    "pending": 0,
+    "total": 10,
+    "transition_counts": {
+      "match->match": 5,
+      "not_match->not_match": 3,
+      "not_match->uncertain": 1,
+      "uncertain->not_match": 1
+    }
+  }
+}

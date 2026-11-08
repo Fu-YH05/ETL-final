@@ -1,11 +1,11 @@
 evaluation_id,asin,amazon_title,candidate_tconst,candidate_title,candidate_year,candidate_type,gold_label,annotator,annotation_rationale
-3dff909797bf7e98,B00009W36E,Far from Home,tt14404394,Far from Home,,movie,,,
-5d020485fc388266,B00005723C,Starman [VHS],tt0088172,Starman,1984,movie,,,
-81b31bfaf69983b4,B007P9HWQ4,Best Laid Plans [Blu-ray / DVD],tt5926968,Best Laid Plans,1999,video,,,
-a8ae750a3c87b7ba,B00004T11E,Road to Bali,tt0045094,Road to Bali,1952,movie,,,
-796aecfe179064f8,B007P9HWQ4,Best Laid Plans [Blu-ray / DVD],tt0670263,Best Laid Plans,1995,tvEpisode,,,
-ec41a0230964e7ad,630559631X,Silver Bears,tt0076715,Silver Bears,1977,movie,,,
-129ddca33921b6e5,B00000FBJF,Hindsight [VHS],tt1862028,Hindsight,2011,short,,,
-867b17f785692793,B000006QUL,Rockets!,tt0767402,Rockets,1998,tvEpisode,,,
-3511ae2b65b1793d,B00000JKWE,Swordsman II,tt0103295,Swordsman II,1992,movie,,,
-47268742284db659,B007P9HWQ4,Best Laid Plans [Blu-ray / DVD],tt0877907,Best Laid Plans,1991,tvEpisode,,,
+3dff909797bf7e98,B00009W36E,Far from Home,tt14404394,Far from Home,,movie,not_match,Yihao Fu,tt14404394还在开发中
+5d020485fc388266,B00005723C,Starman [VHS],tt0088172,Starman,1984,movie,match,Yihao Fu,两者的海报和时间一致
+81b31bfaf69983b4,B007P9HWQ4,Best Laid Plans [Blu-ray / DVD],tt5926968,Best Laid Plans,1999,video,not_match,Yihao Fu,B007P9HWQ4的Director ‏ : ‎ David Blair；tt5926968的Directors：Brandi DoyleKen Scott
+a8ae750a3c87b7ba,B00004T11E,Road to Bali,tt0045094,Road to Bali,1952,movie,not_match,Yihao Fu,B00004T11E是黑白电影；tt0045094是彩色的
+796aecfe179064f8,B007P9HWQ4,Best Laid Plans [Blu-ray / DVD],tt0670263,Best Laid Plans,1995,tvEpisode,not_match,Yihao Fu,B007P9HWQ4的Director ‏ : ‎ David Blair；tt0670263的Director：Rodman Flender
+ec41a0230964e7ad,630559631X,Silver Bears,tt0076715,Silver Bears,1977,movie,match,Yihao Fu,"演员都是这三个Actors ‏ : ‎ Caine, Leno, Shepherd"
+129ddca33921b6e5,B00000FBJF,Hindsight [VHS],tt1862028,Hindsight,2011,short,not_match,Yihao Fu,B00000FBJF是电影，tt1862028是短片只有7m
+867b17f785692793,B000006QUL,Rockets!,tt0767402,Rockets,1998,tvEpisode,not_match,Yihao Fu,tt0767402是挑战节目，B000006QUL是家庭影像
+3511ae2b65b1793d,B00000JKWE,Swordsman II,tt0103295,Swordsman II,1992,movie,match,Yihao Fu,导演都是Director：Siu-Tung Ching，主演一样
+47268742284db659,B007P9HWQ4,Best Laid Plans [Blu-ray / DVD],tt0877907,Best Laid Plans,1991,tvEpisode,not_match,Yihao Fu,"B007P9HWQ4的Actors ‏ : ‎ Adewale Akinnuoye-Agbaje, David O'Hara, Lee Ingleby, Maxine Peake, Stephen Graham；tt0877907的Stars：Robert HughesJulie McGregorChristopher Mayer"

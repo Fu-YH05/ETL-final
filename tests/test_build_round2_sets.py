@@ -37,6 +37,22 @@ class Round2SetTests(unittest.TestCase):
                 one["formal_sample_evaluation_ids"], two["formal_sample_evaluation_ids"]
             )
 
+    def test_excluded_formal_ids_are_not_reused(self):
+        with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
+            one = build(Path(first))
+            excluded = {
+                value
+                for ids in one["formal_sample_evaluation_ids"].values()
+                for value in ids
+            }
+            two = build(Path(second), seed="different-seed", exclude_formal_ids=excluded)
+            selected = {
+                value
+                for ids in two["formal_sample_evaluation_ids"].values()
+                for value in ids
+            }
+            self.assertFalse(excluded & selected)
+
 
 if __name__ == "__main__":
     unittest.main()

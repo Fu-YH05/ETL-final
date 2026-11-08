@@ -21,6 +21,10 @@ class Round2ConsistencyTests(unittest.TestCase):
         self.assertEqual(result["agreement_count"], 1)
         self.assertEqual(result["agreement_rate"], 0.5)
         self.assertEqual(result["transition_counts"]["uncertain->not_match"], 1)
+        self.assertEqual(
+            result["disagreements"],
+            [{"evaluation_id": "b", "round1": "uncertain", "round2": "not_match"}],
+        )
 
 
 if __name__ == "__main__":

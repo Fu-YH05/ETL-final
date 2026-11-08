@@ -60,6 +60,10 @@ DATASETS = {
         DatasetSpec("round2_calibration_person", "第二轮人物校准（10 条）", "person", "data/evaluation/round2/calibration_person_v1.csv"),
         DatasetSpec("round2_formal_movie", "第二轮电影复标（10 条）", "movie", "data/evaluation/round2/formal_movie_v1.csv"),
         DatasetSpec("round2_formal_person", "第二轮人物复标（10 条）", "person", "data/evaluation/round2/formal_person_v1.csv"),
+        DatasetSpec("delayed_calibration_movie", "延迟复核：电影校准（10 条）", "movie", "data/evaluation/round2_delayed/calibration_movie_v1.csv"),
+        DatasetSpec("delayed_calibration_person", "延迟复核：人物校准（10 条）", "person", "data/evaluation/round2_delayed/calibration_person_v1.csv"),
+        DatasetSpec("delayed_formal_movie", "延迟复核：电影正式（10 条）", "movie", "data/evaluation/round2_delayed/formal_movie_v1.csv"),
+        DatasetSpec("delayed_formal_person", "延迟复核：人物正式（10 条）", "person", "data/evaluation/round2_delayed/formal_person_v1.csv"),
     )
 }
 

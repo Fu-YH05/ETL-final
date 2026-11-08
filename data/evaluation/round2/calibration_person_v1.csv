@@ -1,11 +1,11 @@
 evaluation_id,asin,amazon_title,role,amazon_raw_name,candidate_nconst,candidate_name,candidate_profession,candidate_birth_year,gold_label,annotator,annotation_rationale
-144d60263024ae0d,B002JCYSKU,The Moon in the Gutter (The Jean-Jacques Beineix Collection),cast,Vittorio Mezzogiorno,nm0583857,Vittorio Mezzogiorno,"actor,archive_footage",1941,,,
-15bcb9a3a281c499,B00005JL1R,Enchanted April,cast,Neville Phillips,nm0680670,Neville Phillips,"actor,writer",1927,,,
-1d2029cbc8543985,B00008KDH7,Bruce Almighty [VHS],director,Tom Shadyac,nm0001723,Tom Shadyac,"producer,director,actor",1958,,,
-03e5e356ff084858,B0000897BJ,Ghost of a Chance [DVD],cast,Mei Sevastopoulou,nm1066530,May Sevastopoulou,actress,,,,
-049850805f48718f,B000LMPN4K,Chachi 420,cast,Paresh Rawal,nm18462173,Mehul Rawal,actor,,,,
-0e0ef9086b681017,B00005JL1R,Enchanted April,cast,Jim Broadbent,nm0110357,Graham Broadbent,"producer,executive",,,,
-7ff89f7bfd52dfc2,B000050FEN,Seven,cast,John C. Mcginley,nm0001525,John C. McGinley,"actor,producer,writer",1959,,,
-82c274ec36268178,6303389252,Dances With Wolves [VHS],cast,Rodney A. Grant,nm0002110,Rodney A. Grant,"actor,producer",1959,,,
-1a5019b330491cdb,B003VMFWVQ,Veggie Tales: Christmas Sing-A-Long,director,Phil Vischer,nm14253819,Arthur Vischer,actor,,,,
-005d4f2032a574d5,B003VMFWVQ,Veggie Tales: Christmas Sing-A-Long,director,R,nm16587345,R,,,,,
+144d60263024ae0d,B002JCYSKU,The Moon in the Gutter (The Jean-Jacques Beineix Collection),cast,Vittorio Mezzogiorno,nm0583857,Vittorio Mezzogiorno,"actor,archive_footage",1941,not_match,Yihao Fu,nm0583857的列表中并没有The Moon in the Gutter (The Jean-Jacques Beineix Collection)的信息
+15bcb9a3a281c499,B00005JL1R,Enchanted April,cast,Neville Phillips,nm0680670,Neville Phillips,"actor,writer",1927,match,Yihao Fu,nm0680670确实参演了B00005JL1R
+1d2029cbc8543985,B00008KDH7,Bruce Almighty [VHS],director,Tom Shadyac,nm0001723,Tom Shadyac,"producer,director,actor",1958,match,Yihao Fu,nm0001723确实是B00008KDH7的导演
+03e5e356ff084858,B0000897BJ,Ghost of a Chance [DVD],cast,Mei Sevastopoulou,nm1066530,May Sevastopoulou,actress,,match,Yihao Fu,nm1066530确实参与了B0000897BJ
+049850805f48718f,B000LMPN4K,Chachi 420,cast,Paresh Rawal,nm18462173,Mehul Rawal,actor,,not_match,Yihao Fu,Chachi 420的演员id是nm0712546
+0e0ef9086b681017,B00005JL1R,Enchanted April,cast,Jim Broadbent,nm0110357,Graham Broadbent,"producer,executive",,not_match,Yihao Fu,Enchanted April的演员id是nm0000980
+7ff89f7bfd52dfc2,B000050FEN,Seven,cast,John C. Mcginley,nm0001525,John C. McGinley,"actor,producer,writer",1959,match,Yihao Fu,nm0001525确实参与了B000050FEN
+82c274ec36268178,6303389252,Dances With Wolves [VHS],cast,Rodney A. Grant,nm0002110,Rodney A. Grant,"actor,producer",1959,match,Yihao Fu,nm0002110确实参与了6303389252
+1a5019b330491cdb,B003VMFWVQ,Veggie Tales: Christmas Sing-A-Long,director,Phil Vischer,nm14253819,Arthur Vischer,actor,,not_match,Yihao Fu,nm14253819中没有Veggie Tales: Christmas Sing-A-Long的相关信息
+005d4f2032a574d5,B003VMFWVQ,Veggie Tales: Christmas Sing-A-Long,director,R,nm16587345,R,,,not_match,Yihao Fu,nm16587345中的信息没有和Veggie Tales: Christmas Sing-A-Long相关的

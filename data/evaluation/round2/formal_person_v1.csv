@@ -1,11 +1,11 @@
 evaluation_id,asin,amazon_title,role,amazon_raw_name,candidate_nconst,candidate_name,candidate_profession,candidate_birth_year,gold_label,annotator,annotation_rationale
-d5a83f419351426e,B00008T23S,Rawhead Rex VHS,cast,Niall O'Brien,nm0639747,Niall O'Brien,actor,1946,,,
-b1c63ff77106235f,B001D5C1N0,Strange Behavior,director,Michael Laughlin,nm0490861,Michael Laughlin,"producer,writer,director",1938,,,
-b061b1e4c4d5ae95,B000089780,DragonBall Z: Perfect Cell Saga [DVD],cast,Jï¿½ji Yanami,nm10670276,Mutoshi Yanami,actor,,,,
-df12a619a1767bde,B000089780,DragonBall Z: Perfect Cell Saga [DVD],cast,Sean Schemmel,nm0770832,Sean Schemmel,"actor,miscellaneous,editorial_department",1968,,,
-45873468140b2747,6304413998,Red Green Show: We Can't He It We're Men VHS,cast,Laurie,nm10366672,Laurie,,,,,
-081d2c680fb36599,B0040PEZSE,TV Sets: Christmas Treats,cast,Bea Benaderet,nm0070153,Bea Benaderet,"actress,soundtrack,archive_footage",1906,,,
-af52d0a02d31667b,B00008IZCD,Nuit et brouillard,cast,Adolf Hitler,nm0386944,Adolf Hitler,"writer,miscellaneous,archive_footage",1889,,,
-f8ad0788feff2a09,0780622383,Dolores Claiborne,cast,Bates,nm0060831,Bates,miscellaneous,,,,
-670ffcc30dd04387,B00004T11E,Road to Bali,cast,Murvyn Vye,nm0904531,Murvyn Vye,"actor,soundtrack,archive_footage",1913,,,
-fd2759803ea1cb80,B0009W5JS2,"XXX: State of the Union (Special Edition, Widescreen)",cast,Willem Dafoe,nm0000353,Willem Dafoe,"actor,producer,miscellaneous",1955,,,
+d5a83f419351426e,B00008T23S,Rawhead Rex VHS,cast,Niall O'Brien,nm0639747,Niall O'Brien,actor,1946,match,Yihao Fu,nm0639747和参演Rawhead Rex 的Niall O'Brien是同一个人
+b1c63ff77106235f,B001D5C1N0,Strange Behavior,director,Michael Laughlin,nm0490861,Michael Laughlin,"producer,writer,director",1938,match,Yihao Fu,nm0490861确实是Strange Behavior的导演
+b061b1e4c4d5ae95,B000089780,DragonBall Z: Perfect Cell Saga [DVD],cast,Jï¿½ji Yanami,nm10670276,Mutoshi Yanami,actor,,not_match,Yihao Fu,nm10670276的列表中并没有DragonBall Z: Perfect Cell Saga的相关信息
+df12a619a1767bde,B000089780,DragonBall Z: Perfect Cell Saga [DVD],cast,Sean Schemmel,nm0770832,Sean Schemmel,"actor,miscellaneous,editorial_department",1968,match,Yihao Fu,nm0770832参与了一系列DragonBall Z的工作
+45873468140b2747,6304413998,Red Green Show: We Can't He It We're Men VHS,cast,Laurie,nm10366672,Laurie,,,not_match,Yihao Fu,nm10366672中的信息并没有Red Green Show: We Can't He It We're Men，而且IMDb中的cast中也没有
+081d2c680fb36599,B0040PEZSE,TV Sets: Christmas Treats,cast,Bea Benaderet,nm0070153,Bea Benaderet,"actress,soundtrack,archive_footage",1906,uncertain,Yihao Fu,nm0070153有很多类似TV Sets: Christmas Treats的工作，但是没有明确的信息指出
+af52d0a02d31667b,B00008IZCD,Nuit et brouillard,cast,Adolf Hitler,nm0386944,Adolf Hitler,"writer,miscellaneous,archive_footage",1889,match,Yihao Fu,nm0386944确实参与了Nuit et brouillard的表演
+f8ad0788feff2a09,0780622383,Dolores Claiborne,cast,Bates,nm0060831,Bates,miscellaneous,,not_match,Yihao Fu,Dolores Claiborne的演员是Kathy Bates（nm0000870）
+670ffcc30dd04387,B00004T11E,Road to Bali,cast,Murvyn Vye,nm0904531,Murvyn Vye,"actor,soundtrack,archive_footage",1913,not_match,Yihao Fu,nm0904531参演的是tt0045094这部电影，和B00004T11E不是一部
+fd2759803ea1cb80,B0009W5JS2,"XXX: State of the Union (Special Edition, Widescreen)",cast,Willem Dafoe,nm0000353,Willem Dafoe,"actor,producer,miscellaneous",1955,match,Yihao Fu,"nm0000353确实参演了XXX: State of the Union (Special Edition, Widescreen)"

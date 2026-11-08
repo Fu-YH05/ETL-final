@@ -1,11 +1,11 @@
 evaluation_id,asin,amazon_title,candidate_tconst,candidate_title,candidate_year,candidate_type,gold_label,annotator,annotation_rationale
-001e6a323abc558f,B00006490Q,The Mothman Prophecies [VHS],tt0265349,The Mothman Prophecies,2002,movie,,,
-0040abda62ce92a1,0792899326,Hi Mom [VHS],tt0065836,"Hi, Mom!",1970,movie,,,
-011903b58848ee60,B008ZDCFUC,A Woman's Secret,tt0367025,A Woman's Secret,1961,movie,,,
-0028254b8937e4f1,6305346453,Blown Away [VHS],tt29930041,Blown Away,2019,tvEpisode,,,
-004c3d85669b3864,0800141830,The Fan,tt43687298,The Fan,1983,tvEpisode,,,
-005fd8fa61ad4071,B00000IRE6,Nick of Time,tt15669610,Nick Of Time,2021,tvEpisode,,,
-000eb1197b5ff20e,B00682LSNM,Insight,tt4383928,Insight,2015,short,,,
-0048da74c3829b40,B003BJO8KA,Cornered!,tt5033116,Cornered,2015,short,,,
-16a7d12aecd16601,B0000541X5,Sarah McLachlan: Video Collection 1989-1998,tt0500188,Sarah McLachlan: Video Collection 1989-1998,1998,video,,,
-0241de3e375b9acc,B00004RYRQ,The Bridge,tt49204669,The Bridge,,short,,,
+001e6a323abc558f,B00006490Q,The Mothman Prophecies [VHS],tt0265349,The Mothman Prophecies,2002,movie,match,Yihao Fu,标题一样，而且海报一样
+0040abda62ce92a1,0792899326,Hi Mom [VHS],tt0065836,"Hi, Mom!",1970,movie,match,Yihao Fu,两者导演都是Director ‏ : ‎ Brian De Palma
+011903b58848ee60,B008ZDCFUC,A Woman's Secret,tt0367025,A Woman's Secret,1961,movie,not_match,Yihao Fu,B008ZDCFUC的Director ‏ : ‎ Nicholas Ray；tt0367025的Director：Atef Salem
+0028254b8937e4f1,6305346453,Blown Away [VHS],tt29930041,Blown Away,2019,tvEpisode,not_match,Yihao Fu,tt29930041是2019年的，而且只有一位演员
+004c3d85669b3864,0800141830,The Fan,tt43687298,The Fan,1983,tvEpisode,not_match,Yihao Fu,tt43687298的信息很少，但是海报可以看出不是0800141830
+005fd8fa61ad4071,B00000IRE6,Nick of Time,tt15669610,Nick Of Time,2021,tvEpisode,not_match,Yihao Fu,B00000IRE6的Director ‏ : ‎ John Badham；tt15669610的Director：Walter Banasiak
+000eb1197b5ff20e,B00682LSNM,Insight,tt4383928,Insight,2015,short,not_match,Yihao Fu,B00682LSNM的时长1 hour and 30 minutes；tt4383928只有3m
+0048da74c3829b40,B003BJO8KA,Cornered!,tt5033116,Cornered,2015,short,not_match,Yihao Fu,B003BJO8KA的Director ‏ : ‎ Daniel Maze；tt5033116的Director：Christina Profit
+16a7d12aecd16601,B0000541X5,Sarah McLachlan: Video Collection 1989-1998,tt0500188,Sarah McLachlan: Video Collection 1989-1998,1998,video,match,Yihao Fu,actor一样，而且海报也一样
+0241de3e375b9acc,B00004RYRQ,The Bridge,tt49204669,The Bridge,,short,not_match,Yihao Fu,B00004RYRQ是电影，tt49204669是短片，仅15m

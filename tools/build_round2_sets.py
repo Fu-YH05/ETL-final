@@ -7,6 +7,7 @@ by first-round label, but that stratification is not exposed to the annotator.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -81,7 +82,11 @@ def write_csv(path: Path, rows: list[dict[str, str]], kind: str) -> None:
         writer.writerows(rows)
 
 
-def build(output_dir: Path = OUTPUT_DIR) -> dict:
+def build(
+    output_dir: Path = OUTPUT_DIR,
+    seed: str = SEED,
+    exclude_formal_ids: set[str] | None = None,
+) -> dict:
     sources = {
         "calibration_movie": EVAL_DIR / "calibration_movie_v1.csv",
         "calibration_person": EVAL_DIR / "calibration_person_v1.csv",
@@ -94,12 +99,19 @@ def build(output_dir: Path = OUTPUT_DIR) -> dict:
     if len(loaded["formal_movie"]) != 100 or len(loaded["formal_person"]) != 100:
         raise ValueError("formal inputs must contain exactly 100 rows each")
 
-    rng = random.Random(SEED)
+    excluded = exclude_formal_ids or set()
+    formal_movie_pool = [
+        row for row in loaded["formal_movie"] if row["evaluation_id"] not in excluded
+    ]
+    formal_person_pool = [
+        row for row in loaded["formal_person"] if row["evaluation_id"] not in excluded
+    ]
+    rng = random.Random(seed)
     formal_movie = stratified_sample(
-        loaded["formal_movie"], {"match": 4, "not_match": 6, "uncertain": 0}, rng
+        formal_movie_pool, {"match": 4, "not_match": 6, "uncertain": 0}, rng
     )
     formal_person = stratified_sample(
-        loaded["formal_person"], {"match": 5, "not_match": 4, "uncertain": 1}, rng
+        formal_person_pool, {"match": 5, "not_match": 4, "uncertain": 1}, rng
     )
     outputs = {
         "calibration_movie_v1.csv": (blind_rows(loaded["calibration_movie"], "movie"), "movie"),
@@ -112,7 +124,8 @@ def build(output_dir: Path = OUTPUT_DIR) -> dict:
 
     manifest = {
         "version": "round2-consistency-v1",
-        "seed": SEED,
+        "seed": seed,
+        "excluded_formal_evaluation_ids": sorted(excluded),
         "source_sha256": {name: sha256(path) for name, path in sources.items()},
         "counts": {name: len(rows) for name, (rows, _) in outputs.items()},
         "formal_sample_evaluation_ids": {
@@ -134,7 +147,23 @@ def build(output_dir: Path = OUTPUT_DIR) -> dict:
 
 
 def main() -> int:
-    manifest = build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", default=str(OUTPUT_DIR))
+    parser.add_argument("--seed", default=SEED)
+    parser.add_argument("--exclude-manifest")
+    args = parser.parse_args()
+    output_dir = Path(args.output_dir)
+    if not output_dir.is_absolute():
+        output_dir = ROOT / output_dir
+    excluded: set[str] = set()
+    if args.exclude_manifest:
+        manifest_path = Path(args.exclude_manifest)
+        if not manifest_path.is_absolute():
+            manifest_path = ROOT / manifest_path
+        prior = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for ids in prior.get("formal_sample_evaluation_ids", {}).values():
+            excluded.update(ids)
+    manifest = build(output_dir, seed=args.seed, exclude_formal_ids=excluded)
     print(json.dumps(manifest["counts"], ensure_ascii=False, sort_keys=True))
     return 0
 

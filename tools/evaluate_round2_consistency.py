@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 from collections import Counter
@@ -11,12 +12,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVAL_DIR = ROOT / "data" / "evaluation"
 LABELS = {"match", "not_match", "uncertain"}
-PAIRS = {
-    "calibration_movie": (EVAL_DIR / "calibration_movie_v1.csv", EVAL_DIR / "round2" / "calibration_movie_v1.csv"),
-    "calibration_person": (EVAL_DIR / "calibration_person_v1.csv", EVAL_DIR / "round2" / "calibration_person_v1.csv"),
-    "formal_movie": (EVAL_DIR / "movie_pairs_v1.csv", EVAL_DIR / "round2" / "formal_movie_v1.csv"),
-    "formal_person": (EVAL_DIR / "person_pairs_v1.csv", EVAL_DIR / "round2" / "formal_person_v1.csv"),
-}
+
+
+def pairs_for(round_dir: Path) -> dict[str, tuple[Path, Path]]:
+    return {
+        "calibration_movie": (EVAL_DIR / "calibration_movie_v1.csv", round_dir / "calibration_movie_v1.csv"),
+        "calibration_person": (EVAL_DIR / "calibration_person_v1.csv", round_dir / "calibration_person_v1.csv"),
+        "formal_movie": (EVAL_DIR / "movie_pairs_v1.csv", round_dir / "formal_movie_v1.csv"),
+        "formal_person": (EVAL_DIR / "person_pairs_v1.csv", round_dir / "formal_person_v1.csv"),
+    }
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
@@ -37,9 +41,9 @@ def compare(first: list[dict[str, str]], second: list[dict[str, str]]) -> dict:
         if label:
             if label not in LABELS:
                 raise ValueError(f"invalid second-round label {label!r} for {evaluation_id}")
-            completed.append((first_by_id[evaluation_id]["gold_label"].strip(), label))
-    agreement = sum(old == new for old, new in completed)
-    matrix = Counter(f"{old}->{new}" for old, new in completed)
+            completed.append((evaluation_id, first_by_id[evaluation_id]["gold_label"].strip(), label))
+    agreement = sum(old == new for _, old, new in completed)
+    matrix = Counter(f"{old}->{new}" for _, old, new in completed)
     return {
         "total": len(second),
         "completed": len(completed),
@@ -47,14 +51,25 @@ def compare(first: list[dict[str, str]], second: list[dict[str, str]]) -> dict:
         "agreement_count": agreement,
         "agreement_rate": round(agreement / len(completed), 4) if completed else None,
         "transition_counts": dict(sorted(matrix.items())),
+        "disagreements": [
+            {"evaluation_id": evaluation_id, "round1": old, "round2": new}
+            for evaluation_id, old, new in completed if old != new
+        ],
         "missing_first_round_ids": missing_ids,
     }
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--round-dir", default=str(EVAL_DIR / "round2"))
+    parser.add_argument("--output")
+    args = parser.parse_args()
+    round_dir = Path(args.round_dir)
+    if not round_dir.is_absolute():
+        round_dir = ROOT / round_dir
     results = {
         name: compare(read_rows(first), read_rows(second))
-        for name, (first, second) in PAIRS.items()
+        for name, (first, second) in pairs_for(round_dir).items()
     }
     formal_completed = sum(results[name]["completed"] for name in ("formal_movie", "formal_person"))
     formal_agreed = sum(results[name]["agreement_count"] for name in ("formal_movie", "formal_person"))
@@ -64,7 +79,12 @@ def main() -> int:
         "agreement_count": formal_agreed,
         "agreement_rate": round(formal_agreed / formal_completed, 4) if formal_completed else None,
     }
-    print(json.dumps(results, ensure_ascii=False, indent=2, sort_keys=True))
+    payload = json.dumps(results, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    output = Path(args.output) if args.output else round_dir / "consistency_report.json"
+    if not output.is_absolute():
+        output = ROOT / output
+    output.write_text(payload, encoding="utf-8")
+    print(payload, end="")
     return 0
 
 

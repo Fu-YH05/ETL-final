@@ -1,0 +1,11 @@
+evaluation_id,asin,amazon_title,candidate_tconst,candidate_title,candidate_year,candidate_type,gold_label,annotator,annotation_rationale
+b71ac5a64de823cc,B00005723C,Starman [VHS],tt14578786,Starman,2021,tvEpisode,,,
+3201ef4638fd7c2d,B000VA2YPS,FART - THE MOVIE,tt3745090,Fart: The Movie,,movie,,,
+c3963bef4c9189f5,B00004RS6N,Enemy Gold [VHS],tt0106819,Enemy Gold,1993,video,,,
+679f59d8c84b0ffd,B007P9HWQ4,Best Laid Plans [Blu-ray / DVD],tt3835642,Best Laid Plans...,2005,tvEpisode,,,
+afbb0757d3e2ca18,B00006LPCF,The Bears and I,tt0071199,The Bears and I,1974,movie,,,
+6fdf232c7465cbd6,B001D5C1N0,Strange Behavior,tt0082243,Strange Behavior,1981,movie,,,
+a4588af92575fc3c,B004Z0T0G6,Do Dooni Chaar,tt1714832,Do Dooni Chaar,2010,movie,,,
+82088e662f6c4600,B004SIP9W4,Shall We Dance?,tt32188406,Shall We Dance,,movie,,,
+dd8ab4291fa7b7e2,6300149560,M [VHS],tt39504717,M,2026,tvEpisode,,,
+3be7388f29932587,B00005BH25,Coming Out,tt12180226,Coming Out,2020,tvEpisode,,,

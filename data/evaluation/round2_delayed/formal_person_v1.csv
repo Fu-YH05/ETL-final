@@ -1,0 +1,11 @@
+evaluation_id,asin,amazon_title,role,amazon_raw_name,candidate_nconst,candidate_name,candidate_profession,candidate_birth_year,gold_label,annotator,annotation_rationale
+4825b1dc848e6436,630595061X,Strange Impersonation,cast,Brooke,nm0111676,Brooke,actor,,,,
+7d07565daa7174ed,B000VA2YPS,FART - THE MOVIE,cast,Conrad Brooks,nm0111926,Conrad Brooks,"actor,producer,director",1931,,,
+ddb633185eb7cf3a,B001GE2CF0,Brink Of Life,director,Ingmar Bergman,nm0000005,Ingmar Bergman,"writer,director,actor",1918,,,
+b536e7d3f03dba8d,B00005ASS8,The Real McCoys Vol. 4 VHS,cast,Brennan,nm12285362,Brennan,camera_department,,,,
+fcb6c24df8721d58,B000055ZDB,I Spy - Tigers of Heaven,cast,Bill Cosby,nm0001070,Bill Cosby,"actor,music_department,writer",1937,,,
+9a76e33329216457,B001D5C1N0,Strange Behavior,cast,Louise Fletcher,nm0001221,Louise Fletcher,"actress,archive_footage",1934,,,
+addce27c5d6b0d41,6303852637,Cage & Cunningham,cast,Cage,nm14280708,Cage,composer,,,,
+75582416cecc6990,6304507216,Good Day to Die,cast,Poitier,nm9572524,Jonika Poitier,,,,,
+58ef9b8a59dfe349,B004I0CHAO,100 Years That Shook the World,cast,Gary Tarpinian,nm1381791,Gary Tarpinian,"producer,writer,executive",,,,
+a405cfb6effbb054,B00005BH25,Coming Out,cast,Matthias Freihof,nm0293802,Matthias Freihof,"actor,miscellaneous,archive_footage",1961,,,
