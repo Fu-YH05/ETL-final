@@ -1,0 +1,11 @@
+evaluation_id,asin,amazon_title,role,amazon_raw_name,candidate_nconst,candidate_name,candidate_profession,candidate_birth_year,gold_label,annotator,annotation_rationale
+d5a83f419351426e,B00008T23S,Rawhead Rex VHS,cast,Niall O'Brien,nm0639747,Niall O'Brien,actor,1946,,,
+b1c63ff77106235f,B001D5C1N0,Strange Behavior,director,Michael Laughlin,nm0490861,Michael Laughlin,"producer,writer,director",1938,,,
+b061b1e4c4d5ae95,B000089780,DragonBall Z: Perfect Cell Saga [DVD],cast,Jï¿½ji Yanami,nm10670276,Mutoshi Yanami,actor,,,,
+df12a619a1767bde,B000089780,DragonBall Z: Perfect Cell Saga [DVD],cast,Sean Schemmel,nm0770832,Sean Schemmel,"actor,miscellaneous,editorial_department",1968,,,
+45873468140b2747,6304413998,Red Green Show: We Can't He It We're Men VHS,cast,Laurie,nm10366672,Laurie,,,,,
+081d2c680fb36599,B0040PEZSE,TV Sets: Christmas Treats,cast,Bea Benaderet,nm0070153,Bea Benaderet,"actress,soundtrack,archive_footage",1906,,,
+af52d0a02d31667b,B00008IZCD,Nuit et brouillard,cast,Adolf Hitler,nm0386944,Adolf Hitler,"writer,miscellaneous,archive_footage",1889,,,
+f8ad0788feff2a09,0780622383,Dolores Claiborne,cast,Bates,nm0060831,Bates,miscellaneous,,,,
+670ffcc30dd04387,B00004T11E,Road to Bali,cast,Murvyn Vye,nm0904531,Murvyn Vye,"actor,soundtrack,archive_footage",1913,,,
+fd2759803ea1cb80,B0009W5JS2,"XXX: State of the Union (Special Edition, Widescreen)",cast,Willem Dafoe,nm0000353,Willem Dafoe,"actor,producer,miscellaneous",1955,,,
