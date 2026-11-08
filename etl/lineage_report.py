@@ -90,7 +90,8 @@ def run(database='etl'):
                                                      rows=rows(conn, QUERY4, (person['person_id'],)))
     output = ROOT/'data/lineage/lineage_demo.json'
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(demo, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
+    from .report_io import write_report
+    write_report(output, json.dumps(demo, ensure_ascii=False, indent=2, default=str))
     print(json.dumps({key: len(value['rows']) for key, value in demo['examples'].items()}, ensure_ascii=False))
 
 
