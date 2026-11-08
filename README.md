@@ -15,7 +15,7 @@ Get-Content .local/compact-full-load.err.log -Tail 20
 
 当前已落实三项基础接口：紧凑 PostgreSQL 模型、全量文件流式解析器、固定离线验收样本。
 解析与文件批次恢复可独立运行；数据库装载另有入口。现已增加下载续传、单进程爬虫、IMDb 暂存导入及顺序执行入口。
-电影合并（三档决策+聚类一致性，规则见[合并与选择规则](docs/合并与选择规则.md)）、人物归一消歧（`person-merge-v1`）与字段级血缘（四类必演查询+五类业务查询，见 [lineage_queries.sql](sql/lineage_queries.sql)）已在 623 个有标题产品上实现；Airflow 编排与评价集人工标注尚未完成。
+电影合并（三档决策+聚类一致性，规则见[合并与选择规则](docs/合并与选择规则.md)）、人物归一消歧（`person-merge-v2`）与字段级血缘（四类必演查询+五类业务查询，见 [lineage_queries.sql](sql/lineage_queries.sql)）已在 623 个有标题产品上实现；三条 Airflow DAG 已完成真实运行，电影与人物各 100 对独立人工评价集也已完成标注和评分。
 
 实际运行环境、后台流程及进度查看见 [执行与进度查看](docs/执行与进度查看.md)。样本已在 PostgreSQL 16.15 中通过回滚、恢复及重复装载验证；全量状态以 `data/pipeline_status.json` 和日志为准。
 
@@ -34,9 +34,9 @@ python -m tests.evaluate_annotations        # 200 对人工标注的 P/R/F1 评�
 python -m etl.parse_reviews --input tests/fixtures/reviews.txt.gz --output data/sample --batch-size 4
 ```
 
-## Airflow 编排（可选，答辩演示用）
+## Airflow 编排与答辩演示
 
-- DAG 文件：[dags/](dags/)：`amazon_movies_enrichment`（增量证据导入与实体集成，手动触发）与 `amazon_movies_full_replay`（全量文件复跑、断点恢复和精确对账，手动触发，不清空生产库）。任务间只传 `dag_run.run_id`（经环境变量写入 `etl_run.counters.orchestrator_run_id` 与报告子目录），不传数据集。
+- DAG 文件：[dags/](dags/)：`amazon_movies_enrichment`（增量证据导入与实体集成）、`amazon_movies_full_replay`（全量文件复跑、断点恢复和精确对账，不清空生产库）与 `amazon_movies_empty_db_acceptance`（空库固定样本端到端验收）。三者均手动触发；任务间只传 `dag_run.run_id`（经环境变量写入 `etl_run.counters.orchestrator_run_id` 与报告子目录），不传数据集。
 - 独立运行环境：[docker-compose.airflow.yml](docker-compose.airflow.yml) + [docker/airflow/Dockerfile](docker/airflow/Dockerfile)：Airflow 元数据库与 ETL 主库均位于宿主 PostgreSQL 55432，但使用不同数据库和角色。复制 `.env.example` 为不提交的 `.env`，填入三项密码/连接配置后启动；Compose 与文档不保存真实凭据。
 - 无 Docker 时可用 [tools/run_enrichment_sequence.py](tools/run_enrichment_sequence.py) 按 DAG 顺序在本地执行同一任务链（含 `--fail-after` 失败演练）。
 - 爬虫任务单独入 `crawler_pool`（Airflow UI → Admin → Pools，slots=1），不与实体处理共用并发队列。
