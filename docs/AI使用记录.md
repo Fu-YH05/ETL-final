@@ -21,7 +21,7 @@
 
 ## 3. 人工边界（AI 未参与、须人工完成的环节）
 
-- **200 对独立评价标注**（进行中，0/200）：电影 100 对 + 人物 100 对（`data/evaluation/movie_pairs_v1.csv`、`person_pairs_v1.csv`）的 `gold_label` / `annotator` / `annotation_rationale` 由**人工**填写；AI 只提供盲化的待评对与评分脚本（`tests/evaluate_annotations.py`），不参与判定。
+- **200 对独立评价标注**（已完成，200/200）：电影 100 对 + 人物 100 对（`data/evaluation/movie_pairs_v1.csv`、`person_pairs_v1.csv`）的 `gold_label` / `annotator` / `annotation_rationale` 均由**人工**填写；AI 提供盲化待评对、评分与一致性脚本，不代替人工填写金标签。人工另完成校准集 20 条和正式抽样 20 条的盲复标；AI 仅汇总一致率并指出分歧证据，未机械覆盖第一轮标签。
 - **数据来源与许可的最终核对**（待办）：本记录不宣称许可信息已经人工确认；[数据来源与许可说明.md](数据来源与许可说明.md) 中标注了待人工核对的条目。
 - **5+5 案例的口头复核**：案例素材取自数据库真实行，最终答辩演示由人工完成。
 - **文档终审**：AI 起草的文档需人工复核后随提交（本记录不宣称已完成人工审核）。
