@@ -15,6 +15,9 @@ data/audit/
 # required submission evidence (whitelisted despite data/ ignore)
 !data/evaluation/
 data/evaluation/.annotation_backups/
+data/evaluation/**/.annotation_backups/
+.acl-recovery/
+.tmp_*
 !data/audit/
 _ppt_text.txt
 !data/lineage/
