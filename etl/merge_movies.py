@@ -19,6 +19,7 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from .fault import GuardedConnection
 from .local_db import dsn
+from .report_io import write_report
 
 RULE = 'movie-merge-v2'
 IMPLEMENTATION_VERSION = 'compact-006'
@@ -432,12 +433,12 @@ def run(database='etl'):
     if os.environ.get('ETL_REPORT_SUBDIR'):
         out_dir = out_dir / os.environ['ETL_REPORT_SUBDIR']
     out_dir.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(report, ensure_ascii=False, indent=2, default=str)
     output = out_dir / 'movie_merge_report.json'
     if database == 'etl':
-        output.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
+        write_report(output, payload)
     # Per-run evidence is never overwritten by later idempotent reruns.
-    (out_dir / f'movie_merge_report_{run_id}.json').write_text(
-        json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
+    write_report(out_dir / f'movie_merge_report_{run_id}.json', payload)
     print(json.dumps({k: report[k] for k in ('products_with_title', 'seeded', 'candidate_pairs', 'decisions',
                                              'cluster_checks', 'promotion_count', 'executed_count',
                                              'demoted_count', 'movie_counts', 'products_linked', 'history')},

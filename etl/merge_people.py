@@ -18,6 +18,7 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from .fault import GuardedConnection
 from .local_db import dsn
+from .report_io import write_report
 
 RULE = 'person-merge-v2'
 IMPLEMENTATION_VERSION = 'compact-006'
@@ -295,11 +296,11 @@ def run(database='etl'):
     if os.environ.get('ETL_REPORT_SUBDIR'):
         out_dir = out_dir / os.environ['ETL_REPORT_SUBDIR']
     out_dir.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(report, ensure_ascii=False, indent=2, default=str)
     output = out_dir / 'person_merge_report.json'
     if database == 'etl':
-        output.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
-    (out_dir / f'person_merge_report_{run_id}.json').write_text(
-        json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding='utf-8')
+        write_report(output, payload)
+    write_report(out_dir / f'person_merge_report_{run_id}.json', payload)
     print(json.dumps({k: report[k] for k in ('decisions', 'raw_imdb_pairs', 'raw_raw_pairs',
                                              'imdb_imdb_pairs', 'unresolved_count', 'merged_count',
                                              'person_counts', 'history')}, ensure_ascii=False, default=str))
