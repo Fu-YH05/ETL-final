@@ -18,6 +18,7 @@ data/evaluation/.annotation_backups/
 data/evaluation/**/.annotation_backups/
 .acl-recovery/
 .tmp_*
+.venv/
 !data/audit/
 _ppt_text.txt
 !data/lineage/
