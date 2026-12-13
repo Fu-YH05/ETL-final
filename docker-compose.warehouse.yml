@@ -1,0 +1,13 @@
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/${WAREHOUSE_NEO4J_PASSWORD:?set WAREHOUSE_NEO4J_PASSWORD}
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - warehouse-neo4j:/data
+
+volumes:
+  warehouse-neo4j:

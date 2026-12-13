@@ -198,6 +198,7 @@ def run(database='etl'):
                     JOIN product_movie pm ON r.asin=pm.product_id WHERE pm.movie_id=%s''', (movie_id,)).fetchone()[0]
                 if earliest is None:
                     continue
+                earliest = earliest.astimezone(timezone.utc)
                 min_row = conn.execute('''SELECT r.source_file_id,r.record_no FROM raw_review r
                     JOIN product_movie pm ON r.asin=pm.product_id WHERE pm.movie_id=%s AND r.review_time_utc=%s
                     ORDER BY r.record_no LIMIT 1''', (movie_id, earliest)).fetchone()

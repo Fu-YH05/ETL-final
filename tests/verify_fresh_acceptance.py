@@ -16,7 +16,7 @@ import json
 import os
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
@@ -129,11 +129,12 @@ def load_fixture(conn):
         conn.execute('''INSERT INTO product_movie(product_id,movie_id,relation_type,confidence,evidence,rule_version)
             VALUES (%s,%s,'edition_of',0.9,%s,'fixture-v1') ON CONFLICT(product_id,movie_id) DO NOTHING''',
             (asin, movie, Jsonb(dict(fixture=True))))
+        review_at = datetime.fromisoformat(rev).replace(tzinfo=timezone.utc)
         conn.execute('''INSERT INTO raw_review(source_file_id,record_no,line_start,line_end,asin,
             review_time_unix,review_time_utc,review_text,text_encoding,raw_sha256)
             VALUES (1,%s,%s,%s,%s,%s,%s,'fixture',%s,%s) ON CONFLICT(source_file_id,record_no) DO NOTHING''',
             (record_no, 1, 2, asin,
-             int(datetime.fromisoformat(rev).timestamp()), rev, 'utf-8', b'\x00'))
+             int(review_at.timestamp()), review_at, 'utf-8', b'\x00'))
 
 
 def snapshot(conn):

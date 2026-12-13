@@ -79,35 +79,83 @@ WHERE p.person_id = :person_id AND mp.role = 'director'
 ORDER BY mv.canonical_title;
 
 -- 业务查询 3：缺失与推断上映信息
-SELECT mv.movie_id, mv.canonical_title,
-       s.final_value AS start_year,
-       fs.final_value AS inferred_release_bound,
-       fe.final_value AS earliest_review_time,
-       CASE WHEN fs.final_value IS NULL AND s.final_value IS NULL THEN 'missing'
-            WHEN s.final_value IS NULL THEN 'inferred' ELSE 'verified' END AS status
+-- 口径：start_year 只取权威来源；start_year 缺失时才允许用最早评论时间生成条件上界
+-- inferred_release_bound，且评论早于已知发售日时按预订处理、不生成推断。
+-- 3a 全库分布（含非 active，避免结果为 0 行）
+SELECT mv.status,
+       count(*) AS movies,
+       count(s.final_value) AS verified_start_year,
+       count(fs.final_value) AS inferred_bound
 FROM movie mv
 LEFT JOIN field_selection s ON s.entity_type = 'movie' AND s.entity_id = mv.movie_id::text
    AND s.field_name = 'start_year' AND s.valid_to IS NULL
 LEFT JOIN field_selection fs ON fs.entity_type = 'movie' AND fs.entity_id = mv.movie_id::text
    AND fs.field_name = 'inferred_release_bound' AND fs.valid_to IS NULL
+GROUP BY mv.status
+ORDER BY movies DESC;
+
+-- 3b 缺少 start_year 的电影：有推断值标 inferred，否则标 missing，不编造年份
+SELECT mv.movie_id, mv.canonical_title, mv.status AS movie_status,
+       fs.final_value AS inferred_release_bound,
+       fe.final_value AS earliest_review_time,
+       CASE WHEN fs.final_value IS NOT NULL THEN 'inferred' ELSE 'missing' END AS release_status
+FROM movie mv
+LEFT JOIN field_selection s ON s.entity_type = 'movie' AND s.entity_id = mv.movie_id::text
+   AND s.field_name = 'start_year' AND s.valid_to IS NULL AND s.final_value IS NOT NULL
+LEFT JOIN field_selection fs ON fs.entity_type = 'movie' AND fs.entity_id = mv.movie_id::text
+   AND fs.field_name = 'inferred_release_bound' AND fs.valid_to IS NULL
 LEFT JOIN field_selection fe ON fe.entity_type = 'movie' AND fe.entity_id = mv.movie_id::text
    AND fe.field_name = 'earliest_review_time' AND fe.valid_to IS NULL
-WHERE mv.status = 'active'
-ORDER BY mv.movie_id;
+WHERE s.selection_id IS NULL
+ORDER BY mv.status, mv.canonical_title
+LIMIT 20;
+
+-- 3c 推断类断言的实际生成情况：0 行表示当前数据无需推断，不代表规则缺失
+SELECT field_name, quality_status, count(*) AS assertions
+FROM field_assertion
+WHERE quality_status = 'inferred'
+GROUP BY 1, 2;
 
 -- 业务查询 4：字段冲突与选择理由
-SELECT s.entity_id, s.field_name, s.final_value, s.rationale,
-       m.disposition, m.reason, a.raw_value, a.source_record_id, sr.source_type
+-- 口径：每个最终值都记录候选数、采用/拒绝/待定数量与来源；多来源分歧时走
+-- 多数票、平局置空或并集三条分支，单来源时记 single_candidate_value_adopted。
+-- 4a 每个字段的候选与裁决概况（不依赖是否真的出现冲突，结果稳定非空）
+SELECT s.entity_id, mv.canonical_title, s.field_name, s.final_value, s.rationale,
+       count(*) AS candidates,
+       count(*) FILTER (WHERE m.disposition = 'selected') AS selected,
+       count(*) FILTER (WHERE m.disposition = 'rejected') AS rejected,
+       count(*) FILTER (WHERE m.disposition = 'pending')  AS pending,
+       string_agg(DISTINCT sr.source_type, ',') AS sources
 FROM field_selection s
 JOIN field_selection_member m ON m.selection_id = s.selection_id
 JOIN field_assertion a ON a.assertion_id = m.assertion_id
 LEFT JOIN source_record sr ON sr.source_record_id = a.source_record_id
-WHERE s.valid_to IS NULL AND (m.disposition <> 'selected' OR s.rationale LIKE 'conflict%')
-ORDER BY s.entity_id, s.field_name, m.disposition;
+LEFT JOIN movie mv ON mv.movie_id::text = s.entity_id
+WHERE s.valid_to IS NULL
+GROUP BY s.entity_id, mv.canonical_title, s.field_name, s.final_value, s.rationale
+ORDER BY candidates DESC, s.entity_id, s.field_name
+LIMIT 40;
+
+-- 4b 选择理由分布：看清每条最终值的裁决依据
+SELECT s.rationale, count(*) AS selections
+FROM field_selection s
+WHERE s.valid_to IS NULL
+GROUP BY s.rationale
+ORDER BY selections DESC;
+
+-- 4c 被拒与待定候选的汇总：为 0 说明当前数据同字段只有一个来源，无真实分歧
+SELECT count(*) FILTER (WHERE m.disposition = 'rejected') AS rejected_members,
+       count(*) FILTER (WHERE m.disposition = 'pending')  AS pending_members
+FROM field_selection_member m
+JOIN field_selection s ON s.selection_id = m.selection_id
+WHERE s.valid_to IS NULL;
 
 -- 业务查询 5：按产品或作品统计评论数量与评分
 -- 口径：原始评论全部保留；按产品统计直接用 raw_review；按作品统计为版本并集且不跨作品重复计数，
 -- 合集（relation_type='contains'）的评论单独列出，不并入作品统计。
+-- 先看关系类型分布：当前数据只有 edition_of 时，合集查询必然为空，这是数据事实而非漏实现。
+SELECT relation_type, count(*) AS links, count(DISTINCT movie_id) AS movies
+FROM product_movie GROUP BY relation_type ORDER BY links DESC;
 SELECT r.asin, count(*) AS review_count,
        round(avg(r.score), 2) AS avg_score,
        min(r.review_time_utc) AS earliest_review, max(r.review_time_utc) AS latest_review

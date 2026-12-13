@@ -1,0 +1,90 @@
+import argparse
+import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+from .benchmark import Benchmark
+from .queries import FIELDS, QUERIES
+
+STATIC = Path(__file__).with_name('static')
+ASSETS = {'/': ('index.html', 'text/html'), '/app.css': ('app.css', 'text/css'),
+          '/app.js': ('app.js', 'text/javascript')}
+
+
+class Dashboard(HTTPServer):
+    def __init__(self, port, runner):
+        super().__init__(('127.0.0.1', port), Handler)
+        self.runner = runner
+
+
+class Handler(BaseHTTPRequestHandler):
+    def send_body(self, data, mime, status=200):
+        self.send_response(status)
+        self.send_header('Content-Type', f'{mime}; charset=utf-8')
+        self.send_header('Content-Length', str(len(data)))
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        self.wfile.write(data)
+
+    def send_json(self, value, status=200):
+        self.send_body(json.dumps(value, ensure_ascii=False).encode('utf-8'), 'application/json', status)
+
+    def do_GET(self):
+        if self.path in ASSETS:
+            file, mime = ASSETS[self.path]
+            self.send_body((STATIC / file).read_bytes(), mime)
+        elif self.path == '/api/catalog':
+            self.send_json(dict(snapshot=self.server.runner.snapshot, queries=[
+                dict(id=key, title=entry.title, note=entry.note, fields=[
+                    dict(id=field, label=FIELDS[field][0], min=FIELDS[field][1], max=FIELDS[field][2],
+                         default=('Harry Potter' if field == 'title' and key.startswith('series_') else FIELDS[field][3]))
+                    for field in entry.fields]) for key, entry in QUERIES.items()]))
+        else:
+            self.send_error(404)
+
+    def do_POST(self):
+        if self.path != '/api/run':
+            self.send_error(404)
+            return
+        if self.headers.get_content_type() != 'application/json':
+            self.send_json(dict(error='请求须为 JSON'), 415)
+            return
+        try:
+            length = int(self.headers.get('Content-Length', '0'))
+            if not 0 < length <= 16384:
+                raise ValueError('请求长度无效')
+            body = json.loads(self.rfile.read(length))
+            if (not isinstance(body, dict) or not isinstance(body.get('query'), str)
+                    or not isinstance(body.get('parameters'), dict)):
+                raise ValueError('查询或参数格式错误')
+            answer = self.server.runner.run(body['query'], body['parameters'], body.get('repeats', 3))
+        except ValueError as exc:
+            self.send_json(dict(error=str(exc)), 400)
+            return
+        except Exception as exc:
+            self.send_json(dict(error=f'主快照不可用，请检查 PostgreSQL 连接及快照名（{type(exc).__name__}）'), 503)
+            return
+        self.send_json(answer)
+
+
+def main():
+    parser = argparse.ArgumentParser(description='启动本地电影数据仓库查询工作台')
+    parser.add_argument('snapshot')
+    parser.add_argument('--database', default='etl')
+    parser.add_argument('--spark-root', default='data/warehouse-parquet')
+    parser.add_argument('--port', type=int, default=8086)
+    args = parser.parse_args()
+    runner = Benchmark(args.database, args.snapshot, args.spark_root)
+    try:
+        with Dashboard(args.port, runner) as server:
+            print(f'http://127.0.0.1:{server.server_port}', flush=True)
+            server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        runner.close()
+
+
+if __name__ == '__main__':
+    main()

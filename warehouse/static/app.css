@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, "Microsoft YaHei", sans-serif;
+  color: #152332;
+  background: #eef2f5;
+  font-size: 15px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header { background: #132839; color: #f6fbff; }
+.header-inner, main { max-width: 1152px; margin: auto; padding: 24px; }
+.header-inner, .heading-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.65rem; letter-spacing: .03em; }
+h2 { font-size: 1.2rem; }
+#snapshot { color: #bdd1e0; overflow-wrap: anywhere; }
+main { display: grid; gap: 16px; }
+.panel { padding: 22px; border: 1px solid #d9e2ea; border-radius: 12px; background: #fff; }
+form { margin-top: 16px; display: grid; gap: 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.form-grid:empty { display: none; }
+label { display: grid; gap: 6px; align-content: end; color: #344759; font-size: .92rem; }
+select, input, button { font: inherit; min-height: 42px; border-radius: 6px; }
+select, input { width: 100%; color: #152332; padding: 7px 10px; border: 1px solid #adbfcd; background: #fcfdff; }
+button { justify-self: start; padding: 8px 20px; background: #106568; border: 1px solid #106568; color: white; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid #277eac; outline-offset: 2px; }
+.muted, #note { color: #526777; }
+#note:empty, #status:empty { display: none; }
+#status, #consistency { margin-top: 14px; }
+.error { color: #9e322b; }
+#chart { display: grid; gap: 9px; margin-top: 18px; }
+.bar-row { display: grid; grid-template-columns: 150px minmax(20px, 1fr) minmax(100px, auto); align-items: center; gap: 10px; }
+.track { height: 14px; border-radius: 20px; background: #e5ebf1; overflow: hidden; }
+.bar { height: 100%; border-radius: inherit; background: #257a90; }
+.bar.optimized { background: #13816a; }
+.time { font-variant-numeric: tabular-nums; text-align: right; }
+.table-scroll { margin-top: 16px; overflow: auto; max-height: 480px; }
+table { border-collapse: collapse; width: 100%; text-align: left; font-size: .9rem; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #dce5ec; overflow-wrap: anywhere; }
+th { background: #eff5f8; position: sticky; top: 0; white-space: nowrap; }
+@media (max-width: 550px) {
+  .header-inner, main { padding: 14px; }
+  .panel { padding: 15px; }
+  .bar-row { grid-template-columns: 105px minmax(18px, 1fr) 100px; gap: 6px; font-size: .85rem; }
+}

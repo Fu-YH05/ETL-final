@@ -1,37 +1,49 @@
 # ETL 作业基础实现
 
-最新执行依据为 [作业要求对照与执行方案](docs/作业要求对照与执行方案.md)。旧 `etl.run_pipeline` 全范围 IMDb 导入入口已停用；当前主模型为 `sql/compact_schema.sql`（数据库 schema_version 最新为 `compact-005`，程序实现版本 `compact-006`，见 [合并与选择规则](docs/合并与选择规则.md)），IMDb 只围绕已确认的 Amazon 作品按需筛选。
+期末数据仓库扩展的安装、三引擎快照发布、查询演示和验收计划见 [期末数据仓库说明](docs/期末数据仓库说明.md)。下文保留原 ETL 作业的复现说明。
+
+作业要求与完成情况见 [项目报告](docs/项目报告.md)。旧 `etl.run_pipeline` 全范围 IMDb 导入入口已停用。当前主模型以 `sql/compact_schema.sql` 为基础，应用迁移后为 `compact-006`。IMDb 只围绕已确认的 Amazon 作品按需筛选。见 [合并与选择规则](docs/合并与选择规则.md)。
 
 全量解析 v2 已完成并与作业说明精确对齐：7,911,684 条评论、253,059 个产品、889,176 个非空用户；其中 7,911,595 条通过字段校验，89 条保留并标记异常。报告位于 `data/reconciliation-v2/full_reconciliation.json`，完整产品清单位于 `data/reconciliation-v2/product_manifest.csv.gz`。
 
-旧 46.7 GB 派生数据库已在生成精确快照和恢复清单后移除，新紧凑主库正在从原始 gzip 直接流式装载。进度查看：
+旧 46.7 GB 派生数据库已在生成精确快照和恢复清单后移除，新紧凑主库已完成从原始 gzip 的流式装载。进度查看：
 
 ```powershell
 Get-Content .local/compact-full-load.log -Tail 10
 Get-Content .local/compact-full-load.err.log -Tail 20
 ```
 
-完整数量核验已完成；已生成 40 个分层试采目标（离线选择，非成功抓取页）；在线试采首请求即被验证页拦截（证据在案），现按[采集计划与受限说明](docs/采集计划与受限说明.md)执行：每日低频重试，同时 623 个第三方参考快照已全部评估（623/623 成功）并导入紧凑库（其来源仓库无 LICENSE，授权缺口如实标注）。不会先扩大 IMDb 导入。
+完整数量核验已完成；已生成 40 个分层试采目标（离线选择，非成功抓取页）；在线试采首请求即被验证页拦截（证据在案），采集计划与限制见[采集计划与受限说明](docs/采集计划与受限说明.md)，当前仅保留一次限速试采的失败证据，未实现自动重试调度。同时 623 个第三方参考快照已全部评估（623/623 成功）并导入紧凑库（其来源仓库无 LICENSE，授权缺口如实标注）。不会先扩大 IMDb 导入。
 
 当前已落实三项基础接口：紧凑 PostgreSQL 模型、全量文件流式解析器、固定离线验收样本。
 解析与文件批次恢复可独立运行；数据库装载另有入口。现已增加下载续传、单进程爬虫、IMDb 暂存导入及顺序执行入口。
 电影合并（三档决策+聚类一致性，规则见[合并与选择规则](docs/合并与选择规则.md)）、人物归一消歧（`person-merge-v2`）与字段级血缘（四类必演查询+五类业务查询，见 [lineage_queries.sql](sql/lineage_queries.sql)）已在 623 个有标题产品上实现；三条 Airflow DAG 已完成真实运行，电影与人物各 100 对独立人工评价集也已完成标注和评分。
 
-实际运行环境、后台流程及进度查看见 [执行与进度查看](docs/执行与进度查看.md)。样本已在 PostgreSQL 16.15 中通过回滚、恢复及重复装载验证；全量状态以 `data/pipeline_status.json` 和日志为准。
+Airflow 启动方式见下文的「Airflow 编排与答辩演示」。运行证据保存在 `data/audit/airflow/`。
 
 ## 运行解析与测试
 
-在 `F:\ETL` 打开终端，使用 Python 3.11 或更高版本。解析器和测试仅使用标准库。
+在 `F:\ETL` 打开 PowerShell，使用 Python 3.11 或更高版本。项目运行依赖安装在 `.venv`，Airflow 继续由 Docker 镜像提供，不安装进本地 Python 环境。
 
 ```powershell
-python -m unittest discover -s tests -v
-python -m tests.verify_merge_select          # 生产库不变量验收（36 项）
-python -m tests.verify_fresh_acceptance      # 全新建库+快照+故障注入验收（20 项）
-python -m etl.quality_gate                   # 只读质量门（Airflow DAG 的最终任务）
-python -m etl.classify_products             # 任务3：产品页面分类（623 个有标题产品）
-python -m etl.dedupe_reviews                # 任务8：逻辑评论去重与 ReviewMapping
-python -m tests.evaluate_annotations        # 200 对人工标注的 P/R/F1 评分
-python -m etl.parse_reviews --input tests/fixtures/reviews.txt.gz --output data/sample --batch-size 4
+# 一键创建/修复虚拟环境、安装依赖并运行测试
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/setup_environment.ps1
+
+# 已有环境时直接使用
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+当前依赖分为 `requirements.txt`（运行依赖）与 `requirements-dev.txt`（在运行依赖基础上增加测试工具）。
+
+```powershell
+.\.venv\Scripts\python.exe -m tests.verify_merge_select          # 生产库不变量验收（36 项）
+.\.venv\Scripts\python.exe -m tests.verify_fresh_acceptance      # 全新建库+快照+故障注入验收（20 项）
+.\.venv\Scripts\python.exe -m etl.quality_gate                   # 只读质量门（Airflow DAG 的最终任务）
+.\.venv\Scripts\python.exe -m etl.classify_products             # 任务3：产品页面分类（623 个有标题产品）
+.\.venv\Scripts\python.exe -m etl.dedupe_reviews                # 任务8：逻辑评论去重与 ReviewMapping
+.\.venv\Scripts\python.exe -m tests.evaluate_annotations        # 200 对人工标注的 P/R/F1 评分
+.\.venv\Scripts\python.exe -m etl.parse_reviews --input tests/fixtures/reviews.txt.gz --output data/sample --batch-size 4
 ```
 
 ## Airflow 编排与答辩演示
@@ -107,4 +119,4 @@ python -m etl.load_reviews --input data/sample
 - 基于空白行划分记录，字段前缀解析；若来源包含未转义空白段落，须先检查真实格式并更新规则版本，不能悄悄重解释记录。
 - 数据库泛型实体 ID、血缘有向无环性和最终字段证据完整性仍需后续质量作业检查；初始建表不等于全套业务校验已完成。
 
-进一步设计见 `docs/基础接口说明.md`。
+数据模型见 [ER图](docs/ER图.md) 与 [字段字典](docs/字段字典.md)。

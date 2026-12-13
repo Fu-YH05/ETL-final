@@ -13,7 +13,7 @@ class FullScanV2Acceptance(unittest.TestCase):
                    b"product/productId: B000000002\nreview/userId: U2\nreview/profileName: Other\n"
                    b"review/helpfulness: 1/1\nreview/score: 4.0\nreview/time: 946684801\n"
                    b"review/summary: Other\nreview/text: Text\n")
-        with tempfile.TemporaryDirectory(dir='F:/ETL/.runtime/test-temp') as directory:
+        with tempfile.TemporaryDirectory(dir='F:/ETL/.tmp/test-temp') as directory:
             source = Path(directory) / 'fixture.gz'
             source.write_bytes(gzip.compress(content, mtime=0))
             result = scan(source, Path(directory) / 'out')
