@@ -1,0 +1,414 @@
+{
+  "snapshot": "bulk_20261215_v2",
+  "generated_at": "2026-12-18T18:39:08.969085+00:00",
+  "rounds": 5,
+  "only": "core",
+  "label": "",
+  "cluster": {
+    "master": "spark://spark-master:7077",
+    "app_id": "app-20261218183835-0048",
+    "default_parallelism": 4,
+    "alive_workers": 2,
+    "total_cores": 4,
+    "worker_memory_mb": 8192,
+    "executor_count": 2,
+    "executor_cores": 4,
+    "executor_memory_mb": 868.8
+  },
+  "experiments": [
+    {
+      "id": "SP-01",
+      "title": "JSON 与 Parquet 列式存储",
+      "variants": {
+        "json": {
+          "samples_ms": [
+            344.57,
+            322.727,
+            313.45,
+            294.32,
+            282.162
+          ],
+          "median_ms": 313.45,
+          "mean_ms": 311.446,
+          "stdev_ms": 21.814,
+          "min_ms": 282.162,
+          "max_ms": 344.57,
+          "rounds": 5,
+          "digests": [
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c",
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c",
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c",
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c",
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c"
+          ],
+          "rows": 5,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 2\n   +- *(3) Sort [score_tenths#1 ASC NULLS FIRST], true, 0\n      +- AQEShuffleRead coalesced\n         +- ShuffleQueryStage 1\n            +- Exchange rangepartitioning(score_tenths#1 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=1037]\n               +- *(2) HashAggregate(keys=[score_tenths#1], functions=[count(1)], output=[score_tenths#1, count#112L])\n                  +- AQEShuffleRead coalesced\n                     +- ShuffleQueryStage 0\n                        +- Exchange hashpartitioning(score_tenths#1, 200), ENSURE_REQUIREMENTS, [plan_id=1010]\n                           +- *(1) HashAggregate(keys=[score_tenths#1], functions=[partial_count(1)], output=[score_tenths#1, count#119L])\n                              +- FileScan json [score_tenths#1] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-json], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<score_tenths:int>\n+- == Initial Plan ==\n   Sort [score_tenths#1 ASC NULLS FIRST], true, 0\n   +- Exchange rangepartitioning(score_tenths#1 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=996]\n      +- HashAggregate(keys=[score_tenths#1], functions=[count(1)], output=[score_tenths#1, count#112L])\n         +- Exchange hashpartitioning(score_tenths#1, 200), ENSURE_REQUIREMENTS, [plan_id=993]\n            +- HashAggregate(keys=[score_tenths#1], functions=[partial_count(1)], output=[score_tenths#1, count#119L])\n               +- FileScan json [score_tenths#1] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-json], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<score_tenths:int>\n",
+          "runtime": {
+            "tasks": 20,
+            "input_bytes": 84809963,
+            "shuffle_read_bytes": 2451,
+            "shuffle_write_bytes": 1383,
+            "executor_run_ms": 500
+          }
+        },
+        "parquet": {
+          "samples_ms": [
+            252.56,
+            241.254,
+            196.303,
+            201.483,
+            185.21
+          ],
+          "median_ms": 201.483,
+          "mean_ms": 215.362,
+          "stdev_ms": 26.53,
+          "min_ms": 185.21,
+          "max_ms": 252.56,
+          "rounds": 5,
+          "digests": [
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c",
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c",
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c",
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c",
+            "a4214798bd32c8e71bcac884e73da9a06afe16d6bfc65d5761d0bacdb6ea324c"
+          ],
+          "rows": 5,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 2\n   +- *(3) Sort [score_tenths#5 ASC NULLS FIRST], true, 0\n      +- AQEShuffleRead coalesced\n         +- ShuffleQueryStage 1\n            +- Exchange rangepartitioning(score_tenths#5 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=1121]\n               +- *(2) HashAggregate(keys=[score_tenths#5], functions=[count(1)], output=[score_tenths#5, count#121L])\n                  +- AQEShuffleRead coalesced\n                     +- ShuffleQueryStage 0\n                        +- Exchange hashpartitioning(score_tenths#5, 200), ENSURE_REQUIREMENTS, [plan_id=1093]\n                           +- *(1) HashAggregate(keys=[score_tenths#5], functions=[partial_count(1)], output=[score_tenths#5, count#128L])\n                              +- *(1) ColumnarToRow\n                                 +- FileScan parquet [score_tenths#5] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<score_tenths:int>\n+- == Initial Plan ==\n   Sort [score_tenths#5 ASC NULLS FIRST], true, 0\n   +- Exchange rangepartitioning(score_tenths#5 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=1075]\n      +- HashAggregate(keys=[score_tenths#5], functions=[count(1)], output=[score_tenths#5, count#121L])\n         +- Exchange hashpartitioning(score_tenths#5, 200), ENSURE_REQUIREMENTS, [plan_id=1072]\n            +- HashAggregate(keys=[score_tenths#5], functions=[partial_count(1)], output=[score_tenths#5, count#128L])\n               +- FileScan parquet [score_tenths#5] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<score_tenths:int>\n",
+          "runtime": {
+            "tasks": 20,
+            "input_bytes": 255390,
+            "shuffle_read_bytes": 2451,
+            "shuffle_write_bytes": 1383,
+            "executor_run_ms": 189
+          }
+        }
+      },
+      "rows_equal": true,
+      "plan_checks": {
+        "json": true,
+        "parquet": true
+      },
+      "metrics": {
+        "json_bytes": 84809963,
+        "parquet_bytes": 2272054,
+        "json_files": 4,
+        "parquet_files": 7,
+        "parquet_codec": "snappy"
+      }
+    },
+    {
+      "id": "SP-02",
+      "title": "Parquet 分区裁剪",
+      "variants": {
+        "full_scan": {
+          "samples_ms": [
+            148.947,
+            141.861,
+            190.916,
+            144.473,
+            131.087
+          ],
+          "median_ms": 144.473,
+          "mean_ms": 151.457,
+          "stdev_ms": 20.587,
+          "min_ms": 131.087,
+          "max_ms": 190.916,
+          "rounds": 5,
+          "digests": [
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4",
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4",
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4",
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4",
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4"
+          ],
+          "rows": 1,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 1\n   +- *(2) HashAggregate(keys=[], functions=[count(1)], output=[count#235L])\n      +- ShuffleQueryStage 0\n         +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1752]\n            +- *(1) HashAggregate(keys=[], functions=[partial_count(1)], output=[count#242L])\n               +- *(1) Project\n                  +- *(1) Filter (isnotnull(score_tenths#130) AND (score_tenths#130 = 10))\n                     +- *(1) ColumnarToRow\n                        +- FileScan parquet [score_tenths#130] Batched: true, DataFilters: [isnotnull(score_tenths#130), (score_tenths#130 = 10)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [IsNotNull(score_tenths), EqualTo(score_tenths,10)], ReadSchema: struct<score_tenths:int>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1)], output=[count#235L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1732]\n      +- HashAggregate(keys=[], functions=[partial_count(1)], output=[count#242L])\n         +- Project\n            +- Filter (isnotnull(score_tenths#130) AND (score_tenths#130 = 10))\n               +- FileScan parquet [score_tenths#130] Batched: true, DataFilters: [isnotnull(score_tenths#130), (score_tenths#130 = 10)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [IsNotNull(score_tenths), EqualTo(score_tenths,10)], ReadSchema: struct<score_tenths:int>\n",
+          "runtime": {
+            "tasks": 9,
+            "input_bytes": 256901,
+            "shuffle_read_bytes": 236,
+            "shuffle_write_bytes": 236,
+            "executor_run_ms": 166
+          }
+        },
+        "partition_pruned": {
+          "samples_ms": [
+            123.695,
+            114.161,
+            141.682,
+            123.115,
+            99.414
+          ],
+          "median_ms": 123.115,
+          "mean_ms": 120.413,
+          "stdev_ms": 13.788,
+          "min_ms": 99.414,
+          "max_ms": 141.682,
+          "rounds": 5,
+          "digests": [
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4",
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4",
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4",
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4",
+            "80ec068609bc5cc01c4a2947d33261aa2627381547472ab5f3d274d2e8bf2ec4"
+          ],
+          "rows": 1,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 1\n   +- *(2) HashAggregate(keys=[], functions=[count(1)], output=[count#243L])\n      +- ShuffleQueryStage 0\n         +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1798]\n            +- *(1) HashAggregate(keys=[], functions=[partial_count(1)], output=[count#250L])\n               +- *(1) Project\n                  +- *(1) ColumnarToRow\n                     +- FileScan parquet [score_tenths#136] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-partitioned], PartitionFilters: [isnotnull(score_tenths#136), (score_tenths#136 = 10)], PushedFilters: [], ReadSchema: struct<>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1)], output=[count#243L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1782]\n      +- HashAggregate(keys=[], functions=[partial_count(1)], output=[count#250L])\n         +- Project\n            +- FileScan parquet [score_tenths#136] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-partitioned], PartitionFilters: [isnotnull(score_tenths#136), (score_tenths#136 = 10)], PushedFilters: [], ReadSchema: struct<>\n",
+          "runtime": {
+            "tasks": 9,
+            "input_bytes": 3838,
+            "shuffle_read_bytes": 236,
+            "shuffle_write_bytes": 236,
+            "executor_run_ms": 79
+          }
+        }
+      },
+      "rows_equal": true,
+      "plan_checks": {
+        "full_scan": true,
+        "partition_pruned": true
+      },
+      "metrics": {
+        "files_full_scan": 7,
+        "files_pruned": 4,
+        "stored_bytes_full_scan": 2272054,
+        "stored_bytes_pruned": 514535,
+        "stored_bytes_partitioned_table": 3765104
+      }
+    },
+    {
+      "id": "SP-03",
+      "title": "Shuffle、默认与 Broadcast Join",
+      "variants": {
+        "shuffle_join": {
+          "samples_ms": [
+            790.471,
+            443.341,
+            474.336,
+            590.012,
+            413.432
+          ],
+          "median_ms": 474.336,
+          "mean_ms": 542.318,
+          "stdev_ms": 137.756,
+          "min_ms": 413.432,
+          "max_ms": 790.471,
+          "rounds": 5,
+          "digests": [
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c"
+          ],
+          "rows": 100,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 4\n   +- *(7) Sort [release_year#256 ASC NULLS FIRST], true, 0\n      +- AQEShuffleRead coalesced\n         +- ShuffleQueryStage 3\n            +- Exchange rangepartitioning(release_year#256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=6156]\n               +- *(6) HashAggregate(keys=[release_year#256], functions=[count(1)], output=[release_year#256, count#421L])\n                  +- AQEShuffleRead coalesced\n                     +- ShuffleQueryStage 2\n                        +- Exchange hashpartitioning(release_year#256, 200), ENSURE_REQUIREMENTS, [plan_id=6114]\n                           +- *(5) HashAggregate(keys=[release_year#256], functions=[partial_count(1)], output=[release_year#256, count#429L])\n                              +- *(5) Project [release_year#256]\n                                 +- *(5) SortMergeJoin [movie_id#251], [movie_id#255], Inner\n                                    :- *(3) Sort [movie_id#251 ASC NULLS FIRST], false, 0\n                                    :  +- AQEShuffleRead coalesced\n                                    :     +- ShuffleQueryStage 0\n                                    :        +- Exchange hashpartitioning(movie_id#251, 200), ENSURE_REQUIREMENTS, [plan_id=5986]\n                                    :           +- *(1) Filter isnotnull(movie_id#251)\n                                    :              +- *(1) ColumnarToRow\n                                    :                 +- FileScan parquet [movie_id#251] Batched: true, DataFilters: [isnotnull(movie_id#251)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string>\n                                    +- *(4) Sort [movie_id#255 ASC NULLS FIRST], false, 0\n                                       +- AQEShuffleRead coalesced\n                                          +- ShuffleQueryStage 1\n                                             +- Exchange hashpartitioning(movie_id#255, 200), ENSURE_REQUIREMENTS, [plan_id=6003]\n                                                +- *(2) Filter isnotnull(movie_id#255)\n                                                   +- *(2) ColumnarToRow\n                                                      +- FileScan parquet [movie_id#255,release_year#256] Batched: true, DataFilters: [isnotnull(movie_id#255)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/movie-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,release_year:int>\n+- == Initial Plan ==\n   Sort [release_year#256 ASC NULLS FIRST], true, 0\n   +- Exchange rangepartitioning(release_year#256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=5951]\n      +- HashAggregate(keys=[release_year#256], functions=[count(1)], output=[release_year#256, count#421L])\n         +- Exchange hashpartitioning(release_year#256, 200), ENSURE_REQUIREMENTS, [plan_id=5948]\n            +- HashAggregate(keys=[release_year#256], functions=[partial_count(1)], output=[release_year#256, count#429L])\n               +- Project [release_year#256]\n                  +- SortMergeJoin [movie_id#251], [movie_id#255], Inner\n                     :- Sort [movie_id#251 ASC NULLS FIRST], false, 0\n                     :  +- Exchange hashpartitioning(movie_id#251, 200), ENSURE_REQUIREMENTS, [plan_id=5940]\n                     :     +- Filter isnotnull(movie_id#251)\n                     :        +- FileScan parquet [movie_id#251] Batched: true, DataFilters: [isnotnull(movie_id#251)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string>\n                     +- Sort [movie_id#255 ASC NULLS FIRST], false, 0\n                        +- Exchange hashpartitioning(movie_id#255, 200), ENSURE_REQUIREMENTS, [plan_id=5941]\n                           +- Filter isnotnull(movie_id#255)\n                              +- FileScan parquet [movie_id#255,release_year#256] Batched: true, DataFilters: [isnotnull(movie_id#255)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/movie-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,release_year:int>\n",
+          "runtime": {
+            "tasks": 33,
+            "input_bytes": 1197287,
+            "shuffle_read_bytes": 1630155,
+            "shuffle_write_bytes": 1624638,
+            "executor_run_ms": 490
+          }
+        },
+        "default_join": {
+          "samples_ms": [
+            299.572,
+            353.096,
+            283.926,
+            267.776,
+            240.463
+          ],
+          "median_ms": 283.926,
+          "mean_ms": 288.967,
+          "stdev_ms": 37.556,
+          "min_ms": 240.463,
+          "max_ms": 353.096,
+          "rounds": 5,
+          "digests": [
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c"
+          ],
+          "rows": 100,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 3\n   +- *(4) Sort [release_year#256 ASC NULLS FIRST], true, 0\n      +- AQEShuffleRead coalesced\n         +- ShuffleQueryStage 2\n            +- Exchange rangepartitioning(release_year#256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=6358]\n               +- *(3) HashAggregate(keys=[release_year#256], functions=[count(1)], output=[release_year#256, count#430L])\n                  +- AQEShuffleRead coalesced\n                     +- ShuffleQueryStage 1\n                        +- Exchange hashpartitioning(release_year#256, 200), ENSURE_REQUIREMENTS, [plan_id=6323]\n                           +- *(2) HashAggregate(keys=[release_year#256], functions=[partial_count(1)], output=[release_year#256, count#438L])\n                              +- *(2) Project [release_year#256]\n                                 +- *(2) BroadcastHashJoin [movie_id#251], [movie_id#255], Inner, BuildRight, false\n                                    :- *(2) Filter isnotnull(movie_id#251)\n                                    :  +- *(2) ColumnarToRow\n                                    :     +- FileScan parquet [movie_id#251] Batched: true, DataFilters: [isnotnull(movie_id#251)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string>\n                                    +- BroadcastQueryStage 0\n                                       +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6252]\n                                          +- *(1) Filter isnotnull(movie_id#255)\n                                             +- *(1) ColumnarToRow\n                                                +- FileScan parquet [movie_id#255,release_year#256] Batched: true, DataFilters: [isnotnull(movie_id#255)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/movie-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,release_year:int>\n+- == Initial Plan ==\n   Sort [release_year#256 ASC NULLS FIRST], true, 0\n   +- Exchange rangepartitioning(release_year#256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=6224]\n      +- HashAggregate(keys=[release_year#256], functions=[count(1)], output=[release_year#256, count#430L])\n         +- Exchange hashpartitioning(release_year#256, 200), ENSURE_REQUIREMENTS, [plan_id=6221]\n            +- HashAggregate(keys=[release_year#256], functions=[partial_count(1)], output=[release_year#256, count#438L])\n               +- Project [release_year#256]\n                  +- BroadcastHashJoin [movie_id#251], [movie_id#255], Inner, BuildRight, false\n                     :- Filter isnotnull(movie_id#251)\n                     :  +- FileScan parquet [movie_id#251] Batched: true, DataFilters: [isnotnull(movie_id#251)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string>\n                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6216]\n                        +- Filter isnotnull(movie_id#255)\n                           +- FileScan parquet [movie_id#255,release_year#256] Batched: true, DataFilters: [isnotnull(movie_id#255)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/movie-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,release_year:int>\n",
+          "runtime": {
+            "tasks": 21,
+            "input_bytes": 1197287,
+            "shuffle_read_bytes": 47580,
+            "shuffle_write_bytes": 26989,
+            "executor_run_ms": 259
+          }
+        },
+        "broadcast_join": {
+          "samples_ms": [
+            322.295,
+            294.634,
+            241.005,
+            266.742,
+            255.324
+          ],
+          "median_ms": 266.742,
+          "mean_ms": 276.0,
+          "stdev_ms": 29.08,
+          "min_ms": 241.005,
+          "max_ms": 322.295,
+          "rounds": 5,
+          "digests": [
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c",
+            "5e7b29cb8065c8edd483a667c41aa3e112002197edfe99f65a6ab967a4bfa61c"
+          ],
+          "rows": 100,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 3\n   +- *(4) Sort [release_year#256 ASC NULLS FIRST], true, 0\n      +- AQEShuffleRead coalesced\n         +- ShuffleQueryStage 2\n            +- Exchange rangepartitioning(release_year#256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=6560]\n               +- *(3) HashAggregate(keys=[release_year#256], functions=[count(1)], output=[release_year#256, count#439L])\n                  +- AQEShuffleRead coalesced\n                     +- ShuffleQueryStage 1\n                        +- Exchange hashpartitioning(release_year#256, 200), ENSURE_REQUIREMENTS, [plan_id=6525]\n                           +- *(2) HashAggregate(keys=[release_year#256], functions=[partial_count(1)], output=[release_year#256, count#447L])\n                              +- *(2) Project [release_year#256]\n                                 +- *(2) BroadcastHashJoin [movie_id#251], [movie_id#255], Inner, BuildRight, false\n                                    :- *(2) Filter isnotnull(movie_id#251)\n                                    :  +- *(2) ColumnarToRow\n                                    :     +- FileScan parquet [movie_id#251] Batched: true, DataFilters: [isnotnull(movie_id#251)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string>\n                                    +- BroadcastQueryStage 0\n                                       +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6454]\n                                          +- *(1) Filter isnotnull(movie_id#255)\n                                             +- *(1) ColumnarToRow\n                                                +- FileScan parquet [movie_id#255,release_year#256] Batched: true, DataFilters: [isnotnull(movie_id#255)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/movie-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,release_year:int>\n+- == Initial Plan ==\n   Sort [release_year#256 ASC NULLS FIRST], true, 0\n   +- Exchange rangepartitioning(release_year#256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=6426]\n      +- HashAggregate(keys=[release_year#256], functions=[count(1)], output=[release_year#256, count#439L])\n         +- Exchange hashpartitioning(release_year#256, 200), ENSURE_REQUIREMENTS, [plan_id=6423]\n            +- HashAggregate(keys=[release_year#256], functions=[partial_count(1)], output=[release_year#256, count#447L])\n               +- Project [release_year#256]\n                  +- BroadcastHashJoin [movie_id#251], [movie_id#255], Inner, BuildRight, false\n                     :- Filter isnotnull(movie_id#251)\n                     :  +- FileScan parquet [movie_id#251] Batched: true, DataFilters: [isnotnull(movie_id#251)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string>\n                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=6418]\n                        +- Filter isnotnull(movie_id#255)\n                           +- FileScan parquet [movie_id#255,release_year#256] Batched: true, DataFilters: [isnotnull(movie_id#255)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/movie-slim], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct<movie_id:string,release_year:int>\n",
+          "runtime": {
+            "tasks": 21,
+            "input_bytes": 1197287,
+            "shuffle_read_bytes": 47580,
+            "shuffle_write_bytes": 26989,
+            "executor_run_ms": 304
+          }
+        }
+      },
+      "rows_equal": true,
+      "plan_checks": {
+        "shuffle_join": true,
+        "default_join": true,
+        "broadcast_join": true
+      },
+      "metrics": {
+        "movie_bytes": 539588,
+        "broadcast_threshold": "10485760b"
+      }
+    },
+    {
+      "id": "SP-04",
+      "title": "未缓存与 Cache/Persist",
+      "variants": {
+        "uncached": {
+          "samples_ms": [
+            186.787,
+            171.929,
+            172.973,
+            194.488,
+            196.116
+          ],
+          "median_ms": 186.787,
+          "mean_ms": 184.459,
+          "stdev_ms": 10.304,
+          "min_ms": 171.929,
+          "max_ms": 196.116,
+          "rounds": 5,
+          "digests": [
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c"
+          ],
+          "rows": 181,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 2\n   +- *(3) Sort [month#1998 ASC NULLS FIRST], true, 0\n      +- AQEShuffleRead coalesced\n         +- ShuffleQueryStage 1\n            +- Exchange rangepartitioning(month#1998 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=8600]\n               +- *(2) HashAggregate(keys=[_groupingexpression#2006], functions=[count(1)], output=[month#1998, count#1999L])\n                  +- AQEShuffleRead coalesced\n                     +- ShuffleQueryStage 0\n                        +- Exchange hashpartitioning(_groupingexpression#2006, 200), ENSURE_REQUIREMENTS, [plan_id=8570]\n                           +- *(1) HashAggregate(keys=[_groupingexpression#2006], functions=[partial_count(1)], output=[_groupingexpression#2006, count#2008L])\n                              +- *(1) Project [date_trunc(month, timestamp_seconds(review_time_unix#1996L), Some(UTC)) AS _groupingexpression#2006]\n                                 +- *(1) ColumnarToRow\n                                    +- FileScan parquet [review_time_unix#1996L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<review_time_unix:bigint>\n+- == Initial Plan ==\n   Sort [month#1998 ASC NULLS FIRST], true, 0\n   +- Exchange rangepartitioning(month#1998 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=8548]\n      +- HashAggregate(keys=[_groupingexpression#2006], functions=[count(1)], output=[month#1998, count#1999L])\n         +- Exchange hashpartitioning(_groupingexpression#2006, 200), ENSURE_REQUIREMENTS, [plan_id=8545]\n            +- HashAggregate(keys=[_groupingexpression#2006], functions=[partial_count(1)], output=[_groupingexpression#2006, count#2008L])\n               +- Project [date_trunc(month, timestamp_seconds(review_time_unix#1996L), Some(UTC)) AS _groupingexpression#2006]\n                  +- FileScan parquet [review_time_unix#1996L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<review_time_unix:bigint>\n",
+          "runtime": {}
+        },
+        "detail_cached": {
+          "samples_ms": [
+            324.957,
+            161.725,
+            199.545,
+            162.862,
+            159.194
+          ],
+          "median_ms": 162.862,
+          "mean_ms": 201.657,
+          "stdev_ms": 63.419,
+          "min_ms": 159.194,
+          "max_ms": 324.957,
+          "rounds": 5,
+          "digests": [
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c"
+          ],
+          "rows": 181,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 3\n   +- *(3) Sort [month#2141 ASC NULLS FIRST], true, 0\n      +- AQEShuffleRead coalesced\n         +- ShuffleQueryStage 2\n            +- Exchange rangepartitioning(month#2141 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=8770]\n               +- *(2) HashAggregate(keys=[_groupingexpression#2189], functions=[count(1)], output=[month#2141, count#2142L])\n                  +- AQEShuffleRead coalesced\n                     +- ShuffleQueryStage 1\n                        +- Exchange hashpartitioning(_groupingexpression#2189, 200), ENSURE_REQUIREMENTS, [plan_id=8742]\n                           +- *(1) HashAggregate(keys=[_groupingexpression#2189], functions=[partial_count(1)], output=[_groupingexpression#2189, count#2211L])\n                              +- *(1) Project [date_trunc(month, timestamp_seconds(review_time_unix#2011L), Some(UTC)) AS _groupingexpression#2189]\n                                 +- TableCacheQueryStage 0\n                                    +- InMemoryTableScan [review_time_unix#2011L]\n                                          +- InMemoryRelation [movie_id#2009, score_tenths#2010, review_time_unix#2011L, body_sentiment#2012], StorageLevel(disk, memory, 1 replicas)\n                                                +- *(1) ColumnarToRow\n                                                   +- FileScan parquet [movie_id#2009,score_tenths#2010,review_time_unix#2011L,body_sentiment#2012] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<movie_id:string,score_tenths:int,review_time_unix:bigint,body_sentiment:string>\n+- == Initial Plan ==\n   Sort [month#2141 ASC NULLS FIRST], true, 0\n   +- Exchange rangepartitioning(month#2141 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=8694]\n      +- HashAggregate(keys=[_groupingexpression#2189], functions=[count(1)], output=[month#2141, count#2142L])\n         +- Exchange hashpartitioning(_groupingexpression#2189, 200), ENSURE_REQUIREMENTS, [plan_id=8691]\n            +- HashAggregate(keys=[_groupingexpression#2189], functions=[partial_count(1)], output=[_groupingexpression#2189, count#2211L])\n               +- Project [date_trunc(month, timestamp_seconds(review_time_unix#2011L), Some(UTC)) AS _groupingexpression#2189]\n                  +- InMemoryTableScan [review_time_unix#2011L]\n                        +- InMemoryRelation [movie_id#2009, score_tenths#2010, review_time_unix#2011L, body_sentiment#2012], StorageLevel(disk, memory, 1 replicas)\n                              +- *(1) ColumnarToRow\n                                 +- FileScan parquet [movie_id#2009,score_tenths#2010,review_time_unix#2011L,body_sentiment#2012] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<movie_id:string,score_tenths:int,review_time_unix:bigint,body_sentiment:string>\n",
+          "runtime": {}
+        },
+        "result_cached": {
+          "samples_ms": [
+            48.669,
+            46.195,
+            41.132,
+            37.778,
+            29.389
+          ],
+          "median_ms": 41.132,
+          "mean_ms": 40.633,
+          "stdev_ms": 6.787,
+          "min_ms": 29.389,
+          "max_ms": 48.669,
+          "rounds": 5,
+          "digests": [
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c",
+            "195d645044943493a43968951696cdd462fe293df567272a1b66d722e8388b6c"
+          ],
+          "rows": 181,
+          "plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   ResultQueryStage 1\n   +- TableCacheQueryStage 0\n      +- InMemoryTableScan [month#2256, count#2257L]\n            +- InMemoryRelation [month#2256, count#2257L], StorageLevel(disk, memory, 1 replicas)\n                  +- AdaptiveSparkPlan isFinalPlan=true\n                  +- == Final Plan ==\n                     ResultQueryStage 3\n                     +- ShuffleQueryStage 2\n                        +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=8926]\n                           +- *(3) Sort [month#2256 ASC NULLS FIRST], true, 0\n                              +- AQEShuffleRead coalesced\n                                 +- ShuffleQueryStage 1\n                                    +- Exchange rangepartitioning(month#2256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=8899]\n                                       +- *(2) HashAggregate(keys=[_groupingexpression#2264], functions=[count(1)], output=[month#2256, count#2257L])\n                                          +- AQEShuffleRead coalesced\n                                             +- ShuffleQueryStage 0\n                                                +- Exchange hashpartitioning(_groupingexpression#2264, 200), ENSURE_REQUIREMENTS, [plan_id=8861]\n                                                   +- *(1) HashAggregate(keys=[_groupingexpression#2264], functions=[partial_count(1)], output=[_groupingexpression#2264, count#2266L])\n                                                      +- *(1) Project [date_trunc(month, timestamp_seconds(review_time_unix#2254L), Some(UTC)) AS _groupingexpression#2264]\n                                                         +- *(1) ColumnarToRow\n                                                            +- FileScan parquet [review_time_unix#2254L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<review_time_unix:bigint>\n                  +- == Initial Plan ==\n                     Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=8816]\n                     +- Sort [month#2256 ASC NULLS FIRST], true, 0\n                        +- Exchange rangepartitioning(month#2256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=8814]\n                           +- HashAggregate(keys=[_groupingexpression#2264], functions=[count(1)], output=[month#2256, count#2257L])\n                              +- Exchange hashpartitioning(_groupingexpression#2264, 200), ENSURE_REQUIREMENTS, [plan_id=8811]\n                                 +- HashAggregate(keys=[_groupingexpression#2264], functions=[partial_count(1)], output=[_groupingexpression#2264, count#2266L])\n                                    +- Project [date_trunc(month, timestamp_seconds(review_time_unix#2254L), Some(UTC)) AS _groupingexpression#2264]\n                                       +- FileScan parquet [review_time_unix#2254L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<review_time_unix:bigint>\n+- == Initial Plan ==\n   InMemoryTableScan [month#2256, count#2257L]\n      +- InMemoryRelation [month#2256, count#2257L], StorageLevel(disk, memory, 1 replicas)\n            +- AdaptiveSparkPlan isFinalPlan=true\n            +- == Final Plan ==\n               ResultQueryStage 3\n               +- ShuffleQueryStage 2\n                  +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=8926]\n                     +- *(3) Sort [month#2256 ASC NULLS FIRST], true, 0\n                        +- AQEShuffleRead coalesced\n                           +- ShuffleQueryStage 1\n                              +- Exchange rangepartitioning(month#2256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=8899]\n                                 +- *(2) HashAggregate(keys=[_groupingexpression#2264], functions=[count(1)], output=[month#2256, count#2257L])\n                                    +- AQEShuffleRead coalesced\n                                       +- ShuffleQueryStage 0\n                                          +- Exchange hashpartitioning(_groupingexpression#2264, 200), ENSURE_REQUIREMENTS, [plan_id=8861]\n                                             +- *(1) HashAggregate(keys=[_groupingexpression#2264], functions=[partial_count(1)], output=[_groupingexpression#2264, count#2266L])\n                                                +- *(1) Project [date_trunc(month, timestamp_seconds(review_time_unix#2254L), Some(UTC)) AS _groupingexpression#2264]\n                                                   +- *(1) ColumnarToRow\n                                                      +- FileScan parquet [review_time_unix#2254L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<review_time_unix:bigint>\n            +- == Initial Plan ==\n               Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=8816]\n               +- Sort [month#2256 ASC NULLS FIRST], true, 0\n                  +- Exchange rangepartitioning(month#2256 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=8814]\n                     +- HashAggregate(keys=[_groupingexpression#2264], functions=[count(1)], output=[month#2256, count#2257L])\n                        +- Exchange hashpartitioning(_groupingexpression#2264, 200), ENSURE_REQUIREMENTS, [plan_id=8811]\n                           +- HashAggregate(keys=[_groupingexpression#2264], functions=[partial_count(1)], output=[_groupingexpression#2264, count#2266L])\n                              +- Project [date_trunc(month, timestamp_seconds(review_time_unix#2254L), Some(UTC)) AS _groupingexpression#2264]\n                                 +- FileScan parquet [review_time_unix#2254L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/experiments/spark/review-slim], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<review_time_unix:bigint>\n",
+          "runtime": {}
+        }
+      },
+      "rows_equal": true,
+      "plan_checks": {
+        "uncached": true,
+        "detail_cached": true,
+        "result_cached": true
+      },
+      "metrics": {
+        "cache_size_bytes": {
+          "detail_cached": 3879949,
+          "result_cached": 4321
+        },
+        "break_even": {
+          "detail_cached": {
+            "build_median_ms": 248.367,
+            "build_samples_ms": [
+              522.209,
+              247.065,
+              248.367,
+              230.179,
+              259.851
+            ],
+            "queries": 10.381
+          },
+          "result_cached": {
+            "build_median_ms": 234.635,
+            "build_samples_ms": [
+              234.635,
+              230.983,
+              250.387,
+              226.272,
+              243.76
+            ],
+            "queries": 1.611
+          }
+        },
+        "result_partitions": 4,
+        "default_parallelism": 4
+      }
+    }
+  ],
+  "sizes": {
+    "json": 84809963,
+    "slim_parquet": 2272054,
+    "partitioned_parquet": 3765104,
+    "movie_parquet": 539588
+  }
+}

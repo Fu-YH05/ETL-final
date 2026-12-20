@@ -100,7 +100,8 @@ def run(database='etl'):
             types = title_types_for(tconsts)
 
             titles = conn.execute('''SELECT product_id, title_raw FROM product_edition
-                WHERE title_raw IS NOT NULL''').fetchall()
+                WHERE title_raw IS NOT NULL
+                  AND classification_evidence->>'enrichment_rule' IS DISTINCT FROM 'amazon-catalog-imdb-v1' ''').fetchall()
             classified = Counter()
             confirmed_count = Counter()
             for product_id, title in titles:

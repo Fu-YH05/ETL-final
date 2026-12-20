@@ -1,0 +1,1111 @@
+{
+  "snapshot": "bulk_20261215_v2",
+  "generated_at": "2026-12-19T17:54:56.424418+00:00",
+  "rounds": 5,
+  "only": "core",
+  "environment": {
+    "server": [
+      {
+        "name": "Neo4j Kernel",
+        "versions": [
+          "5.26.35"
+        ],
+        "edition": "community"
+      }
+    ],
+    "snapshot": {
+      "token": "8966326a-6a99-431c-9a14-4692a219e884",
+      "version": 2,
+      "counts": "{\"classification\": 5, \"credit\": 159378, \"edition\": 253059, \"genre\": 34507, \"movie\": 15063, \"movie_stats\": 15063, \"page\": 623, \"review\": 663016}"
+    },
+    "indexes": [
+      "index_343aff4e",
+      "index_f7700477",
+      "wh_classification",
+      "wh_edition",
+      "wh_genre",
+      "wh_movie",
+      "wh_page",
+      "wh_person",
+      "wh_person_name",
+      "wh_review",
+      "wh_snapshot"
+    ]
+  },
+  "experiments": [
+    {
+      "id": "NG-01",
+      "title": "电影年份属性索引：无索引与有索引",
+      "variants": {
+        "baseline": {
+          "samples_ms": [
+            6.714,
+            6.658,
+            6.84,
+            6.465,
+            6.099
+          ],
+          "median_ms": 6.658,
+          "mean_ms": 6.555,
+          "stdev_ms": 0.258,
+          "min_ms": 6.099,
+          "max_ms": 6.84,
+          "rounds": 5,
+          "digests": [
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f"
+          ],
+          "rows": 1,
+          "profile": {
+            "rows": 1,
+            "digest": "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "db_hits": 30981,
+            "rows_produced": 15678,
+            "page_cache_hits": 0,
+            "page_cache_misses": 0,
+            "operators": [
+              "ProduceResults",
+              "EagerAggregation",
+              "Filter",
+              "NodeByLabelScan"
+            ],
+            "operators_detail": [
+              {
+                "operator": "ProduceResults",
+                "parent": null,
+                "depth": 0,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "EagerAggregation",
+                "parent": "ProduceResults",
+                "depth": 1,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "EagerAggregation",
+                "depth": 2,
+                "db_hits": 15917,
+                "rows": 613,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeByLabelScan",
+                "parent": "Filter",
+                "depth": 3,
+                "db_hits": 15064,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              }
+            ],
+            "plan_text": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26.35\n\n+-------------------+----+-----------------------------------------------------+----------------+-------+---------+----------------+------------------------+\n| Operator          | Id | Details                                             | Estimated Rows | Rows  | DB Hits | Memory (Bytes) | Page Cache Hits/Misses |\n+-------------------+----+-----------------------------------------------------+----------------+-------+---------+----------------+------------------------+\n| +ProduceResults   |  0 | n                                                   |              1 |     1 |       0 |              0 |                    0/0 |\n| |                 +----+-----------------------------------------------------+----------------+-------+---------+----------------+------------------------+\n| +EagerAggregation |  1 | count(*) AS n                                       |              1 |     1 |       0 |             24 |                    0/0 |\n| |                 +----+-----------------------------------------------------+----------------+-------+---------+----------------+------------------------+\n| +Filter           |  2 | (m.snapshot = $snapshot AND m.release_year = $year) |             38 |   613 |   15917 |                |                    0/0 |\n| |                 +----+-----------------------------------------------------+----------------+-------+---------+----------------+------------------------+\n| +NodeByLabelScan  |  3 | m:Movie                                             |          15063 | 15063 |   15064 |                |                    0/0 |\n+-------------------+----+-----------------------------------------------------+----------------+-------+---------+----------------+------------------------+\n\nTotal database accesses: 30981, total allocated memory: 88\n"
+          }
+        },
+        "optimized": {
+          "samples_ms": [
+            1.968,
+            2.276,
+            1.902,
+            2.169,
+            1.783
+          ],
+          "median_ms": 1.968,
+          "mean_ms": 2.02,
+          "stdev_ms": 0.179,
+          "min_ms": 1.783,
+          "max_ms": 2.276,
+          "rounds": 5,
+          "digests": [
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f"
+          ],
+          "rows": 1,
+          "profile": {
+            "rows": 1,
+            "digest": "4b5dc1d1db72ab5a201b186de0340e8013ba4286cded5b47732975bc3e6e3e1f",
+            "db_hits": 614,
+            "rows_produced": 615,
+            "page_cache_hits": 0,
+            "page_cache_misses": 0,
+            "operators": [
+              "ProduceResults",
+              "EagerAggregation",
+              "NodeIndexSeek"
+            ],
+            "operators_detail": [
+              {
+                "operator": "ProduceResults",
+                "parent": null,
+                "depth": 0,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "EagerAggregation",
+                "parent": "ProduceResults",
+                "depth": 1,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeIndexSeek",
+                "parent": "EagerAggregation",
+                "depth": 2,
+                "db_hits": 614,
+                "rows": 613,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              }
+            ],
+            "plan_text": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26.35\n\n+-------------------+----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| Operator          | Id | Details                                                                                         | Estimated Rows | Rows | DB Hits | Memory (Bytes) | Page Cache Hits/Misses |\n+-------------------+----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +ProduceResults   |  0 | n                                                                                               |              1 |    1 |       0 |              0 |                    0/0 |\n| |                 +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +EagerAggregation |  1 | count(*) AS n                                                                                   |              1 |    1 |       0 |             24 |                    0/0 |\n| |                 +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +NodeIndexSeek    |  2 | RANGE INDEX m:Movie(snapshot, release_year) WHERE snapshot = $snapshot AND release_year = $year |            151 |  613 |     614 |                |                    0/0 |\n+-------------------+----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n\nTotal database accesses: 614, total allocated memory: 88\n"
+          }
+        }
+      },
+      "rows_equal": true,
+      "plan_checks": {
+        "baseline": true,
+        "optimized": true
+      },
+      "plans_differ": true,
+      "verification": {
+        "kind": "expected_value",
+        "expected": 613,
+        "observed": 613,
+        "passed": true
+      },
+      "metrics": {
+        "parameter": {
+          "release_year": 2005
+        },
+        "index": "exp_movie_release_year",
+        "index_build_ms": 133.073,
+        "index_present_after_create": true,
+        "index_dropped": true,
+        "index_restored": true,
+        "queries": {
+          "baseline": "MATCH (m:Movie {snapshot:$snapshot}) WHERE m.release_year = $year\n                RETURN count(*) AS n",
+          "optimized": "MATCH (m:Movie {snapshot:$snapshot}) WHERE m.release_year = $year\n                RETURN count(*) AS n"
+        },
+        "indexes_before": [
+          "index_343aff4e",
+          "index_f7700477",
+          "wh_classification",
+          "wh_edition",
+          "wh_genre",
+          "wh_movie",
+          "wh_page",
+          "wh_person",
+          "wh_person_name",
+          "wh_review",
+          "wh_snapshot"
+        ],
+        "indexes_after": [
+          "index_343aff4e",
+          "index_f7700477",
+          "wh_classification",
+          "wh_edition",
+          "wh_genre",
+          "wh_movie",
+          "wh_page",
+          "wh_person",
+          "wh_person_name",
+          "wh_review",
+          "wh_snapshot"
+        ]
+      }
+    },
+    {
+      "id": "NG-02",
+      "title": "图遍历起点：电影出发与演员出发",
+      "variants": {
+        "baseline": {
+          "samples_ms": [
+            172.403,
+            180.647,
+            198.359,
+            166.927,
+            162.254
+          ],
+          "median_ms": 172.403,
+          "mean_ms": 176.118,
+          "stdev_ms": 12.694,
+          "min_ms": 162.254,
+          "max_ms": 198.359,
+          "rounds": 5,
+          "digests": [
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8"
+          ],
+          "rows": 1,
+          "profile": {
+            "rows": 1,
+            "digest": "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "db_hits": 1926939,
+            "rows_produced": 1401535,
+            "page_cache_hits": 0,
+            "page_cache_misses": 0,
+            "operators": [
+              "ProduceResults",
+              "EagerAggregation",
+              "OrderedDistinct",
+              "Filter",
+              "Expand(Into)",
+              "Apply",
+              "OrderedAggregation",
+              "Filter",
+              "Expand(All)",
+              "Filter",
+              "NodeByLabelScan",
+              "NodeIndexSeek"
+            ],
+            "operators_detail": [
+              {
+                "operator": "ProduceResults",
+                "parent": null,
+                "depth": 0,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "EagerAggregation",
+                "parent": "ProduceResults",
+                "depth": 1,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "OrderedDistinct",
+                "parent": "EagerAggregation",
+                "depth": 2,
+                "db_hits": 0,
+                "rows": 61,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "OrderedDistinct",
+                "depth": 3,
+                "db_hits": 64,
+                "rows": 61,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Expand(Into)",
+                "parent": "Filter",
+                "depth": 4,
+                "db_hits": 353651,
+                "rows": 64,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Apply",
+                "parent": "Expand(Into)",
+                "depth": 5,
+                "db_hits": 0,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "OrderedAggregation",
+                "parent": "Apply",
+                "depth": 6,
+                "db_hits": 0,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "OrderedAggregation",
+                "depth": 7,
+                "db_hits": 663016,
+                "rows": 663016,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Expand(All)",
+                "parent": "Filter",
+                "depth": 8,
+                "db_hits": 849955,
+                "rows": 663016,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "Expand(All)",
+                "depth": 9,
+                "db_hits": 15063,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeByLabelScan",
+                "parent": "Filter",
+                "depth": 10,
+                "db_hits": 15064,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeIndexSeek",
+                "parent": "Apply",
+                "depth": 6,
+                "db_hits": 30126,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              }
+            ],
+            "plan_text": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26.35\n\n+---------------------+----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| Operator            | Id | Details                                                                                        | Estimated Rows | Rows   | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Ordered by |\n+---------------------+----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| +ProduceResults     |  0 | n                                                                                              |              1 |      1 |       0 |              0 |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| +EagerAggregation   |  1 | sum(n) AS n                                                                                    |              1 |      1 |       0 |             40 |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| +OrderedDistinct    |  2 | m, n                                                                                           |              0 |     61 |       0 |            216 |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Filter             |  3 | c.role IN $autolist_0                                                                          |              0 |     61 |      64 |              0 |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Expand(Into)       |  4 | (p)-[c:CREDIT]->(m)                                                                            |              0 |     64 |  353651 |        2707112 |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Apply              |  5 |                                                                                                |            184 |  15063 |       0 |                |                    0/0 | m ASC      |\n| |\\                  +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| | +NodeIndexSeek    |  6 | RANGE INDEX p:Person(snapshot, person_name) WHERE snapshot = $snapshot AND person_name = $name |            184 |  15063 |   30126 |                |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| +OrderedAggregation |  7 | m, count(r) AS n                                                                               |            182 |  15063 |       0 |             24 |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Filter             |  8 | r:Review                                                                                       |          33151 | 663016 |  663016 |                |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Expand(All)        |  9 | (m)<-[anon_0:REVIEWS]-(r)                                                                      |          33151 | 663016 |  849955 |                |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Filter             | 10 | m.snapshot = $snapshot                                                                         |            753 |  15063 |   15063 |                |                    0/0 |            |\n| |                   +----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +NodeByLabelScan    | 11 | m:Movie                                                                                        |          15063 |  15063 |   15064 |                |                    0/0 | m ASC      |\n+---------------------+----+------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n\nTotal database accesses: 1926939, total allocated memory: 2707472\n"
+          }
+        },
+        "optimized": {
+          "samples_ms": [
+            4.638,
+            3.224,
+            4.312,
+            3.349,
+            3.229
+          ],
+          "median_ms": 3.349,
+          "mean_ms": 3.75,
+          "stdev_ms": 0.602,
+          "min_ms": 3.224,
+          "max_ms": 4.638,
+          "rounds": 5,
+          "digests": [
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8"
+          ],
+          "rows": 1,
+          "profile": {
+            "rows": 1,
+            "digest": "3862c1631eaf1bb1b0ebc3e770795d278902504dde7fd1a82f3915cb188ae4f8",
+            "db_hits": 9269,
+            "rows_produced": 8527,
+            "page_cache_hits": 0,
+            "page_cache_misses": 0,
+            "operators": [
+              "ProduceResults",
+              "EagerAggregation",
+              "Filter",
+              "Expand(All)",
+              "Distinct",
+              "Filter",
+              "Expand(All)",
+              "NodeIndexSeek"
+            ],
+            "operators_detail": [
+              {
+                "operator": "ProduceResults",
+                "parent": null,
+                "depth": 0,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "EagerAggregation",
+                "parent": "ProduceResults",
+                "depth": 1,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "EagerAggregation",
+                "depth": 2,
+                "db_hits": 4169,
+                "rows": 4169,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Expand(All)",
+                "parent": "Filter",
+                "depth": 3,
+                "db_hits": 4843,
+                "rows": 4169,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Distinct",
+                "parent": "Expand(All)",
+                "depth": 4,
+                "db_hits": 0,
+                "rows": 61,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "Distinct",
+                "depth": 5,
+                "db_hits": 189,
+                "rows": 61,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Expand(All)",
+                "parent": "Filter",
+                "depth": 6,
+                "db_hits": 66,
+                "rows": 64,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeIndexSeek",
+                "parent": "Expand(All)",
+                "depth": 7,
+                "db_hits": 2,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              }
+            ],
+            "plan_text": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26.35\n\n+-------------------+----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| Operator          | Id | Details                                                                                        | Estimated Rows | Rows | DB Hits | Memory (Bytes) | Page Cache Hits/Misses |\n+-------------------+----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +ProduceResults   |  0 | n                                                                                              |              1 |    1 |       0 |              0 |                    0/0 |\n| |                 +----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +EagerAggregation |  1 | count(r) AS n                                                                                  |              1 |    1 |       0 |             24 |                    0/0 |\n| |                 +----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +Filter           |  2 | r:Review                                                                                       |              1 | 4169 |    4169 |                |                    0/0 |\n| |                 +----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +Expand(All)      |  3 | (m)<-[anon_0:REVIEWS]-(r)                                                                      |              1 | 4169 |    4843 |                |                    0/0 |\n| |                 +----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +Distinct         |  4 | m                                                                                              |              0 |   61 |       0 |           1616 |                    0/0 |\n| |                 +----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +Filter           |  5 | m.snapshot = $snapshot AND c.role IN $autolist_0 AND m:Movie                                   |              0 |   61 |     189 |              0 |                    0/0 |\n| |                 +----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +Expand(All)      |  6 | (p)-[c:CREDIT]->(m)                                                                            |              2 |   64 |      66 |                |                    0/0 |\n| |                 +----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n| +NodeIndexSeek    |  7 | RANGE INDEX p:Person(snapshot, person_name) WHERE snapshot = $snapshot AND person_name = $name |              1 |    1 |       2 |                |                    0/0 |\n+-------------------+----+------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+\n\nTotal database accesses: 9269, total allocated memory: 1720\n"
+          }
+        }
+      },
+      "rows_equal": true,
+      "plan_checks": {
+        "baseline": true,
+        "optimized": true
+      },
+      "plans_differ": true,
+      "verification": {
+        "kind": "expected_value",
+        "expected": 4169,
+        "observed": 4169,
+        "passed": true
+      },
+      "metrics": {
+        "parameter": {
+          "person_name": "John Wayne"
+        },
+        "role_filter": "['cast','starring']",
+        "note": "两个变体统计同一演员参演电影的评论总数，按电影去重",
+        "queries": {
+          "baseline": "MATCH (m:Movie {snapshot:$snapshot})<-[:REVIEWS]-(r:Review)\n                 WITH m, count(r) AS n\n                 MATCH (p:Person {snapshot:$snapshot, person_name:$name})-[c:CREDIT]->(m)\n                 WHERE c.role IN ['cast','starring']\n                 WITH DISTINCT m, n\n                 RETURN sum(n) AS n",
+          "optimized": "MATCH (p:Person {snapshot:$snapshot, person_name:$name})-[c:CREDIT]->(m:Movie {snapshot:$snapshot})\n                 WHERE c.role IN ['cast','starring']\n                 WITH DISTINCT m\n                 MATCH (m)<-[:REVIEWS]-(r:Review)\n                 RETURN count(r) AS n"
+        }
+      }
+    },
+    {
+      "id": "NG-03",
+      "title": "实时遍历评论与预聚合属性",
+      "variants": {
+        "baseline": {
+          "samples_ms": [
+            447.179,
+            348.017,
+            365.934,
+            346.325,
+            347.968
+          ],
+          "median_ms": 348.017,
+          "mean_ms": 371.085,
+          "stdev_ms": 38.721,
+          "min_ms": 346.325,
+          "max_ms": 447.179,
+          "rounds": 5,
+          "digests": [
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc"
+          ],
+          "rows": 50,
+          "profile": {
+            "rows": 50,
+            "digest": "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "db_hits": 2218707,
+            "rows_produced": 763567,
+            "page_cache_hits": 0,
+            "page_cache_misses": 0,
+            "operators": [
+              "ProduceResults",
+              "Projection",
+              "Top",
+              "Projection",
+              "Filter",
+              "Apply",
+              "Filter",
+              "NodeByLabelScan",
+              "EagerAggregation",
+              "OptionalExpand(All)",
+              "Argument"
+            ],
+            "operators_detail": [
+              {
+                "operator": "ProduceResults",
+                "parent": null,
+                "depth": 0,
+                "db_hits": 0,
+                "rows": 50,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Projection",
+                "parent": "ProduceResults",
+                "depth": 1,
+                "db_hits": 50,
+                "rows": 50,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Top",
+                "parent": "Projection",
+                "depth": 2,
+                "db_hits": 0,
+                "rows": 50,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Projection",
+                "parent": "Top",
+                "depth": 3,
+                "db_hits": 12543,
+                "rows": 12543,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "Projection",
+                "depth": 4,
+                "db_hits": 0,
+                "rows": 12543,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Apply",
+                "parent": "Filter",
+                "depth": 5,
+                "db_hits": 0,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "Apply",
+                "depth": 6,
+                "db_hits": 15063,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeByLabelScan",
+                "parent": "Filter",
+                "depth": 7,
+                "db_hits": 15064,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "EagerAggregation",
+                "parent": "Apply",
+                "depth": 6,
+                "db_hits": 663016,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "OptionalExpand(All)",
+                "parent": "EagerAggregation",
+                "depth": 7,
+                "db_hits": 1512971,
+                "rows": 663016,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Argument",
+                "parent": "OptionalExpand(All)",
+                "depth": 8,
+                "db_hits": 0,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              }
+            ],
+            "plan_text": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26.35\n\n+------------------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| Operator               | Id | Details                                                                                              | Estimated Rows | Rows   | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Ordered by                      |\n+------------------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| +ProduceResults        |  0 | movie_id, title, review_count, positive_count, avg_score_hundredths                                  |             20 |     50 |       0 |              0 |                    0/0 |                                 |\n| |                      +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+                                 |\n| +Projection            |  1 | toInteger(round((score_sum * $autodouble_4) / scored_count)) AS avg_score_hundredths,                |             20 |     50 |      50 |                |                    0/0 |                                 |\n| |                      |    | m.title AS title                                                                                     |                |        |         |                |                        |                                 |\n| |                      +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+                                 |\n| +Top                   |  2 | review_count DESC, movie_id ASC LIMIT $limit                                                         |             20 |     50 |       0 |          14552 |                    0/0 | review_count DESC, movie_id ASC |\n| |                      +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| +Projection            |  3 | m.movie_id AS movie_id                                                                               |             20 |  12543 |   12543 |                |                    0/0 |                                 |\n| |                      +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| +Filter                |  4 | scored_count > $autoint_3 AND score_sum > $minimum * scored_count AND positive_count >= $positive    |             20 |  12543 |       0 |                |                    0/0 |                                 |\n| |                      +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| +Apply                 |  5 |                                                                                                      |            753 |  15063 |       0 |                |                    0/0 |                                 |\n| |\\                     +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| | +EagerAggregation    |  6 | count(r) AS review_count, count(cache[r.score_tenths]) AS scored_count, sum(cache[r.score_tenths]) A |            753 |  15063 |  663016 |            128 |                    0/0 |                                 |\n| | |                    |    | S score_sum, sum(CASE                                                                                |                |        |         |                |                        |                                 |\n| | |                    |    |   WHEN cache[r.score_tenths] >= $autoint_0 THEN $autoint_1                                           |                |        |         |                |                        |                                 |\n| | |                    |    |   ELSE $autoint_2                                                                                    |                |        |         |                |                        |                                 |\n| | |                    |    | END) AS positive_count                                                                               |                |        |         |                |                        |                                 |\n| | |                    +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| | +OptionalExpand(All) |  7 | (m)<-[anon_0:REVIEWS]-(r) WHERE r:Review                                                             |          33151 | 663016 | 1512971 |                |                    0/0 |                                 |\n| | |                    +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| | +Argument            |  8 | m                                                                                                    |            753 |  15063 |       0 |                |                    0/0 |                                 |\n| |                      +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| +Filter                |  9 | m.snapshot = $snapshot                                                                               |            753 |  15063 |   15063 |                |                    0/0 |                                 |\n| |                      +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n| +NodeByLabelScan       | 10 | m:Movie                                                                                              |          15063 |  15063 |   15064 |                |                    0/0 |                                 |\n+------------------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+---------------------------------+\n\nTotal database accesses: 2218707, total allocated memory: 14632\n"
+          }
+        },
+        "optimized": {
+          "samples_ms": [
+            23.198,
+            21.915,
+            22.756,
+            21.873,
+            21.533
+          ],
+          "median_ms": 21.915,
+          "mean_ms": 22.255,
+          "stdev_ms": 0.62,
+          "min_ms": 21.533,
+          "max_ms": 23.198,
+          "rounds": 5,
+          "digests": [
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc"
+          ],
+          "rows": 50,
+          "profile": {
+            "rows": 50,
+            "digest": "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+            "db_hits": 102972,
+            "rows_produced": 85488,
+            "page_cache_hits": 0,
+            "page_cache_misses": 0,
+            "operators": [
+              "ProduceResults",
+              "Projection",
+              "Top",
+              "Projection",
+              "Filter",
+              "Projection",
+              "CacheProperties",
+              "Filter",
+              "NodeByLabelScan"
+            ],
+            "operators_detail": [
+              {
+                "operator": "ProduceResults",
+                "parent": null,
+                "depth": 0,
+                "db_hits": 0,
+                "rows": 50,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Projection",
+                "parent": "ProduceResults",
+                "depth": 1,
+                "db_hits": 50,
+                "rows": 50,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Top",
+                "parent": "Projection",
+                "depth": 2,
+                "db_hits": 0,
+                "rows": 50,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Projection",
+                "parent": "Top",
+                "depth": 3,
+                "db_hits": 12543,
+                "rows": 12543,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "Projection",
+                "depth": 4,
+                "db_hits": 0,
+                "rows": 12543,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Projection",
+                "parent": "Filter",
+                "depth": 5,
+                "db_hits": 0,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "CacheProperties",
+                "parent": "Projection",
+                "depth": 6,
+                "db_hits": 60252,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "CacheProperties",
+                "depth": 7,
+                "db_hits": 15063,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeByLabelScan",
+                "parent": "Filter",
+                "depth": 8,
+                "db_hits": 15064,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              }
+            ],
+            "plan_text": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26.35\n\n+------------------+----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+---------------------------------+\n| Operator         | Id | Details                                                                                           | Estimated Rows | Rows  | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Ordered by                      |\n+------------------+----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+---------------------------------+\n| +ProduceResults  |  0 | movie_id, title, review_count, positive_count, avg_score_hundredths                               |             20 |    50 |       0 |              0 |                    0/0 |                                 |\n| |                +----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+                                 |\n| +Projection      |  1 | toInteger(round((score_sum * $autodouble_1) / scored_count)) AS avg_score_hundredths,             |             20 |    50 |      50 |                |                    0/0 |                                 |\n| |                |    | m.title AS title                                                                                  |                |       |         |                |                        |                                 |\n| |                +----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+                                 |\n| +Top             |  2 | review_count DESC, movie_id ASC LIMIT $limit                                                      |             20 |    50 |       0 |          20264 |                    0/0 | review_count DESC, movie_id ASC |\n| |                +----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+---------------------------------+\n| +Projection      |  3 | m.movie_id AS movie_id                                                                            |             20 | 12543 |   12543 |                |                    0/0 |                                 |\n| |                +----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+---------------------------------+\n| +Filter          |  4 | scored_count > $autoint_0 AND score_sum > $minimum * scored_count AND positive_count >= $positive |             20 | 12543 |       0 |                |                    0/0 |                                 |\n| |                +----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+---------------------------------+\n| +Projection      |  5 | cache[m.review_count] AS review_count, cache[m.score_sum] AS score_sum,                           |            753 | 15063 |       0 |                |                    0/0 |                                 |\n| |                |    | cache[m.positive_count] AS positive_count, cache[m.scored_count] AS scored_count                  |                |       |         |                |                        |                                 |\n| |                +----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+---------------------------------+\n| +CacheProperties |  6 | cache[m.review_count], cache[m.score_sum], cache[m.positive_count], cache[m.scored_count]         |            753 | 15063 |   60252 |                |                    0/0 |                                 |\n| |                +----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+---------------------------------+\n| +Filter          |  7 | m.snapshot = $snapshot                                                                            |            753 | 15063 |   15063 |                |                    0/0 |                                 |\n| |                +----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+---------------------------------+\n| +NodeByLabelScan |  8 | m:Movie                                                                                           |          15063 | 15063 |   15064 |                |                    0/0 |                                 |\n+------------------+----+---------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+---------------------------------+\n\nTotal database accesses: 102972, total allocated memory: 20328\n"
+          }
+        }
+      },
+      "rows_equal": true,
+      "plan_checks": {
+        "baseline": true,
+        "optimized": true
+      },
+      "plans_differ": true,
+      "verification": {
+        "kind": "cross_engine_digest",
+        "expected": "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+        "observed": "888cfd2a82acd6df7d15fba72a69f9674158397a988f38c675357ce8cca53ccc",
+        "passed": true
+      },
+      "metrics": {
+        "parameter": {
+          "minimum": 30,
+          "positive": 0,
+          "limit": 50
+        },
+        "query": "ratings（电影评分与高分评论）",
+        "aggregate_property": "movie_stats: review_count / scored_count / score_sum / positive_count",
+        "queries": {
+          "baseline": "\n        MATCH (m:Movie {snapshot:$snapshot}) CALL (m) {\n              OPTIONAL MATCH (m)<-[:REVIEWS]-(r:Review)\n              RETURN count(r) AS review_count, count(r.score_tenths) AS scored_count,\n                     sum(r.score_tenths) AS score_sum,\n                     sum(CASE WHEN r.score_tenths >= 40 THEN 1 ELSE 0 END) AS positive_count\n              }\n              WITH m, review_count, scored_count, score_sum, positive_count\n        WHERE scored_count > 0 AND score_sum > $minimum * scored_count AND positive_count >= $positive\n        RETURN m.movie_id AS movie_id, m.title AS title, review_count, positive_count,\n               toInteger(round(10.0 * score_sum / scored_count)) AS avg_score_hundredths\n        ORDER BY review_count DESC, movie_id LIMIT $limit",
+          "optimized": "\n        MATCH (m:Movie {snapshot:$snapshot}) WITH m, m.review_count AS review_count, m.scored_count AS scored_count,\n                       m.score_sum AS score_sum, m.positive_count AS positive_count\n        WHERE scored_count > 0 AND score_sum > $minimum * scored_count AND positive_count >= $positive\n        RETURN m.movie_id AS movie_id, m.title AS title, review_count, positive_count,\n               toInteger(round(10.0 * score_sum / scored_count)) AS avg_score_hundredths\n        ORDER BY review_count DESC, movie_id LIMIT $limit"
+        }
+      }
+    },
+    {
+      "id": "NG-04",
+      "title": "类型过滤位置：先遍历后过滤与先过滤后遍历",
+      "variants": {
+        "baseline": {
+          "samples_ms": [
+            132.562,
+            142.504,
+            140.014,
+            136.486,
+            162.195
+          ],
+          "median_ms": 140.014,
+          "mean_ms": 142.752,
+          "stdev_ms": 10.283,
+          "min_ms": 132.562,
+          "max_ms": 162.195,
+          "rounds": 5,
+          "digests": [
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad"
+          ],
+          "rows": 1,
+          "profile": {
+            "rows": 1,
+            "digest": "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "db_hits": 1885573,
+            "rows_produced": 1403876,
+            "page_cache_hits": 0,
+            "page_cache_misses": 0,
+            "operators": [
+              "ProduceResults",
+              "EagerAggregation",
+              "Expand(Into)",
+              "Apply",
+              "OrderedAggregation",
+              "Filter",
+              "Expand(All)",
+              "Filter",
+              "NodeByLabelScan",
+              "NodeUniqueIndexSeek"
+            ],
+            "operators_detail": [
+              {
+                "operator": "ProduceResults",
+                "parent": null,
+                "depth": 0,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "EagerAggregation",
+                "parent": "ProduceResults",
+                "depth": 1,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Expand(Into)",
+                "parent": "EagerAggregation",
+                "depth": 2,
+                "db_hits": 312349,
+                "rows": 2527,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Apply",
+                "parent": "Expand(Into)",
+                "depth": 3,
+                "db_hits": 0,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "OrderedAggregation",
+                "parent": "Apply",
+                "depth": 4,
+                "db_hits": 0,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "OrderedAggregation",
+                "depth": 5,
+                "db_hits": 663016,
+                "rows": 663016,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Expand(All)",
+                "parent": "Filter",
+                "depth": 6,
+                "db_hits": 849955,
+                "rows": 663016,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "Expand(All)",
+                "depth": 7,
+                "db_hits": 15063,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeByLabelScan",
+                "parent": "Filter",
+                "depth": 8,
+                "db_hits": 15064,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeUniqueIndexSeek",
+                "parent": "Apply",
+                "depth": 4,
+                "db_hits": 30126,
+                "rows": 15063,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              }
+            ],
+            "plan_text": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26.35\n\n+------------------------+----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| Operator               | Id | Details                                                                       | Estimated Rows | Rows   | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Ordered by |\n+------------------------+----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| +ProduceResults        |  0 | n                                                                             |              1 |      1 |       0 |              0 |                    0/0 |            |\n| |                      +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| +EagerAggregation      |  1 | sum(n) AS n                                                                   |              1 |      1 |       0 |             40 |                    0/0 |            |\n| |                      +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| +Expand(Into)          |  2 | (m)-[anon_1:IN_GENRE]->(g)                                                    |             17 |   2527 |  312349 |        2967080 |                    0/0 |            |\n| |                      +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Apply                 |  3 |                                                                               |            182 |  15063 |       0 |                |                    0/0 | m ASC      |\n| |\\                     +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| | +NodeUniqueIndexSeek |  4 | UNIQUE g:Genre(snapshot, genre) WHERE snapshot = $snapshot AND genre = $genre |            182 |  15063 |   30126 |                |                    0/0 |            |\n| |                      +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n| +OrderedAggregation    |  5 | m, count(r) AS n                                                              |            182 |  15063 |       0 |             24 |                    0/0 |            |\n| |                      +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Filter                |  6 | r:Review                                                                      |          33151 | 663016 |  663016 |                |                    0/0 |            |\n| |                      +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Expand(All)           |  7 | (m)<-[anon_0:REVIEWS]-(r)                                                     |          33151 | 663016 |  849955 |                |                    0/0 |            |\n| |                      +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +Filter                |  8 | m.snapshot = $snapshot                                                        |            753 |  15063 |   15063 |                |                    0/0 |            |\n| |                      +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+            |\n| +NodeByLabelScan       |  9 | m:Movie                                                                       |          15063 |  15063 |   15064 |                |                    0/0 | m ASC      |\n+------------------------+----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+------------+\n\nTotal database accesses: 1885573, total allocated memory: 2967224\n"
+          }
+        },
+        "optimized": {
+          "samples_ms": [
+            23.124,
+            23.136,
+            23.373,
+            23.815,
+            24.482
+          ],
+          "median_ms": 23.373,
+          "mean_ms": 23.586,
+          "stdev_ms": 0.513,
+          "min_ms": 23.124,
+          "max_ms": 24.482,
+          "rounds": 5,
+          "digests": [
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad"
+          ],
+          "rows": 1,
+          "profile": {
+            "rows": 1,
+            "digest": "5e379efa11413358d97092167cd65d81481b01f93dbe5397901f2957fbe944ad",
+            "db_hits": 354063,
+            "rows_produced": 319201,
+            "page_cache_hits": 0,
+            "page_cache_misses": 0,
+            "operators": [
+              "ProduceResults",
+              "EagerAggregation",
+              "Filter",
+              "Expand(All)",
+              "Filter",
+              "Expand(All)",
+              "NodeUniqueIndexSeek"
+            ],
+            "operators_detail": [
+              {
+                "operator": "ProduceResults",
+                "parent": null,
+                "depth": 0,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "EagerAggregation",
+                "parent": "ProduceResults",
+                "depth": 1,
+                "db_hits": 0,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "EagerAggregation",
+                "depth": 2,
+                "db_hits": 157072,
+                "rows": 157072,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Expand(All)",
+                "parent": "Filter",
+                "depth": 3,
+                "db_hits": 189406,
+                "rows": 157072,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Filter",
+                "parent": "Expand(All)",
+                "depth": 4,
+                "db_hits": 5054,
+                "rows": 2527,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "Expand(All)",
+                "parent": "Filter",
+                "depth": 5,
+                "db_hits": 2529,
+                "rows": 2527,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              },
+              {
+                "operator": "NodeUniqueIndexSeek",
+                "parent": "Expand(All)",
+                "depth": 6,
+                "db_hits": 2,
+                "rows": 1,
+                "page_cache_hits": 0,
+                "page_cache_misses": 0
+              }
+            ],
+            "plan_text": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26.35\n\n+----------------------+----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| Operator             | Id | Details                                                                       | Estimated Rows | Rows   | DB Hits | Memory (Bytes) | Page Cache Hits/Misses |\n+----------------------+----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +ProduceResults      |  0 | n                                                                             |              1 |      1 |       0 |              0 |                    0/0 |\n| |                    +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +EagerAggregation    |  1 | count(r) AS n                                                                 |              1 |      1 |       0 |             24 |                    0/0 |\n| |                    +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +Filter              |  2 | r:Review                                                                      |           3038 | 157072 |  157072 |                |                    0/0 |\n| |                    +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +Expand(All)         |  3 | (m)<-[anon_1:REVIEWS]-(r)                                                     |           3038 | 157072 |  189406 |                |                    0/0 |\n| |                    +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +Filter              |  4 | m.snapshot = $snapshot AND m:Movie                                            |             69 |   2527 |    5054 |                |                    0/0 |\n| |                    +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +Expand(All)         |  5 | (g)<-[anon_0:IN_GENRE]-(m)                                                    |           1380 |   2527 |    2529 |                |                    0/0 |\n| |                    +----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +NodeUniqueIndexSeek |  6 | UNIQUE g:Genre(snapshot, genre) WHERE snapshot = $snapshot AND genre = $genre |              1 |      1 |       2 |                |                    0/0 |\n+----------------------+----+-------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n\nTotal database accesses: 354063, total allocated memory: 88\n"
+          }
+        }
+      },
+      "rows_equal": true,
+      "plan_checks": {
+        "baseline": true,
+        "optimized": true
+      },
+      "plans_differ": true,
+      "verification": {
+        "kind": "expected_value",
+        "expected": 157072,
+        "observed": 157072,
+        "passed": true
+      },
+      "metrics": {
+        "parameter": {
+          "genre": "Action"
+        },
+        "note": "两个变体统计同一类型的评论总数",
+        "queries": {
+          "baseline": "MATCH (m:Movie {snapshot:$snapshot})<-[:REVIEWS]-(r:Review)\n                 WITH m, count(r) AS n\n                 MATCH (m)-[:IN_GENRE]->(g:Genre {snapshot:$snapshot, genre:$genre})\n                 RETURN sum(n) AS n",
+          "optimized": "MATCH (g:Genre {snapshot:$snapshot, genre:$genre})<-[:IN_GENRE]-(m:Movie {snapshot:$snapshot})\n                 MATCH (m)<-[:REVIEWS]-(r:Review)\n                 RETURN count(r) AS n"
+        }
+      }
+    }
+  ]
+}
