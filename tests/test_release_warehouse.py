@@ -47,8 +47,8 @@ def selection(**overrides):
 def release_schema():
     try:
         conn = connect(dsn('postgres'), autocommit=True, connect_timeout=5)
-    except errors.OperationalError:
-        pytest.skip('本地 PostgreSQL 未运行；先执行 python -m etl.local_db')
+    except (errors.OperationalError, OSError, KeyError):
+        pytest.skip('本地 PostgreSQL 未运行或未初始化；先执行 python -m etl.local_db')
     name = f'wh_release_t_{uuid4().hex[:8]}'
     conn.execute(sql.SQL('CREATE SCHEMA {}').format(sql.Identifier(name)))
     conn.execute(sql.SQL('SET search_path TO {}').format(sql.Identifier(name)))
