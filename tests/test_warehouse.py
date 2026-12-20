@@ -12,7 +12,8 @@ from psycopg import connect, sql
 from etl.local_db import dsn
 from etl.migrate import migrate
 from warehouse.benchmark import Benchmark
-from warehouse.queries import QUERIES, parameters
+from warehouse.queries import QUERIES, parameters, statement
+from warehouse.report import render
 from warehouse.snapshot import build, export, read_exchange, schema_name
 
 
@@ -26,6 +27,19 @@ def test_schema_and_query_parameters():
         parameters('release_year', {'unknown': 'anything'})
     assert parameters('series_pages', {})['title'] == 'harry potter'
     assert parameters('publication', {'weekday': ''})['weekday'] is None
+
+
+def test_pair_variant_and_report():
+    pair = statement('popular_cast', 'postgres', 'optimized', {'size': 2})
+    triple = statement('popular_cast', 'postgres', 'optimized', {'size': 3})
+    assert 'CAST(NULL AS TEXT) AS person_c' in pair
+    assert 'person_c' in triple and 'LEFT JOIN actors c' in triple
+    text = render(dict(snapshot='fixture', engines=['postgres'], cases=[dict(
+        id='ratings', query='ratings', parameters={}, repeats=1, consistent=True, complete=True,
+        results=[dict(engine='postgres', profile='baseline', median_ms=10.0, row_count=1),
+                 dict(engine='postgres', profile='optimized', median_ms=2.0, row_count=1)])]))
+    assert '5.00×' in text and 'ratings' in text
+    assert '单引擎基线/优化结果一致' in text
 
 
 @pytest.fixture
@@ -45,6 +59,8 @@ def pg_warehouse(tmp_path):
             metadata = build(name, name)
             assert metadata['counts'] == dict(movie=3, edition=7, page=2, credit=9, genre=4,
                                              review=3, movie_stats=3, classification=5)
+            assert metadata['quality']['invalid_review_scores'] == 0
+            assert metadata['quality']['pages_outside_amazon'] == 0
             path = export(name, name, tmp_path)
             assert read_exchange(tmp_path, name)[1]['token'] == metadata['token']
             yield name, path, metadata
@@ -68,7 +84,9 @@ def test_warehouse_sql_and_optional_replica_parity(pg_warehouse, tmp_path):
             runner.driver = neo_driver()
             publish_graph(runner.driver, path, metadata)
             engines.append('neo4j')
-        cases = [(query_id, {}) for query_id in QUERIES]
+        # 上映时间查询需要 bulk_release_v3 才有的三张表，不在本 fixture 快照内。
+        cases = [(query_id, {}) for query_id in QUERIES
+                 if not QUERIES[query_id].title.startswith('时间 · ')]
         cases += [('publication', {'year': 2002, 'month': 5, 'quarter': 2, 'weekday': 2}),
                   ('publication', {'year': 2002, 'month': 5}), ('ratings', {'minimum': 45}),
                   ('popular_cast', {'genre': 'Adventure', 'size': 3}), ('credits', {'actor': 'Alex'}),
@@ -107,8 +125,14 @@ def test_warehouse_sql_and_optional_replica_parity(pg_warehouse, tmp_path):
     assert rows_for['ratings', ()][0]['avg_score_hundredths'] == 450
     assert rows_for['ratings', ()][0]['review_count'] == 2
     assert rows_for['ratings', (('minimum', 45),)] == []
+    assert rows_for['us_release_calendar', ()] == [dict(movie_count=1)]
+    assert rows_for['review_activity', ()] == [
+        dict(activity_year=2002, activity_month=8, review_count=3, movie_count=2)]
+    assert rows_for['positive_body', ()][0]['body_positive_count'] == 1
+    assert rows_for['positive_body', ()][0]['body_scored_count'] == 2
     assert rows_for['series_pages', ()][0]['extra_pages'] == 1
     assert len(rows_for['series_pages', ()]) == 2
+    assert [row['evidence_url'] for row in rows_for['series_evidence_sources', ()]] == ['https://example.com/fixture']
     assert rows_for['classification', ()][-2]['classification'] == 'series'
     assert sum(row['raw_review_count'] for row in rows_for['classification', ()]) == 8
     assert len(rows_for['credits', (('actor', 'Alex'),)]) == 2
@@ -117,3 +141,10 @@ def test_warehouse_sql_and_optional_replica_parity(pg_warehouse, tmp_path):
     assert len(rows_for['combined', (('year', 2001), ('genre', 'Adventure'), ('director', 'Dana'), ('actor', 'Blair'))]) == 1
     assert rows_for['combined', (('genre', 'Unknown'),)] == []
     assert rows_for['versions', (('title', "' OR TRUE --"),)] == []
+
+
+def test_series_pages_uses_null_without_page_evidence():
+    query = QUERIES['series_pages']
+    assert 'ELSE 0' not in query.sql
+    assert 'THEN count(DISTINCT p.page_url) - 1 END' in query.sql
+    assert 'ELSE null' in query.cypher

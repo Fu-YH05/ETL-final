@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -5,20 +6,24 @@ from psycopg import connect
 from psycopg.rows import dict_row
 
 from etl.local_db import dsn
-from .snapshot import attach, manifest
+from .snapshot import TABLES, attach, manifest
 
 
 def location(path):
     return path.rstrip('/') if '://' in path else Path(path).resolve().as_uri().rstrip('/')
 
 
-def spark_session():
+def spark_session(master=None):
     from pyspark.sql import SparkSession
 
     builder = (SparkSession.builder.appName('Amazon Movie Warehouse')
                .config('spark.sql.session.timeZone', 'UTC'))
-    if master := os.getenv('WAREHOUSE_SPARK_MASTER'):
+    if host := os.getenv('WAREHOUSE_SPARK_DRIVER_HOST'):
+        builder = builder.config('spark.driver.host', host).config('spark.driver.bindAddress', '0.0.0.0')
+    if master:
         builder = builder.master(master)
+    elif value := os.getenv('WAREHOUSE_SPARK_MASTER'):
+        builder = builder.master(value)
     return builder.getOrCreate()
 
 
@@ -51,23 +56,42 @@ class Postgres:
             cursor.execute(statement, params)
             return cursor.fetchall()
 
+    def table_counts(self):
+        return {table: self.conn.execute(f'SELECT count(*) FROM {table}').fetchone()[0] for table in TABLES}
+
     def close(self):
         self.conn.close()
 
 
+RELEASE_TABLES = ('dim_date', 'movie_release_event', 'movie_release_selection')
+
+
 class Spark:
     def __init__(self, session, root, snapshot):
-        from .snapshot import TABLES
-
         self.session = session.newSession()
         base = f'{location(root)}/{snapshot}'
         (row,) = self.session.read.parquet(f'{base}/_manifest').collect()
         self.metadata = row.asDict()
+        if isinstance(self.metadata.get('counts'), str):
+            self.metadata['counts'] = json.loads(self.metadata['counts'])
         for table in TABLES:
             self.session.read.parquet(f'{base}/{table}').createOrReplaceTempView(table)
+        # 上映时间三张表按需加载：仅 bulk_release_v3 之后的快照带 release 目录。
+        try:
+            self.session.read.parquet(f'{base}/release/_manifest').collect()
+        except Exception:
+            self.release = False
+        else:
+            for table in RELEASE_TABLES:
+                self.session.read.parquet(f'{base}/release/{table}').createOrReplaceTempView(table)
+            self.release = True
 
     def fetch(self, statement, params):
         return [row.asDict() for row in self.session.sql(statement, args=params).collect()]
+
+    def table_counts(self):
+        return {table: self.session.sql(f'SELECT count(*) AS n FROM {table}').collect()[0]['n']
+                for table in TABLES}
 
 
 class Neo4j:
@@ -79,16 +103,32 @@ class Neo4j:
         self.snapshot = snapshot
         try:
             records = self.fetch('''MATCH (w:WarehouseSnapshot {id:$snapshot, ready:true})
-                                     RETURN w.token AS token, w.version AS version''', {})
+                                     RETURN w.token AS token, w.version AS version, w.counts AS counts''', {})
             if len(records) != 1:
                 raise ValueError('Neo4j 快照尚未发布')
             self.metadata = records[0]
+            if isinstance(self.metadata.get('counts'), str):
+                self.metadata['counts'] = json.loads(self.metadata['counts'])
         except BaseException:
             self.session.close()
             raise
 
     def fetch(self, statement, params):
         return self.session.run(self.query(statement, timeout=120), {**params, 'snapshot': self.snapshot}).data()
+
+    def table_counts(self):
+        queries = {
+            'movie': 'MATCH (n:Movie {snapshot:$snapshot}) RETURN count(n) AS n',
+            'edition': 'MATCH (n:Edition {snapshot:$snapshot}) RETURN count(n) AS n',
+            'review': 'MATCH (n:Review {snapshot:$snapshot}) RETURN count(n) AS n',
+            'classification': 'MATCH (n:Classification {snapshot:$snapshot}) RETURN count(n) AS n',
+            'credit': 'MATCH (:Person {snapshot:$snapshot})-[r:CREDIT]->(:Movie) RETURN count(r) AS n',
+            'genre': 'MATCH (:Movie {snapshot:$snapshot})-[r:IN_GENRE]->(:Genre) RETURN count(r) AS n',
+            'page': 'MATCH (:Edition {snapshot:$snapshot})-[r:HAS_PAGE]->(:Page) RETURN count(r) AS n',
+            'movie_stats': 'MATCH (n:Movie {snapshot:$snapshot}) WHERE n.review_count IS NOT NULL RETURN count(n) AS n',
+        }
+        return {table: self.session.run(query, snapshot=self.snapshot).single(strict=True)['n']
+                for table, query in queries.items()}
 
     def close(self):
         self.session.close()

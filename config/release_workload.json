@@ -1,0 +1,9 @@
+[
+  {"id":"time-01-release-month","query":"release_month_calendar","parameters":{}},
+  {"id":"time-02-release-weekday","query":"release_weekday_calendar","parameters":{}},
+  {"id":"time-03-release-quarter","query":"release_quarter_calendar","parameters":{}},
+  {"id":"time-04-release-precision","query":"release_precision_mix","parameters":{}},
+  {"id":"time-05-release-year-reviews","query":"release_year_reviews","parameters":{}},
+  {"id":"time-06-us-versus-earliest","query":"release_date_comparison","parameters":{}},
+  {"id":"time-07-release-coverage","query":"release_coverage","parameters":{}}
+]

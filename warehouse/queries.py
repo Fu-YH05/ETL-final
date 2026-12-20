@@ -102,6 +102,37 @@ QUERIES = {
           AND ($weekday IS NULL OR e.publication_weekday = $weekday)
         RETURN count(e) AS edition_count, count(DISTINCT m) AS movie_count''',
         '按可用日期精度查询电影商品发售。星期只使用精确到日的记录。'),
+    'us_release_calendar': Query('电影北美院线上映日历', ('year', 'month', 'quarter', 'weekday'), '''
+        SELECT count(*) AS movie_count FROM movie WHERE us_release_year IS NOT NULL
+          AND (:year IS NULL OR us_release_year = :year) AND (:month IS NULL OR us_release_month = :month)
+          AND (:quarter IS NULL OR us_release_quarter = :quarter) AND (:weekday IS NULL OR us_release_weekday = :weekday)''', '''
+        MATCH (m:Movie {snapshot:$snapshot}) WHERE m.us_release_year IS NOT NULL
+          AND ($year IS NULL OR m.us_release_year = $year) AND ($month IS NULL OR m.us_release_month = $month)
+          AND ($quarter IS NULL OR m.us_release_quarter = $quarter) AND ($weekday IS NULL OR m.us_release_weekday = $weekday)
+        RETURN count(m) AS movie_count''', '仅计入有来源证据的北美首轮广泛院线上映日。'),
+    'review_activity': Query('电影评论时间分布', ('year', 'month', 'quarter', 'weekday', 'limit'), '''
+        WITH activity AS (
+            SELECT movie_id, to_timestamp(review_time_unix) AT TIME ZONE 'UTC' AS reviewed_at
+            FROM review WHERE review_time_unix IS NOT NULL)
+        SELECT CAST(extract(year FROM reviewed_at) AS INTEGER) AS activity_year,
+               CAST(extract(month FROM reviewed_at) AS INTEGER) AS activity_month,
+               count(*) AS review_count, count(DISTINCT movie_id) AS movie_count
+        FROM activity
+        WHERE (:year IS NULL OR extract(year FROM reviewed_at) = :year)
+          AND (:month IS NULL OR extract(month FROM reviewed_at) = :month)
+          AND (:quarter IS NULL OR extract(quarter FROM reviewed_at) = :quarter)
+          AND (:weekday IS NULL OR extract(isodow FROM reviewed_at) = :weekday)
+        GROUP BY 1, 2 ORDER BY 1 DESC, 2 DESC LIMIT :limit''', '''
+        MATCH (m:Movie {snapshot:$snapshot})<-[:REVIEWS]-(r:Review)
+        WHERE r.review_time_unix IS NOT NULL
+        WITH m, r, datetime({epochSeconds:r.review_time_unix}) AS reviewed_at
+        WHERE ($year IS NULL OR reviewed_at.year = $year) AND ($month IS NULL OR reviewed_at.month = $month)
+          AND ($quarter IS NULL OR (reviewed_at.month - 1) / 3 + 1 = $quarter)
+          AND ($weekday IS NULL OR reviewed_at.dayOfWeek = $weekday)
+        RETURN reviewed_at.year AS activity_year, reviewed_at.month AS activity_month,
+               count(r) AS review_count, count(DISTINCT m) AS movie_count
+        ORDER BY activity_year DESC, activity_month DESC LIMIT $limit''',
+        '按逻辑评论的 UTC 时间统计评论量和涉及电影数。月份、季度和星期因此有真实数据；片名、演职员和上映月份仍以外部证据为准。'),
     'versions': Query('片名与商品版本', ('title', 'limit'), '''
         SELECT m.movie_id, m.title, e.product_id, e.media_format, e.publication_date, e.publication_precision, e.crawl_status,
                count(*) OVER (PARTITION BY m.movie_id) AS edition_count
@@ -149,6 +180,16 @@ QUERIES = {
                toInteger(round(10.0 * score_sum / scored_count)) AS avg_score_hundredths
         ORDER BY review_count DESC, movie_id LIMIT $limit''',
         '平均分列以百分之一星计。高分是评分信号，4 星及以上计一条。'),
+    'positive_body': Query('电影评论正文情感估计', ('title', 'limit'), '''
+        SELECT m.movie_id, m.title, s.body_scored_count, s.body_positive_count FROM movie m
+        JOIN {body_stats} s ON s.movie_id=m.movie_id
+        WHERE s.body_scored_count > 0 AND s.body_positive_count > 0 AND (:title = '' OR instr(m.title_key, :title) > 0)
+        ORDER BY body_positive_count DESC, m.movie_id LIMIT :limit''', '''
+        MATCH (m:Movie {snapshot:$snapshot}) {body_stats}
+        WHERE body_scored_count > 0 AND body_positive_count > 0 AND m.title_key CONTAINS $title
+        RETURN m.movie_id AS movie_id, m.title AS title, body_scored_count, body_positive_count
+        ORDER BY body_positive_count DESC, movie_id LIMIT $limit''',
+        'VADER 根据正文估计情感。结果会受反讽、混合评论和语言影响。'),
     'combined': Query('电影组合筛选', ('title', 'year', 'genre', 'director', 'actor', 'limit'), f'''
         SELECT m.movie_id, m.title, m.release_year FROM movie m
         WHERE (:title = '' OR instr(m.title_key, :title) > 0) AND (:year IS NULL OR m.release_year = :year)
@@ -172,7 +213,7 @@ QUERIES = {
     'series_pages': Query('溯源 · 哈利波特或指定系列作品的版本与网页', ('title', 'limit'), '''
         SELECT m.movie_id, m.title, count(DISTINCT e.product_id) AS edition_count,
                count(DISTINCT p.page_url) AS observed_pages,
-               CASE WHEN count(DISTINCT p.page_url) > 0 THEN count(DISTINCT p.page_url) - 1 ELSE 0 END AS extra_pages
+               CASE WHEN count(DISTINCT p.page_url) > 0 THEN count(DISTINCT p.page_url) - 1 END AS extra_pages
         FROM movie m JOIN edition e ON e.movie_id=m.movie_id LEFT JOIN page p ON p.product_id=e.product_id
         WHERE instr(m.title_key, :title) > 0 GROUP BY m.movie_id, m.title ORDER BY m.movie_id LIMIT :limit''', '''
         MATCH (m:Movie {snapshot:$snapshot})<-[:EDITION_OF]-(e:Edition)
@@ -180,9 +221,9 @@ QUERIES = {
         OPTIONAL MATCH (e)-[:HAS_PAGE]->(p:Page)
         WITH m, count(DISTINCT e) AS edition_count, count(DISTINCT p) AS observed_pages
         RETURN m.movie_id AS movie_id, m.title AS title, edition_count, observed_pages,
-               CASE WHEN observed_pages > 0 THEN observed_pages - 1 ELSE 0 END AS extra_pages
+               CASE WHEN observed_pages > 0 THEN observed_pages - 1 ELSE null END AS extra_pages
         ORDER BY movie_id LIMIT $limit''',
-        '每行是一部已确认电影。网页来自成功采集或第三方快照证据，extra_pages 表示首个已观察网页之外的网页数。'),
+        '每行是一部已确认电影。只统计有采集或存档证据的 Amazon 商品页。'),
     'series_summary': Query('溯源 · 哈利波特或指定系列的总数', ('title',), '''
         SELECT count(DISTINCT m.movie_id) AS movie_count, count(DISTINCT e.product_id) AS edition_count,
                count(DISTINCT p.page_url) AS observed_pages
@@ -191,7 +232,15 @@ QUERIES = {
         MATCH (m:Movie {snapshot:$snapshot})<-[:EDITION_OF]-(e:Edition) WHERE m.title_key CONTAINS $title
         OPTIONAL MATCH (e)-[:HAS_PAGE]->(p:Page)
         RETURN count(DISTINCT m) AS movie_count, count(DISTINCT e) AS edition_count, count(DISTINCT p) AS observed_pages''',
-        '按片名关键词汇总已确认作品、ASIN 版本和有证据的网页。'),
+        '按片名关键词汇总已确认作品、ASIN 版本和有证据的 Amazon 商品页。'),
+    'series_evidence_sources': Query('溯源 · 指定系列版本的外部复核页面', ('title', 'limit'), '''
+        SELECT m.movie_id, m.title, e.product_id, e.evidence_url FROM movie m JOIN edition e ON e.movie_id=m.movie_id
+        WHERE instr(m.title_key,:title) > 0 AND e.evidence_url IS NOT NULL
+        ORDER BY m.movie_id,e.product_id LIMIT :limit''', '''
+        MATCH (m:Movie {snapshot:$snapshot})<-[:EDITION_OF]-(e:Edition)
+        WHERE m.title_key CONTAINS $title AND e.evidence_url IS NOT NULL
+        RETURN m.movie_id AS movie_id,m.title AS title,e.product_id AS product_id,e.evidence_url AS evidence_url
+        ORDER BY movie_id,product_id LIMIT $limit''', '展示用于确认商品版本的外部资料链接。'),
     'series_candidates': Query('溯源 · 哈利波特或指定系列商品匹配状态', ('title',), '''
         SELECT classification, count(*) AS named_products, count(movie_id) AS linked_editions
         FROM edition WHERE instr(title_key, :title) > 0 GROUP BY classification ORDER BY classification''', '''
@@ -248,13 +297,180 @@ QUERIES['popular_cast'] = Query('类型内最受关注演员组合', ('genre', '
     ORDER BY review_count DESC, movie_count DESC, person_a, person_b, person_c LIMIT $limit''',
     '按组合共同参与的影片累加逻辑评论数。每部影片为同一组合贡献一次。')
 
+# The generic query keeps a nullable third actor so one statement serves both sizes.
+# For the common two-person case that nullable join is a no-op executed once per pair,
+# so emit a dedicated pair query and let the planner drop the third relation entirely.
+PAIR_SQL = f'''
+    WITH actors AS (SELECT DISTINCT movie_id, person_id, person_name FROM credit WHERE role IN {ACTOR}),
+    combinations AS (
+        SELECT DISTINCT a.movie_id, a.person_id AS person_a, a.person_name AS name_a,
+            b.person_id AS person_b, b.person_name AS name_b,
+            CAST(NULL AS {{text}}) AS person_c, CAST(NULL AS {{text}}) AS name_c
+        FROM actors a JOIN actors b ON a.movie_id=b.movie_id AND a.person_id < b.person_id
+        WHERE (:genre = '' OR EXISTS (SELECT 1 FROM genre g WHERE g.movie_id=a.movie_id AND g.genre=:genre))
+    )
+    SELECT person_a, name_a, person_b, name_b, person_c, name_c, count(*) AS movie_count,
+           CAST(sum(s.review_count) AS BIGINT) AS review_count
+    FROM combinations c JOIN {{stats}} s ON s.movie_id=c.movie_id
+    GROUP BY person_a, name_a, person_b, name_b, person_c, name_c
+    ORDER BY review_count DESC, movie_count DESC, person_a, person_b, person_c LIMIT :limit'''
 
-def statement(query_id, engine, profile):
+PAIR_CYPHER = f'''
+    MATCH (m:Movie {{snapshot:$snapshot}})
+    WHERE $genre = '' OR EXISTS {{ MATCH (m)-[:IN_GENRE]->(:Genre {{genre:$genre}}) }}
+    {{stats}}
+    MATCH (m)<-[a:CREDIT]-(x:Person), (m)<-[b:CREDIT]-(y:Person)
+    WHERE a.role IN {ACTOR_GRAPH} AND b.role IN {ACTOR_GRAPH} AND x.person_id < y.person_id
+    WITH DISTINCT m, x, y, review_count
+    RETURN x.person_id AS person_a, x.person_name AS name_a, y.person_id AS person_b, y.person_name AS name_b,
+           null AS person_c, null AS name_c, count(*) AS movie_count, sum(review_count) AS review_count
+    ORDER BY review_count DESC, movie_count DESC, person_a, person_b LIMIT $limit'''
+
+SPARK_ACTIVITY = '''
+    WITH activity AS (
+        SELECT movie_id, timestamp_seconds(review_time_unix) AS reviewed_at
+        FROM review WHERE review_time_unix IS NOT NULL)
+    SELECT year(reviewed_at) AS activity_year, month(reviewed_at) AS activity_month,
+           count(*) AS review_count, count(DISTINCT movie_id) AS movie_count
+    FROM activity
+    WHERE (:year IS NULL OR year(reviewed_at) = :year)
+      AND (:month IS NULL OR month(reviewed_at) = :month)
+      AND (:quarter IS NULL OR quarter(reviewed_at) = :quarter)
+      AND (:weekday IS NULL OR ((dayofweek(reviewed_at) + 5) % 7) + 1 = :weekday)
+    GROUP BY 1, 2 ORDER BY 1 DESC, 2 DESC LIMIT :limit'''
+
+
+QUERIES['release_month_calendar'] = Query('时间 · 上映月份分布', ('month',), '''
+    SELECT d.calendar_month AS release_month, count(*) AS movie_count
+    FROM movie_release_selection s
+    JOIN movie_release_event e ON e.release_event_id = s.release_event_id AND e.movie_id = s.movie_id
+    JOIN dim_date d ON d.date_key = e.date_key
+    WHERE s.is_primary AND (:month IS NULL OR d.calendar_month = :month)
+    GROUP BY d.calendar_month ORDER BY release_month''', '''
+    MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)-[:ON_DATE]->(d:Date {snapshot:$snapshot})
+    WHERE $month IS NULL OR d.calendar_month = $month
+    RETURN d.calendar_month AS release_month, count(*) AS movie_count
+    ORDER BY release_month''',
+    '只统计有日精度证据的电影，月精度事件不进入逐日与星期统计。')
+
+QUERIES['release_weekday_calendar'] = Query('时间 · 上映星期分布', ('weekday',), '''
+    SELECT d.iso_weekday AS release_weekday, count(*) AS movie_count
+    FROM movie_release_selection s
+    JOIN movie_release_event e ON e.release_event_id = s.release_event_id AND e.movie_id = s.movie_id
+    JOIN dim_date d ON d.date_key = e.date_key
+    WHERE s.is_primary AND (:weekday IS NULL OR d.iso_weekday = :weekday)
+    GROUP BY d.iso_weekday ORDER BY release_weekday''', '''
+    MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)-[:ON_DATE]->(d:Date {snapshot:$snapshot})
+    WHERE $weekday IS NULL OR d.iso_weekday = $weekday
+    RETURN d.iso_weekday AS release_weekday, count(*) AS movie_count
+    ORDER BY release_weekday''',
+    '星期一为 1。分母是 6,280 部有日精度证据的电影。')
+
+QUERIES['release_quarter_calendar'] = Query('时间 · 上映季度分布', ('quarter',), '''
+    SELECT d.calendar_quarter AS release_quarter, count(*) AS movie_count
+    FROM movie_release_selection s
+    JOIN movie_release_event e ON e.release_event_id = s.release_event_id AND e.movie_id = s.movie_id
+    JOIN dim_date d ON d.date_key = e.date_key
+    WHERE s.is_primary AND (:quarter IS NULL OR d.calendar_quarter = :quarter)
+    GROUP BY d.calendar_quarter ORDER BY release_quarter''', '''
+    MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)-[:ON_DATE]->(d:Date {snapshot:$snapshot})
+    WHERE $quarter IS NULL OR d.calendar_quarter = $quarter
+    RETURN d.calendar_quarter AS release_quarter, count(*) AS movie_count
+    ORDER BY release_quarter''',
+    '季度只统计日精度电影，与月份分布口径一致。')
+
+QUERIES['release_precision_mix'] = Query('时间 · 默认口径日期精度', (), '''
+    SELECT s.date_precision AS date_precision, count(*) AS movie_count
+    FROM movie_release_selection s WHERE s.is_primary
+    GROUP BY s.date_precision ORDER BY date_precision''', '''
+    MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)
+    RETURN e.date_precision AS date_precision, count(*) AS movie_count
+    ORDER BY date_precision''',
+    '按每部电影选中的主口径事件统计精度，无事件电影不在本行。')
+
+QUERIES['release_year_reviews'] = Query('时间 · 上映年份与评论量', ('year', 'limit'), '''
+    SELECT d.calendar_year AS release_year, count(*) AS movie_count,
+           CAST(coalesce(sum(t.review_count), 0) AS BIGINT) AS review_count
+    FROM movie_release_selection s
+    JOIN movie_release_event e ON e.release_event_id = s.release_event_id AND e.movie_id = s.movie_id
+    JOIN dim_date d ON d.date_key = e.date_key
+    LEFT JOIN movie_stats t ON t.movie_id = s.movie_id
+    WHERE s.is_primary AND (:year IS NULL OR d.calendar_year = :year)
+    GROUP BY d.calendar_year ORDER BY release_year LIMIT :limit''', '''
+    MATCH (m:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)-[:ON_DATE]->(d:Date {snapshot:$snapshot})
+    WHERE $year IS NULL OR d.calendar_year = $year
+    RETURN d.calendar_year AS release_year, count(*) AS movie_count,
+           sum(coalesce(m.review_count, 0)) AS review_count
+    ORDER BY release_year LIMIT $limit''',
+    '上映年份取自日精度事件的完整日期，评论量按 movie_stats 汇总。')
+
+QUERIES['release_date_comparison'] = Query('时间 · 美国发行日与最早已知日', (), '''
+    WITH pair AS (
+        SELECT s.movie_id,
+               max(CASE WHEN s.rule = 'us_release_day' THEN s.selected_value END) AS us_day,
+               max(CASE WHEN s.rule = 'earliest_known_day' THEN s.selected_value END) AS earliest_day
+        FROM movie_release_selection s
+        WHERE s.rule IN ('us_release_day', 'earliest_known_day')
+        GROUP BY s.movie_id)
+    SELECT CASE WHEN us_day IS NULL THEN 'earliest_only'
+                WHEN earliest_day IS NULL THEN 'us_only'
+                WHEN earliest_day = us_day THEN 'same_day'
+                ELSE 'earlier_first_release' END AS comparison,
+           count(*) AS movie_count
+    FROM pair GROUP BY 1 ORDER BY comparison''', '''
+    MATCH (m:Movie {snapshot:$snapshot})
+    OPTIONAL MATCH (m)-[:SELECTED_RELEASE {rule:'us_release_day'}]->(us:ReleaseEvent)
+    OPTIONAL MATCH (m)-[:SELECTED_RELEASE {rule:'earliest_known_day'}]->(er:ReleaseEvent)
+    WITH m, us, er WHERE us IS NOT NULL OR er IS NOT NULL
+    WITH CASE WHEN us IS NULL THEN 'earliest_only'
+              WHEN er IS NULL THEN 'us_only'
+              WHEN us.release_date = er.release_date THEN 'same_day'
+              ELSE 'earlier_first_release' END AS comparison
+    RETURN comparison, count(*) AS movie_count ORDER BY comparison''',
+    '同一电影的两个日级口径独立比较，用于回答"首次上映"与"美国发行"的差异。')
+
+QUERIES['release_coverage'] = Query('时间 · 上映日期覆盖', (), '''
+    SELECT count(*) AS selection_rows,
+           count(DISTINCT CASE WHEN s.rule <> 'no_event' THEN s.movie_id END) AS movies_with_events,
+           count(DISTINCT CASE WHEN s.rule = 'no_event' THEN s.movie_id END) AS movies_without_events
+    FROM movie_release_selection s''', '''
+    MATCH (m:Movie {snapshot:$snapshot})
+    OPTIONAL MATCH (m)-[s:SELECTED_RELEASE]->(:ReleaseEvent)
+    WITH m, count(s) AS links
+    RETURN sum(links) + sum(CASE WHEN links = 0 THEN 1 ELSE 0 END) AS selection_rows,
+           sum(CASE WHEN links > 0 THEN 1 ELSE 0 END) AS movies_with_events,
+           sum(CASE WHEN links = 0 THEN 1 ELSE 0 END) AS movies_without_events''',
+    '无事件的 1,279 部电影保留 no_event 口径，不计入上映时间分布。')
+
+
+def statement(query_id, engine, profile, values=None):
     query = QUERIES[query_id]
-    if engine == 'neo4j':
+    if query_id == 'popular_cast' and values and values.get('size') == 2:
+        if engine == 'neo4j':
+            return PAIR_CYPHER.replace('{stats}', graph_stats(profile))
+        text = 'TEXT' if engine == 'postgres' else 'STRING'
+        query_text = PAIR_SQL.replace('{stats}', sql_stats(profile)).replace('{text}', text)
+    elif query_id == 'review_activity' and engine == 'spark':
+        query_text = SPARK_ACTIVITY
+    elif engine == 'neo4j':
+        if query_id == 'positive_body':
+            body = '''WITH m, m.body_scored_count AS body_scored_count, m.body_positive_count AS body_positive_count'''
+            if profile == 'baseline':
+                body = '''CALL (m) {
+                    MATCH (m)<-[:REVIEWS]-(r:Review) WHERE r.body_sentiment IS NOT NULL
+                    RETURN count(r) AS body_scored_count,
+                           sum(CASE WHEN r.body_sentiment='positive' THEN 1 ELSE 0 END) AS body_positive_count
+                    }
+                    WITH m, body_scored_count, body_positive_count'''
+            return query.cypher.replace('{body_stats}', body)
         return query.cypher.replace('{stats}', graph_stats(profile))
-    query_text = query.sql.replace('{stats}', sql_stats(profile))
+    else:
+        query_text = query.sql.replace('{stats}', sql_stats(profile))
+    if query_id == 'positive_body':
+        body = 'movie_stats' if profile == 'optimized' else '''(SELECT movie_id, count(body_sentiment) AS body_scored_count,
+              sum(CASE WHEN body_sentiment='positive' THEN 1 ELSE 0 END) AS body_positive_count FROM review GROUP BY movie_id)'''
+        query_text = query_text.replace('{body_stats}', body)
     query_text = re.sub(r':(year|month|quarter|weekday) IS NULL', r'CAST(:\1 AS INT) IS NULL', query_text)
     if engine == 'postgres':
-        query_text = re.sub(r':(\w+)', r'%(\1)s', query_text.replace('instr(', 'strpos('))
+        query_text = re.sub(r'(?<!:):(\w+)', r'%(\1)s', query_text.replace('instr(', 'strpos('))
     return query_text
