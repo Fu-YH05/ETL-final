@@ -1,0 +1,290 @@
+{
+  "snapshot": "wh_bulk_release_v3",
+  "dimension": {
+    "rows": 114321,
+    "first": "1888-01-01",
+    "last": "2200-12-31"
+  },
+  "events": {
+    "rows": 31153,
+    "movies": 13784,
+    "first_date": "1915-09-20",
+    "last_date": "2026-11-20"
+  },
+  "selection": {
+    "rows": 20806,
+    "primary": 13784,
+    "no_event": 1279,
+    "rules": {
+      "month_only": 64,
+      "us_release_day": 2484,
+      "decade_only": 1,
+      "earliest_known_day": 3796,
+      "no_event": 1279,
+      "year_only": 7439
+    }
+  },
+  "checks": [
+    {
+      "code": "WHS-01",
+      "label": "事件行数",
+      "expected": 31153,
+      "actual": 31153,
+      "ok": true
+    },
+    {
+      "code": "WHS-02",
+      "label": "选择行数",
+      "expected": 20806,
+      "actual": 20806,
+      "ok": true
+    },
+    {
+      "code": "WHS-03",
+      "label": "dim_date 天数",
+      "expected": 114321,
+      "actual": 114321,
+      "ok": true
+    },
+    {
+      "code": "WHS-04",
+      "label": "日精度事件日期键缺失",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "WHS-05",
+      "label": "日精度电影数",
+      "expected": 6280,
+      "actual": 6280,
+      "ok": true
+    },
+    {
+      "code": "WHS-06",
+      "label": "月精度电影数",
+      "expected": 64,
+      "actual": 64,
+      "ok": true
+    },
+    {
+      "code": "WHS-07",
+      "label": "年精度电影数",
+      "expected": 7439,
+      "actual": 7439,
+      "ok": true
+    },
+    {
+      "code": "WHS-08",
+      "label": "年代精度电影数",
+      "expected": 1,
+      "actual": 1,
+      "ok": true
+    },
+    {
+      "code": "WHS-09",
+      "label": "有事件的电影数",
+      "expected": 13784,
+      "actual": 13784,
+      "ok": true
+    },
+    {
+      "code": "WHS-10",
+      "label": "no_event 电影数",
+      "expected": 1279,
+      "actual": 1279,
+      "ok": true
+    },
+    {
+      "code": "WHS-11",
+      "label": "有事件电影缺主口径",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "WHS-12",
+      "label": "主口径重复电影数",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "WHS-13",
+      "label": "选择记录跨电影引用",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "WHS-14",
+      "label": "同一电影同一口径重复",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "WHS-15",
+      "label": "精度与字段组合违规",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "WHS-16",
+      "label": "星期分布（日精度）",
+      "expected": {
+        "1": 249,
+        "2": 292,
+        "3": 778,
+        "4": 2008,
+        "5": 2407,
+        "6": 325,
+        "7": 221
+      },
+      "actual": {
+        "1": 249,
+        "2": 292,
+        "3": 778,
+        "4": 2008,
+        "5": 2407,
+        "6": 325,
+        "7": 221
+      },
+      "ok": true
+    },
+    {
+      "code": "WHS-17",
+      "label": "月份分布",
+      "expected": {
+        "1": 440,
+        "2": 500,
+        "3": 517,
+        "4": 489,
+        "5": 586,
+        "6": 541,
+        "7": 507,
+        "8": 485,
+        "9": 587,
+        "10": 590,
+        "11": 514,
+        "12": 588
+      },
+      "actual": {
+        "1": 440,
+        "2": 500,
+        "3": 517,
+        "4": 489,
+        "5": 586,
+        "6": 541,
+        "7": 507,
+        "8": 485,
+        "9": 587,
+        "10": 590,
+        "11": 514,
+        "12": 588
+      },
+      "ok": true
+    },
+    {
+      "code": "WHS-18",
+      "label": "季度分布",
+      "expected": {
+        "1": 1457,
+        "2": 1616,
+        "3": 1579,
+        "4": 1692
+      },
+      "actual": {
+        "1": 1457,
+        "2": 1616,
+        "3": 1579,
+        "4": 1692
+      },
+      "ok": true
+    },
+    {
+      "code": "WHS-19",
+      "label": "日精度评论数",
+      "expected": 523776,
+      "actual": 523776,
+      "ok": true
+    },
+    {
+      "code": "WHS-20",
+      "label": "月以上评论数",
+      "expected": 524876,
+      "actual": 524876,
+      "ok": true
+    },
+    {
+      "code": "WHS-21",
+      "label": "全部逻辑评论数",
+      "expected": 663016,
+      "actual": 663016,
+      "ok": true
+    },
+    {
+      "code": "WHS-22",
+      "label": "多实体电影数",
+      "expected": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "code": "WHS-23",
+      "label": "地点实体数",
+      "expected": 620,
+      "actual": 620,
+      "ok": true
+    },
+    {
+      "code": "WHS-24",
+      "label": "事件日期落在维度范围外",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "WHS-25",
+      "label": "v2 快照 bulk_20261215_v2 未被改动",
+      "expected": "8966326a-6a99-431c-9a14-4692a219e884",
+      "actual": "8966326a-6a99-431c-9a14-4692a219e884",
+      "ok": true
+    },
+    {
+      "code": "WHS-26",
+      "label": "默认口径分布",
+      "expected": {
+        "earliest_known_day": 3796,
+        "us_release_day": 2484,
+        "year_only": 7439,
+        "month_only": 64,
+        "decade_only": 1,
+        "no_event": 1279
+      },
+      "actual": {
+        "month_only": 64,
+        "us_release_day": 2484,
+        "decade_only": 1,
+        "earliest_known_day": 3796,
+        "no_event": 1279,
+        "year_only": 7439
+      },
+      "ok": true
+    }
+  ],
+  "failures": 0,
+  "built_snapshot": false,
+  "loaded": {
+    "events": 31153,
+    "selection": 20806,
+    "dimension": 114321
+  },
+  "rule_version": "release-normalize-v3",
+  "evidence": "F:/ETL/docs/evidence/release/normalized-v3",
+  "ddl": {
+    "path": "sql/release_dimensions.sql",
+    "sha256": "ccd5c73569d160822d4bb3e1513d41002edfedb18283eeedc295861be2b6e034"
+  }
+}
