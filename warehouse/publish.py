@@ -54,11 +54,14 @@ def publish_graph(driver, exchange, metadata):
                         f'REQUIRE (n.snapshot, n.{key}) IS UNIQUE').consume()
         session.run('CREATE INDEX wh_person_name IF NOT EXISTS FOR (p:Person) ON (p.snapshot, p.person_name)').consume()
         state = session.run('''MERGE (w:WarehouseSnapshot {id:$snapshot})
-                               ON CREATE SET w.token=$token, w.version=$version, w.ready=false
-                               RETURN w.token AS token, w.ready AS ready''',
-                            snapshot=snapshot, token=metadata['token'], version=metadata['version']).single(strict=True)
-        if state['token'] != metadata['token']:
-            raise ValueError('Neo4j 已有同名异源快照，请使用新快照名')
+                               ON CREATE SET w.token=$token, w.version=$version, w.counts=$counts, w.ready=false
+                               RETURN w.token AS token, w.version AS version, w.counts AS counts, w.ready AS ready''',
+                            snapshot=snapshot, token=metadata['token'], version=metadata['version'],
+                            counts=json.dumps(metadata['counts'], sort_keys=True)).single(strict=True)
+        existing_counts = json.loads(state['counts']) if state['counts'] else None
+        if (state['token'] != metadata['token'] or state['version'] != metadata['version']
+                or existing_counts != metadata['counts']):
+            raise ValueError('Neo4j 已有同名异源快照，已发布快照不可变，请使用新快照名')
         if state['ready']:
             return
         patterns = {table: f'(r:{label} {{snapshot:$snapshot}})' for table, (label, _) in NODES.items()}
@@ -94,8 +97,10 @@ def publish_spark(spark, source, root, metadata):
     fs = path(target).getFileSystem(spark.sparkContext._jsc.hadoopConfiguration())
     if fs.exists(path(target)):
         (existing,) = spark.read.parquet(f'{target}/_manifest').collect()
-        if existing.token != metadata['token']:
-            raise ValueError('Spark 已有同名异源快照，请使用新快照名')
+        existing_counts = json.loads(existing.counts) if existing.counts else None
+        if (existing.token != metadata['token'] or existing.version != metadata['version']
+                or existing_counts != metadata['counts']):
+            raise ValueError('Spark 已有同名异源快照，已发布快照不可变，请使用新快照名')
         return
     try:
         for table, fields in TABLES.items():
@@ -106,8 +111,10 @@ def publish_spark(spark, source, root, metadata):
             data.write.parquet(f'{staging}/{table}', compression='snappy')
             if spark.read.parquet(f'{staging}/{table}').count() != metadata['counts'][table]:
                 raise ValueError(f'Spark {table} differs from manifest')
-        spark.range(1).select(*(F.lit(metadata[key]).alias(key) for key in ('snapshot', 'token', 'version'))).write.parquet(
-            f'{staging}/_manifest')
+        spark.range(1).select(
+            F.lit(metadata['snapshot']).alias('snapshot'), F.lit(metadata['token']).alias('token'),
+            F.lit(metadata['version']).alias('version'),
+            F.lit(json.dumps(metadata['counts'], sort_keys=True)).alias('counts')).write.parquet(f'{staging}/_manifest')
         # FileContext rename without OVERWRITE fails atomically if another writer published first.
         context = jvm.org.apache.hadoop.fs.FileContext.getFileContext(path(target).toUri(),
                                                                      spark.sparkContext._jsc.hadoopConfiguration())

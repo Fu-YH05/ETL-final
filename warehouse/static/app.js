@@ -4,9 +4,16 @@ const profiles = {baseline: '基线', optimized: '优化'};
 const columns = {
   movie_id: '电影 ID', title: '片名', product_id: 'ASIN', media_format: '载体', crawl_status: '采集状态',
   release_year: '上映年', publication_date: '商品发售日', publication_precision: '发售日精度',
+  release_month: '上映月', release_weekday: '上映星期（周一为 1）', release_quarter: '上映季度',
+  date_precision: '日期精度', comparison: '日期关系',
+  selection_rows: '口径选择记录数', movies_with_events: '有上映事件的电影数',
+  movies_without_events: '无上映事件的电影数',
   movie_count: '电影数', edition_count: '版本数',
-  observed_pages: '有证据的网页数', extra_pages: '首个网页之外的网页数', genre: '类型', classification: '商品分类',
+  activity_year: '评论年', activity_month: '评论月',
+  observed_pages: '有证据的 Amazon 商品页', evidence_url: '外部复核来源页',
+  extra_pages: '首个已采集网页之外的网页数（无证据时为空）', genre: '类型', classification: '商品分类',
   review_count: '逻辑评论数', raw_review_count: '原始评论数', product_count: '商品数', positive_count: '高分评论数',
+  body_scored_count: '已评分正文数', body_positive_count: '正面正文数',
   avg_score_hundredths: '平均星级', person_id: '人物 ID', person_name: '人物姓名', directed: '执导数', acted: '参演数',
   starred: '主演数', person_a: '人物 A ID', name_a: '人物 A', person_b: '人物 B ID', name_b: '人物 B',
   person_c: '人物 C ID', name_c: '人物 C', named_products: '标题命中商品数', linked_editions: '已关联版本数',
@@ -65,6 +72,7 @@ function renderRows() {
     const record = body.insertRow();
     for (const key of keys) {
       let value = row[key] ?? '—';
+      if (key === 'extra_pages' && row[key] === null) value = '暂无有效证据';
       if (key === 'avg_score_hundredths' && row[key] !== null) value = (row[key] / 100).toFixed(2);
       if (key === 'publication_date' && row[key] !== null) {
         if (row.publication_precision === 'year') value = value.slice(0, 4);
@@ -74,6 +82,37 @@ function renderRows() {
     }
   }
   byId('rows').replaceChildren(table);
+}
+
+function timingTable(results) {
+  const table = element('table');
+  const header = table.createTHead().insertRow();
+  ['引擎 · 模式', '中位数 (ms)', '均值 (ms)', '标准差 (ms)', '返回行数', '状态'].forEach((title) => {
+    const cell = element('th', title);
+    cell.scope = 'col';
+    header.append(cell);
+  });
+  const body = table.createTBody();
+  for (const result of results) {
+    const row = body.insertRow();
+    row.append(element('td', labelFor(result)));
+    if (result.error) {
+      const cell = element('td', result.error, 'error');
+      cell.colSpan = 5;
+      row.append(cell);
+      continue;
+    }
+    const samples = result.samples_ms || [];
+    const average = samples.length ? samples.reduce((sum, value) => sum + value, 0) / samples.length : 0;
+    const variance = samples.length
+      ? samples.reduce((sum, value) => sum + (value - average) ** 2, 0) / samples.length : 0;
+    row.append(element('td', result.median_ms.toFixed(3)),
+      element('td', average.toFixed(3)),
+      element('td', Math.sqrt(variance).toFixed(3)),
+      element('td', String(result.row_count)),
+      element('td', '正常'));
+  }
+  return table;
 }
 
 function render(data) {
@@ -98,6 +137,7 @@ function render(data) {
   consistency.textContent = data.consistent === false ? '查询结果不一致，请从下方切换引擎核对结果。'
     : data.complete ? '三种引擎均已完成，六组结果一致。' : '部分引擎未完成，完整比对尚不可用。';
   consistency.classList.toggle('error', data.consistent === false);
+  byId('timing-table').replaceChildren(timingTable(data.results));
   byId('timing').hidden = false;
   byId('results').hidden = currentResults.length === 0;
   if (currentResults.length) {

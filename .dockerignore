@@ -1,0 +1,12 @@
+.git
+.venv
+.runtime
+.local
+.reference
+.tmp
+data
+tmp*
+docs
+*.pdf
+__pycache__
+.pytest_cache

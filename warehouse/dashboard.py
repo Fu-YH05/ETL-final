@@ -12,8 +12,8 @@ ASSETS = {'/': ('index.html', 'text/html'), '/app.css': ('app.css', 'text/css'),
 
 
 class Dashboard(HTTPServer):
-    def __init__(self, port, runner):
-        super().__init__(('127.0.0.1', port), Handler)
+    def __init__(self, port, runner, host='127.0.0.1'):
+        super().__init__((host, port), Handler)
         self.runner = runner
 
 
@@ -74,10 +74,11 @@ def main():
     parser.add_argument('--database', default='etl')
     parser.add_argument('--spark-root', default='data/warehouse-parquet')
     parser.add_argument('--port', type=int, default=8086)
+    parser.add_argument('--host', default='127.0.0.1', help='容器内展示时设为 0.0.0.0')
     args = parser.parse_args()
     runner = Benchmark(args.database, args.snapshot, args.spark_root)
     try:
-        with Dashboard(args.port, runner) as server:
+        with Dashboard(args.port, runner, host=args.host) as server:
             print(f'http://127.0.0.1:{server.server_port}', flush=True)
             server.serve_forever()
     except KeyboardInterrupt:

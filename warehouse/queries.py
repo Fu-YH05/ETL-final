@@ -340,55 +340,69 @@ SPARK_ACTIVITY = '''
     GROUP BY 1, 2 ORDER BY 1 DESC, 2 DESC LIMIT :limit'''
 
 
-QUERIES['release_month_calendar'] = Query('时间 · 上映月份分布', ('month',), '''
-    SELECT d.calendar_month AS release_month, count(*) AS movie_count
+QUERIES['release_month_calendar'] = Query('时间 · 上映月份分布', ('year', 'month'), '''
+    SELECT e.release_month AS release_month, count(*) AS movie_count
     FROM movie_release_selection s
     JOIN movie_release_event e ON e.release_event_id = s.release_event_id AND e.movie_id = s.movie_id
-    JOIN dim_date d ON d.date_key = e.date_key
-    WHERE s.is_primary AND (:month IS NULL OR d.calendar_month = :month)
-    GROUP BY d.calendar_month ORDER BY release_month''', '''
-    MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)-[:ON_DATE]->(d:Date {snapshot:$snapshot})
-    WHERE $month IS NULL OR d.calendar_month = $month
-    RETURN d.calendar_month AS release_month, count(*) AS movie_count
+    WHERE s.is_primary AND e.date_precision IN ('day', 'month')
+      AND (:year IS NULL OR e.release_year = :year)
+      AND (:month IS NULL OR e.release_month = :month)
+    GROUP BY e.release_month ORDER BY release_month''', '''
+    MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)
+    WHERE e.date_precision IN ['day', 'month']
+      AND ($year IS NULL OR e.release_year = $year)
+      AND ($month IS NULL OR e.release_month = $month)
+    RETURN e.release_month AS release_month, count(*) AS movie_count
     ORDER BY release_month''',
-    '只统计有日精度证据的电影，月精度事件不进入逐日与星期统计。')
+    '日精度与月精度电影都纳入，分母 6,344；无月份证据的电影不参与月份统计。')
 
-QUERIES['release_weekday_calendar'] = Query('时间 · 上映星期分布', ('weekday',), '''
+QUERIES['release_weekday_calendar'] = Query('时间 · 上映星期分布', ('year', 'month', 'weekday'), '''
     SELECT d.iso_weekday AS release_weekday, count(*) AS movie_count
     FROM movie_release_selection s
     JOIN movie_release_event e ON e.release_event_id = s.release_event_id AND e.movie_id = s.movie_id
     JOIN dim_date d ON d.date_key = e.date_key
-    WHERE s.is_primary AND (:weekday IS NULL OR d.iso_weekday = :weekday)
+    WHERE s.is_primary
+      AND (:year IS NULL OR d.calendar_year = :year)
+      AND (:month IS NULL OR d.calendar_month = :month)
+      AND (:weekday IS NULL OR d.iso_weekday = :weekday)
     GROUP BY d.iso_weekday ORDER BY release_weekday''', '''
     MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)-[:ON_DATE]->(d:Date {snapshot:$snapshot})
-    WHERE $weekday IS NULL OR d.iso_weekday = $weekday
+    WHERE ($year IS NULL OR d.calendar_year = $year)
+      AND ($month IS NULL OR d.calendar_month = $month)
+      AND ($weekday IS NULL OR d.iso_weekday = $weekday)
     RETURN d.iso_weekday AS release_weekday, count(*) AS movie_count
     ORDER BY release_weekday''',
-    '星期一为 1。分母是 6,280 部有日精度证据的电影。')
+    '星期一为 1。星期只能由完整日期推出，分母是 6,280 部日精度电影。')
 
-QUERIES['release_quarter_calendar'] = Query('时间 · 上映季度分布', ('quarter',), '''
-    SELECT d.calendar_quarter AS release_quarter, count(*) AS movie_count
+QUERIES['release_quarter_calendar'] = Query('时间 · 上映季度分布', ('year', 'quarter'), '''
+    SELECT CAST((e.release_month + 2) / 3 AS INT) AS release_quarter, count(*) AS movie_count
     FROM movie_release_selection s
     JOIN movie_release_event e ON e.release_event_id = s.release_event_id AND e.movie_id = s.movie_id
-    JOIN dim_date d ON d.date_key = e.date_key
-    WHERE s.is_primary AND (:quarter IS NULL OR d.calendar_quarter = :quarter)
-    GROUP BY d.calendar_quarter ORDER BY release_quarter''', '''
-    MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)-[:ON_DATE]->(d:Date {snapshot:$snapshot})
-    WHERE $quarter IS NULL OR d.calendar_quarter = $quarter
-    RETURN d.calendar_quarter AS release_quarter, count(*) AS movie_count
-    ORDER BY release_quarter''',
-    '季度只统计日精度电影，与月份分布口径一致。')
+    WHERE s.is_primary AND e.date_precision IN ('day', 'month')
+      AND (:year IS NULL OR e.release_year = :year)
+      AND (:quarter IS NULL OR CAST((e.release_month + 2) / 3 AS INT) = :quarter)
+    GROUP BY 1 ORDER BY release_quarter''', '''
+    MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)
+    WHERE e.date_precision IN ['day', 'month']
+      AND ($year IS NULL OR e.release_year = $year)
+    WITH toInteger((e.release_month + 2) / 3) AS release_quarter, count(*) AS movie_count
+    WHERE $quarter IS NULL OR release_quarter = $quarter
+    RETURN release_quarter, movie_count ORDER BY release_quarter''',
+    '季度由真实月份推算，日精度与月精度电影都计入，分母 6,344。')
 
-QUERIES['release_precision_mix'] = Query('时间 · 默认口径日期精度', (), '''
+QUERIES['release_precision_mix'] = Query('时间 · 默认口径日期精度', ('year',), '''
     SELECT s.date_precision AS date_precision, count(*) AS movie_count
-    FROM movie_release_selection s WHERE s.is_primary
+    FROM movie_release_selection s
+    JOIN movie_release_event e ON e.release_event_id = s.release_event_id AND e.movie_id = s.movie_id
+    WHERE s.is_primary AND (:year IS NULL OR e.release_year = :year)
     GROUP BY s.date_precision ORDER BY date_precision''', '''
     MATCH (:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)
+    WHERE $year IS NULL OR e.release_year = $year
     RETURN e.date_precision AS date_precision, count(*) AS movie_count
     ORDER BY date_precision''',
     '按每部电影选中的主口径事件统计精度，无事件电影不在本行。')
 
-QUERIES['release_year_reviews'] = Query('时间 · 上映年份与评论量', ('year', 'limit'), '''
+QUERIES['release_year_reviews'] = Query('时间 · 上映年份与评论量', ('year',), '''
     SELECT d.calendar_year AS release_year, count(*) AS movie_count,
            CAST(coalesce(sum(t.review_count), 0) AS BIGINT) AS review_count
     FROM movie_release_selection s
@@ -396,13 +410,13 @@ QUERIES['release_year_reviews'] = Query('时间 · 上映年份与评论量', ('
     JOIN dim_date d ON d.date_key = e.date_key
     LEFT JOIN movie_stats t ON t.movie_id = s.movie_id
     WHERE s.is_primary AND (:year IS NULL OR d.calendar_year = :year)
-    GROUP BY d.calendar_year ORDER BY release_year LIMIT :limit''', '''
+    GROUP BY d.calendar_year ORDER BY release_year''', '''
     MATCH (m:Movie {snapshot:$snapshot})-[:SELECTED_RELEASE {is_primary:true}]->(e:ReleaseEvent)-[:ON_DATE]->(d:Date {snapshot:$snapshot})
     WHERE $year IS NULL OR d.calendar_year = $year
     RETURN d.calendar_year AS release_year, count(*) AS movie_count,
            sum(coalesce(m.review_count, 0)) AS review_count
-    ORDER BY release_year LIMIT $limit''',
-    '上映年份取自日精度事件的完整日期，评论量按 movie_stats 汇总。')
+    ORDER BY release_year''',
+    '上映年份取自日精度事件的完整日期，评论量按 movie_stats 汇总；默认返回全部年份。')
 
 QUERIES['release_date_comparison'] = Query('时间 · 美国发行日与最早已知日', (), '''
     WITH pair AS (
@@ -441,6 +455,12 @@ QUERIES['release_coverage'] = Query('时间 · 上映日期覆盖', (), '''
            sum(CASE WHEN links > 0 THEN 1 ELSE 0 END) AS movies_with_events,
            sum(CASE WHEN links = 0 THEN 1 ELSE 0 END) AS movies_without_events''',
     '无事件的 1,279 部电影保留 no_event 口径，不计入上映时间分布。')
+
+
+# 时间类查询依赖 bulk_release_v3 起才有的上映三表与图关系。
+TIME_QUERIES = ('release_month_calendar', 'release_weekday_calendar', 'release_quarter_calendar',
+                'release_precision_mix', 'release_year_reviews', 'release_date_comparison',
+                'release_coverage')
 
 
 def statement(query_id, engine, profile, values=None):

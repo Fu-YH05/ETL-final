@@ -78,13 +78,25 @@ class Spark:
             self.session.read.parquet(f'{base}/{table}').createOrReplaceTempView(table)
         # 上映时间三张表按需加载：仅 bulk_release_v3 之后的快照带 release 目录。
         try:
-            self.session.read.parquet(f'{base}/release/_manifest').collect()
+            release = self.session.read.parquet(f'{base}/release/_manifest').collect()
         except Exception:
-            self.release = False
+            self.release = None
         else:
+            manifest = release[0].asDict()
+            counts = manifest['counts']
+            if isinstance(counts, str):
+                counts = json.loads(counts)
+            if manifest['snapshot'] != snapshot:
+                raise ValueError('Spark 上映扩展的快照名与基础快照不一致')
+            if manifest['token'] != self.metadata['token']:
+                raise ValueError('Spark 上映扩展的 token 与基础快照不一致')
             for table in RELEASE_TABLES:
-                self.session.read.parquet(f'{base}/release/{table}').createOrReplaceTempView(table)
-            self.release = True
+                data = self.session.read.parquet(f'{base}/release/{table}')
+                actual = data.count()
+                if actual != counts[table]:
+                    raise ValueError(f'Spark 上映扩展 {table}={actual}，与扩展清单 {counts[table]} 不一致')
+                data.createOrReplaceTempView(table)
+            self.release = counts
 
     def fetch(self, statement, params):
         return [row.asDict() for row in self.session.sql(statement, args=params).collect()]
@@ -103,10 +115,12 @@ class Neo4j:
         self.snapshot = snapshot
         try:
             records = self.fetch('''MATCH (w:WarehouseSnapshot {id:$snapshot, ready:true})
-                                     RETURN w.token AS token, w.version AS version, w.counts AS counts''', {})
+                                     RETURN w.token AS token, w.version AS version, w.counts AS counts,
+                                            coalesce(w.release_ready, false) AS release_ready''', {})
             if len(records) != 1:
                 raise ValueError('Neo4j 快照尚未发布')
             self.metadata = records[0]
+            self.release = bool(self.metadata.pop('release_ready'))
             if isinstance(self.metadata.get('counts'), str):
                 self.metadata['counts'] = json.loads(self.metadata['counts'])
         except BaseException:

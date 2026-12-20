@@ -1,4 +1,67 @@
 services:
+  namenode:
+    image: apache/hadoop:3.3.6
+    hostname: namenode
+    user: root
+    entrypoint: ["/bin/bash", "-lc"]
+    command: ["if [ ! -f /tmp/hadoop-root/dfs/name/current/VERSION ]; then hdfs namenode -format -force; fi; exec hdfs namenode"]
+    ports:
+      - "127.0.0.1:9870:9870"
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - warehouse-namenode:/tmp/hadoop-root/dfs/name
+      - ./docker/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./docker/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -report >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  datanode:
+    image: apache/hadoop:3.3.6
+    hostname: datanode
+    user: root
+    entrypoint: ["/bin/bash", "-lc"]
+    command: ["exec hdfs datanode"]
+    depends_on:
+      namenode:
+        condition: service_healthy
+    volumes:
+      - warehouse-datanode:/tmp/hadoop-root/dfs/data
+      - ./docker/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./docker/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+
+  spark-master:
+    image: spark:4.0.1-scala2.13-java17-python3-ubuntu
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+    ports:
+      - "127.0.0.1:7077:7077"
+      - "127.0.0.1:8081:8080"
+
+  spark-worker:
+    image: spark:4.0.1-scala2.13-java17-python3-ubuntu
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "4g"
+    depends_on:
+      - spark-master
+
+  spark-worker-2:
+    image: spark:4.0.1-scala2.13-java17-python3-ubuntu
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "4g"
+    depends_on:
+      - spark-master
+
   neo4j:
     image: neo4j:5.26-community
     environment:
@@ -9,5 +72,29 @@ services:
     volumes:
       - warehouse-neo4j:/data
 
+  client:
+    build:
+      context: .
+      dockerfile: docker/warehouse-client.Dockerfile
+    depends_on:
+      - spark-master
+      - neo4j
+      - namenode
+    environment:
+      ETL_DSN: postgresql://etl:${WAREHOUSE_PG_PASSWORD:?set WAREHOUSE_PG_PASSWORD}@host.docker.internal:55432/etl
+      WAREHOUSE_SPARK_MASTER: spark://spark-master:7077
+      WAREHOUSE_SPARK_DRIVER_HOST: client
+      WAREHOUSE_NEO4J_URI: bolt://neo4j:7687
+      WAREHOUSE_NEO4J_PASSWORD: ${WAREHOUSE_NEO4J_PASSWORD:?set WAREHOUSE_NEO4J_PASSWORD}
+      PYTHONPATH: /opt/etl:/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.9-src.zip
+    volumes:
+      - .:/opt/etl
+    working_dir: /opt/etl
+    ports:
+      - "127.0.0.1:8086:8086"
+    command: ["sleep", "infinity"]
+
 volumes:
+  warehouse-namenode:
+  warehouse-datanode:
   warehouse-neo4j:

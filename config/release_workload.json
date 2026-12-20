@@ -1,7 +1,10 @@
 [
   {"id":"time-01-release-month","query":"release_month_calendar","parameters":{}},
+  {"id":"time-01-release-month-2005-03","query":"release_month_calendar","parameters":{"year":2005,"month":3}},
   {"id":"time-02-release-weekday","query":"release_weekday_calendar","parameters":{}},
+  {"id":"time-02-release-weekday-2010-tuesday","query":"release_weekday_calendar","parameters":{"year":2010,"weekday":2}},
   {"id":"time-03-release-quarter","query":"release_quarter_calendar","parameters":{}},
+  {"id":"time-03-release-quarter-2008-q2","query":"release_quarter_calendar","parameters":{"year":2008,"quarter":2}},
   {"id":"time-04-release-precision","query":"release_precision_mix","parameters":{}},
   {"id":"time-05-release-year-reviews","query":"release_year_reviews","parameters":{}},
   {"id":"time-06-us-versus-earliest","query":"release_date_comparison","parameters":{}},

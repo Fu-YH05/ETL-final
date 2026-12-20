@@ -143,6 +143,7 @@ UNWIND $rows AS row
 MATCH (m:Movie {snapshot:$snapshot, movie_id:row.movie_id})
 MERGE (e:ReleaseEvent {snapshot:$snapshot, release_event_id:row.release_event_id})
 SET e += row
+MERGE (m)-[:HAS_RELEASE_EVENT]->(e)
 REMOVE e.movie_id
 '''
 NODE_DATE = '''
@@ -173,17 +174,30 @@ def batches(path, size=1000):
 
 
 def publish_graph(driver, exchange, metadata):
+    """导入上映事件、日期节点与两类电影关系，并逐项验收后才标记 release_ready。"""
     snapshot = metadata['snapshot']
+    events_file = exchange / 'movie_release_event.jsonl'
+    expected = dict(events=metadata['tables']['movie_release_event'],
+                    dates=metadata['tables']['dim_date'], selection=0, on_date=0)
+    with events_file.open(encoding='utf-8') as handle:
+        for line in handle:
+            if json.loads(line)['date_key'] is not None:
+                expected['on_date'] += 1
+    with (exchange / 'movie_release_selection.jsonl').open(encoding='utf-8') as handle:
+        expected['selection'] = sum(1 for line in handle if json.loads(line)['release_event_id'])
     with driver.session(database=neo_database()) as session:
         session.run('CREATE CONSTRAINT wh_release_event IF NOT EXISTS '
                     'FOR (e:ReleaseEvent) REQUIRE (e.snapshot, e.release_event_id) IS UNIQUE').consume()
         session.run('CREATE CONSTRAINT wh_date IF NOT EXISTS '
                     'FOR (d:Date) REQUIRE (d.snapshot, d.date_key) IS UNIQUE').consume()
         state = session.run('''MATCH (w:WarehouseSnapshot {id:$snapshot})
-                               RETURN w.token AS token''', snapshot=snapshot).single()
+                               RETURN w.token AS token, w.release_ready AS ready,
+                                      w.release_token AS release_token''', snapshot=snapshot).single()
         if state is None or state['token'] != metadata['token']:
             raise ValueError('Neo4j 基础快照尚未发布或标识不一致，请先发布 8 张基础表')
-        for row in batches(exchange / 'movie_release_event.jsonl'):
+        if state['ready'] and state['release_token'] == metadata['token']:
+            return dict(status='already_published', **expected)
+        for row in batches(events_file):
             session.run(NODE_EVENT, rows=row, snapshot=snapshot).consume()
         for row in batches(exchange / 'dim_date.jsonl'):
             session.run(NODE_DATE, rows=row, snapshot=snapshot).consume()
@@ -192,21 +206,41 @@ def publish_graph(driver, exchange, metadata):
             rows = [item for item in row if item['release_event_id']]
             if rows:
                 session.run(LINK_SELECTION, rows=rows, snapshot=snapshot).consume()
-        with (exchange / 'movie_release_event.jsonl').open(encoding='utf-8') as handle:
+        with events_file.open(encoding='utf-8') as handle:
             rows = (dict(release_event_id=item['release_event_id'], date_key=item['date_key'])
                     for item in map(json.loads, handle) if item['date_key'] is not None)
             while batch := list(islice(rows, 1000)):
                 session.run(LINK_DATE, rows=batch, snapshot=snapshot).consume()
-        counts = dict(
+        actual = dict(
             events=session.run('MATCH (e:ReleaseEvent {snapshot:$snapshot}) RETURN count(e) AS n',
                                snapshot=snapshot).single(strict=True)['n'],
             dates=session.run('MATCH (d:Date {snapshot:$snapshot}) RETURN count(d) AS n',
                               snapshot=snapshot).single(strict=True)['n'],
             selection=session.run('''MATCH (:Movie {snapshot:$snapshot})-[r:SELECTED_RELEASE]->(:ReleaseEvent {snapshot:$snapshot})
-                                     RETURN count(r) AS n''', snapshot=snapshot).single(strict=True)['n'])
-        if counts['events'] != metadata['tables']['movie_release_event']:
-            raise ValueError(f"Neo4j 上映事件 {counts['events']} 与交换清单不一致")
-        return counts
+                                     RETURN count(r) AS n''', snapshot=snapshot).single(strict=True)['n'],
+            on_date=session.run('''MATCH (:ReleaseEvent {snapshot:$snapshot})-[r:ON_DATE]->(:Date {snapshot:$snapshot})
+                                   RETURN count(r) AS n''', snapshot=snapshot).single(strict=True)['n'],
+            has_release_event=session.run('''MATCH (:Movie {snapshot:$snapshot})-[r:HAS_RELEASE_EVENT]->(:ReleaseEvent {snapshot:$snapshot})
+                                             RETURN count(r) AS n''', snapshot=snapshot).single(strict=True)['n'],
+            orphan_events=session.run('''MATCH (e:ReleaseEvent {snapshot:$snapshot})
+                                         WHERE NOT EXISTS {
+                                             MATCH (:Movie {snapshot:$snapshot})-[:HAS_RELEASE_EVENT]->(e) }
+                                         RETURN count(e) AS n''', snapshot=snapshot).single(strict=True)['n'],
+            multi_movie_events=session.run('''MATCH (m:Movie {snapshot:$snapshot})-[:HAS_RELEASE_EVENT]->(e:ReleaseEvent {snapshot:$snapshot})
+                                              WITH e, count(m) AS owners WHERE owners > 1 RETURN count(e) AS n''',
+                                           snapshot=snapshot).single(strict=True)['n'])
+        for key in ('events', 'dates', 'selection', 'on_date'):
+            if actual[key] != expected[key]:
+                raise ValueError(f'Neo4j {key}={actual[key]}，与交换清单 {expected[key]} 不一致')
+        if actual['has_release_event'] != expected['events'] or actual['orphan_events'] or actual['multi_movie_events']:
+            raise ValueError(f'Neo4j 上映事件血缘不完整：{actual}')
+        session.run('''MATCH (w:WarehouseSnapshot {id:$snapshot, token:$token})
+                       SET w.release_ready = true, w.release_token = $token,
+                           w.release_rule_version = $rule_version, w.release_counts = $counts''',
+                    snapshot=snapshot, token=metadata['token'],
+                    rule_version=metadata['rule_version'],
+                    counts=json.dumps(actual, sort_keys=True)).consume()
+        return dict(status='published', expected=expected, actual=actual)
 
 
 if __name__ == '__main__':

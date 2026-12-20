@@ -4,6 +4,9 @@ VALUES ('warehouse-fixture', 'fixture', repeat('1', 64), 0, 'fixture');
 INSERT INTO source_record(source_record_id, source_type, locator, raw_hash)
 VALUES ('00000000-0000-0000-0000-000000000099', 'reference_product_page',
         '{"original_url":"https://www.amazon.com/dp/FILM000002?ref=fixture"}', repeat('0',64));
+INSERT INTO source_record(source_record_id, source_type, locator, raw_hash)
+VALUES ('00000000-0000-0000-0000-000000000097', 'amazon_product_page_archive',
+        '{"observed_amazon_url":"http://www.amazon.com/exec/obidos/ASIN/FILM000001"}', repeat('0',64));
 
 INSERT INTO movie(movie_id, canonical_title, status) VALUES
  ('00000000-0000-0000-0000-000000000001', 'Harry Potter and the Sorcerer''s Stone', 'active'),
@@ -27,7 +30,12 @@ INSERT INTO crawl_manifest(asin, original_url, final_url, status, crawl_mode) VA
 INSERT INTO field_assertion(assertion_id, entity_type, entity_id, field_name, raw_value, normalized_value,
                             source_record_id, rule_version, quality_status)
 VALUES ('00000000-0000-0000-0000-000000000098','product','FILM000002','title','"DVD"','"DVD"',
-        '00000000-0000-0000-0000-000000000099','fixture','observed');
+        '00000000-0000-0000-0000-000000000099','fixture','observed'),
+       ('00000000-0000-0000-0000-000000000096','product','FILM000001','amazon_product_page',
+        '"http://www.amazon.com/exec/obidos/ASIN/FILM000001"','"http://www.amazon.com/exec/obidos/ASIN/FILM000001"',
+        '00000000-0000-0000-0000-000000000097','fixture','observed');
+UPDATE product_edition SET classification_evidence='{"reviewed_source_url":"https://example.com/fixture"}'
+WHERE product_id='FILM000001';
 INSERT INTO field_selection(selection_id, entity_type, entity_id, field_name, final_value, rationale, rule_version, valid_from)
 SELECT md5(movie_id::text || field)::uuid, 'movie', movie_id::text, field, value::jsonb, 'fixture', 'fixture', now()
 FROM movie JOIN (VALUES ('1','start_year','2001'), ('2','start_year','2002'), ('1','genres','["Adventure","Family"]'),
@@ -53,3 +61,13 @@ FROM (VALUES (1,'FILM000001',5.0), (2,'FILM000001',5.0), (3,'FILM000002',4.0), (
 INSERT INTO review_mapping(logical_review_id,source_file_id,record_no,is_primary,reason,rule_version)
 SELECT md5(CASE WHEN record_no=2 THEN '1' ELSE record_no::text END)::uuid, source_file_id, record_no, record_no<>2,
        'fixture','fixture' FROM raw_review;
+
+INSERT INTO field_selection(selection_id, entity_type, entity_id, field_name, final_value, rationale, rule_version, valid_from)
+VALUES ('00000000-0000-0000-0000-000000000088','movie','00000000-0000-0000-0000-000000000001',
+        'release_date_us_wide','"2001-11-16"','fixture','fixture',now());
+CREATE TABLE review_body_sentiment (
+    source_file_id smallint, record_no integer, model text, compound integer, label text,
+    PRIMARY KEY(source_file_id,record_no)
+);
+INSERT INTO review_body_sentiment VALUES (1,1,'vaderSentiment-3.3.2',9000,'positive'),
+                                         (1,3,'vaderSentiment-3.3.2',-6000,'negative');

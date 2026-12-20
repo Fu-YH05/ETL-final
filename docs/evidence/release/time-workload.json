@@ -8,7 +8,7 @@
   "spark_root": "hdfs://namenode:9000/warehouse",
   "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "python": "3.10.12",
-  "started_at": "2026-12-20T15:58:16.497968+00:00",
+  "started_at": "2026-12-20T17:00:53.829701+00:00",
   "cases": [
     {
       "id": "time-01-release-month",
@@ -16,6 +16,7 @@
       "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
       "query": "release_month_calendar",
       "parameters": {
+        "year": null,
         "month": null
       },
       "repeats": 3,
@@ -28,59 +29,59 @@
           "rows": [
             {
               "release_month": 1,
-              "movie_count": 435
+              "movie_count": 440
             },
             {
               "release_month": 2,
-              "movie_count": 498
-            },
-            {
-              "release_month": 3,
-              "movie_count": 513
-            },
-            {
-              "release_month": 4,
-              "movie_count": 482
-            },
-            {
-              "release_month": 5,
-              "movie_count": 575
-            },
-            {
-              "release_month": 6,
-              "movie_count": 538
-            },
-            {
-              "release_month": 7,
               "movie_count": 500
             },
             {
+              "release_month": 3,
+              "movie_count": 517
+            },
+            {
+              "release_month": 4,
+              "movie_count": 489
+            },
+            {
+              "release_month": 5,
+              "movie_count": 586
+            },
+            {
+              "release_month": 6,
+              "movie_count": 541
+            },
+            {
+              "release_month": 7,
+              "movie_count": 507
+            },
+            {
               "release_month": 8,
-              "movie_count": 482
+              "movie_count": 485
             },
             {
               "release_month": 9,
-              "movie_count": 584
+              "movie_count": 587
             },
             {
               "release_month": 10,
-              "movie_count": 581
+              "movie_count": 590
             },
             {
               "release_month": 11,
-              "movie_count": 510
+              "movie_count": 514
             },
             {
               "release_month": 12,
-              "movie_count": 582
+              "movie_count": 588
             }
           ],
           "samples_ms": [
-            17.141067,
-            17.050059,
-            16.940355
+            14.592113,
+            14.730786,
+            15.578026
           ],
-          "median_ms": 17.050059,
+          "median_ms": 14.730786,
           "row_count": 12
         },
         {
@@ -89,59 +90,59 @@
           "rows": [
             {
               "release_month": 1,
-              "movie_count": 435
+              "movie_count": 440
             },
             {
               "release_month": 2,
-              "movie_count": 498
-            },
-            {
-              "release_month": 3,
-              "movie_count": 513
-            },
-            {
-              "release_month": 4,
-              "movie_count": 482
-            },
-            {
-              "release_month": 5,
-              "movie_count": 575
-            },
-            {
-              "release_month": 6,
-              "movie_count": 538
-            },
-            {
-              "release_month": 7,
               "movie_count": 500
             },
             {
+              "release_month": 3,
+              "movie_count": 517
+            },
+            {
+              "release_month": 4,
+              "movie_count": 489
+            },
+            {
+              "release_month": 5,
+              "movie_count": 586
+            },
+            {
+              "release_month": 6,
+              "movie_count": 541
+            },
+            {
+              "release_month": 7,
+              "movie_count": 507
+            },
+            {
               "release_month": 8,
-              "movie_count": 482
+              "movie_count": 485
             },
             {
               "release_month": 9,
-              "movie_count": 584
+              "movie_count": 587
             },
             {
               "release_month": 10,
-              "movie_count": 581
+              "movie_count": 590
             },
             {
               "release_month": 11,
-              "movie_count": 510
+              "movie_count": 514
             },
             {
               "release_month": 12,
-              "movie_count": 582
+              "movie_count": 588
             }
           ],
           "samples_ms": [
-            18.79157,
-            18.601835,
-            18.385181
+            14.58361,
+            13.552971,
+            17.247335
           ],
-          "median_ms": 18.601835,
+          "median_ms": 14.58361,
           "row_count": 12
         },
         {
@@ -150,59 +151,59 @@
           "rows": [
             {
               "release_month": 1,
-              "movie_count": 435
+              "movie_count": 440
             },
             {
               "release_month": 2,
-              "movie_count": 498
-            },
-            {
-              "release_month": 3,
-              "movie_count": 513
-            },
-            {
-              "release_month": 4,
-              "movie_count": 482
-            },
-            {
-              "release_month": 5,
-              "movie_count": 575
-            },
-            {
-              "release_month": 6,
-              "movie_count": 538
-            },
-            {
-              "release_month": 7,
               "movie_count": 500
             },
             {
+              "release_month": 3,
+              "movie_count": 517
+            },
+            {
+              "release_month": 4,
+              "movie_count": 489
+            },
+            {
+              "release_month": 5,
+              "movie_count": 586
+            },
+            {
+              "release_month": 6,
+              "movie_count": 541
+            },
+            {
+              "release_month": 7,
+              "movie_count": 507
+            },
+            {
               "release_month": 8,
-              "movie_count": 482
+              "movie_count": 485
             },
             {
               "release_month": 9,
-              "movie_count": 584
+              "movie_count": 587
             },
             {
               "release_month": 10,
-              "movie_count": 581
+              "movie_count": 590
             },
             {
               "release_month": 11,
-              "movie_count": 510
+              "movie_count": 514
             },
             {
               "release_month": 12,
-              "movie_count": 582
+              "movie_count": 588
             }
           ],
           "samples_ms": [
-            901.312753,
-            482.342258,
-            476.275761
+            1422.213329,
+            631.187383,
+            616.033245
           ],
-          "median_ms": 482.342258,
+          "median_ms": 631.187383,
           "row_count": 12
         },
         {
@@ -211,59 +212,59 @@
           "rows": [
             {
               "release_month": 1,
-              "movie_count": 435
+              "movie_count": 440
             },
             {
               "release_month": 2,
-              "movie_count": 498
-            },
-            {
-              "release_month": 3,
-              "movie_count": 513
-            },
-            {
-              "release_month": 4,
-              "movie_count": 482
-            },
-            {
-              "release_month": 5,
-              "movie_count": 575
-            },
-            {
-              "release_month": 6,
-              "movie_count": 538
-            },
-            {
-              "release_month": 7,
               "movie_count": 500
             },
             {
+              "release_month": 3,
+              "movie_count": 517
+            },
+            {
+              "release_month": 4,
+              "movie_count": 489
+            },
+            {
+              "release_month": 5,
+              "movie_count": 586
+            },
+            {
+              "release_month": 6,
+              "movie_count": 541
+            },
+            {
+              "release_month": 7,
+              "movie_count": 507
+            },
+            {
               "release_month": 8,
-              "movie_count": 482
+              "movie_count": 485
             },
             {
               "release_month": 9,
-              "movie_count": 584
+              "movie_count": 587
             },
             {
               "release_month": 10,
-              "movie_count": 581
+              "movie_count": 590
             },
             {
               "release_month": 11,
-              "movie_count": 510
+              "movie_count": 514
             },
             {
               "release_month": 12,
-              "movie_count": 582
+              "movie_count": 588
             }
           ],
           "samples_ms": [
-            397.188748,
-            368.042622,
-            396.792587
+            523.616499,
+            518.661424,
+            452.203652
           ],
-          "median_ms": 396.792587,
+          "median_ms": 518.661424,
           "row_count": 12
         },
         {
@@ -272,59 +273,59 @@
           "rows": [
             {
               "release_month": 1,
-              "movie_count": 435
+              "movie_count": 440
             },
             {
               "release_month": 2,
-              "movie_count": 498
-            },
-            {
-              "release_month": 3,
-              "movie_count": 513
-            },
-            {
-              "release_month": 4,
-              "movie_count": 482
-            },
-            {
-              "release_month": 5,
-              "movie_count": 575
-            },
-            {
-              "release_month": 6,
-              "movie_count": 538
-            },
-            {
-              "release_month": 7,
               "movie_count": 500
             },
             {
+              "release_month": 3,
+              "movie_count": 517
+            },
+            {
+              "release_month": 4,
+              "movie_count": 489
+            },
+            {
+              "release_month": 5,
+              "movie_count": 586
+            },
+            {
+              "release_month": 6,
+              "movie_count": 541
+            },
+            {
+              "release_month": 7,
+              "movie_count": 507
+            },
+            {
               "release_month": 8,
-              "movie_count": 482
+              "movie_count": 485
             },
             {
               "release_month": 9,
-              "movie_count": 584
+              "movie_count": 587
             },
             {
               "release_month": 10,
-              "movie_count": 581
+              "movie_count": 590
             },
             {
               "release_month": 11,
-              "movie_count": 510
+              "movie_count": 514
             },
             {
               "release_month": 12,
-              "movie_count": 582
+              "movie_count": 588
             }
           ],
           "samples_ms": [
-            48.413719,
-            46.495239,
-            47.427507
+            76.93209,
+            89.509462,
+            84.368248
           ],
-          "median_ms": 47.427507,
+          "median_ms": 84.368248,
           "row_count": 12
         },
         {
@@ -333,60 +334,177 @@
           "rows": [
             {
               "release_month": 1,
-              "movie_count": 435
+              "movie_count": 440
             },
             {
               "release_month": 2,
-              "movie_count": 498
-            },
-            {
-              "release_month": 3,
-              "movie_count": 513
-            },
-            {
-              "release_month": 4,
-              "movie_count": 482
-            },
-            {
-              "release_month": 5,
-              "movie_count": 575
-            },
-            {
-              "release_month": 6,
-              "movie_count": 538
-            },
-            {
-              "release_month": 7,
               "movie_count": 500
             },
             {
+              "release_month": 3,
+              "movie_count": 517
+            },
+            {
+              "release_month": 4,
+              "movie_count": 489
+            },
+            {
+              "release_month": 5,
+              "movie_count": 586
+            },
+            {
+              "release_month": 6,
+              "movie_count": 541
+            },
+            {
+              "release_month": 7,
+              "movie_count": 507
+            },
+            {
               "release_month": 8,
-              "movie_count": 482
+              "movie_count": 485
             },
             {
               "release_month": 9,
-              "movie_count": 584
+              "movie_count": 587
             },
             {
               "release_month": 10,
-              "movie_count": 581
+              "movie_count": 590
             },
             {
               "release_month": 11,
-              "movie_count": 510
+              "movie_count": 514
             },
             {
               "release_month": 12,
-              "movie_count": 582
+              "movie_count": 588
             }
           ],
           "samples_ms": [
-            46.021541,
-            45.657467,
-            49.420493
+            76.806796,
+            77.298001,
+            77.446121
           ],
-          "median_ms": 46.021541,
+          "median_ms": 77.298001,
           "row_count": 12
+        }
+      ]
+    },
+    {
+      "id": "time-01-release-month-2005-03",
+      "snapshot": "bulk_release_v3",
+      "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+      "query": "release_month_calendar",
+      "parameters": {
+        "year": 2005,
+        "month": 3
+      },
+      "repeats": 3,
+      "consistent": true,
+      "complete": true,
+      "results": [
+        {
+          "engine": "postgres",
+          "profile": "baseline",
+          "rows": [
+            {
+              "release_month": 3,
+              "movie_count": 21
+            }
+          ],
+          "samples_ms": [
+            3.201455,
+            2.439925,
+            3.384293
+          ],
+          "median_ms": 3.201455,
+          "row_count": 1
+        },
+        {
+          "engine": "postgres",
+          "profile": "optimized",
+          "rows": [
+            {
+              "release_month": 3,
+              "movie_count": 21
+            }
+          ],
+          "samples_ms": [
+            4.205943,
+            2.431338,
+            2.216351
+          ],
+          "median_ms": 2.431338,
+          "row_count": 1
+        },
+        {
+          "engine": "spark",
+          "profile": "baseline",
+          "rows": [
+            {
+              "release_month": 3,
+              "movie_count": 21
+            }
+          ],
+          "samples_ms": [
+            327.885532,
+            321.665314,
+            349.998804
+          ],
+          "median_ms": 327.885532,
+          "row_count": 1
+        },
+        {
+          "engine": "spark",
+          "profile": "optimized",
+          "rows": [
+            {
+              "release_month": 3,
+              "movie_count": 21
+            }
+          ],
+          "samples_ms": [
+            296.99887,
+            257.581548,
+            252.194669
+          ],
+          "median_ms": 257.581548,
+          "row_count": 1
+        },
+        {
+          "engine": "neo4j",
+          "profile": "baseline",
+          "rows": [
+            {
+              "release_month": 3,
+              "movie_count": 21
+            }
+          ],
+          "samples_ms": [
+            55.730283,
+            55.713262,
+            56.103529
+          ],
+          "median_ms": 55.730283,
+          "row_count": 1
+        },
+        {
+          "engine": "neo4j",
+          "profile": "optimized",
+          "rows": [
+            {
+              "release_month": 3,
+              "movie_count": 21
+            }
+          ],
+          "samples_ms": [
+            64.686955,
+            60.014069,
+            54.481675
+          ],
+          "median_ms": 60.014069,
+          "row_count": 1
         }
       ]
     },
@@ -396,6 +514,8 @@
       "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
       "query": "release_weekday_calendar",
       "parameters": {
+        "year": null,
+        "month": null,
         "weekday": null
       },
       "repeats": 3,
@@ -436,11 +556,11 @@
             }
           ],
           "samples_ms": [
-            18.094614,
-            18.112203,
-            17.231848
+            25.12579,
+            27.948691,
+            26.530949
           ],
-          "median_ms": 18.094614,
+          "median_ms": 26.530949,
           "row_count": 7
         },
         {
@@ -477,11 +597,11 @@
             }
           ],
           "samples_ms": [
-            18.553008,
-            18.496376,
-            18.941507
+            25.983113,
+            30.475001,
+            28.212767
           ],
-          "median_ms": 18.553008,
+          "median_ms": 28.212767,
           "row_count": 7
         },
         {
@@ -518,11 +638,11 @@
             }
           ],
           "samples_ms": [
-            421.090848,
-            303.591789,
-            281.079212
+            462.187392,
+            469.101581,
+            422.004017
           ],
-          "median_ms": 303.591789,
+          "median_ms": 462.187392,
           "row_count": 7
         },
         {
@@ -559,11 +679,11 @@
             }
           ],
           "samples_ms": [
-            315.35739,
-            320.197942,
-            291.706158
+            518.669152,
+            506.637742,
+            406.755889
           ],
-          "median_ms": 315.35739,
+          "median_ms": 506.637742,
           "row_count": 7
         },
         {
@@ -600,11 +720,11 @@
             }
           ],
           "samples_ms": [
-            44.775894,
-            45.839779,
-            46.566066
+            78.447627,
+            64.396971,
+            67.862398
           ],
-          "median_ms": 45.839779,
+          "median_ms": 67.862398,
           "row_count": 7
         },
         {
@@ -641,12 +761,130 @@
             }
           ],
           "samples_ms": [
-            49.802404,
-            45.927689,
-            46.306642
+            62.607865,
+            68.180068,
+            77.00244
           ],
-          "median_ms": 46.306642,
+          "median_ms": 68.180068,
           "row_count": 7
+        }
+      ]
+    },
+    {
+      "id": "time-02-release-weekday-2010-tuesday",
+      "snapshot": "bulk_release_v3",
+      "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+      "query": "release_weekday_calendar",
+      "parameters": {
+        "year": 2010,
+        "month": null,
+        "weekday": 2
+      },
+      "repeats": 3,
+      "consistent": true,
+      "complete": true,
+      "results": [
+        {
+          "engine": "postgres",
+          "profile": "baseline",
+          "rows": [
+            {
+              "release_weekday": 2,
+              "movie_count": 8
+            }
+          ],
+          "samples_ms": [
+            11.548615,
+            12.257493,
+            11.723249
+          ],
+          "median_ms": 11.723249,
+          "row_count": 1
+        },
+        {
+          "engine": "postgres",
+          "profile": "optimized",
+          "rows": [
+            {
+              "release_weekday": 2,
+              "movie_count": 8
+            }
+          ],
+          "samples_ms": [
+            12.741856,
+            12.025716,
+            11.484204
+          ],
+          "median_ms": 12.025716,
+          "row_count": 1
+        },
+        {
+          "engine": "spark",
+          "profile": "baseline",
+          "rows": [
+            {
+              "release_weekday": 2,
+              "movie_count": 8
+            }
+          ],
+          "samples_ms": [
+            278.793921,
+            293.079742,
+            267.97045
+          ],
+          "median_ms": 278.793921,
+          "row_count": 1
+        },
+        {
+          "engine": "spark",
+          "profile": "optimized",
+          "rows": [
+            {
+              "release_weekday": 2,
+              "movie_count": 8
+            }
+          ],
+          "samples_ms": [
+            333.239885,
+            295.483342,
+            268.57399
+          ],
+          "median_ms": 295.483342,
+          "row_count": 1
+        },
+        {
+          "engine": "neo4j",
+          "profile": "baseline",
+          "rows": [
+            {
+              "release_weekday": 2,
+              "movie_count": 8
+            }
+          ],
+          "samples_ms": [
+            62.282884,
+            62.02741,
+            59.868756
+          ],
+          "median_ms": 62.02741,
+          "row_count": 1
+        },
+        {
+          "engine": "neo4j",
+          "profile": "optimized",
+          "rows": [
+            {
+              "release_weekday": 2,
+              "movie_count": 8
+            }
+          ],
+          "samples_ms": [
+            63.33326,
+            61.988416,
+            61.500884
+          ],
+          "median_ms": 61.988416,
+          "row_count": 1
         }
       ]
     },
@@ -656,6 +894,7 @@
       "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
       "query": "release_quarter_calendar",
       "parameters": {
+        "year": null,
         "quarter": null
       },
       "repeats": 3,
@@ -668,27 +907,27 @@
           "rows": [
             {
               "release_quarter": 1,
-              "movie_count": 1446
+              "movie_count": 1457
             },
             {
               "release_quarter": 2,
-              "movie_count": 1595
+              "movie_count": 1616
             },
             {
               "release_quarter": 3,
-              "movie_count": 1566
+              "movie_count": 1579
             },
             {
               "release_quarter": 4,
-              "movie_count": 1673
+              "movie_count": 1692
             }
           ],
           "samples_ms": [
-            17.979456,
-            17.721514,
-            17.526934
+            15.59467,
+            15.082916,
+            14.716917
           ],
-          "median_ms": 17.721514,
+          "median_ms": 15.082916,
           "row_count": 4
         },
         {
@@ -697,27 +936,27 @@
           "rows": [
             {
               "release_quarter": 1,
-              "movie_count": 1446
+              "movie_count": 1457
             },
             {
               "release_quarter": 2,
-              "movie_count": 1595
+              "movie_count": 1616
             },
             {
               "release_quarter": 3,
-              "movie_count": 1566
+              "movie_count": 1579
             },
             {
               "release_quarter": 4,
-              "movie_count": 1673
+              "movie_count": 1692
             }
           ],
           "samples_ms": [
-            18.03616,
-            17.329745,
-            16.737587
+            14.98473,
+            12.576703,
+            12.860554
           ],
-          "median_ms": 17.329745,
+          "median_ms": 12.860554,
           "row_count": 4
         },
         {
@@ -726,27 +965,27 @@
           "rows": [
             {
               "release_quarter": 1,
-              "movie_count": 1446
+              "movie_count": 1457
             },
             {
               "release_quarter": 2,
-              "movie_count": 1595
+              "movie_count": 1616
             },
             {
               "release_quarter": 3,
-              "movie_count": 1566
+              "movie_count": 1579
             },
             {
               "release_quarter": 4,
-              "movie_count": 1673
+              "movie_count": 1692
             }
           ],
           "samples_ms": [
-            269.56269,
-            273.022045,
-            247.315121
+            440.684559,
+            425.523438,
+            360.250345
           ],
-          "median_ms": 269.56269,
+          "median_ms": 425.523438,
           "row_count": 4
         },
         {
@@ -755,27 +994,27 @@
           "rows": [
             {
               "release_quarter": 1,
-              "movie_count": 1446
+              "movie_count": 1457
             },
             {
               "release_quarter": 2,
-              "movie_count": 1595
+              "movie_count": 1616
             },
             {
               "release_quarter": 3,
-              "movie_count": 1566
+              "movie_count": 1579
             },
             {
               "release_quarter": 4,
-              "movie_count": 1673
+              "movie_count": 1692
             }
           ],
           "samples_ms": [
-            269.84879,
-            275.946167,
-            237.578346
+            318.565949,
+            304.366501,
+            307.161559
           ],
-          "median_ms": 269.84879,
+          "median_ms": 307.161559,
           "row_count": 4
         },
         {
@@ -784,27 +1023,27 @@
           "rows": [
             {
               "release_quarter": 1,
-              "movie_count": 1446
+              "movie_count": 1457
             },
             {
               "release_quarter": 2,
-              "movie_count": 1595
+              "movie_count": 1616
             },
             {
               "release_quarter": 3,
-              "movie_count": 1566
+              "movie_count": 1579
             },
             {
               "release_quarter": 4,
-              "movie_count": 1673
+              "movie_count": 1692
             }
           ],
           "samples_ms": [
-            45.571675,
-            46.840391,
-            46.300585
+            56.875601,
+            61.686596,
+            59.373701
           ],
-          "median_ms": 46.300585,
+          "median_ms": 59.373701,
           "row_count": 4
         },
         {
@@ -813,28 +1052,145 @@
           "rows": [
             {
               "release_quarter": 1,
-              "movie_count": 1446
+              "movie_count": 1457
             },
             {
               "release_quarter": 2,
-              "movie_count": 1595
+              "movie_count": 1616
             },
             {
               "release_quarter": 3,
-              "movie_count": 1566
+              "movie_count": 1579
             },
             {
               "release_quarter": 4,
-              "movie_count": 1673
+              "movie_count": 1692
             }
           ],
           "samples_ms": [
-            46.111898,
-            46.610259,
-            46.937989
+            57.147443,
+            59.117036,
+            63.262153
           ],
-          "median_ms": 46.610259,
+          "median_ms": 59.117036,
           "row_count": 4
+        }
+      ]
+    },
+    {
+      "id": "time-03-release-quarter-2008-q2",
+      "snapshot": "bulk_release_v3",
+      "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+      "query": "release_quarter_calendar",
+      "parameters": {
+        "year": 2008,
+        "quarter": 2
+      },
+      "repeats": 3,
+      "consistent": true,
+      "complete": true,
+      "results": [
+        {
+          "engine": "postgres",
+          "profile": "baseline",
+          "rows": [
+            {
+              "release_quarter": 2,
+              "movie_count": 43
+            }
+          ],
+          "samples_ms": [
+            2.626525,
+            2.404945,
+            2.653254
+          ],
+          "median_ms": 2.626525,
+          "row_count": 1
+        },
+        {
+          "engine": "postgres",
+          "profile": "optimized",
+          "rows": [
+            {
+              "release_quarter": 2,
+              "movie_count": 43
+            }
+          ],
+          "samples_ms": [
+            3.567585,
+            3.081712,
+            2.197958
+          ],
+          "median_ms": 3.081712,
+          "row_count": 1
+        },
+        {
+          "engine": "spark",
+          "profile": "baseline",
+          "rows": [
+            {
+              "release_quarter": 2,
+              "movie_count": 43
+            }
+          ],
+          "samples_ms": [
+            230.777878,
+            226.604905,
+            222.935453
+          ],
+          "median_ms": 226.604905,
+          "row_count": 1
+        },
+        {
+          "engine": "spark",
+          "profile": "optimized",
+          "rows": [
+            {
+              "release_quarter": 2,
+              "movie_count": 43
+            }
+          ],
+          "samples_ms": [
+            212.695732,
+            218.823134,
+            248.208734
+          ],
+          "median_ms": 218.823134,
+          "row_count": 1
+        },
+        {
+          "engine": "neo4j",
+          "profile": "baseline",
+          "rows": [
+            {
+              "release_quarter": 2,
+              "movie_count": 43
+            }
+          ],
+          "samples_ms": [
+            64.319535,
+            63.143172,
+            64.608563
+          ],
+          "median_ms": 64.319535,
+          "row_count": 1
+        },
+        {
+          "engine": "neo4j",
+          "profile": "optimized",
+          "rows": [
+            {
+              "release_quarter": 2,
+              "movie_count": 43
+            }
+          ],
+          "samples_ms": [
+            62.420104,
+            65.634684,
+            64.83881
+          ],
+          "median_ms": 64.83881,
+          "row_count": 1
         }
       ]
     },
@@ -843,7 +1199,9 @@
       "snapshot": "bulk_release_v3",
       "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
       "query": "release_precision_mix",
-      "parameters": {},
+      "parameters": {
+        "year": null
+      },
       "repeats": 3,
       "consistent": true,
       "complete": true,
@@ -870,11 +1228,11 @@
             }
           ],
           "samples_ms": [
-            3.581578,
-            3.834866,
-            3.938569
+            17.283528,
+            14.815676,
+            16.537074
           ],
-          "median_ms": 3.834866,
+          "median_ms": 16.537074,
           "row_count": 4
         },
         {
@@ -899,11 +1257,11 @@
             }
           ],
           "samples_ms": [
-            4.44935,
-            3.740661,
-            4.336751
+            16.166494,
+            15.099589,
+            14.333744
           ],
-          "median_ms": 4.336751,
+          "median_ms": 15.099589,
           "row_count": 4
         },
         {
@@ -928,11 +1286,11 @@
             }
           ],
           "samples_ms": [
-            150.227379,
-            148.324505,
-            152.7087
+            332.596637,
+            374.090896,
+            413.605314
           ],
-          "median_ms": 150.227379,
+          "median_ms": 374.090896,
           "row_count": 4
         },
         {
@@ -957,11 +1315,11 @@
             }
           ],
           "samples_ms": [
-            129.910724,
-            131.798455,
-            123.937605
+            437.482913,
+            395.791081,
+            388.712625
           ],
-          "median_ms": 129.910724,
+          "median_ms": 395.791081,
           "row_count": 4
         },
         {
@@ -986,11 +1344,11 @@
             }
           ],
           "samples_ms": [
-            42.062274,
-            42.735781,
-            41.93993
+            66.836892,
+            76.238715,
+            67.936863
           ],
-          "median_ms": 42.062274,
+          "median_ms": 67.936863,
           "row_count": 4
         },
         {
@@ -1015,11 +1373,11 @@
             }
           ],
           "samples_ms": [
-            43.554276,
-            42.142157,
-            40.509953
+            61.153198,
+            67.85625,
+            71.45576
           ],
-          "median_ms": 42.142157,
+          "median_ms": 67.85625,
           "row_count": 4
         }
       ]
@@ -1030,8 +1388,7 @@
       "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
       "query": "release_year_reviews",
       "parameters": {
-        "year": null,
-        "limit": 50
+        "year": null
       },
       "repeats": 3,
       "consistent": true,
@@ -1290,15 +1647,265 @@
               "release_year": 1966,
               "movie_count": 38,
               "review_count": 1595
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 44,
+              "review_count": 2008
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 39,
+              "review_count": 2910
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 51,
+              "review_count": 2044
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 57,
+              "review_count": 1990
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 61,
+              "review_count": 2892
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 82,
+              "review_count": 3190
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 70,
+              "review_count": 4360
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 70,
+              "review_count": 3550
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 78,
+              "review_count": 3508
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 77,
+              "review_count": 3073
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 78,
+              "review_count": 2953
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 77,
+              "review_count": 2311
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 73,
+              "review_count": 3501
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 66,
+              "review_count": 4211
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 90,
+              "review_count": 3910
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 78,
+              "review_count": 4598
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 78,
+              "review_count": 3234
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 91,
+              "review_count": 6853
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 104,
+              "review_count": 5483
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 102,
+              "review_count": 5028
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 116,
+              "review_count": 5604
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 126,
+              "review_count": 4999
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 138,
+              "review_count": 7007
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 112,
+              "review_count": 5991
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 110,
+              "review_count": 5157
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 97,
+              "review_count": 4565
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 124,
+              "review_count": 6611
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 100,
+              "review_count": 4906
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 130,
+              "review_count": 8827
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 113,
+              "review_count": 5937
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 145,
+              "review_count": 8408
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 163,
+              "review_count": 14379
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 177,
+              "review_count": 17045
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 189,
+              "review_count": 19387
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 199,
+              "review_count": 18529
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 244,
+              "review_count": 27268
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 238,
+              "review_count": 30103
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 260,
+              "review_count": 45719
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 203,
+              "review_count": 35602
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 205,
+              "review_count": 44890
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 164,
+              "review_count": 13238
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 160,
+              "review_count": 16649
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 164,
+              "review_count": 15725
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 142,
+              "review_count": 16162
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 173,
+              "review_count": 22726
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 84,
+              "review_count": 9488
+            },
+            {
+              "release_year": 2013,
+              "movie_count": 2,
+              "review_count": 73
+            },
+            {
+              "release_year": 2022,
+              "movie_count": 1,
+              "review_count": 260
+            },
+            {
+              "release_year": 2023,
+              "movie_count": 1,
+              "review_count": 2
+            },
+            {
+              "release_year": 2026,
+              "movie_count": 1,
+              "review_count": 17
             }
           ],
           "samples_ms": [
-            20.771368,
-            23.456354,
-            22.31534
+            30.243036,
+            29.080702,
+            31.266275
           ],
-          "median_ms": 22.31534,
-          "row_count": 50
+          "median_ms": 30.243036,
+          "row_count": 100
         },
         {
           "engine": "postgres",
@@ -1553,15 +2160,265 @@
               "release_year": 1966,
               "movie_count": 38,
               "review_count": 1595
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 44,
+              "review_count": 2008
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 39,
+              "review_count": 2910
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 51,
+              "review_count": 2044
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 57,
+              "review_count": 1990
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 61,
+              "review_count": 2892
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 82,
+              "review_count": 3190
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 70,
+              "review_count": 4360
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 70,
+              "review_count": 3550
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 78,
+              "review_count": 3508
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 77,
+              "review_count": 3073
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 78,
+              "review_count": 2953
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 77,
+              "review_count": 2311
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 73,
+              "review_count": 3501
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 66,
+              "review_count": 4211
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 90,
+              "review_count": 3910
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 78,
+              "review_count": 4598
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 78,
+              "review_count": 3234
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 91,
+              "review_count": 6853
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 104,
+              "review_count": 5483
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 102,
+              "review_count": 5028
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 116,
+              "review_count": 5604
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 126,
+              "review_count": 4999
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 138,
+              "review_count": 7007
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 112,
+              "review_count": 5991
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 110,
+              "review_count": 5157
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 97,
+              "review_count": 4565
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 124,
+              "review_count": 6611
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 100,
+              "review_count": 4906
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 130,
+              "review_count": 8827
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 113,
+              "review_count": 5937
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 145,
+              "review_count": 8408
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 163,
+              "review_count": 14379
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 177,
+              "review_count": 17045
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 189,
+              "review_count": 19387
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 199,
+              "review_count": 18529
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 244,
+              "review_count": 27268
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 238,
+              "review_count": 30103
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 260,
+              "review_count": 45719
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 203,
+              "review_count": 35602
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 205,
+              "review_count": 44890
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 164,
+              "review_count": 13238
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 160,
+              "review_count": 16649
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 164,
+              "review_count": 15725
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 142,
+              "review_count": 16162
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 173,
+              "review_count": 22726
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 84,
+              "review_count": 9488
+            },
+            {
+              "release_year": 2013,
+              "movie_count": 2,
+              "review_count": 73
+            },
+            {
+              "release_year": 2022,
+              "movie_count": 1,
+              "review_count": 260
+            },
+            {
+              "release_year": 2023,
+              "movie_count": 1,
+              "review_count": 2
+            },
+            {
+              "release_year": 2026,
+              "movie_count": 1,
+              "review_count": 17
             }
           ],
           "samples_ms": [
-            25.542186,
-            22.870279,
-            24.046504
+            32.077886,
+            29.743236,
+            32.743579
           ],
-          "median_ms": 24.046504,
-          "row_count": 50
+          "median_ms": 32.077886,
+          "row_count": 100
         },
         {
           "engine": "spark",
@@ -1816,15 +2673,265 @@
               "release_year": 1966,
               "movie_count": 38,
               "review_count": 1595
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 44,
+              "review_count": 2008
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 39,
+              "review_count": 2910
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 51,
+              "review_count": 2044
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 57,
+              "review_count": 1990
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 61,
+              "review_count": 2892
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 82,
+              "review_count": 3190
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 70,
+              "review_count": 4360
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 70,
+              "review_count": 3550
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 78,
+              "review_count": 3508
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 77,
+              "review_count": 3073
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 78,
+              "review_count": 2953
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 77,
+              "review_count": 2311
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 73,
+              "review_count": 3501
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 66,
+              "review_count": 4211
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 90,
+              "review_count": 3910
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 78,
+              "review_count": 4598
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 78,
+              "review_count": 3234
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 91,
+              "review_count": 6853
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 104,
+              "review_count": 5483
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 102,
+              "review_count": 5028
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 116,
+              "review_count": 5604
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 126,
+              "review_count": 4999
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 138,
+              "review_count": 7007
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 112,
+              "review_count": 5991
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 110,
+              "review_count": 5157
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 97,
+              "review_count": 4565
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 124,
+              "review_count": 6611
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 100,
+              "review_count": 4906
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 130,
+              "review_count": 8827
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 113,
+              "review_count": 5937
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 145,
+              "review_count": 8408
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 163,
+              "review_count": 14379
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 177,
+              "review_count": 17045
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 189,
+              "review_count": 19387
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 199,
+              "review_count": 18529
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 244,
+              "review_count": 27268
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 238,
+              "review_count": 30103
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 260,
+              "review_count": 45719
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 203,
+              "review_count": 35602
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 205,
+              "review_count": 44890
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 164,
+              "review_count": 13238
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 160,
+              "review_count": 16649
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 164,
+              "review_count": 15725
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 142,
+              "review_count": 16162
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 173,
+              "review_count": 22726
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 84,
+              "review_count": 9488
+            },
+            {
+              "release_year": 2013,
+              "movie_count": 2,
+              "review_count": 73
+            },
+            {
+              "release_year": 2022,
+              "movie_count": 1,
+              "review_count": 260
+            },
+            {
+              "release_year": 2023,
+              "movie_count": 1,
+              "review_count": 2
+            },
+            {
+              "release_year": 2026,
+              "movie_count": 1,
+              "review_count": 17
             }
           ],
           "samples_ms": [
-            275.309954,
-            272.736784,
-            306.239805
+            527.191548,
+            493.503276,
+            595.612092
           ],
-          "median_ms": 275.309954,
-          "row_count": 50
+          "median_ms": 527.191548,
+          "row_count": 100
         },
         {
           "engine": "spark",
@@ -2079,15 +3186,265 @@
               "release_year": 1966,
               "movie_count": 38,
               "review_count": 1595
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 44,
+              "review_count": 2008
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 39,
+              "review_count": 2910
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 51,
+              "review_count": 2044
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 57,
+              "review_count": 1990
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 61,
+              "review_count": 2892
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 82,
+              "review_count": 3190
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 70,
+              "review_count": 4360
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 70,
+              "review_count": 3550
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 78,
+              "review_count": 3508
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 77,
+              "review_count": 3073
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 78,
+              "review_count": 2953
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 77,
+              "review_count": 2311
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 73,
+              "review_count": 3501
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 66,
+              "review_count": 4211
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 90,
+              "review_count": 3910
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 78,
+              "review_count": 4598
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 78,
+              "review_count": 3234
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 91,
+              "review_count": 6853
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 104,
+              "review_count": 5483
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 102,
+              "review_count": 5028
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 116,
+              "review_count": 5604
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 126,
+              "review_count": 4999
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 138,
+              "review_count": 7007
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 112,
+              "review_count": 5991
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 110,
+              "review_count": 5157
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 97,
+              "review_count": 4565
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 124,
+              "review_count": 6611
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 100,
+              "review_count": 4906
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 130,
+              "review_count": 8827
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 113,
+              "review_count": 5937
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 145,
+              "review_count": 8408
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 163,
+              "review_count": 14379
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 177,
+              "review_count": 17045
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 189,
+              "review_count": 19387
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 199,
+              "review_count": 18529
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 244,
+              "review_count": 27268
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 238,
+              "review_count": 30103
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 260,
+              "review_count": 45719
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 203,
+              "review_count": 35602
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 205,
+              "review_count": 44890
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 164,
+              "review_count": 13238
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 160,
+              "review_count": 16649
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 164,
+              "review_count": 15725
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 142,
+              "review_count": 16162
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 173,
+              "review_count": 22726
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 84,
+              "review_count": 9488
+            },
+            {
+              "release_year": 2013,
+              "movie_count": 2,
+              "review_count": 73
+            },
+            {
+              "release_year": 2022,
+              "movie_count": 1,
+              "review_count": 260
+            },
+            {
+              "release_year": 2023,
+              "movie_count": 1,
+              "review_count": 2
+            },
+            {
+              "release_year": 2026,
+              "movie_count": 1,
+              "review_count": 17
             }
           ],
           "samples_ms": [
-            267.98653,
-            276.624137,
-            262.00258
+            450.098253,
+            502.949053,
+            435.224456
           ],
-          "median_ms": 267.98653,
-          "row_count": 50
+          "median_ms": 450.098253,
+          "row_count": 100
         },
         {
           "engine": "neo4j",
@@ -2342,15 +3699,265 @@
               "release_year": 1966,
               "movie_count": 38,
               "review_count": 1595
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 44,
+              "review_count": 2008
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 39,
+              "review_count": 2910
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 51,
+              "review_count": 2044
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 57,
+              "review_count": 1990
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 61,
+              "review_count": 2892
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 82,
+              "review_count": 3190
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 70,
+              "review_count": 4360
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 70,
+              "review_count": 3550
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 78,
+              "review_count": 3508
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 77,
+              "review_count": 3073
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 78,
+              "review_count": 2953
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 77,
+              "review_count": 2311
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 73,
+              "review_count": 3501
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 66,
+              "review_count": 4211
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 90,
+              "review_count": 3910
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 78,
+              "review_count": 4598
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 78,
+              "review_count": 3234
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 91,
+              "review_count": 6853
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 104,
+              "review_count": 5483
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 102,
+              "review_count": 5028
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 116,
+              "review_count": 5604
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 126,
+              "review_count": 4999
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 138,
+              "review_count": 7007
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 112,
+              "review_count": 5991
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 110,
+              "review_count": 5157
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 97,
+              "review_count": 4565
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 124,
+              "review_count": 6611
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 100,
+              "review_count": 4906
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 130,
+              "review_count": 8827
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 113,
+              "review_count": 5937
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 145,
+              "review_count": 8408
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 163,
+              "review_count": 14379
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 177,
+              "review_count": 17045
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 189,
+              "review_count": 19387
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 199,
+              "review_count": 18529
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 244,
+              "review_count": 27268
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 238,
+              "review_count": 30103
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 260,
+              "review_count": 45719
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 203,
+              "review_count": 35602
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 205,
+              "review_count": 44890
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 164,
+              "review_count": 13238
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 160,
+              "review_count": 16649
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 164,
+              "review_count": 15725
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 142,
+              "review_count": 16162
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 173,
+              "review_count": 22726
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 84,
+              "review_count": 9488
+            },
+            {
+              "release_year": 2013,
+              "movie_count": 2,
+              "review_count": 73
+            },
+            {
+              "release_year": 2022,
+              "movie_count": 1,
+              "review_count": 260
+            },
+            {
+              "release_year": 2023,
+              "movie_count": 1,
+              "review_count": 2
+            },
+            {
+              "release_year": 2026,
+              "movie_count": 1,
+              "review_count": 17
             }
           ],
           "samples_ms": [
-            47.358154,
-            48.265275,
-            48.620172
+            83.331144,
+            90.714212,
+            80.181379
           ],
-          "median_ms": 48.265275,
-          "row_count": 50
+          "median_ms": 83.331144,
+          "row_count": 100
         },
         {
           "engine": "neo4j",
@@ -2605,15 +4212,265 @@
               "release_year": 1966,
               "movie_count": 38,
               "review_count": 1595
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 44,
+              "review_count": 2008
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 39,
+              "review_count": 2910
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 51,
+              "review_count": 2044
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 57,
+              "review_count": 1990
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 61,
+              "review_count": 2892
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 82,
+              "review_count": 3190
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 70,
+              "review_count": 4360
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 70,
+              "review_count": 3550
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 78,
+              "review_count": 3508
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 77,
+              "review_count": 3073
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 78,
+              "review_count": 2953
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 77,
+              "review_count": 2311
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 73,
+              "review_count": 3501
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 66,
+              "review_count": 4211
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 90,
+              "review_count": 3910
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 78,
+              "review_count": 4598
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 78,
+              "review_count": 3234
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 91,
+              "review_count": 6853
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 104,
+              "review_count": 5483
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 102,
+              "review_count": 5028
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 116,
+              "review_count": 5604
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 126,
+              "review_count": 4999
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 138,
+              "review_count": 7007
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 112,
+              "review_count": 5991
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 110,
+              "review_count": 5157
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 97,
+              "review_count": 4565
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 124,
+              "review_count": 6611
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 100,
+              "review_count": 4906
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 130,
+              "review_count": 8827
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 113,
+              "review_count": 5937
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 145,
+              "review_count": 8408
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 163,
+              "review_count": 14379
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 177,
+              "review_count": 17045
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 189,
+              "review_count": 19387
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 199,
+              "review_count": 18529
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 244,
+              "review_count": 27268
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 238,
+              "review_count": 30103
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 260,
+              "review_count": 45719
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 203,
+              "review_count": 35602
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 205,
+              "review_count": 44890
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 164,
+              "review_count": 13238
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 160,
+              "review_count": 16649
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 164,
+              "review_count": 15725
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 142,
+              "review_count": 16162
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 173,
+              "review_count": 22726
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 84,
+              "review_count": 9488
+            },
+            {
+              "release_year": 2013,
+              "movie_count": 2,
+              "review_count": 73
+            },
+            {
+              "release_year": 2022,
+              "movie_count": 1,
+              "review_count": 260
+            },
+            {
+              "release_year": 2023,
+              "movie_count": 1,
+              "review_count": 2
+            },
+            {
+              "release_year": 2026,
+              "movie_count": 1,
+              "review_count": 17
             }
           ],
           "samples_ms": [
-            48.279086,
-            46.85422,
-            48.381868
+            81.485038,
+            93.893142,
+            85.312769
           ],
-          "median_ms": 48.279086,
-          "row_count": 50
+          "median_ms": 85.312769,
+          "row_count": 100
         }
       ]
     },
@@ -2645,11 +4502,11 @@
             }
           ],
           "samples_ms": [
-            6.098264,
-            6.004354,
-            7.177853
+            10.016934,
+            11.263486,
+            9.870367
           ],
-          "median_ms": 6.098264,
+          "median_ms": 10.016934,
           "row_count": 3
         },
         {
@@ -2670,11 +4527,11 @@
             }
           ],
           "samples_ms": [
-            6.731336,
-            5.74651,
-            5.883756
+            10.895606,
+            9.010071,
+            9.067282
           ],
-          "median_ms": 5.883756,
+          "median_ms": 9.067282,
           "row_count": 3
         },
         {
@@ -2695,11 +4552,11 @@
             }
           ],
           "samples_ms": [
-            224.578802,
-            198.917685,
-            191.662238
+            371.67379,
+            343.706108,
+            468.642214
           ],
-          "median_ms": 198.917685,
+          "median_ms": 371.67379,
           "row_count": 3
         },
         {
@@ -2720,11 +4577,11 @@
             }
           ],
           "samples_ms": [
-            202.712308,
-            205.181385,
-            386.276924
+            251.079229,
+            273.106112,
+            267.192303
           ],
-          "median_ms": 205.181385,
+          "median_ms": 267.192303,
           "row_count": 3
         },
         {
@@ -2745,11 +4602,11 @@
             }
           ],
           "samples_ms": [
-            56.256049,
-            68.035776,
-            59.659879
+            81.638157,
+            82.870046,
+            82.851547
           ],
-          "median_ms": 59.659879,
+          "median_ms": 82.851547,
           "row_count": 3
         },
         {
@@ -2770,11 +4627,11 @@
             }
           ],
           "samples_ms": [
-            61.850869,
-            57.431063,
-            59.899058
+            83.294238,
+            93.822575,
+            85.584327
           ],
-          "median_ms": 59.899058,
+          "median_ms": 85.584327,
           "row_count": 3
         }
       ]
@@ -2800,11 +4657,11 @@
             }
           ],
           "samples_ms": [
-            9.36556,
-            9.25021,
-            12.552788
+            13.128889,
+            13.46724,
+            13.635108
           ],
-          "median_ms": 9.36556,
+          "median_ms": 13.46724,
           "row_count": 1
         },
         {
@@ -2818,11 +4675,11 @@
             }
           ],
           "samples_ms": [
-            12.425432,
-            9.487429,
-            9.986846
+            14.204935,
+            12.661314,
+            11.844088
           ],
-          "median_ms": 9.986846,
+          "median_ms": 12.661314,
           "row_count": 1
         },
         {
@@ -2836,11 +4693,11 @@
             }
           ],
           "samples_ms": [
-            199.1736,
-            141.812247,
-            147.923959
+            337.405743,
+            203.164478,
+            200.536581
           ],
-          "median_ms": 147.923959,
+          "median_ms": 203.164478,
           "row_count": 1
         },
         {
@@ -2854,11 +4711,11 @@
             }
           ],
           "samples_ms": [
-            129.390989,
-            135.504117,
-            117.56482
+            187.010964,
+            192.608632,
+            182.566156
           ],
-          "median_ms": 129.390989,
+          "median_ms": 187.010964,
           "row_count": 1
         },
         {
@@ -2872,11 +4729,11 @@
             }
           ],
           "samples_ms": [
-            35.448903,
-            36.242898,
-            34.571098
+            56.783724,
+            54.199833,
+            59.666328
           ],
-          "median_ms": 35.448903,
+          "median_ms": 56.783724,
           "row_count": 1
         },
         {
@@ -2890,15 +4747,15 @@
             }
           ],
           "samples_ms": [
-            36.784823,
-            39.721408,
-            36.009913
+            70.999454,
+            53.013963,
+            57.30418
           ],
-          "median_ms": 36.784823,
+          "median_ms": 57.30418,
           "row_count": 1
         }
       ]
     }
   ],
-  "finished_at": "2026-12-20T15:58:53.213683+00:00"
+  "finished_at": "2026-12-20T17:02:03.991761+00:00"
 }

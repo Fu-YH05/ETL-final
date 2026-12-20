@@ -12,19 +12,22 @@ from etl.local_db import dsn
 
 
 DDL = Path(__file__).resolve().parents[1] / 'sql/warehouse_snapshot.sql'
-VERSION = 1
+VERSION = 2
+SUPPORTED_READ_VERSIONS = (1, VERSION)
 # A trailing :i or :l denotes a Spark integer or long. Unmarked columns are strings.
 TABLES = {
-    'movie': 'movie_id title title_key release_year:i',
-    'edition': ('product_id movie_id title title_key classification media_format publication_date '
+    'movie': ('movie_id title title_key release_year:i us_release_year:i us_release_month:i '
+              'us_release_quarter:i us_release_weekday:i'),
+    'edition': ('product_id movie_id title title_key classification evidence_url media_format publication_date '
                 'publication_precision publication_year:i publication_month:i publication_quarter:i '
                 'publication_weekday:i crawl_status'),
     'page': 'product_id page_url',
     'credit': 'movie_id person_id person_name role',
     'genre': 'movie_id genre',
     'review': ('review_id movie_id product_id source_file_id:i record_no:i reviewer_id profile_name '
-               'helpful_votes:i total_votes:i score_tenths:i review_time_unix:l summary review_text'),
-    'movie_stats': 'movie_id review_count:l scored_count:l score_sum:l positive_count:l',
+               'helpful_votes:i total_votes:i score_tenths:i review_time_unix:l summary review_text body_sentiment'),
+    'movie_stats': ('movie_id review_count:l scored_count:l score_sum:l positive_count:l '
+                    'body_scored_count:l body_positive_count:l'),
     'classification': 'classification product_count:l raw_review_count:l',
 }
 
@@ -41,7 +44,7 @@ def attach(conn, snapshot):
 
 def manifest(conn):
     result = conn.execute('SELECT document FROM snapshot_manifest').fetchone()
-    if result is None or result[0].get('version') != VERSION:
+    if result is None or result[0].get('version') not in SUPPORTED_READ_VERSIONS:
         raise ValueError('不支持此分析快照版本')
     return result[0]
 
@@ -54,11 +57,31 @@ def build(database, snapshot):
         conn.execute(sql.SQL('CREATE SCHEMA {}').format(sql.Identifier(schema_name(snapshot))))
         attach(conn, snapshot)
         conn.execute("SET LOCAL DateStyle TO 'ISO, YMD'")
+        if conn.execute("SELECT to_regclass('public.review_body_sentiment')").fetchone()[0]:
+            from etl.review_body_sentiment import MODEL
+
+            conn.execute(sql.SQL('''CREATE TEMP VIEW warehouse_body_sentiment AS
+                SELECT source_file_id, record_no, label FROM public.review_body_sentiment WHERE model={}''').format(sql.Literal(MODEL)))
+        else:
+            conn.execute('''CREATE TEMP VIEW warehouse_body_sentiment AS
+                SELECT null::smallint AS source_file_id, null::integer AS record_no, null::text AS label WHERE false''')
         conn.execute(DDL.read_text(encoding='utf-8'))
         counts = {table: conn.execute(sql.SQL('SELECT count(*) FROM {}').format(sql.Identifier(table))).fetchone()[0]
                   for table in TABLES}
+        quality = conn.execute('''SELECT
+            (SELECT count(*) FROM review WHERE score_tenths NOT BETWEEN 10 AND 50) AS invalid_review_scores,
+            (SELECT count(*) FROM review WHERE review_time_unix IS NULL) AS reviews_without_time,
+            (SELECT count(*) FROM movie WHERE release_year IS NULL) AS movies_without_year,
+            (SELECT count(*) FROM movie m WHERE NOT EXISTS (SELECT 1 FROM review r WHERE r.movie_id=m.movie_id))
+                AS movies_without_reviews,
+            (SELECT count(*) FROM edition WHERE movie_id IS NULL) AS editions_not_linked,
+            (SELECT count(*) FROM page WHERE page_url NOT LIKE 'http://www.amazon.com/%'
+                AND page_url NOT LIKE 'https://www.amazon.com/%') AS pages_outside_amazon
+            ''').fetchone()
+        quality = dict(zip(('invalid_review_scores', 'reviews_without_time', 'movies_without_year',
+                            'movies_without_reviews', 'editions_not_linked', 'pages_outside_amazon'), quality))
         sources = conn.execute('SELECT sha256, parser_version FROM public.source_file_version ORDER BY sha256').fetchall()
-        metadata = dict(snapshot=snapshot, token=str(uuid4()), version=VERSION, counts=counts,
+        metadata = dict(snapshot=snapshot, token=str(uuid4()), version=VERSION, counts=counts, quality=quality,
                         sources=[dict(sha256=sha, parser_version=parser) for sha, parser in sources],
                         created_at=conn.execute('SELECT now()').fetchone()[0].isoformat())
         conn.execute('CREATE TABLE snapshot_manifest (document jsonb NOT NULL)')
@@ -80,6 +103,8 @@ def export(database, snapshot, root):
             conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
             attach(conn, snapshot)
             metadata = manifest(conn)
+            if metadata['version'] != VERSION:
+                raise ValueError('请构建新版分析快照后导出')
             metadata['sha256'] = {}
             for table in TABLES:
                 digest = hashlib.sha256()

@@ -6,8 +6,8 @@ from statistics import median
 from time import perf_counter_ns
 
 from .backends import Neo4j, Postgres, Spark, neo_driver, spark_session
-from .queries import QUERIES, parameters, statement
-from .snapshot import VERSION, schema_name
+from .queries import QUERIES, TIME_QUERIES, parameters, statement
+from .snapshot import schema_name
 
 
 ENGINES = ('postgres', 'spark', 'neo4j')
@@ -27,6 +27,7 @@ class Benchmark:
         self.spark_root = spark_root
         self.spark = None
         self.driver = None
+        self.verified = {}
 
     def close(self):
         if self.driver is not None:
@@ -57,15 +58,27 @@ class Benchmark:
                         if self.driver is None:
                             self.driver = neo_driver()
                         backend = stack.enter_context(closing(Neo4j(self.driver, self.snapshot)))
-                    if (backend.metadata['version'] != VERSION or backend.metadata['token'] != token):
+                    if (backend.metadata['version'] != postgres.metadata['version'] or backend.metadata['token'] != token):
                         raise ValueError('快照版本或标识与 PostgreSQL 不一致')
+                    if query_id in TIME_QUERIES and not getattr(backend, 'release', True):
+                        raise ValueError(f'{engine} 缺少上映扩展快照，无法执行时间查询')
+                    expected = postgres.metadata.get('counts')
+                    if not expected:
+                        raise ValueError('PostgreSQL manifest 缺少记录数')
+                    if backend.metadata.get('counts') != expected:
+                        raise ValueError('快照记录数缺失或与 PostgreSQL 不一致')
+                    if self.verified.get(engine) != token:
+                        actual = backend.table_counts()
+                        if actual != expected:
+                            raise ValueError(f'{engine} 实际记录数与 manifest 不一致')
+                        self.verified[engine] = token
                 except Exception as exc:
-                    LOG.error('%s unavailable (%s)', engine, type(exc).__name__)
-                    results.append(dict(engine=engine, error=f'连接或快照校验失败（{type(exc).__name__}）'))
+                    LOG.error('%s unavailable (%s: %s)', engine, type(exc).__name__, str(exc)[:500])
+                    results.append(dict(engine=engine, error=f'连接或快照校验失败（{type(exc).__name__}: {str(exc)[:300]}）'))
                     continue
                 for profile in profiles:
                     try:
-                        query = statement(query_id, engine, profile)
+                        query = statement(query_id, engine, profile, values)
                         warm = rows_key(backend.fetch(query, values))
                         samples = []
                         for _ in range(repeats):
@@ -77,9 +90,9 @@ class Benchmark:
                         results.append(dict(engine=engine, profile=profile, rows=rows, samples_ms=samples,
                                             median_ms=median(samples), row_count=len(rows)))
                     except Exception as exc:
-                        LOG.error('%s %s %s failed (%s)', engine, profile, query_id, type(exc).__name__)
+                        LOG.error('%s %s %s failed (%s: %s)', engine, profile, query_id, type(exc).__name__, str(exc)[:500])
                         LOG.debug('Query failure details', exc_info=True)
-                        results.append(dict(engine=engine, profile=profile, error=f'查询失败（{type(exc).__name__}）'))
+                        results.append(dict(engine=engine, profile=profile, error=f'查询失败（{type(exc).__name__}: {str(exc)[:300]}）'))
         row_sets = [rows_key(entry['rows']) for entry in results if 'rows' in entry]
         consistent = (all(rows == row_sets[0] for rows in row_sets[1:]) if len(row_sets) > 1 else None)
         complete = len(row_sets) == len(engines) * len(profiles)
