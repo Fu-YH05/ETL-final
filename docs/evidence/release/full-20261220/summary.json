@@ -1,0 +1,111 @@
+{
+  "batch_id": "wikidata-bulk-20261220",
+  "movies": 15063,
+  "batches": 252,
+  "retrieved_from": "2026-12-19T19:17:46.449286+00:00",
+  "retrieved_to": "2026-12-19T19:52:48.167310+00:00",
+  "events": 31156,
+  "movies_with_events": 13784,
+  "selection_rules": {
+    "earliest_premiere_day": 3796,
+    "us_release_day": 2484,
+    "unmatched": 1280,
+    "year_only": 7439,
+    "month_only": 64
+  },
+  "precision_counts": {
+    "day": 20201,
+    "year": 10420,
+    "month": 534,
+    "decade": 1
+  },
+  "day_level_movies": 6280,
+  "day_level_rate": 0.4169,
+  "movies_with_country": 5422,
+  "movies_with_us": 2573,
+  "distinct_countries": 620,
+  "countries_with_iso": 102,
+  "movies_with_multiple_dates": 5247,
+  "year_conflicts": 1948,
+  "year_conflict_examples": [
+    {
+      "tconst": "tt0081163",
+      "imdb": 1980,
+      "wikidata": "1981"
+    },
+    {
+      "tconst": "tt1156067",
+      "imdb": 2009,
+      "wikidata": "2010"
+    },
+    {
+      "tconst": "tt1205489",
+      "imdb": 2008,
+      "wikidata": "2009"
+    },
+    {
+      "tconst": "tt0414993",
+      "imdb": 2006,
+      "wikidata": "2007"
+    },
+    {
+      "tconst": "tt1601913",
+      "imdb": 2011,
+      "wikidata": "2012"
+    },
+    {
+      "tconst": "tt0412080",
+      "imdb": 2005,
+      "wikidata": "2006"
+    },
+    {
+      "tconst": "tt0034583",
+      "imdb": 1942,
+      "wikidata": "1943"
+    },
+    {
+      "tconst": "tt0289043",
+      "imdb": 2002,
+      "wikidata": "2003"
+    },
+    {
+      "tconst": "tt0363163",
+      "imdb": 2004,
+      "wikidata": "2005"
+    },
+    {
+      "tconst": "tt0245429",
+      "imdb": 2001,
+      "wikidata": "2002"
+    }
+  ],
+  "weekday_distribution": {
+    "1": 249,
+    "2": 292,
+    "3": 779,
+    "4": 2007,
+    "5": 2407,
+    "6": 325,
+    "7": 221
+  },
+  "month_distribution": {
+    "1": 440,
+    "2": 500,
+    "3": 517,
+    "4": 489,
+    "5": 587,
+    "6": 541,
+    "7": 507,
+    "8": 485,
+    "9": 586,
+    "10": 590,
+    "11": 514,
+    "12": 588
+  },
+  "quarter_distribution": {
+    "1": 1457,
+    "2": 1617,
+    "3": 1578,
+    "4": 1692
+  }
+}

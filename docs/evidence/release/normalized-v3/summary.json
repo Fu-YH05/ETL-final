@@ -1,0 +1,197 @@
+{
+  "movies": 15063,
+  "movies_with_events": 13784,
+  "precision_movies": {
+    "day": 6280,
+    "month": 64,
+    "year": 7439,
+    "decade": 1,
+    "other": 0,
+    "none": 1279
+  },
+  "selection_rules": {
+    "earliest_known_day": 3796,
+    "us_release_day": 2484,
+    "year_only": 7439,
+    "month_only": 64,
+    "decade_only": 1,
+    "no_event": 1279
+  },
+  "reviews_total": 663016,
+  "review_weighted": {
+    "day": 0.79,
+    "month_or_better": 0.7916,
+    "day_reviews": 523776,
+    "month_reviews": 524876
+  },
+  "tiers": {
+    "1-9": {
+      "movies": 6884,
+      "day": 1596,
+      "month": 41,
+      "year": 4210,
+      "decade": 1,
+      "none": 1036,
+      "reviews": 28612
+    },
+    "10-99": {
+      "movies": 6638,
+      "day": 3310,
+      "month": 20,
+      "year": 3068,
+      "decade": 0,
+      "none": 240,
+      "reviews": 209785
+    },
+    "100-999": {
+      "movies": 1505,
+      "day": 1338,
+      "month": 3,
+      "year": 161,
+      "decade": 0,
+      "none": 3,
+      "reviews": 366804
+    },
+    "1000+": {
+      "movies": 36,
+      "day": 36,
+      "month": 0,
+      "year": 0,
+      "decade": 0,
+      "none": 0,
+      "reviews": 57815
+    }
+  },
+  "weekday": {
+    "1": 249,
+    "2": 292,
+    "3": 778,
+    "4": 2008,
+    "5": 2407,
+    "6": 325,
+    "7": 221
+  },
+  "month": {
+    "1": 440,
+    "2": 500,
+    "3": 517,
+    "4": 489,
+    "5": 586,
+    "6": 541,
+    "7": 507,
+    "8": 485,
+    "9": 587,
+    "10": 590,
+    "11": 514,
+    "12": 588
+  },
+  "quarter": {
+    "1": 1457,
+    "2": 1616,
+    "3": 1579,
+    "4": 1692
+  },
+  "conflicts": {
+    "no_conflict": 11836,
+    "selection_year_mismatch": 1320,
+    "all_event_year_mismatch": 628
+  },
+  "entity_match": {
+    "single_entity": 13780,
+    "multi_entity": 4
+  },
+  "us_release_with_earlier_day": 978,
+  "weekday_total": 6280,
+  "month_total": 6344,
+  "quarter_total": 6344,
+  "raw": {
+    "raw_rows": 31156,
+    "events": 31153,
+    "duplicates": 3,
+    "unknown_movie": 0
+  },
+  "ambiguous_movies": 4,
+  "ambiguous_detail": {
+    "tt0078788": [
+      "Q182692",
+      "Q3620669"
+    ],
+    "tt0092580": [
+      "Q17192344",
+      "Q654154"
+    ],
+    "tt0107399": [
+      "Q123330529",
+      "Q123330621",
+      "Q18124833"
+    ],
+    "tt0112389": [
+      "Q60662250",
+      "Q60662419"
+    ]
+  },
+  "canonical_entities": {
+    "tt0078788": "Q182692",
+    "tt0092580": "Q654154",
+    "tt0107399": "Q123330529",
+    "tt0112389": "Q60662250"
+  },
+  "location_entities": 620,
+  "location_types": {
+    "city": 135,
+    "country": 96,
+    "film_festival": 321,
+    "historical_state": 14,
+    "other": 45,
+    "region": 9
+  },
+  "locations_with_iso": 102,
+  "top_locations": [
+    [
+      "Germany",
+      4237
+    ],
+    [
+      "United States",
+      2688
+    ],
+    [
+      "France",
+      840
+    ],
+    [
+      "Sweden",
+      828
+    ],
+    [
+      "United Kingdom",
+      773
+    ],
+    [
+      "Canada",
+      563
+    ],
+    [
+      "Denmark",
+      561
+    ],
+    [
+      "Japan",
+      552
+    ],
+    [
+      "Finland",
+      466
+    ],
+    [
+      "Italy",
+      395
+    ]
+  ],
+  "rule_version": "release-normalize-v3",
+  "batches": 252,
+  "retrieved_from": "2026-12-19T19:17:46.449286+00:00",
+  "retrieved_to": "2026-12-19T19:52:48.167310+00:00",
+  "archive": "docs/evidence/release/full-20261220",
+  "reference": ".tmp/reference.json.gz"
+}

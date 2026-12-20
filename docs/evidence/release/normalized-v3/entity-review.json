@@ -1,0 +1,170 @@
+{
+  "rule": "年份与 IMDb 一致优先，其次日精度语句多者，再次候选记录总数多者，最后按 QID 升序；candidate_default 仅为占位，四部电影均待人工确认",
+  "movies": [
+    {
+      "tconst": "tt0078788",
+      "title": "Apocalypse Now",
+      "imdb_year": 1979,
+      "entities": [
+        {
+          "qid": "Q182692",
+          "label": "Q182692",
+          "types": [
+            "film"
+          ],
+          "tconst": [
+            "tt0078788"
+          ],
+          "dates": [
+            "1979-01-01 p=9",
+            "1979-05-10 p=11",
+            "1979-08-15 p=11",
+            "1979-10-04 p=11",
+            "2019-12-27 p=11"
+          ]
+        },
+        {
+          "qid": "Q3620669",
+          "label": "Apocalypse Now Redux",
+          "types": [
+            "film"
+          ],
+          "tconst": [
+            "tt0078788"
+          ],
+          "dates": [
+            "2001-01-01 p=9"
+          ]
+        }
+      ],
+      "candidate_default": "Q182692",
+      "review_status": "pending_confirmation",
+      "note": "Q182692 为 1979 年原版，Q3620669 为 2001 年导演剪辑版 Redux，属不同版本，两实体日期均保留；候选默认实体为 Q182692，待确认。"
+    },
+    {
+      "tconst": "tt0092580",
+      "title": "Aria",
+      "imdb_year": 1987,
+      "entities": [
+        {
+          "qid": "Q17192344",
+          "label": "Q17192344",
+          "types": [
+            "film"
+          ],
+          "tconst": [
+            "tt0092580"
+          ],
+          "dates": [
+            "1987-05-27 p=11"
+          ]
+        },
+        {
+          "qid": "Q654154",
+          "label": "Aria",
+          "types": [
+            "film"
+          ],
+          "tconst": [
+            "tt0092580"
+          ],
+          "dates": [
+            "1987-01-01 p=9",
+            "1987-09-03 p=11"
+          ]
+        }
+      ],
+      "candidate_default": "Q654154",
+      "review_status": "pending_confirmation",
+      "note": "两个实体都指向 1987 年影片 Aria，其中一个缺少英文标签，疑为重复条目；候选默认实体为 Q654154，待确认。"
+    },
+    {
+      "tconst": "tt0107399",
+      "title": "First Shot",
+      "imdb_year": 1993,
+      "entities": [
+        {
+          "qid": "Q123330529",
+          "label": "The Incorruptible",
+          "types": [
+            "film"
+          ],
+          "tconst": [
+            "tt0107399"
+          ],
+          "dates": [
+            "1993-02-25 p=11"
+          ]
+        },
+        {
+          "qid": "Q123330621",
+          "label": "Beyond the Copline",
+          "types": [
+            "film"
+          ],
+          "tconst": [
+            "tt0107399"
+          ],
+          "dates": [
+            "1993-02-25 p=11"
+          ]
+        },
+        {
+          "qid": "Q18124833",
+          "label": "First Shot",
+          "types": [
+            "film"
+          ],
+          "tconst": [
+            "tt0107399"
+          ],
+          "dates": [
+            "1993-01-01 p=9"
+          ]
+        }
+      ],
+      "candidate_default": "Q123330529",
+      "review_status": "pending_confirmation",
+      "note": "三个实体共用同一 IMDb ID 但标题不同（Beyond the Copline、The Incorruptible、First Shot），疑为不同影片被错误关联；三份来源均保留，First Shot 尚未人工确认，候选默认实体 Q123330529 仅作占位。"
+    },
+    {
+      "tconst": "tt0112389",
+      "title": "The Thief and the Cobbler",
+      "imdb_year": 1993,
+      "entities": [
+        {
+          "qid": "Q60662250",
+          "label": "The Princess and the Cobbler",
+          "types": [
+            "animated film"
+          ],
+          "tconst": [
+            "tt0112389"
+          ],
+          "dates": [
+            "1993-01-01 p=9",
+            "1994-07-15 p=11",
+            "1995-08-09 p=11",
+            "1995-08-25 p=11"
+          ]
+        },
+        {
+          "qid": "Q60662419",
+          "label": "Arabian Knight",
+          "types": [
+            "animated film"
+          ],
+          "tconst": [
+            "tt0112389"
+          ],
+          "dates": [
+            "1995-01-01 p=9"
+          ]
+        }
+      ],
+      "candidate_default": "Q60662250",
+      "review_status": "pending_confirmation",
+      "note": "The Princess and the Cobbler 与 Arabian Knight 是同一动画片的不同发行标题；候选默认实体为 Q60662250，待确认。"
+    }
+  ]
+}

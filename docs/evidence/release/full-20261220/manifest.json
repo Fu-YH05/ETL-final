@@ -1,0 +1,44 @@
+{
+  "batch_id": "wikidata-bulk-20261220",
+  "endpoint": "https://query.wikidata.org/sparql",
+  "user_agent": "ETL-course-project/1.0 (data-warehouse coursework)",
+  "query": "SELECT ?tconst ?film ?date ?precision ?country ?jurisdiction WHERE { … }",
+  "license": "Wikidata CC0 1.0",
+  "batch_size": 60,
+  "batches": 252,
+  "movies": 15063,
+  "events": 31156,
+  "retrieved_from": "2026-12-19T19:17:46.449286+00:00",
+  "retrieved_to": "2026-12-19T19:52:48.167310+00:00",
+  "retrieved_at_convention": "每个批次单独记录 retrieved_at，事件沿用所属批次时间",
+  "files": {
+    "batches.jsonl.gz": {
+      "bytes": 391432,
+      "sha256": "30356393dbadeea4bb46b8211508a199c5f5a19ceca4e16bd430f122028dd882"
+    },
+    "countries.json": {
+      "bytes": 48430,
+      "sha256": "e5b34377aa9fb4eaa93050761358f8fb8e6c978a2eb4b49c52bb4ecddd63aed5"
+    },
+    "events.jsonl.gz": {
+      "bytes": 1168201,
+      "sha256": "255d23c45ae88ac8f78708a1ce4a582354af923d652a1bf5448276dac4293fca"
+    },
+    "movies.json.gz": {
+      "bytes": 407656,
+      "sha256": "d846733a575f03e42c5e36336c68c544fb0df411560a8b388eedeea6b50bcbb3"
+    },
+    "selection.jsonl.gz": {
+      "bytes": 604282,
+      "sha256": "24518562b77440e508377f1358ca03ce93a53c69c704488a0efe1c93c9ee6962"
+    },
+    "summary.json": {
+      "bytes": 2171,
+      "sha256": "b62b1b6a7604ad1329da6f9b46c1b526ac5cdb883e93bc482e96457f6cc39fd3"
+    },
+    "tier-coverage.json": {
+      "bytes": 536,
+      "sha256": "496e9fa9cdb25df76cfd3a0da1c9213d15486ef9e67ebc3037f35adf6039178c"
+    }
+  }
+}

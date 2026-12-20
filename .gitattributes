@@ -1,0 +1,18 @@
+# 文本文件统一 LF，避免跨平台换行差异。
+* text=auto eol=lf
+*.py text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+
+# 证据文件必须逐字节一致：禁止 Git 做换行转换，否则 SHA-256 在 Linux/Docker 中失效。
+# 这些规则必须放在最后，Git 以最后匹配的规则为准。
+docs/evidence/** binary
+docs/evidence/**/*.json binary
+*.gz binary
+*.jsonl binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary

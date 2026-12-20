@@ -1,0 +1,107 @@
+{
+  "rule_version": "release-normalize-v2",
+  "checks": [
+    {
+      "code": "REL-01",
+      "expected": 15063,
+      "actual": 15063,
+      "ok": true
+    },
+    {
+      "code": "REL-02",
+      "expected": 252,
+      "actual": 252,
+      "ok": true
+    },
+    {
+      "code": "REL-03",
+      "expected": 31156,
+      "actual": 31156,
+      "ok": true
+    },
+    {
+      "code": "REL-05",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "REL-06",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "REL-07",
+      "expected": 6280,
+      "actual": 6280,
+      "ok": true
+    },
+    {
+      "code": "REL-08",
+      "expected": 64,
+      "actual": 64,
+      "ok": true
+    },
+    {
+      "code": "REL-09",
+      "expected": 1,
+      "actual": 1,
+      "ok": true
+    },
+    {
+      "code": "REL-10",
+      "expected": 1279,
+      "actual": 1279,
+      "ok": true
+    },
+    {
+      "code": "REL-11",
+      "expected": 0.7916,
+      "actual": 0.7916,
+      "ok": true
+    },
+    {
+      "code": "REL-12",
+      "expected": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "code": "REL-13",
+      "expected": 6280,
+      "actual": 6280,
+      "ok": true
+    },
+    {
+      "code": "REL-14",
+      "expected": 6344,
+      "actual": 6344,
+      "ok": true
+    },
+    {
+      "code": "REL-19",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "REL-20",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "REL-21",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "code": "REL-22",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    }
+  ]
+}

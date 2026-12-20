@@ -1,0 +1,34 @@
+{
+  "10-99": {
+    "movies": 6638,
+    "day": 3310,
+    "month": 20,
+    "year": 3068,
+    "none": 240,
+    "reviews": 209785
+  },
+  "1-9": {
+    "movies": 6884,
+    "day": 1596,
+    "month": 41,
+    "year": 4210,
+    "none": 1037,
+    "reviews": 28612
+  },
+  "100-999": {
+    "movies": 1505,
+    "day": 1338,
+    "month": 3,
+    "year": 161,
+    "none": 3,
+    "reviews": 366804
+  },
+  "1000+": {
+    "movies": 36,
+    "day": 36,
+    "month": 0,
+    "year": 0,
+    "none": 0,
+    "reviews": 57815
+  }
+}

@@ -1,0 +1,6948 @@
+{
+  "Q100": {
+    "iso": null,
+    "label": "Boston",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q1009": {
+    "iso": "CM",
+    "label": "Cameroon",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q1013": {
+    "iso": "LS",
+    "label": "Lesotho",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q123480",
+      "landlocked country",
+      "Q171441",
+      "enclave",
+      "Q417175",
+      "kingdom",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q102031069": {
+    "iso": null,
+    "label": "1990 San Sebastián International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1022": {
+    "iso": null,
+    "label": "Stuttgart",
+    "location_type": "city",
+    "types": [
+      "Q253030",
+      "major regional center",
+      "Q1066984",
+      "financial center",
+      "Q1549591",
+      "big city",
+      "Q2327515",
+      "City district in Baden-Württemberg",
+      "Q14784328",
+      "state capital in Germany",
+      "Q42744322",
+      "urban municipality in Germany",
+      "Q106517174",
+      "Option municipality"
+    ]
+  },
+  "Q1027": {
+    "iso": "MU",
+    "label": "Mauritius",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q3624078",
+      "sovereign state",
+      "Q11815167",
+      "archipelagic state"
+    ]
+  },
+  "Q1028": {
+    "iso": "MA",
+    "label": "Morocco",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q41614",
+      "constitutional monarchy",
+      "Q3624078",
+      "sovereign state",
+      "Q51576574",
+      "Mediterranean country"
+    ]
+  },
+  "Q10313": {
+    "iso": null,
+    "label": "San Sebastián",
+    "location_type": "city",
+    "types": [
+      "Q2074737",
+      "municipality of Spain"
+    ]
+  },
+  "Q1033": {
+    "iso": "NG",
+    "label": "Nigeria",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q512187",
+      "federal republic",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q104218016": {
+    "iso": null,
+    "label": "2021 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1043431": {
+    "iso": null,
+    "label": "Tokyo International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1045972": {
+    "iso": null,
+    "label": "2002 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1046931": {
+    "iso": null,
+    "label": "62nd Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1047707": {
+    "iso": null,
+    "label": "1949 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1047840": {
+    "iso": null,
+    "label": "1958 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1049": {
+    "iso": "SD",
+    "label": "Sudan",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q1088391",
+      "rump state",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q1054923": {
+    "iso": null,
+    "label": "British Hong Kong",
+    "location_type": "historical_state",
+    "types": [
+      "Q1351282",
+      "crown colony",
+      "Q15379753",
+      "British Dependent Territory",
+      "Q19953632",
+      "former administrative territorial entity"
+    ]
+  },
+  "Q1067286": {
+    "iso": null,
+    "label": "Charlotte Motor Speedway",
+    "location_type": "other",
+    "types": [
+      "Q2338524",
+      "motorsport racing track"
+    ]
+  },
+  "Q107006926": {
+    "iso": null,
+    "label": "2022 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1070889": {
+    "iso": null,
+    "label": "Taormina Film Fest",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1071936": {
+    "iso": null,
+    "label": "Chicago International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q5257307",
+      "prize"
+    ]
+  },
+  "Q1073282": {
+    "iso": null,
+    "label": "2003 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1088627": {
+    "iso": null,
+    "label": "2008 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1089696": {
+    "iso": null,
+    "label": "2000 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1091419": {
+    "iso": null,
+    "label": "2007 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q109320740": {
+    "iso": null,
+    "label": "Venice Film Festival 1975",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q111524959": {
+    "iso": null,
+    "label": "USA Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1122565": {
+    "iso": null,
+    "label": "Grauman's Chinese Theatre",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater"
+    ]
+  },
+  "Q112741075": {
+    "iso": null,
+    "label": "Montreal International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q11299": {
+    "iso": null,
+    "label": "Manhattan",
+    "location_type": "city",
+    "types": [
+      "Q408804",
+      "borough of New York City",
+      "Q3301053",
+      "consolidated city-county"
+    ]
+  },
+  "Q114": {
+    "iso": "KE",
+    "label": "Kenya",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q11600197": {
+    "iso": null,
+    "label": "第13屆東京國際影展",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1164477": {
+    "iso": null,
+    "label": "2011 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q11703": {
+    "iso": "VI",
+    "label": "United States Virgin Islands",
+    "location_type": "country",
+    "types": [
+      "Q462778",
+      "insular area of the United States",
+      "Q783733",
+      "unincorporated territory of the United States",
+      "Q1352230",
+      "territory of the United States"
+    ]
+  },
+  "Q118297011": {
+    "iso": null,
+    "label": "2024 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1183": {
+    "iso": "PR",
+    "label": "Puerto Rico",
+    "location_type": "country",
+    "types": [
+      "Q462778",
+      "insular area of the United States",
+      "Q609591",
+      "commonwealth",
+      "Q783733",
+      "unincorporated territory of the United States",
+      "Q1048835",
+      "political territorial entity",
+      "Q1352230",
+      "territory of the United States",
+      "Q3502482",
+      "cultural region",
+      "Q7252696",
+      "Provincial deputation in Spanish America"
+    ]
+  },
+  "Q1187041": {
+    "iso": null,
+    "label": "State College",
+    "location_type": "other",
+    "types": [
+      "Q777120",
+      "borough of Pennsylvania"
+    ]
+  },
+  "Q1189150": {
+    "iso": null,
+    "label": "Hong Kong International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1199774": {
+    "iso": null,
+    "label": "Westwood",
+    "location_type": "region",
+    "types": [
+      "Q52154375",
+      "district or neighborhood of Los Angeles"
+    ]
+  },
+  "Q1206012": {
+    "iso": null,
+    "label": "German Reich",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country"
+    ]
+  },
+  "Q12150516": {
+    "iso": null,
+    "label": "1999 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1218": {
+    "iso": null,
+    "label": "Jerusalem",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city"
+    ]
+  },
+  "Q12225": {
+    "iso": null,
+    "label": "Murcia",
+    "location_type": "city",
+    "types": [
+      "Q2074737",
+      "municipality of Spain"
+    ]
+  },
+  "Q1229098": {
+    "iso": null,
+    "label": "Disney California Adventure",
+    "location_type": "other",
+    "types": [
+      "Q2416723",
+      "theme park"
+    ]
+  },
+  "Q12439": {
+    "iso": null,
+    "label": "Detroit",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q902814",
+      "border city",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q124802035": {
+    "iso": null,
+    "label": "South by Southwest 2009",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition",
+      "Q27968043",
+      "festival occurrence",
+      "Q108095628",
+      "conference edition"
+    ]
+  },
+  "Q124802037": {
+    "iso": null,
+    "label": "South by Southwest 2010",
+    "location_type": "film_festival",
+    "types": [
+      "Q27968043",
+      "festival occurrence",
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q124802038": {
+    "iso": null,
+    "label": "South by Southwest 2011",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition",
+      "Q27968043",
+      "festival occurrence"
+    ]
+  },
+  "Q124802039": {
+    "iso": null,
+    "label": "South by Southwest 2012",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition",
+      "Q27968043",
+      "festival occurrence",
+      "Q108095628",
+      "conference edition"
+    ]
+  },
+  "Q125733920": {
+    "iso": null,
+    "label": "Texas Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q125734027": {
+    "iso": null,
+    "label": "Buffalo Niagara Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q125734933": {
+    "iso": null,
+    "label": "Auckland International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q127856": {
+    "iso": null,
+    "label": "Beverly Hills",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q127867982": {
+    "iso": null,
+    "label": "1996 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q128031650": {
+    "iso": null,
+    "label": "1998 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q128104921": {
+    "iso": null,
+    "label": "2000 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q128244": {
+    "iso": null,
+    "label": "Waco",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q1284745": {
+    "iso": null,
+    "label": "Edinburgh International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1285856": {
+    "iso": null,
+    "label": "2010 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q128891": {
+    "iso": null,
+    "label": "Lafayette",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q3301053",
+      "consolidated city-county"
+    ]
+  },
+  "Q12892": {
+    "iso": null,
+    "label": "Antwerp",
+    "location_type": "city",
+    "types": [
+      "Q493522",
+      "municipality of Belgium",
+      "Q2264924",
+      "port city",
+      "Q15273785",
+      "Belgian municipality with the title of city"
+    ]
+  },
+  "Q128943324": {
+    "iso": null,
+    "label": "Montreal World Film Festival 2000",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1296": {
+    "iso": null,
+    "label": "Ghent",
+    "location_type": "city",
+    "types": [
+      "Q493522",
+      "municipality of Belgium",
+      "Q581830",
+      "carfree city",
+      "Q1549591",
+      "big city",
+      "Q15273785",
+      "Belgian municipality with the title of city"
+    ]
+  },
+  "Q1297": {
+    "iso": null,
+    "label": "Chicago",
+    "location_type": "city",
+    "types": [
+      "Q208511",
+      "global city",
+      "Q1549591",
+      "big city",
+      "Q110071194",
+      "city of Illinois"
+    ]
+  },
+  "Q12995": {
+    "iso": null,
+    "label": "Kortrijk",
+    "location_type": "city",
+    "types": [
+      "Q493522",
+      "municipality of Belgium",
+      "Q15273785",
+      "Belgian municipality with the title of city"
+    ]
+  },
+  "Q130283105": {
+    "iso": null,
+    "label": "37th Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q130283160": {
+    "iso": null,
+    "label": "35th Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q130283177": {
+    "iso": null,
+    "label": "34th Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q130305291": {
+    "iso": null,
+    "label": "27th Locarno Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q130425708": {
+    "iso": null,
+    "label": "32nd Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q130425735": {
+    "iso": null,
+    "label": "31st Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q130425761": {
+    "iso": null,
+    "label": "30th Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q130871": {
+    "iso": null,
+    "label": "Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q11483816",
+      "annual event"
+    ]
+  },
+  "Q131192280": {
+    "iso": null,
+    "label": "29th Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1323689": {
+    "iso": null,
+    "label": "BFI London Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1325279": {
+    "iso": null,
+    "label": "Fantasporto",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1335": {
+    "iso": null,
+    "label": "Montevideo",
+    "location_type": "city",
+    "types": [
+      "Q1422929",
+      "primate city",
+      "Q1637706",
+      "million city",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q1342": {
+    "iso": null,
+    "label": "Pittsburgh",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1549591",
+      "big city",
+      "Q5888666",
+      "home rule municipality of Pennsylvania",
+      "Q21010817",
+      "city of Pennsylvania"
+    ]
+  },
+  "Q13426199": {
+    "iso": null,
+    "label": "Republic of China",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country",
+      "Q11514315",
+      "historical period"
+    ]
+  },
+  "Q134376037": {
+    "iso": null,
+    "label": "10th Locarno Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q134392326": {
+    "iso": null,
+    "label": "29th  Locarno Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q134397831": {
+    "iso": null,
+    "label": "30th Locarno Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q134493344": {
+    "iso": null,
+    "label": "17th Karlovy Vary International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q134493357": {
+    "iso": null,
+    "label": "31st Karlovy Vary International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q134493802": {
+    "iso": null,
+    "label": "1986 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q134493803": {
+    "iso": null,
+    "label": "1987 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q134493805": {
+    "iso": null,
+    "label": "1989 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1345": {
+    "iso": null,
+    "label": "Philadelphia",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q3301053",
+      "consolidated city-county",
+      "Q5888666",
+      "home rule municipality of Pennsylvania",
+      "Q21010817",
+      "city of Pennsylvania"
+    ]
+  },
+  "Q134882374": {
+    "iso": null,
+    "label": "40th Locarno Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q134883299": {
+    "iso": null,
+    "label": "42nd Locarno Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1374050": {
+    "iso": null,
+    "label": "Palm Springs International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q137732613": {
+    "iso": null,
+    "label": "Q137732613",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1384": {
+    "iso": null,
+    "label": "New York",
+    "location_type": "region",
+    "types": [
+      "Q35657",
+      "U.S. state"
+    ]
+  },
+  "Q138938452": {
+    "iso": null,
+    "label": "26th Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q139511066": {
+    "iso": null,
+    "label": "2004 Tribeca Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1395889": {
+    "iso": null,
+    "label": "Fantasy Filmfest",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q140277178": {
+    "iso": null,
+    "label": "Montreal World Film Festival 1987",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q140277406": {
+    "iso": null,
+    "label": "Montreal World Film Festival 1986",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q140286801": {
+    "iso": null,
+    "label": "Montreal World Film Festival 1989",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q140329293": {
+    "iso": null,
+    "label": "25th Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q140352768": {
+    "iso": null,
+    "label": "34th International Film Festival Rotterdam",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1408657": {
+    "iso": null,
+    "label": "Deauville American Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q141108": {
+    "iso": null,
+    "label": "Fajr International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1414659": {
+    "iso": null,
+    "label": "Hamburg International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1414673": {
+    "iso": null,
+    "label": "Filmfestival Max Ophuels Prize",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q4220917",
+      "film award"
+    ]
+  },
+  "Q142": {
+    "iso": "FR",
+    "label": "France",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q1428": {
+    "iso": null,
+    "label": "Georgia",
+    "location_type": "region",
+    "types": [
+      "Q35657",
+      "U.S. state"
+    ]
+  },
+  "Q1441481": {
+    "iso": null,
+    "label": "Torino Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1449": {
+    "iso": null,
+    "label": "Genoa",
+    "location_type": "city",
+    "types": [
+      "Q747074",
+      "comune of Italy",
+      "Q1549591",
+      "big city",
+      "Q2264924",
+      "port city"
+    ]
+  },
+  "Q145": {
+    "iso": "GB",
+    "label": "United Kingdom",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q3624078",
+      "sovereign state",
+      "Q20181813",
+      "colonial power"
+    ]
+  },
+  "Q1461": {
+    "iso": null,
+    "label": "Manila",
+    "location_type": "city",
+    "types": [
+      "Q174844",
+      "megacity",
+      "Q200250",
+      "metropolis",
+      "Q1549591",
+      "big city",
+      "Q29946056",
+      "highly urbanized city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q1473": {
+    "iso": null,
+    "label": "Davao City",
+    "location_type": "city",
+    "types": [
+      "Q29946056",
+      "highly urbanized city"
+    ]
+  },
+  "Q148": {
+    "iso": "CN",
+    "label": "People's Republic of China",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q1489": {
+    "iso": null,
+    "label": "Mexico City",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q174844",
+      "megacity",
+      "Q200250",
+      "metropolis",
+      "Q257391",
+      "federal capital",
+      "Q1422929",
+      "primate city",
+      "Q1549591",
+      "big city",
+      "Q20528428",
+      "federative entity of Mexico",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q1490": {
+    "iso": null,
+    "label": "Tokyo",
+    "location_type": "city",
+    "types": [
+      "Q50337",
+      "prefecture of Japan",
+      "Q174844",
+      "megacity",
+      "Q200250",
+      "metropolis",
+      "Q208511",
+      "global city",
+      "Q1025961",
+      "capital of Japan",
+      "Q1066984",
+      "financial center",
+      "Q1200957",
+      "tourist destination",
+      "Q1549591",
+      "big city",
+      "Q51929311",
+      "largest city",
+      "Q124313007",
+      "metropolitan prefecture"
+    ]
+  },
+  "Q1492": {
+    "iso": null,
+    "label": "Barcelona",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q33146843",
+      "municipality of Catalonia"
+    ]
+  },
+  "Q15144762": {
+    "iso": null,
+    "label": "1976 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146060": {
+    "iso": null,
+    "label": "1977 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146076": {
+    "iso": null,
+    "label": "1978 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146081": {
+    "iso": null,
+    "label": "1979 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146100": {
+    "iso": null,
+    "label": "1981 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146118": {
+    "iso": null,
+    "label": "1983 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146148": {
+    "iso": null,
+    "label": "1985 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146170": {
+    "iso": null,
+    "label": "1986 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146183": {
+    "iso": null,
+    "label": "1987 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146641": {
+    "iso": null,
+    "label": "1988 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15146642": {
+    "iso": null,
+    "label": "1989 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15147938": {
+    "iso": null,
+    "label": "1991 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15147940": {
+    "iso": null,
+    "label": "1992 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15147995": {
+    "iso": null,
+    "label": "1994 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15148006": {
+    "iso": null,
+    "label": "1995 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15148018": {
+    "iso": null,
+    "label": "1996 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q15180": {
+    "iso": "SU",
+    "label": "Soviet Union",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country"
+    ]
+  },
+  "Q1518021": {
+    "iso": null,
+    "label": "60th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1524": {
+    "iso": null,
+    "label": "Athens",
+    "location_type": "city",
+    "types": [
+      "Q200250",
+      "metropolis",
+      "Q1549591",
+      "big city",
+      "Q5500203",
+      "free city",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q1533": {
+    "iso": null,
+    "label": "Caracas",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q5119",
+      "capital city",
+      "Q257391",
+      "federal capital",
+      "Q1549591",
+      "big city",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q1548462": {
+    "iso": null,
+    "label": "57th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q155": {
+    "iso": "BR",
+    "label": "Brazil",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q859563",
+      "secular state",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q1559713": {
+    "iso": null,
+    "label": "Gothenburg Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q15695": {
+    "iso": null,
+    "label": "Salamanca",
+    "location_type": "city",
+    "types": [
+      "Q2074737",
+      "municipality of Spain"
+    ]
+  },
+  "Q1574680": {
+    "iso": null,
+    "label": "51st Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1576451": {
+    "iso": null,
+    "label": "Thessaloniki International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1578899": {
+    "iso": null,
+    "label": "Warsaw International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q618779",
+      "award"
+    ]
+  },
+  "Q158428": {
+    "iso": null,
+    "label": "Stockholm International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q159": {
+    "iso": "RU",
+    "label": "Russia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q859563",
+      "secular state",
+      "Q1323642",
+      "transcontinental country",
+      "Q3624078",
+      "sovereign state",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q16": {
+    "iso": "CA",
+    "label": "Canada",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q1606937": {
+    "iso": null,
+    "label": "50th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1607396": {
+    "iso": null,
+    "label": "47th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q162279": {
+    "iso": null,
+    "label": "Kuopio",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q856076",
+      "municipality of Finland"
+    ]
+  },
+  "Q1628530": {
+    "iso": null,
+    "label": "42nd Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q16554": {
+    "iso": null,
+    "label": "Denver",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q3301053",
+      "consolidated city-county",
+      "Q140044899",
+      "municipality of Colorado"
+    ]
+  },
+  "Q16555": {
+    "iso": null,
+    "label": "Houston",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q2264924",
+      "port city"
+    ]
+  },
+  "Q16556": {
+    "iso": null,
+    "label": "Phoenix",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1549591",
+      "big city",
+      "Q138164278",
+      "city in Arizona"
+    ]
+  },
+  "Q16557": {
+    "iso": null,
+    "label": "Dallas",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q16558": {
+    "iso": null,
+    "label": "Fort Worth",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q16559": {
+    "iso": null,
+    "label": "Austin",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1549591",
+      "big city",
+      "Q138010797",
+      "city of Texas"
+    ]
+  },
+  "Q16562": {
+    "iso": null,
+    "label": "El Paso",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q902814",
+      "border city",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q166304": {
+    "iso": null,
+    "label": "Billings",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q1666506": {
+    "iso": null,
+    "label": "International Documentary Film Festival Amsterdam",
+    "location_type": "film_festival",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1667150": {
+    "iso": null,
+    "label": "59th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1667152": {
+    "iso": null,
+    "label": "63rd Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1667159": {
+    "iso": null,
+    "label": "67th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1667294": {
+    "iso": null,
+    "label": "Hof International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q16957": {
+    "iso": "DD",
+    "label": "East Germany",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country"
+    ]
+  },
+  "Q17": {
+    "iso": "JP",
+    "label": "Japan",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q1708409": {
+    "iso": null,
+    "label": "2012 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q172": {
+    "iso": null,
+    "label": "Toronto",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q1066984",
+      "financial center",
+      "Q1549591",
+      "big city",
+      "Q14762300",
+      "single-tier municipality",
+      "Q18810091",
+      "census division of Canada",
+      "Q21507383",
+      "provincial or territorial capital city in Canada",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q1726": {
+    "iso": null,
+    "label": "Munich",
+    "location_type": "city",
+    "types": [
+      "Q134626",
+      "district capital",
+      "Q200250",
+      "metropolis",
+      "Q1066984",
+      "financial center",
+      "Q1180262",
+      "residenz",
+      "Q1187811",
+      "college town",
+      "Q1418640",
+      "local government in Germany",
+      "Q1549591",
+      "big city",
+      "Q42744322",
+      "urban municipality in Germany",
+      "Q85631896",
+      "urban district of Bavaria"
+    ]
+  },
+  "Q1738508": {
+    "iso": null,
+    "label": "2007 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q132241",
+      "festival",
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q174": {
+    "iso": null,
+    "label": "São Paulo",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q174844",
+      "megacity",
+      "Q1549591",
+      "big city",
+      "Q3184121",
+      "municipality of Brazil",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q1741": {
+    "iso": null,
+    "label": "Vienna",
+    "location_type": "city",
+    "types": [
+      "Q133442",
+      "city-state",
+      "Q171441",
+      "enclave",
+      "Q200250",
+      "metropolis",
+      "Q257391",
+      "federal capital",
+      "Q261543",
+      "federal state of Austria",
+      "Q262882",
+      "statutory city of Austria",
+      "Q667509",
+      "municipality of Austria",
+      "Q871419",
+      "district of Austria",
+      "Q13539802",
+      "place with town rights and privileges",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q1748": {
+    "iso": null,
+    "label": "Copenhagen",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q1392581",
+      "cycling city",
+      "Q1549591",
+      "big city",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q17512749": {
+    "iso": null,
+    "label": "Burbank International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1754": {
+    "iso": null,
+    "label": "Stockholm",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q707813",
+      "Hanseatic city",
+      "Q1549591",
+      "big city",
+      "Q2264924",
+      "port city",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q176": {
+    "iso": null,
+    "label": "Quebec",
+    "location_type": "region",
+    "types": [
+      "Q11828004",
+      "province of Canada"
+    ]
+  },
+  "Q1761": {
+    "iso": null,
+    "label": "Dublin",
+    "location_type": "city",
+    "types": [
+      "Q5119",
+      "capital city",
+      "Q15284",
+      "municipality",
+      "Q1549591",
+      "big city",
+      "Q2264924",
+      "port city",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q1776226": {
+    "iso": null,
+    "label": "2008 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1777089": {
+    "iso": null,
+    "label": "Bergen International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q179850": {
+    "iso": null,
+    "label": "14th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q180876": {
+    "iso": null,
+    "label": "45th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q18125": {
+    "iso": null,
+    "label": "Manchester",
+    "location_type": "city",
+    "types": [
+      "Q1115575",
+      "civil parish",
+      "Q1867820",
+      "city status in the United Kingdom",
+      "Q7897276",
+      "unparished area"
+    ]
+  },
+  "Q1819947": {
+    "iso": null,
+    "label": "Westwood",
+    "location_type": "other",
+    "types": [
+      "Q498162",
+      "census-designated place in the United States"
+    ]
+  },
+  "Q183": {
+    "iso": "DE",
+    "label": "Germany",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q18383": {
+    "iso": null,
+    "label": "Providence",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q184": {
+    "iso": "BY",
+    "label": "Belarus",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q123480",
+      "landlocked country",
+      "Q179164",
+      "unitary state",
+      "Q619610",
+      "social state",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q18479213": {
+    "iso": null,
+    "label": "Ft. Lauderdale International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q18575": {
+    "iso": null,
+    "label": "Tucson",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q1859779": {
+    "iso": null,
+    "label": "New Horizons Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q1861": {
+    "iso": null,
+    "label": "Bangkok",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q174844",
+      "megacity",
+      "Q1066984",
+      "financial center",
+      "Q1549591",
+      "big city",
+      "Q10864048",
+      "first-level administrative division",
+      "Q15634695",
+      "special administrative area of Thailand",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q18660973": {
+    "iso": null,
+    "label": "Night Visions Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q189": {
+    "iso": "IS",
+    "label": "Iceland",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q3624078",
+      "sovereign state",
+      "Q140892892",
+      "country sometimes considered transcontinental"
+    ]
+  },
+  "Q1891": {
+    "iso": null,
+    "label": "Bologna",
+    "location_type": "other",
+    "types": [
+      "Q747074",
+      "comune of Italy"
+    ]
+  },
+  "Q1904": {
+    "iso": null,
+    "label": "Ontario",
+    "location_type": "region",
+    "types": [
+      "Q11828004",
+      "province of Canada"
+    ]
+  },
+  "Q191": {
+    "iso": "EE",
+    "label": "Estonia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q179164",
+      "unitary state",
+      "Q3624078",
+      "sovereign state",
+      "Q63791824",
+      "country bordering the Baltic Sea"
+    ]
+  },
+  "Q1930": {
+    "iso": null,
+    "label": "Ottawa",
+    "location_type": "city",
+    "types": [
+      "Q257391",
+      "federal capital",
+      "Q1549591",
+      "big city",
+      "Q14762300",
+      "single-tier municipality",
+      "Q17457753",
+      "census subdivision in Canada",
+      "Q18810091",
+      "census division of Canada"
+    ]
+  },
+  "Q19361347": {
+    "iso": null,
+    "label": "Ziegfeld Theatre",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater"
+    ]
+  },
+  "Q1953283": {
+    "iso": null,
+    "label": "Prague",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q19606121": {
+    "iso": null,
+    "label": "2004 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q19606123": {
+    "iso": null,
+    "label": "2005 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q1975525": {
+    "iso": null,
+    "label": "Rättvik",
+    "location_type": "other",
+    "types": [
+      "Q12813115",
+      "urban area in Sweden"
+    ]
+  },
+  "Q1998364": {
+    "iso": null,
+    "label": "Brazil",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q20": {
+    "iso": "NO",
+    "label": "Norway",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q2004827": {
+    "iso": null,
+    "label": "New Amsterdam Theatre",
+    "location_type": "other",
+    "types": [
+      "Q24354",
+      "theatre building",
+      "Q41253",
+      "movie theater",
+      "Q235065",
+      "Broadway theatre"
+    ]
+  },
+  "Q20053335": {
+    "iso": null,
+    "label": "Cineclube do Porto",
+    "location_type": "other",
+    "types": [
+      "Q1415086",
+      "film society"
+    ]
+  },
+  "Q2005904": {
+    "iso": null,
+    "label": "Vancouver International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q202223": {
+    "iso": null,
+    "label": "Asia Pacific Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q20991140": {
+    "iso": null,
+    "label": "Athens International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q211": {
+    "iso": "LV",
+    "label": "Latvia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state",
+      "Q63791824",
+      "country bordering the Baltic Sea"
+    ]
+  },
+  "Q212": {
+    "iso": "UA",
+    "label": "Ukraine",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q179164",
+      "unitary state",
+      "Q619610",
+      "social state",
+      "Q3624078",
+      "sovereign state",
+      "Q4209223",
+      "Rechtsstaat",
+      "Q4835091",
+      "territory"
+    ]
+  },
+  "Q213": {
+    "iso": "CZ",
+    "label": "Czech Republic",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q123480",
+      "landlocked country",
+      "Q3624078",
+      "sovereign state",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q213205": {
+    "iso": null,
+    "label": "San Francisco Bay Area",
+    "location_type": "other",
+    "types": [
+      "Q1907114",
+      "metropolitan area",
+      "Q2221906",
+      "geographic location"
+    ]
+  },
+  "Q2135": {
+    "iso": null,
+    "label": "Winnipeg",
+    "location_type": "city",
+    "types": [
+      "Q1549591",
+      "big city",
+      "Q130626256",
+      "city in Canada"
+    ]
+  },
+  "Q214": {
+    "iso": "SK",
+    "label": "Slovakia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q123480",
+      "landlocked country",
+      "Q3624078",
+      "sovereign state",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q214086": {
+    "iso": null,
+    "label": "Romandy",
+    "location_type": "region",
+    "types": [
+      "Q82794",
+      "region",
+      "Q3502482",
+      "cultural region"
+    ]
+  },
+  "Q214364": {
+    "iso": null,
+    "label": "Alpe d'Huez",
+    "location_type": "other",
+    "types": [
+      "Q130003",
+      "ski resort",
+      "Q110544132",
+      "free flight site"
+    ]
+  },
+  "Q215": {
+    "iso": "SI",
+    "label": "Slovenia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state",
+      "Q22909549",
+      "unitary parliamentary republic",
+      "Q51576574",
+      "Mediterranean country"
+    ]
+  },
+  "Q21512688": {
+    "iso": null,
+    "label": "2001 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q2171194": {
+    "iso": null,
+    "label": "Royce Hall",
+    "location_type": "other",
+    "types": [
+      "Q19844914",
+      "university building"
+    ]
+  },
+  "Q218": {
+    "iso": "RO",
+    "label": "Romania",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q179671",
+      "nation state",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q219": {
+    "iso": "BG",
+    "label": "Bulgaria",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q179164",
+      "unitary state",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q220": {
+    "iso": null,
+    "label": "Rome",
+    "location_type": "city",
+    "types": [
+      "Q5119",
+      "capital city",
+      "Q200250",
+      "metropolis",
+      "Q747074",
+      "comune of Italy",
+      "Q902814",
+      "border city",
+      "Q1187811",
+      "college town",
+      "Q1200957",
+      "tourist destination",
+      "Q1549591",
+      "big city",
+      "Q3685476",
+      "abolished municipality in Italy",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q224": {
+    "iso": "HR",
+    "label": "Croatia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q179164",
+      "unitary state",
+      "Q3624078",
+      "sovereign state",
+      "Q51576574",
+      "Mediterranean country"
+    ]
+  },
+  "Q225": {
+    "iso": "BA",
+    "label": "Bosnia and Herzegovina",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state",
+      "Q51576574",
+      "Mediterranean country"
+    ]
+  },
+  "Q22502": {
+    "iso": null,
+    "label": "Taiwan Island",
+    "location_type": "other",
+    "types": [
+      "Q23442",
+      "island"
+    ]
+  },
+  "Q2256": {
+    "iso": null,
+    "label": "Birmingham",
+    "location_type": "city",
+    "types": [
+      "Q200250",
+      "metropolis",
+      "Q1187811",
+      "college town",
+      "Q7897276",
+      "unparished area",
+      "Q141763519",
+      "city of the United Kingdom"
+    ]
+  },
+  "Q2268939": {
+    "iso": null,
+    "label": "Valladolid International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q229": {
+    "iso": "CY",
+    "label": "Cyprus",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q2293687": {
+    "iso": null,
+    "label": "Slamdance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q230": {
+    "iso": "GE",
+    "label": "Georgia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q179164",
+      "unitary state",
+      "Q236036",
+      "republic of the Soviet Union",
+      "Q3624078",
+      "sovereign state",
+      "Q4209223",
+      "Rechtsstaat",
+      "Q140892892",
+      "country sometimes considered transcontinental"
+    ]
+  },
+  "Q230408": {
+    "iso": null,
+    "label": "Zurich Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q232": {
+    "iso": "KZ",
+    "label": "Kazakhstan",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q123480",
+      "landlocked country",
+      "Q179164",
+      "unitary state",
+      "Q3624078",
+      "sovereign state",
+      "Q140892892",
+      "country sometimes considered transcontinental"
+    ]
+  },
+  "Q233": {
+    "iso": "MT",
+    "label": "Malta",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q23305968": {
+    "iso": null,
+    "label": "Q! Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q23337": {
+    "iso": null,
+    "label": "Salt Lake City",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q2344130": {
+    "iso": null,
+    "label": "Imagine Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q235": {
+    "iso": "MC",
+    "label": "Monaco",
+    "location_type": "city",
+    "types": [
+      "Q6256",
+      "country",
+      "Q133442",
+      "city-state",
+      "Q179164",
+      "unitary state",
+      "Q208500",
+      "principality",
+      "Q902814",
+      "border city",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q23556": {
+    "iso": null,
+    "label": "Atlanta",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q76514543",
+      "municipality of Georgia"
+    ]
+  },
+  "Q236": {
+    "iso": "ME",
+    "label": "Montenegro",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state",
+      "Q51576574",
+      "Mediterranean country",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q23635": {
+    "iso": "BM",
+    "label": "Bermuda",
+    "location_type": "country",
+    "types": [
+      "Q46395",
+      "British Overseas Territories",
+      "Q56061",
+      "administrative territorial entity"
+    ]
+  },
+  "Q23654338": {
+    "iso": null,
+    "label": "1994 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q23661": {
+    "iso": null,
+    "label": "Wellington",
+    "location_type": "city",
+    "types": [
+      "Q702492",
+      "urban area",
+      "Q1549591",
+      "big city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q238892": {
+    "iso": null,
+    "label": "1999 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q239": {
+    "iso": null,
+    "label": "Brussels",
+    "location_type": "city",
+    "types": [
+      "Q257391",
+      "federal capital",
+      "Q493522",
+      "municipality of Belgium",
+      "Q1375749",
+      "European City",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q2399132": {
+    "iso": null,
+    "label": "Seattle International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q2402350": {
+    "iso": null,
+    "label": "Telluride Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q2415901": {
+    "iso": null,
+    "label": "allied-occupied Germany",
+    "location_type": "region",
+    "types": [
+      "Q2577883",
+      "occupied territory",
+      "Q11514315",
+      "historical period",
+      "Q19953632",
+      "former administrative territorial entity"
+    ]
+  },
+  "Q241808": {
+    "iso": null,
+    "label": "Huntington",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q2452047": {
+    "iso": null,
+    "label": "Florida Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q25": {
+    "iso": null,
+    "label": "Wales",
+    "location_type": "country",
+    "types": [
+      "Q3336843",
+      "constituent country of the United Kingdom"
+    ]
+  },
+  "Q252": {
+    "iso": "ID",
+    "label": "Indonesia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q1520223",
+      "constitutional republic",
+      "Q3624078",
+      "sovereign state",
+      "Q11815167",
+      "archipelagic state"
+    ]
+  },
+  "Q25227": {
+    "iso": "AN",
+    "label": "Netherlands Antilles",
+    "location_type": "historical_state",
+    "types": [
+      "Q1402592",
+      "island group",
+      "Q3024240",
+      "historical country",
+      "Q15304003",
+      "country of the Kingdom of the Netherlands"
+    ]
+  },
+  "Q25287": {
+    "iso": null,
+    "label": "Gothenburg",
+    "location_type": "city",
+    "types": [
+      "Q1549591",
+      "big city",
+      "Q2264924",
+      "port city",
+      "Q12813115",
+      "urban area in Sweden"
+    ]
+  },
+  "Q2535455": {
+    "iso": null,
+    "label": "Avoriaz Fantastic Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q253570": {
+    "iso": null,
+    "label": "1975 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q25648": {
+    "iso": null,
+    "label": "New York Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q258": {
+    "iso": "ZA",
+    "label": "South Africa",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q260979": {
+    "iso": null,
+    "label": "Sydney Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q163740",
+      "nonprofit organization",
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q262": {
+    "iso": "DZ",
+    "label": "Algeria",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state",
+      "Q51576574",
+      "Mediterranean country"
+    ]
+  },
+  "Q264139": {
+    "iso": null,
+    "label": "1991 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q2683": {
+    "iso": null,
+    "label": "Parma",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q747074",
+      "comune of Italy",
+      "Q1549591",
+      "big city",
+      "Q5107861",
+      "medieval commune"
+    ]
+  },
+  "Q27": {
+    "iso": "IE",
+    "label": "Republic of Ireland",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q3624078",
+      "sovereign state",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q270": {
+    "iso": null,
+    "label": "Warsaw",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q56061",
+      "administrative territorial entity",
+      "Q200250",
+      "metropolis",
+      "Q925381",
+      "city with powiat rights in Poland",
+      "Q1200957",
+      "tourist destination",
+      "Q1549591",
+      "big city",
+      "Q1901835",
+      "seat of government",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q2721837": {
+    "iso": null,
+    "label": "São Paulo International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q2738153": {
+    "iso": null,
+    "label": "Festival dei Due Mondi",
+    "location_type": "other",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q868557",
+      "music festival",
+      "Q11483816",
+      "annual event",
+      "Q28057350",
+      "opera festival"
+    ]
+  },
+  "Q2739478": {
+    "iso": null,
+    "label": "Singapore International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q28": {
+    "iso": "HU",
+    "label": "Hungary",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q123480",
+      "landlocked country",
+      "Q3624078",
+      "sovereign state",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q2807": {
+    "iso": null,
+    "label": "Madrid",
+    "location_type": "city",
+    "types": [
+      "Q2074737",
+      "municipality of Spain"
+    ]
+  },
+  "Q28419": {
+    "iso": null,
+    "label": "Mandan",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q285599": {
+    "iso": null,
+    "label": "Albany",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q76514543",
+      "municipality of Georgia"
+    ]
+  },
+  "Q29": {
+    "iso": "ES",
+    "label": "Spain",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q179671",
+      "nation state",
+      "Q1250464",
+      "realm",
+      "Q3624078",
+      "sovereign state",
+      "Q51576574",
+      "Mediterranean country"
+    ]
+  },
+  "Q29639337": {
+    "iso": null,
+    "label": "2007 Tribeca Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q298": {
+    "iso": "CL",
+    "label": "Chile",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q6266",
+      "nation",
+      "Q1323642",
+      "transcontinental country",
+      "Q3624078",
+      "sovereign state",
+      "Q5255892",
+      "democratic republic"
+    ]
+  },
+  "Q29833556": {
+    "iso": null,
+    "label": "2005 Tribeca Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q29833564": {
+    "iso": null,
+    "label": "2006 Tribeca Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q29833609": {
+    "iso": null,
+    "label": "2009 Tribeca Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q29833627": {
+    "iso": null,
+    "label": "2010 Tribeca Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q29833944": {
+    "iso": null,
+    "label": "Seattle International Film Festival 2008",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q2997393": {
+    "iso": null,
+    "label": "Cork International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q29999": {
+    "iso": "NL",
+    "label": "Kingdom of the Netherlands",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q417175",
+      "kingdom",
+      "Q1250464",
+      "realm",
+      "Q3624078",
+      "sovereign state",
+      "Q20181813",
+      "colonial power"
+    ]
+  },
+  "Q30": {
+    "iso": "US",
+    "label": "United States",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q3029030": {
+    "iso": null,
+    "label": "Bangkok International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q304162": {
+    "iso": null,
+    "label": "1989 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q304223": {
+    "iso": null,
+    "label": "1983 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q304736": {
+    "iso": null,
+    "label": "2009 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3066295": {
+    "iso": null,
+    "label": "Fantasia International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3070142": {
+    "iso": null,
+    "label": "56th Locarno Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3070465": {
+    "iso": null,
+    "label": "Avignon Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3070578": {
+    "iso": null,
+    "label": "Paris Festival of Fantastic Films",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3070607": {
+    "iso": null,
+    "label": "Edinburgh International Television Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3070654": {
+    "iso": null,
+    "label": "Miami Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3070661": {
+    "iso": null,
+    "label": "Festival international du cinéma francophone en Acadie",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3070697": {
+    "iso": null,
+    "label": "Cleveland International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q163740",
+      "nonprofit organization",
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3070716": {
+    "iso": null,
+    "label": "Santa Barbara International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3070728": {
+    "iso": null,
+    "label": "Q3070728",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3070730": {
+    "iso": null,
+    "label": "41st Thessaloniki International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3070733": {
+    "iso": null,
+    "label": "43rd Thessaloniki International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3070735": {
+    "iso": null,
+    "label": "Q3070735",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3070736": {
+    "iso": null,
+    "label": "45th Thessaloniki International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3070738": {
+    "iso": null,
+    "label": "47th Thessaloniki International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q30912036": {
+    "iso": null,
+    "label": "French Film Tour",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q31": {
+    "iso": "BE",
+    "label": "Belgium",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q3130": {
+    "iso": null,
+    "label": "Sydney",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q200250",
+      "metropolis",
+      "Q208511",
+      "global city",
+      "Q1066984",
+      "financial center",
+      "Q1549591",
+      "big city",
+      "Q11271835",
+      "state capital",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q313332": {
+    "iso": null,
+    "label": "Sat.1",
+    "location_type": "other",
+    "types": [
+      "Q1378498",
+      "commercial broadcasting",
+      "Q1616075",
+      "television station"
+    ]
+  },
+  "Q3141": {
+    "iso": null,
+    "label": "Melbourne",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q200250",
+      "metropolis",
+      "Q1066984",
+      "financial center",
+      "Q1549591",
+      "big city",
+      "Q1907114",
+      "metropolitan area",
+      "Q7309306",
+      "region of Victoria",
+      "Q11271835",
+      "state capital"
+    ]
+  },
+  "Q32": {
+    "iso": "LU",
+    "label": "Luxembourg",
+    "location_type": "historical_state",
+    "types": [
+      "Q6256",
+      "country",
+      "Q123480",
+      "landlocked country",
+      "Q165116",
+      "grand duchy",
+      "Q179164",
+      "unitary state",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q32166": {
+    "iso": null,
+    "label": "34th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q32204": {
+    "iso": null,
+    "label": "35th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q322144": {
+    "iso": null,
+    "label": "International Filmfestival Mannheim-Heidelberg",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q322748": {
+    "iso": null,
+    "label": "4th Moscow International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q326220": {
+    "iso": null,
+    "label": "Montreal World Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q618779",
+      "award"
+    ]
+  },
+  "Q32651446": {
+    "iso": null,
+    "label": "Colosseum",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater",
+      "Q656720",
+      "workshop"
+    ]
+  },
+  "Q33": {
+    "iso": "FI",
+    "label": "Finland",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q179164",
+      "unitary state",
+      "Q3624078",
+      "sovereign state",
+      "Q63791824",
+      "country bordering the Baltic Sea"
+    ]
+  },
+  "Q3324994": {
+    "iso": null,
+    "label": "21st Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3325012": {
+    "iso": null,
+    "label": "33rd Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3325018": {
+    "iso": null,
+    "label": "40th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3325020": {
+    "iso": null,
+    "label": "48th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q332869": {
+    "iso": null,
+    "label": "Karlovy Vary International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q2085381",
+      "publishing house"
+    ]
+  },
+  "Q334": {
+    "iso": "SG",
+    "label": "Singapore",
+    "location_type": "city",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q133442",
+      "city-state",
+      "Q208511",
+      "global city",
+      "Q902814",
+      "border city",
+      "Q1549591",
+      "big city",
+      "Q2264924",
+      "port city",
+      "Q3624078",
+      "sovereign state",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q3349144": {
+    "iso": null,
+    "label": "Odeon Leicester Square",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater"
+    ]
+  },
+  "Q33946": {
+    "iso": null,
+    "label": "Czechoslovakia",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country"
+    ]
+  },
+  "Q34": {
+    "iso": "SE",
+    "label": "Sweden",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q41614",
+      "constitutional monarchy",
+      "Q179164",
+      "unitary state",
+      "Q3624078",
+      "sovereign state",
+      "Q63791824",
+      "country bordering the Baltic Sea"
+    ]
+  },
+  "Q340": {
+    "iso": null,
+    "label": "Montreal",
+    "location_type": "city",
+    "types": [
+      "Q200250",
+      "metropolis",
+      "Q1187811",
+      "college town",
+      "Q27676416",
+      "city or town of Quebec",
+      "Q104782082",
+      "territory outside RCM in Quebec"
+    ]
+  },
+  "Q34006": {
+    "iso": null,
+    "label": "Hollywood",
+    "location_type": "other",
+    "types": [
+      "Q123705",
+      "neighborhood"
+    ]
+  },
+  "Q34020": {
+    "iso": "NU",
+    "label": "Niue",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q1138279",
+      "associated state"
+    ]
+  },
+  "Q34370": {
+    "iso": null,
+    "label": "Rotterdam",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q486972",
+      "human settlement",
+      "Q1549591",
+      "big city",
+      "Q1852859",
+      "cadastral populated place in the Netherlands",
+      "Q2264924",
+      "port city",
+      "Q13539802",
+      "place with town rights and privileges"
+    ]
+  },
+  "Q3445927": {
+    "iso": null,
+    "label": "Royal Film Performance",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q34647": {
+    "iso": null,
+    "label": "Johannesburg",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q208511",
+      "global city",
+      "Q1066984",
+      "financial center",
+      "Q1549591",
+      "big city",
+      "Q11271835",
+      "state capital",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q34863": {
+    "iso": null,
+    "label": "Oklahoma City",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q35": {
+    "iso": "DK",
+    "label": "Denmark",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7275",
+      "state",
+      "Q20181813",
+      "colonial power",
+      "Q63791824",
+      "country bordering the Baltic Sea",
+      "Q66724388",
+      "autonomous country within the Kingdom of Denmark"
+    ]
+  },
+  "Q35436": {
+    "iso": null,
+    "label": "Saint-Vincent",
+    "location_type": "other",
+    "types": [
+      "Q747074",
+      "comune of Italy"
+    ]
+  },
+  "Q36": {
+    "iso": "PL",
+    "label": "Poland",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q36091": {
+    "iso": null,
+    "label": "Minneapolis",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q36433": {
+    "iso": null,
+    "label": "Porto",
+    "location_type": "city",
+    "types": [
+      "Q1549591",
+      "big city",
+      "Q13217644",
+      "municipality of Portugal"
+    ]
+  },
+  "Q36600": {
+    "iso": null,
+    "label": "The Hague",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q1852859",
+      "cadastral populated place in the Netherlands",
+      "Q2039348",
+      "municipality of the Netherlands",
+      "Q13539802",
+      "place with town rights and privileges"
+    ]
+  },
+  "Q36704": {
+    "iso": "YU",
+    "label": "Yugoslavia",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country"
+    ]
+  },
+  "Q37": {
+    "iso": "LT",
+    "label": "Lithuania",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q179164",
+      "unitary state",
+      "Q3624078",
+      "sovereign state",
+      "Q63791824",
+      "country bordering the Baltic Sea"
+    ]
+  },
+  "Q37066": {
+    "iso": null,
+    "label": "Bismarck",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q21518270",
+      "state or insular area capital of the United States"
+    ]
+  },
+  "Q3724821": {
+    "iso": null,
+    "label": "Empire Leicester Square",
+    "location_type": "other",
+    "types": [
+      "Q24354",
+      "theatre building",
+      "Q41253",
+      "movie theater"
+    ]
+  },
+  "Q3744045": {
+    "iso": null,
+    "label": "Festival dei popoli",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3744176": {
+    "iso": null,
+    "label": "Milan International Lesbian & Gay Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q375267": {
+    "iso": null,
+    "label": "1969 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q37836": {
+    "iso": null,
+    "label": "Milwaukee",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1549591",
+      "big city",
+      "Q15221304",
+      "first-class city"
+    ]
+  },
+  "Q38": {
+    "iso": "IT",
+    "label": "Italy",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q38022": {
+    "iso": null,
+    "label": "St. Louis",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1266818",
+      "independent city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q38453": {
+    "iso": null,
+    "label": "Columbia",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q3846032": {
+    "iso": null,
+    "label": "Alice Tully Hall",
+    "location_type": "other",
+    "types": [
+      "Q1060829",
+      "concert hall"
+    ]
+  },
+  "Q38511": {
+    "iso": null,
+    "label": "Turku",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q856076",
+      "municipality of Finland"
+    ]
+  },
+  "Q3857939": {
+    "iso": null,
+    "label": "Mill Valley Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q386281": {
+    "iso": null,
+    "label": "1996 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q386565": {
+    "iso": null,
+    "label": "Kosmos",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater"
+    ]
+  },
+  "Q3866173": {
+    "iso": null,
+    "label": "Pesaro Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q38804923": {
+    "iso": null,
+    "label": "Atlanta International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q39": {
+    "iso": "CH",
+    "label": "Switzerland",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7275",
+      "state",
+      "Q43702",
+      "federation",
+      "Q123480",
+      "landlocked country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q390018": {
+    "iso": null,
+    "label": "Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q220505",
+      "film festival",
+      "Q123980018",
+      "annual film festival"
+    ]
+  },
+  "Q3931687": {
+    "iso": null,
+    "label": "Regency Village Theatre",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater",
+      "Q4830453",
+      "business"
+    ]
+  },
+  "Q39336": {
+    "iso": null,
+    "label": "Rome Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q3950833": {
+    "iso": null,
+    "label": "2010 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3950963": {
+    "iso": null,
+    "label": "2012 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3950969": {
+    "iso": null,
+    "label": "2011 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3976982": {
+    "iso": null,
+    "label": "2002 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3976985": {
+    "iso": null,
+    "label": "2006 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3976986": {
+    "iso": null,
+    "label": "2007 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q3976987": {
+    "iso": null,
+    "label": "2009 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q398": {
+    "iso": "BH",
+    "label": "Bahrain",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q33837",
+      "archipelago",
+      "Q112099",
+      "island country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q39984": {
+    "iso": null,
+    "label": "Cannes",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q484170",
+      "commune of France"
+    ]
+  },
+  "Q40": {
+    "iso": "AT",
+    "label": "Austria",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q123480",
+      "landlocked country",
+      "Q3624078",
+      "sovereign state",
+      "Q4209223",
+      "Rechtsstaat",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q4006685": {
+    "iso": null,
+    "label": "1990 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q403": {
+    "iso": "RS",
+    "label": "Serbia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q123480",
+      "landlocked country",
+      "Q3624078",
+      "sovereign state",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q4053307": {
+    "iso": null,
+    "label": "14th Moscow International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4053342": {
+    "iso": null,
+    "label": "15th Moscow International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4053349": {
+    "iso": null,
+    "label": "24th Moscow International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q408": {
+    "iso": "AU",
+    "label": "Australia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q43702",
+      "federation",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q40840": {
+    "iso": null,
+    "label": "Tampere",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q856076",
+      "municipality of Finland"
+    ]
+  },
+  "Q40881": {
+    "iso": null,
+    "label": "Carson City",
+    "location_type": "city",
+    "types": [
+      "Q1266818",
+      "independent city in the United States",
+      "Q21518270",
+      "state or insular area capital of the United States"
+    ]
+  },
+  "Q4093": {
+    "iso": null,
+    "label": "Glasgow",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q202435",
+      "lieutenancy area of Scotland",
+      "Q1549591",
+      "big city",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q41": {
+    "iso": "GR",
+    "label": "Greece",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q41304": {
+    "iso": null,
+    "label": "Weimar Republic",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country",
+      "Q11514315",
+      "historical period"
+    ]
+  },
+  "Q414": {
+    "iso": "AR",
+    "label": "Argentina",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q6266",
+      "nation",
+      "Q3624078",
+      "sovereign state",
+      "Q10551526",
+      "confessional state",
+      "Q140892892",
+      "country sometimes considered transcontinental"
+    ]
+  },
+  "Q4175681": {
+    "iso": null,
+    "label": "Cine Universitario del Uruguay",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater",
+      "Q1352795",
+      "cinematheque"
+    ]
+  },
+  "Q41819": {
+    "iso": null,
+    "label": "Kansas City",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q131338872",
+      "LGBT sanctuary city"
+    ]
+  },
+  "Q419": {
+    "iso": "PE",
+    "label": "Peru",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q4220958": {
+    "iso": null,
+    "label": "2006 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q42297734": {
+    "iso": null,
+    "label": "MacArthur Theater",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater"
+    ]
+  },
+  "Q42369": {
+    "iso": null,
+    "label": "Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q15275719",
+      "recurring event",
+      "Q123980018",
+      "annual film festival"
+    ]
+  },
+  "Q428459": {
+    "iso": null,
+    "label": "Figueira da Foz",
+    "location_type": "city",
+    "types": [
+      "Q13217644",
+      "municipality of Portugal"
+    ]
+  },
+  "Q43": {
+    "iso": "TR",
+    "label": "Turkey",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q339834",
+      "regional power",
+      "Q619610",
+      "social state",
+      "Q859563",
+      "secular state",
+      "Q1323642",
+      "transcontinental country",
+      "Q3624078",
+      "sovereign state",
+      "Q51576574",
+      "Mediterranean country",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q43196": {
+    "iso": null,
+    "label": "Cincinnati",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1549591",
+      "big city",
+      "Q108569710",
+      "city of Ohio"
+    ]
+  },
+  "Q4349550": {
+    "iso": null,
+    "label": "Rajamäki",
+    "location_type": "other",
+    "types": [
+      "Q532",
+      "village",
+      "Q61492541",
+      "urban area in Finland"
+    ]
+  },
+  "Q43668": {
+    "iso": null,
+    "label": "Louisville",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q3301053",
+      "consolidated city-county"
+    ]
+  },
+  "Q44564": {
+    "iso": null,
+    "label": "Charleston",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q21518270",
+      "state or insular area capital of the United States"
+    ]
+  },
+  "Q4483214": {
+    "iso": null,
+    "label": "Fantasporto 1981",
+    "location_type": "other",
+    "types": [
+      "Q27968043",
+      "festival occurrence"
+    ]
+  },
+  "Q4492637": {
+    "iso": null,
+    "label": "Frameline Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q163740",
+      "nonprofit organization",
+      "Q220505",
+      "film festival",
+      "Q62018250",
+      "LGBT film festival"
+    ]
+  },
+  "Q45": {
+    "iso": "PT",
+    "label": "Portugal",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q4592851": {
+    "iso": null,
+    "label": "1997 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4594041": {
+    "iso": null,
+    "label": "1998 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4595178": {
+    "iso": null,
+    "label": "1999 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4597913": {
+    "iso": null,
+    "label": "2000 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4599162": {
+    "iso": null,
+    "label": "2001 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q46": {
+    "iso": null,
+    "label": "Europe",
+    "location_type": "other",
+    "types": [
+      "Q5107",
+      "continent",
+      "Q2418896",
+      "part of the world"
+    ]
+  },
+  "Q4600554": {
+    "iso": null,
+    "label": "2002 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4601868": {
+    "iso": null,
+    "label": "2003 Sundance Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4601907": {
+    "iso": null,
+    "label": "2003 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4603363": {
+    "iso": null,
+    "label": "2004 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4612077": {
+    "iso": null,
+    "label": "2008 Toronto International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q466351": {
+    "iso": null,
+    "label": "40th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q467983": {
+    "iso": null,
+    "label": "41st Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4681709": {
+    "iso": null,
+    "label": "Adelaide Festival",
+    "location_type": "other",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q4801521",
+      "arts festival",
+      "Q11812394",
+      "theatre company"
+    ]
+  },
+  "Q472674": {
+    "iso": null,
+    "label": "36th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q472695": {
+    "iso": null,
+    "label": "33rd Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q4743772": {
+    "iso": null,
+    "label": "American Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q4784991": {
+    "iso": null,
+    "label": "ArcLight Hollywood",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater"
+    ]
+  },
+  "Q4823084": {
+    "iso": null,
+    "label": "Austin Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q482633": {
+    "iso": null,
+    "label": "Busan International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q482993": {
+    "iso": null,
+    "label": "Park City",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q48989": {
+    "iso": null,
+    "label": "ZDF",
+    "location_type": "other",
+    "types": [
+      "Q26398",
+      "public broadcasting",
+      "Q1254874",
+      "television network",
+      "Q2961812",
+      "generalist television channel"
+    ]
+  },
+  "Q49": {
+    "iso": null,
+    "label": "North America",
+    "location_type": "other",
+    "types": [
+      "Q5107",
+      "continent",
+      "Q855697",
+      "subcontinent",
+      "Q2418896",
+      "part of the world"
+    ]
+  },
+  "Q490": {
+    "iso": null,
+    "label": "Milan",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q200250",
+      "metropolis",
+      "Q747074",
+      "comune of Italy",
+      "Q956214",
+      "chef-lieu",
+      "Q1549591",
+      "big city",
+      "Q4115680",
+      "Italian city-state"
+    ]
+  },
+  "Q49024": {
+    "iso": null,
+    "label": "Venice Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q490732": {
+    "iso": null,
+    "label": "Fort Collins",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q49111": {
+    "iso": null,
+    "label": "Cambridge",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q49174": {
+    "iso": null,
+    "label": "Bridgeport",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q49233": {
+    "iso": null,
+    "label": "Orlando",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q49241": {
+    "iso": null,
+    "label": "Lexington",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q3301053",
+      "consolidated city-county"
+    ]
+  },
+  "Q49273": {
+    "iso": null,
+    "label": "Lubbock",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q493378": {
+    "iso": null,
+    "label": "Culver City",
+    "location_type": "city",
+    "types": [
+      "Q13218357",
+      "city of California",
+      "Q13218391",
+      "charter city of California"
+    ]
+  },
+  "Q4947907": {
+    "iso": null,
+    "label": "Boston Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q495": {
+    "iso": null,
+    "label": "Turin",
+    "location_type": "city",
+    "types": [
+      "Q747074",
+      "comune of Italy",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q4985536": {
+    "iso": null,
+    "label": "Buenos Aires International Festival of Independent Cinema",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q5002755": {
+    "iso": null,
+    "label": "Butt-Numb-A-Thon",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q502053": {
+    "iso": null,
+    "label": "Locarno Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q220505",
+      "film festival",
+      "Q1454553",
+      "outdoor cinema",
+      "Q5257307",
+      "prize"
+    ]
+  },
+  "Q5083": {
+    "iso": null,
+    "label": "Seattle",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q5092": {
+    "iso": null,
+    "label": "Baltimore",
+    "location_type": "city",
+    "types": [
+      "Q1266818",
+      "independent city in the United States"
+    ]
+  },
+  "Q5095662": {
+    "iso": null,
+    "label": "Chicago International Children's Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q510527": {
+    "iso": null,
+    "label": "2011 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q5112": {
+    "iso": null,
+    "label": "Adelaide",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q5119",
+      "capital city"
+    ]
+  },
+  "Q5120634": {
+    "iso": null,
+    "label": "CineVegas International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q5120812": {
+    "iso": null,
+    "label": "Cinemalaya Philippine Independent Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q5120872": {
+    "iso": null,
+    "label": "Cinequest San Jose Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q163740",
+      "nonprofit organization",
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q5121154": {
+    "iso": null,
+    "label": "Cinéfest Sudbury International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q15275719",
+      "recurring event"
+    ]
+  },
+  "Q524055": {
+    "iso": null,
+    "label": "46th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q5245468": {
+    "iso": null,
+    "label": "Dead by Dawn Horror Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q526875": {
+    "iso": null,
+    "label": "1963 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q538736": {
+    "iso": null,
+    "label": "2001 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q5434116": {
+    "iso": null,
+    "label": "Fantafestival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q5434188": {
+    "iso": null,
+    "label": "Fantastic Fest",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q543469": {
+    "iso": null,
+    "label": "Giffoni Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q543565": {
+    "iso": null,
+    "label": "Munich International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q11483816",
+      "annual event"
+    ]
+  },
+  "Q5448939": {
+    "iso": null,
+    "label": "Film Fest New Haven",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q5449056": {
+    "iso": null,
+    "label": "Filmex",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q5465": {
+    "iso": null,
+    "label": "Cape Town",
+    "location_type": "city",
+    "types": [
+      "Q5119",
+      "capital city",
+      "Q1549591",
+      "big city",
+      "Q2264924",
+      "port city",
+      "Q15042037",
+      "statistical territorial entity",
+      "Q105742469",
+      "legislative capital",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q5468": {
+    "iso": null,
+    "label": "Durban",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q1549591",
+      "big city",
+      "Q2264924",
+      "port city"
+    ]
+  },
+  "Q548316": {
+    "iso": null,
+    "label": "2005 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q55": {
+    "iso": null,
+    "label": "Netherlands",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q15304003",
+      "country of the Kingdom of the Netherlands"
+    ]
+  },
+  "Q550443": {
+    "iso": null,
+    "label": "29th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q550891": {
+    "iso": null,
+    "label": "27th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q550910": {
+    "iso": null,
+    "label": "20th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q550941": {
+    "iso": null,
+    "label": "25th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q550946": {
+    "iso": null,
+    "label": "23rd Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q550959": {
+    "iso": null,
+    "label": "22nd Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q552209": {
+    "iso": null,
+    "label": "7th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q553210": {
+    "iso": null,
+    "label": "2010 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q55602772": {
+    "iso": null,
+    "label": "34th Karlovy Vary International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q55602781": {
+    "iso": null,
+    "label": "35th Karlovy Vary International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q55602785": {
+    "iso": null,
+    "label": "36th Karlovy Vary International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q55602791": {
+    "iso": null,
+    "label": "37th Karlovy Vary International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q55602795": {
+    "iso": null,
+    "label": "38th Karlovy Vary International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q55602796": {
+    "iso": null,
+    "label": "39th Karlovy Vary International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q5645778": {
+    "iso": null,
+    "label": "Hammerstein Ballroom",
+    "location_type": "other",
+    "types": [
+      "Q805353",
+      "ballroom",
+      "Q1076486",
+      "sports venue",
+      "Q8719053",
+      "music venue"
+    ]
+  },
+  "Q568219": {
+    "iso": null,
+    "label": "Festival international du film fantastique de Gérardmer",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q5684482": {
+    "iso": null,
+    "label": "Tehran International Film Festival",
+    "location_type": "other",
+    "types": [
+      "Q132241",
+      "festival"
+    ]
+  },
+  "Q5692837": {
+    "iso": null,
+    "label": "Heartland Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q5705": {
+    "iso": null,
+    "label": "Catalonia",
+    "location_type": "other",
+    "types": [
+      "Q10742",
+      "autonomous community of Spain",
+      "Q2736168",
+      "historical nationality"
+    ]
+  },
+  "Q5710494": {
+    "iso": null,
+    "label": "Helsinki Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q572039": {
+    "iso": null,
+    "label": "52nd Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q574075": {
+    "iso": null,
+    "label": "60th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q579634": {
+    "iso": null,
+    "label": "San Francisco International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q585": {
+    "iso": null,
+    "label": "Oslo",
+    "location_type": "city",
+    "types": [
+      "Q1306755",
+      "administrative centre",
+      "Q1549591",
+      "big city",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q585623": {
+    "iso": null,
+    "label": "Mystic",
+    "location_type": "other",
+    "types": [
+      "Q498162",
+      "census-designated place in the United States",
+      "Q17343829",
+      "unincorporated community"
+    ]
+  },
+  "Q585910": {
+    "iso": null,
+    "label": "Screamfest Horror Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q587298": {
+    "iso": null,
+    "label": "1993 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q593901": {
+    "iso": null,
+    "label": "1961 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q597": {
+    "iso": null,
+    "label": "Lisbon",
+    "location_type": "city",
+    "types": [
+      "Q15647906",
+      "city of Portugal",
+      "Q108178728",
+      "national capital",
+      "Q129676344",
+      "large city"
+    ]
+  },
+  "Q598055": {
+    "iso": null,
+    "label": "1957 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q5988": {
+    "iso": null,
+    "label": "Jalasjärvi",
+    "location_type": "city",
+    "types": [
+      "Q17468533",
+      "former municipality of Finland"
+    ]
+  },
+  "Q60": {
+    "iso": null,
+    "label": "New York City",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q174844",
+      "megacity",
+      "Q200250",
+      "metropolis",
+      "Q208511",
+      "global city",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q2264924",
+      "port city",
+      "Q15063611",
+      "city in the state of New York",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q609508": {
+    "iso": null,
+    "label": "Vienna International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q61": {
+    "iso": null,
+    "label": "Washington, D.C.",
+    "location_type": "city",
+    "types": [
+      "Q257391",
+      "federal capital",
+      "Q486972",
+      "human settlement",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q15840617",
+      "planned national capital",
+      "Q114496982",
+      "political city"
+    ]
+  },
+  "Q6157": {
+    "iso": null,
+    "label": "Seinäjoki",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q856076",
+      "municipality of Finland"
+    ]
+  },
+  "Q617729": {
+    "iso": null,
+    "label": "Jerusalem Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q619124": {
+    "iso": null,
+    "label": "Apollo Theater",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater",
+      "Q622425",
+      "nightclub",
+      "Q8719053",
+      "music venue"
+    ]
+  },
+  "Q62": {
+    "iso": null,
+    "label": "San Francisco",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q3559093",
+      "sanctuary city",
+      "Q13218382",
+      "charter city and county"
+    ]
+  },
+  "Q622423": {
+    "iso": null,
+    "label": "San Sebastián International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q43229",
+      "organization",
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q634414": {
+    "iso": null,
+    "label": "1981 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q6346": {
+    "iso": null,
+    "label": "Indianapolis",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1074523",
+      "planned community",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city",
+      "Q3301053",
+      "consolidated city-county"
+    ]
+  },
+  "Q63466": {
+    "iso": null,
+    "label": "47th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q63469": {
+    "iso": null,
+    "label": "49th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q63676371": {
+    "iso": null,
+    "label": "LA Femme Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q64": {
+    "iso": null,
+    "label": "Berlin",
+    "location_type": "city",
+    "types": [
+      "Q133442",
+      "city-state",
+      "Q200250",
+      "metropolis",
+      "Q257391",
+      "federal capital",
+      "Q707813",
+      "Hanseatic city",
+      "Q1221156",
+      "federated state of Germany",
+      "Q1901835",
+      "seat of government",
+      "Q15974307",
+      "Unitary municipality in Germany",
+      "Q42744322",
+      "urban municipality in Germany",
+      "Q51929311",
+      "largest city",
+      "Q67123843",
+      "town divided by border",
+      "Q114401982",
+      "independent city in Berlin"
+    ]
+  },
+  "Q643953": {
+    "iso": null,
+    "label": "Santa Maria",
+    "location_type": "city",
+    "types": [
+      "Q13218357",
+      "city of California",
+      "Q13218391",
+      "charter city of California"
+    ]
+  },
+  "Q647768": {
+    "iso": null,
+    "label": "Norwegian International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q648": {
+    "iso": null,
+    "label": "Lille",
+    "location_type": "city",
+    "types": [
+      "Q484170",
+      "commune of France",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q649": {
+    "iso": null,
+    "label": "Moscow",
+    "location_type": "city",
+    "types": [
+      "Q43263",
+      "federal subject of Russia",
+      "Q174844",
+      "megacity",
+      "Q183342",
+      "federal city of Russia",
+      "Q1549591",
+      "big city",
+      "Q4442912",
+      "capital of Russia",
+      "Q7930989",
+      "city or town",
+      "Q51929311",
+      "largest city"
+    ]
+  },
+  "Q65": {
+    "iso": null,
+    "label": "Los Angeles",
+    "location_type": "city",
+    "types": [
+      "Q13218391",
+      "charter city of California"
+    ]
+  },
+  "Q65056945": {
+    "iso": null,
+    "label": "Taipei Golden Horse Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q65073643": {
+    "iso": null,
+    "label": "Panorama of the european Film",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q651486": {
+    "iso": null,
+    "label": "Brussels International Fantastic Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q656": {
+    "iso": null,
+    "label": "Saint Petersburg",
+    "location_type": "city",
+    "types": [
+      "Q43263",
+      "federal subject of Russia",
+      "Q183342",
+      "federal city of Russia",
+      "Q200250",
+      "metropolis",
+      "Q1549591",
+      "big city",
+      "Q7930989",
+      "city or town",
+      "Q105742499",
+      "judicial capital",
+      "Q129268952",
+      "former national capital",
+      "Q134445478",
+      "cultural capital"
+    ]
+  },
+  "Q656703": {
+    "iso": null,
+    "label": "1978 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q659219": {
+    "iso": null,
+    "label": "Mall of America",
+    "location_type": "other",
+    "types": [
+      "Q11315",
+      "shopping center"
+    ]
+  },
+  "Q664": {
+    "iso": "NZ",
+    "label": "New Zealand",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q202686",
+      "Commonwealth realm",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q6670429": {
+    "iso": null,
+    "label": "London FrightFest Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q668": {
+    "iso": "IN",
+    "label": "India",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q6758653": {
+    "iso": null,
+    "label": "Mardi Gras Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q6779603": {
+    "iso": null,
+    "label": "Egyptian Theatre",
+    "location_type": "other",
+    "types": [
+      "Q24354",
+      "theatre building",
+      "Q41253",
+      "movie theater",
+      "Q5348452",
+      "Egyptian theatre"
+    ]
+  },
+  "Q6823679": {
+    "iso": null,
+    "label": "Method Fest Independent Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q689055": {
+    "iso": null,
+    "label": "German-speaking Switzerland",
+    "location_type": "region",
+    "types": [
+      "Q82794",
+      "region",
+      "Q3502482",
+      "cultural region"
+    ]
+  },
+  "Q692679": {
+    "iso": null,
+    "label": "55th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q694291": {
+    "iso": null,
+    "label": "Italian Switzerland",
+    "location_type": "region",
+    "types": [
+      "Q82794",
+      "region",
+      "Q3502482",
+      "cultural region"
+    ]
+  },
+  "Q7013706": {
+    "iso": null,
+    "label": "New York Lesbian, Gay, Bisexual, & Transgender Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q62018250",
+      "LGBT film festival"
+    ]
+  },
+  "Q7015453": {
+    "iso": null,
+    "label": "New Zealand International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q7127997": {
+    "iso": null,
+    "label": "Palm Beach International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q7129468": {
+    "iso": null,
+    "label": "Pan-African Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q713750": {
+    "iso": null,
+    "label": "West Germany",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country"
+    ]
+  },
+  "Q717": {
+    "iso": "VE",
+    "label": "Venezuela",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q72672": {
+    "iso": null,
+    "label": "Sorrento",
+    "location_type": "other",
+    "types": [
+      "Q747074",
+      "comune of Italy"
+    ]
+  },
+  "Q727": {
+    "iso": null,
+    "label": "Amsterdam",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q1392581",
+      "cycling city",
+      "Q1549591",
+      "big city",
+      "Q1852859",
+      "cadastral populated place in the Netherlands",
+      "Q2264924",
+      "port city",
+      "Q13539802",
+      "place with town rights and privileges",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q7319504": {
+    "iso": null,
+    "label": "Reykjavík International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q733": {
+    "iso": "PY",
+    "label": "Paraguay",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q734": {
+    "iso": "GY",
+    "label": "Guyana",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q734736": {
+    "iso": null,
+    "label": "1972 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q735630": {
+    "iso": null,
+    "label": "61st Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q736": {
+    "iso": "EC",
+    "label": "Ecuador",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q739": {
+    "iso": "CO",
+    "label": "Colombia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q859563",
+      "secular state",
+      "Q3624078",
+      "sovereign state",
+      "Q140892892",
+      "country sometimes considered transcontinental"
+    ]
+  },
+  "Q749235": {
+    "iso": null,
+    "label": "Moscow International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q750": {
+    "iso": "BO",
+    "label": "Bolivia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q123480",
+      "landlocked country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q753437": {
+    "iso": null,
+    "label": "Radio City Music Hall",
+    "location_type": "other",
+    "types": [
+      "Q24354",
+      "theatre building",
+      "Q1060829",
+      "concert hall"
+    ]
+  },
+  "Q7589644": {
+    "iso": null,
+    "label": "St. Louis International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q766": {
+    "iso": "JM",
+    "label": "Jamaica",
+    "location_type": "historical_state",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q202686",
+      "Commonwealth realm",
+      "Q918240",
+      "territorial evolution of the British Empire",
+      "Q3624078",
+      "sovereign state",
+      "Q11815167",
+      "archipelagic state"
+    ]
+  },
+  "Q766419": {
+    "iso": null,
+    "label": "1977 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q7684317": {
+    "iso": null,
+    "label": "Taos Talking Picture Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q77": {
+    "iso": "UY",
+    "label": "Uruguay",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q859563",
+      "secular state",
+      "Q1520223",
+      "constitutional republic",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q771830": {
+    "iso": null,
+    "label": "Newport International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q784496": {
+    "iso": null,
+    "label": "Victoria",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q786": {
+    "iso": "DO",
+    "label": "Dominican Republic",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q3624078",
+      "sovereign state",
+      "Q11815167",
+      "archipelagic state"
+    ]
+  },
+  "Q79": {
+    "iso": "EG",
+    "label": "Egypt",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q1323642",
+      "transcontinental country",
+      "Q3624078",
+      "sovereign state",
+      "Q51576574",
+      "Mediterranean country"
+    ]
+  },
+  "Q794": {
+    "iso": "IR",
+    "label": "Iran",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state",
+      "Q127693126",
+      "successor state"
+    ]
+  },
+  "Q79446": {
+    "iso": null,
+    "label": "Camden",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q79867": {
+    "iso": null,
+    "label": "Birmingham",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q801": {
+    "iso": "IL",
+    "label": "Israel",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q82794",
+      "region",
+      "Q3624078",
+      "sovereign state",
+      "Q10711424",
+      "state with limited recognition",
+      "Q51576574",
+      "Mediterranean country"
+    ]
+  },
+  "Q804": {
+    "iso": "PA",
+    "label": "Panama",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q810": {
+    "iso": "JO",
+    "label": "Jordan",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q41614",
+      "constitutional monarchy",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q81058190": {
+    "iso": null,
+    "label": "38th International Film Festival Rotterdam",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q817": {
+    "iso": "KW",
+    "label": "Kuwait",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q81764": {
+    "iso": null,
+    "label": "54th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q81767": {
+    "iso": null,
+    "label": "50th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q81775": {
+    "iso": null,
+    "label": "57th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q81800": {
+    "iso": null,
+    "label": "56th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q82111": {
+    "iso": null,
+    "label": "58th Berlin International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q822": {
+    "iso": "LB",
+    "label": "Lebanon",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state",
+      "Q51576574",
+      "Mediterranean country"
+    ]
+  },
+  "Q829842": {
+    "iso": null,
+    "label": "Forssa",
+    "location_type": "city",
+    "types": [
+      "Q3957",
+      "town",
+      "Q856076",
+      "municipality of Finland"
+    ]
+  },
+  "Q83286": {
+    "iso": null,
+    "label": "Socialist Federal Republic of Yugoslavia",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country"
+    ]
+  },
+  "Q833": {
+    "iso": "MY",
+    "label": "Malaysia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state",
+      "Q140892892",
+      "country sometimes considered transcontinental"
+    ]
+  },
+  "Q838261": {
+    "iso": null,
+    "label": "Federal Republic of Yugoslavia",
+    "location_type": "historical_state",
+    "types": [
+      "Q3024240",
+      "historical country"
+    ]
+  },
+  "Q838403": {
+    "iso": null,
+    "label": "Directors' Fortnight",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q618779",
+      "award"
+    ]
+  },
+  "Q84": {
+    "iso": null,
+    "label": "London",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q174844",
+      "megacity",
+      "Q200250",
+      "metropolis",
+      "Q208511",
+      "global city",
+      "Q1048835",
+      "political territorial entity",
+      "Q1066984",
+      "financial center",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q842": {
+    "iso": "OM",
+    "label": "Oman",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state",
+      "Q12759805",
+      "sultanate"
+    ]
+  },
+  "Q843": {
+    "iso": "PK",
+    "label": "Pakistan",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q846": {
+    "iso": "QA",
+    "label": "Qatar",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q189898",
+      "Emirate",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q849284": {
+    "iso": null,
+    "label": "El Capitan Theatre",
+    "location_type": "other",
+    "types": [
+      "Q41253",
+      "movie theater",
+      "Q6926878",
+      "movie palace"
+    ]
+  },
+  "Q851": {
+    "iso": "SA",
+    "label": "Saudi Arabia",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q417175",
+      "kingdom",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q851174": {
+    "iso": null,
+    "label": "LA Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q853325": {
+    "iso": null,
+    "label": "Tribeca Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q8646": {
+    "iso": "HK",
+    "label": "Hong Kong",
+    "location_type": "city",
+    "types": [
+      "Q515",
+      "city",
+      "Q133442",
+      "city-state",
+      "Q161243",
+      "dependent territory",
+      "Q200250",
+      "metropolis",
+      "Q208511",
+      "global city",
+      "Q779415",
+      "special administrative region of China",
+      "Q1549591",
+      "big city",
+      "Q3337001",
+      "nationality for sports",
+      "Q125470455",
+      "customs territory of China"
+    ]
+  },
+  "Q865": {
+    "iso": "TW",
+    "label": "Taiwan",
+    "location_type": "country",
+    "types": [
+      "Q112099",
+      "island country",
+      "Q3624078",
+      "sovereign state",
+      "Q6501447",
+      "local government",
+      "Q10711424",
+      "state with limited recognition",
+      "Q16562419",
+      "geopolitical entity",
+      "Q25449457",
+      "continental country"
+    ]
+  },
+  "Q8652": {
+    "iso": null,
+    "label": "Miami",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q8678": {
+    "iso": null,
+    "label": "Rio de Janeiro",
+    "location_type": "city",
+    "types": [
+      "Q174844",
+      "megacity",
+      "Q1549591",
+      "big city",
+      "Q3184121",
+      "municipality of Brazil",
+      "Q129268952",
+      "former national capital"
+    ]
+  },
+  "Q869": {
+    "iso": "TH",
+    "label": "Thailand",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q41614",
+      "constitutional monarchy",
+      "Q179164",
+      "unitary state",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q8692": {
+    "iso": null,
+    "label": "Bilbao",
+    "location_type": "city",
+    "types": [
+      "Q2074737",
+      "municipality of Spain"
+    ]
+  },
+  "Q8717": {
+    "iso": null,
+    "label": "Seville",
+    "location_type": "city",
+    "types": [
+      "Q2074737",
+      "municipality of Spain"
+    ]
+  },
+  "Q878": {
+    "iso": "AE",
+    "label": "United Arab Emirates",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q881": {
+    "iso": "VN",
+    "label": "Vietnam",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q849866",
+      "communist state",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q8810": {
+    "iso": null,
+    "label": "Granada",
+    "location_type": "city",
+    "types": [
+      "Q2074737",
+      "municipality of Spain"
+    ]
+  },
+  "Q884": {
+    "iso": "KR",
+    "label": "South Korea",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q1520223",
+      "constitutional republic",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q897539": {
+    "iso": null,
+    "label": "1971 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q897591": {
+    "iso": null,
+    "label": "1966 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q897744": {
+    "iso": null,
+    "label": "1985 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q897870": {
+    "iso": null,
+    "label": "1979 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q898310": {
+    "iso": null,
+    "label": "1987 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q90": {
+    "iso": null,
+    "label": "Paris",
+    "location_type": "city",
+    "types": [
+      "Q174844",
+      "megacity",
+      "Q200250",
+      "metropolis",
+      "Q208511",
+      "global city",
+      "Q22923920",
+      "territorial collectivity of France with special status",
+      "Q51929311",
+      "largest city",
+      "Q108178728",
+      "national capital"
+    ]
+  },
+  "Q901495": {
+    "iso": null,
+    "label": "Yubari International Fantastic Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q104649845",
+      "film organization"
+    ]
+  },
+  "Q913209": {
+    "iso": null,
+    "label": "Kokomo",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q91654886": {
+    "iso": null,
+    "label": "Scottsdale International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q919233": {
+    "iso": null,
+    "label": "2004 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q92195401": {
+    "iso": null,
+    "label": "International film and multimedia market",
+    "location_type": "other",
+    "types": [
+      "Q37654",
+      "market"
+    ]
+  },
+  "Q922048": {
+    "iso": null,
+    "label": "1976 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q925498": {
+    "iso": null,
+    "label": "1973 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q926541": {
+    "iso": null,
+    "label": "56th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q927025": {
+    "iso": null,
+    "label": "1974 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q928": {
+    "iso": "PH",
+    "label": "Philippines",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q112099",
+      "island country",
+      "Q3624078",
+      "sovereign state",
+      "Q11815167",
+      "archipelagic state"
+    ]
+  },
+  "Q933940": {
+    "iso": null,
+    "label": "1998 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q939281": {
+    "iso": null,
+    "label": "18th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q9409": {
+    "iso": null,
+    "label": "Ivrea",
+    "location_type": "other",
+    "types": [
+      "Q747074",
+      "comune of Italy"
+    ]
+  },
+  "Q945": {
+    "iso": "TG",
+    "label": "Togo",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q7270",
+      "republic",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q945084": {
+    "iso": null,
+    "label": "Elko",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q945315": {
+    "iso": null,
+    "label": "2006 Cannes Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q949173": {
+    "iso": null,
+    "label": "Mar del Plata Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q959755": {
+    "iso": null,
+    "label": "South by Southwest",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival",
+      "Q868557",
+      "music festival",
+      "Q15275719",
+      "recurring event"
+    ]
+  },
+  "Q96": {
+    "iso": "MX",
+    "label": "Mexico",
+    "location_type": "country",
+    "types": [
+      "Q6256",
+      "country",
+      "Q3624078",
+      "sovereign state"
+    ]
+  },
+  "Q96747155": {
+    "iso": null,
+    "label": "1971 San Sebastián International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q97338626": {
+    "iso": null,
+    "label": "3rd Busan International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q97338627": {
+    "iso": null,
+    "label": "4th Busan International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q974104": {
+    "iso": null,
+    "label": "Clute",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q975": {
+    "iso": null,
+    "label": "San Antonio",
+    "location_type": "city",
+    "types": [
+      "Q62049",
+      "county seat",
+      "Q1093829",
+      "city in the United States",
+      "Q1549591",
+      "big city"
+    ]
+  },
+  "Q97503024": {
+    "iso": null,
+    "label": "1973 San Sebastián International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q975945": {
+    "iso": null,
+    "label": "Sitges Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q220505",
+      "film festival"
+    ]
+  },
+  "Q97729638": {
+    "iso": null,
+    "label": "1974 San Sebastián International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q978342": {
+    "iso": null,
+    "label": "Philadelphia QFest",
+    "location_type": "film_festival",
+    "types": [
+      "Q62018250",
+      "LGBT film festival"
+    ]
+  },
+  "Q983743": {
+    "iso": null,
+    "label": "58th Venice International Film Festival",
+    "location_type": "film_festival",
+    "types": [
+      "Q27787439",
+      "film festival edition"
+    ]
+  },
+  "Q984544": {
+    "iso": null,
+    "label": "Traverse City",
+    "location_type": "city",
+    "types": [
+      "Q1093829",
+      "city in the United States"
+    ]
+  },
+  "Q99281400": {
+    "iso": null,
+    "label": "United States of America",
+    "location_type": "country",
+    "types": [
+      "Q15796005",
+      "location in a fictional work",
+      "Q57663042",
+      "real country in a fiction work"
+    ]
+  }
+}

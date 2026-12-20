@@ -1,0 +1,294 @@
+{"tconst": "tt0002461", "value": "1912", "rule": "year_only", "title": "The Life and Death of King Richard III", "imdb_year": 1912}
+{"tconst": "tt0005339", "value": "1915", "rule": "year_only", "title": "A Fool There Was", "imdb_year": 1915}
+{"tconst": "tt0009878", "value": "1919", "rule": "year_only", "title": "Different from the Others", "imdb_year": 1919}
+{"tconst": "tt0010600", "value": "1919-12-05", "rule": "earliest_premiere_day", "title": "The Doll", "imdb_year": 1919}
+{"tconst": "tt0011741", "value": "1920", "rule": "year_only", "title": "Suds", "imdb_year": 1920}
+{"tconst": "tt0013442", "value": "1922-02-17", "rule": "earliest_premiere_day", "title": "Nosferatu", "imdb_year": 1922}
+{"tconst": "tt0015693", "value": "1925", "rule": "year_only", "title": "Cobra", "imdb_year": 1925}
+{"tconst": "tt0017735", "value": "1927", "rule": "year_only", "title": "Captain Salvation", "imdb_year": 1927}
+{"tconst": "tt0023849", "value": "1933-10-20", "rule": "earliest_premiere_day", "title": "Broken Dreams", "imdb_year": 1933}
+{"tconst": "tt0024353", "value": "1933-08-18", "rule": "us_release_day", "title": "Morning Glory", "imdb_year": 1933}
+{"tconst": "tt0025748", "value": "1934", "rule": "year_only", "title": "The Scarlet Pimpernel", "imdb_year": 1934}
+{"tconst": "tt0025913", "value": "1935-03-28", "rule": "earliest_premiere_day", "title": "Triumph of the Will", "imdb_year": 1935}
+{"tconst": "tt0026393", "value": "1935-04-18", "rule": "us_release_day", "title": "'G' Men", "imdb_year": 1935}
+{"tconst": "tt0027033", "value": "1935", "rule": "year_only", "title": "Splendor", "imdb_year": 1935}
+{"tconst": "tt0027367", "value": "1937", "rule": "year_only", "title": "Black Legion", "imdb_year": 1937}
+{"tconst": "tt0028358", "value": "1936-02-21", "rule": "earliest_premiere_day", "title": "Things to Come", "imdb_year": 1936}
+{"tconst": "tt0028444", "value": "1936", "rule": "year_only", "title": "Undersea Kingdom", "imdb_year": 1936}
+{"tconst": "tt0029002", "value": "1937", "rule": "year_only", "title": "History Is Made at Night", "imdb_year": 1937}
+{"tconst": "tt0029843", "value": "1938-05-14", "rule": "us_release_day", "title": "The Adventures of Robin Hood", "imdb_year": 1938}
+{"tconst": "tt0032312", "value": "1940", "rule": "year_only", "title": "The Carson City Kid", "imdb_year": 1940}
+{"tconst": "tt0032612", "value": "1940", "rule": "year_only", "title": "The Howards of Virginia", "imdb_year": 1940}
+{"tconst": "tt0032943", "value": "1940-07-25", "rule": "earliest_premiere_day", "title": "Pride and Prejudice", "imdb_year": 1940}
+{"tconst": "tt0032976", "value": "1940-04-12", "rule": "us_release_day", "title": "Rebecca", "imdb_year": 1940}
+{"tconst": "tt0034167", "value": "1941", "rule": "year_only", "title": "Sergeant York", "imdb_year": 1941}
+{"tconst": "tt0034224", "value": "1941", "rule": "year_only", "title": "Spooks Run Wild", "imdb_year": 1941}
+{"tconst": "tt0034583", "value": "1943-01-23", "rule": "us_release_day", "title": "Casablanca", "imdb_year": 1942}
+{"tconst": "tt0034780", "value": "1942", "rule": "year_only", "title": "George Washington Slept Here", "imdb_year": 1942}
+{"tconst": "tt0035610", "value": "1943", "rule": "year_only", "title": "Adventure in Iraq", "imdb_year": 1943}
+{"tconst": "tt0036384", "value": "1943-06-24", "rule": "earliest_premiere_day", "title": "Stage Door Canteen", "imdb_year": 1943}
+{"tconst": "tt0037651", "value": "1945", "rule": "year_only", "title": "The Dolly Sisters", "imdb_year": 1945}
+{"tconst": "tt0038869", "value": "1946", "rule": "year_only", "title": "Rainbow Over Texas", "imdb_year": 1946}
+{"tconst": "tt0039320", "value": "1947", "rule": "year_only", "title": "Dick Tracy Meets Gruesome", "imdb_year": 1947}
+{"tconst": "tt0041473", "value": "1949-12-24", "rule": "us_release_day", "title": "Holiday Affair", "imdb_year": 1949}
+{"tconst": "tt0043132", "value": "1950", "rule": "year_only", "title": "Where the Sidewalk Ends", "imdb_year": 1950}
+{"tconst": "tt0044186", "value": "1951", "rule": "year_only", "title": "Vengeance Valley", "imdb_year": 1951}
+{"tconst": "tt0044402", "value": "1952-10-03", "rule": "us_release_day", "title": "Because You're Mine", "imdb_year": 1952}
+{"tconst": "tt0044573", "value": "1952", "rule": "year_only", "title": "The Duel at Silver Creek", "imdb_year": 1952}
+{"tconst": "tt0045537", "value": "1953", "rule": "year_only", "title": "The Band Wagon", "imdb_year": 1953}
+{"tconst": "tt0048745", "value": "1955", "rule": "year_only", "title": "Treasure of Ruby Hills", "imdb_year": 1955}
+{"tconst": "tt0049055", "value": "1956", "rule": "year_only", "title": "Carousel", "imdb_year": 1956}
+{"tconst": "tt0049743", "value": "1956-08-04", "rule": "us_release_day", "title": "7 Men from Now", "imdb_year": 1956}
+{"tconst": "tt0050083", "value": "1957-04-10", "rule": "us_release_day", "title": "12 Angry Men", "imdb_year": 1957}
+{"tconst": "tt0050225", "value": "1957", "rule": "year_only", "title": "Campbell's Kingdom", "imdb_year": 1957}
+{"tconst": "tt0051364", "value": "1958", "rule": "year_only", "title": "Another Time, Another Place", "imdb_year": 1958}
+{"tconst": "tt0051713", "value": "1957-07-23", "rule": "earliest_premiere_day", "title": "Hell Drivers", "imdb_year": 1957}
+{"tconst": "tt0053168", "value": "1963-05-21", "rule": "us_release_day", "title": "Pickpocket", "imdb_year": 1959}
+{"tconst": "tt0053221", "value": "1959-03-18", "rule": "us_release_day", "title": "Rio Bravo", "imdb_year": 1959}
+{"tconst": "tt0054743", "value": "1961-12-19", "rule": "us_release_day", "title": "The Children's Hour", "imdb_year": 1961}
+{"tconst": "tt0054953", "value": "1961-06-22", "rule": "us_release_day", "title": "The Guns of Navarone", "imdb_year": 1961}
+{"tconst": "tt0056262", "value": "1962", "rule": "year_only", "title": "The Music Man", "imdb_year": 1962}
+{"tconst": "tt0056725", "value": "1962", "rule": "year_only", "title": "Zotz!", "imdb_year": 1962}
+{"tconst": "tt0056872", "value": "1963", "rule": "year_only", "title": "Black Zoo", "imdb_year": 1963}
+{"tconst": "tt0057474", "value": "1959", "rule": "year_only", "title": "The Scavengers", "imdb_year": 1959}
+{"tconst": "tt0058216", "value": "1965", "rule": "year_only", "title": "Hysteria", "imdb_year": 1965}
+{"tconst": "tt0059221", "value": "1966-01-20", "rule": "us_release_day", "title": "The Ghost and Mr. Chicken", "imdb_year": 1966}
+{"tconst": "tt0059742", "value": "1965-03-02", "rule": "us_release_day", "title": "The Sound of Music", "imdb_year": 1965}
+{"tconst": "tt0060637", "value": "1966", "rule": "year_only", "title": "Lost Command", "imdb_year": 1966}
+{"tconst": "tt0061749", "value": "1967-10", "rule": "month_only", "title": "The Happiest Millionaire", "imdb_year": 1967}
+{"tconst": "tt0062262", "value": "1966-10-23", "rule": "earliest_premiere_day", "title": "The Shooting", "imdb_year": 1966}
+{"tconst": "tt0062430", "value": "1967", "rule": "year_only", "title": "Valley of the Dolls", "imdb_year": 1967}
+{"tconst": "tt0063442", "value": "1968-02-08", "rule": "us_release_day", "title": "Planet of the Apes", "imdb_year": 1968}
+{"tconst": "tt0064437", "value": "1970", "rule": "year_only", "title": "The Honeymoon Killers", "imdb_year": 1970}
+{"tconst": "tt0064579", "value": "1969-08-06", "rule": "earliest_premiere_day", "title": "The Learning Tree", "imdb_year": 1969}
+{"tconst": "tt0065126", "value": "1969-06-13", "rule": "earliest_premiere_day", "title": "True Grit", "imdb_year": 1969}
+{"tconst": "tt0065916", "value": "1970-07-15", "rule": "us_release_day", "title": "Joe", "imdb_year": 1970}
+{"tconst": "tt0065962", "value": "1969-06-27", "rule": "earliest_premiere_day", "title": "Land Raiders", "imdb_year": 1969}
+{"tconst": "tt0066034", "value": "1970", "rule": "year_only", "title": "Madron", "imdb_year": 1970}
+{"tconst": "tt0066832", "value": "1971-05-01", "rule": "us_release_day", "title": "Billy Jack", "imdb_year": 1971}
+{"tconst": "tt0068762", "value": "1972-12-21", "rule": "us_release_day", "title": "Jeremiah Johnson", "imdb_year": 1972}
+{"tconst": "tt0068833", "value": "1972-08-30", "rule": "us_release_day", "title": "The Last House on the Left", "imdb_year": 1972}
+{"tconst": "tt0069293", "value": "1972-02-05", "rule": "earliest_premiere_day", "title": "Solaris", "imdb_year": 1972}
+{"tconst": "tt0070047", "value": "1973-12-26", "rule": "us_release_day", "title": "The Exorcist", "imdb_year": 1973}
+{"tconst": "tt0070564", "value": "1972-09-27", "rule": "earliest_premiere_day", "title": "Kung Fu: The Punch of Death", "imdb_year": 1972}
+{"tconst": "tt0071266", "value": "1974-04-19", "rule": "earliest_premiere_day", "title": "Caged Heat", "imdb_year": 1974}
+{"tconst": "tt0071315", "value": "1974-06-20", "rule": "us_release_day", "title": "Chinatown", "imdb_year": 1974}
+{"tconst": "tt0071650", "value": "1975-10", "rule": "month_only", "title": "Ilsa: She Wolf of the SS", "imdb_year": 1975}
+{"tconst": "tt0073029", "value": "1975", "rule": "year_only", "title": "Galileo", "imdb_year": 1975}
+{"tconst": "tt0073856", "value": "1975", "rule": "year_only", "title": "In Search of Dracula", "imdb_year": 1974}
+{"tconst": "tt0074383", "value": "1977-01-21", "rule": "earliest_premiere_day", "title": "Death Machines", "imdb_year": 1976}
+{"tconst": "tt0075314", "value": "1976-02-08", "rule": "us_release_day", "title": "Taxi Driver", "imdb_year": 1976}
+{"tconst": "tt0075679", "value": "1977-01-20", "rule": "earliest_premiere_day", "title": "Bad", "imdb_year": 1977}
+{"tconst": "tt0075852", "value": "1977", "rule": "year_only", "title": "The Cynic, the Rat and the Fist", "imdb_year": 1977}
+{"tconst": "tt0076578", "value": "1977-01-18", "rule": "us_release_day", "title": "Pumping Iron", "imdb_year": 1977}
+{"tconst": "tt0076877", "value": "1977-08-13", "rule": "earliest_premiere_day", "title": "The Heroin Busters", "imdb_year": 1977}
+{"tconst": "tt0078517", "value": "1978", "rule": "year_only", "title": "Warriors Two", "imdb_year": 1978}
+{"tconst": "tt0079945", "value": "1979-12-07", "rule": "us_release_day", "title": "Star Trek: The Motion Picture", "imdb_year": 1979}
+{"tconst": "tt0080139", "value": "1979", "rule": "year_only", "title": "Winter Kills", "imdb_year": 1979}
+{"tconst": "tt0080379", "value": "1980-11-14", "rule": "earliest_premiere_day", "title": "Cannibal Apocalypse", "imdb_year": 1980}
+{"tconst": "tt0080854", "value": "1980", "rule": "year_only", "title": "Heart Beat", "imdb_year": 1980}
+{"tconst": "tt0080855", "value": "1985-03-01", "rule": "earliest_premiere_day", "title": "Heaven's Gate", "imdb_year": 1980}
+{"tconst": "tt0081375", "value": "1980-10-10", "rule": "us_release_day", "title": "Private Benjamin", "imdb_year": 1980}
+{"tconst": "tt0082096", "value": "1982-02-10", "rule": "us_release_day", "title": "Das Boot", "imdb_year": 1981}
+{"tconst": "tt0082436", "value": "1981-09-23", "rule": "earliest_premiere_day", "title": "The Grilling", "imdb_year": 1981}
+{"tconst": "tt0083564", "value": "1982-12-16", "rule": "earliest_premiere_day", "title": "Annie", "imdb_year": 1982}
+{"tconst": "tt0084938", "value": "1983-04-29", "rule": "earliest_premiere_day", "title": "Young Doctors in Love", "imdb_year": 1982}
+{"tconst": "tt0085568", "value": "1983-04-08", "rule": "earliest_premiere_day", "title": "Spring Symphony", "imdb_year": 1983}
+{"tconst": "tt0085951", "value": "1983", "rule": "year_only", "title": "The Boxer's Omen", "imdb_year": 1983}
+{"tconst": "tt0085970", "value": "1984-01-13", "rule": "earliest_premiere_day", "title": "Mr. Mom", "imdb_year": 1983}
+{"tconst": "tt0086087", "value": "1983-09-16", "rule": "earliest_premiere_day", "title": "Pauline at the Beach", "imdb_year": 1983}
+{"tconst": "tt0086542", "value": "1984-08-19", "rule": "us_release_day", "title": "Life Is a Bed of Roses", "imdb_year": 1983}
+{"tconst": "tt0086879", "value": "1984-09-19", "rule": "us_release_day", "title": "Amadeus", "imdb_year": 1984}
+{"tconst": "tt0087799", "value": "1984", "rule": "year_only", "title": "Night of the Comet", "imdb_year": 1984}
+{"tconst": "tt0088811", "value": "1985-02-20", "rule": "earliest_premiere_day", "title": "Angry Harvest", "imdb_year": 1985}
+{"tconst": "tt0088939", "value": "1985-12-16", "rule": "us_release_day", "title": "The Color Purple", "imdb_year": 1985}
+{"tconst": "tt0089017", "value": "1985-03-29", "rule": "us_release_day", "title": "Desperately Seeking Susan", "imdb_year": 1985}
+{"tconst": "tt0089530", "value": "1985-07-12", "rule": "us_release_day", "title": "Mad Max: Beyond Thunderdome", "imdb_year": 1985}
+{"tconst": "tt0089767", "value": "1985-06-28", "rule": "us_release_day", "title": "Pale Rider", "imdb_year": 1985}
+{"tconst": "tt0090727", "value": "1987-06-04", "rule": "earliest_premiere_day", "title": "Big Trouble", "imdb_year": 1986}
+{"tconst": "tt0090728", "value": "1986-07-02", "rule": "us_release_day", "title": "Big Trouble in Little China", "imdb_year": 1986}
+{"tconst": "tt0091159", "value": "1986", "rule": "year_only", "title": "Gung Ho", "imdb_year": 1986}
+{"tconst": "tt0091462", "value": "1986", "rule": "year_only", "title": "The Majorettes", "imdb_year": 1986}
+{"tconst": "tt0091513", "value": "1986", "rule": "year_only", "title": "Mesmerized", "imdb_year": 1985}
+{"tconst": "tt0091763", "value": "1986-12-19", "rule": "us_release_day", "title": "Platoon", "imdb_year": 1986}
+{"tconst": "tt0091828", "value": "1986", "rule": "year_only", "title": "Raw Deal", "imdb_year": 1986}
+{"tconst": "tt0092085", "value": "1986", "rule": "year_only", "title": "Thrashin'", "imdb_year": 1986}
+{"tconst": "tt0093507", "value": "1987-08-07", "rule": "us_release_day", "title": "Masters of the Universe", "imdb_year": 1987}
+{"tconst": "tt0094744", "value": "1988", "rule": "year_only", "title": "Big Top Pee-wee", "imdb_year": 1988}
+{"tconst": "tt0096288", "value": "1990-09-14", "rule": "us_release_day", "title": "Landscape in the Mist", "imdb_year": 1988}
+{"tconst": "tt0100116", "value": "1989", "rule": "year_only", "title": "Martians Go Home", "imdb_year": 1989}
+{"tconst": "tt0100873", "value": "1990-05-03", "rule": "earliest_premiere_day", "title": "Vincent & Theo", "imdb_year": 1990}
+{"tconst": "tt0101325", "value": "1991", "rule": "year_only", "title": "American Kickboxer", "imdb_year": 1991}
+{"tconst": "tt0101413", "value": "1990", "rule": "year_only", "title": "Beautiful Dreamers", "imdb_year": 1990}
+{"tconst": "tt0102975", "value": "1991-12-06", "rule": "us_release_day", "title": "Star Trek VI: The Undiscovered Country", "imdb_year": 1991}
+{"tconst": "tt0103223", "value": "1992-03-19", "rule": "earliest_premiere_day", "title": "To Want to Fly", "imdb_year": 1991}
+{"tconst": "tt0103772", "value": "1992-03-20", "rule": "us_release_day", "title": "Basic Instinct", "imdb_year": 1992}
+{"tconst": "tt0104431", "value": "1992-11-20", "rule": "us_release_day", "title": "Home Alone 2: Lost in New York", "imdb_year": 1992}
+{"tconst": "tt0105670", "value": "1992-05", "rule": "month_only", "title": "Twogether", "imdb_year": 1992}
+{"tconst": "tt0106471", "value": "1993", "rule": "year_only", "title": "Boxing Helena", "imdb_year": 1993}
+{"tconst": "tt0106673", "value": "1993-07-29", "rule": "earliest_premiere_day", "title": "Dave", "imdb_year": 1993}
+{"tconst": "tt0107614", "value": "1993-11-24", "rule": "us_release_day", "title": "Mrs. Doubtfire", "imdb_year": 1993}
+{"tconst": "tt0108148", "value": "1993", "rule": "year_only", "title": "Iron Monkey", "imdb_year": 1993}
+{"tconst": "tt0110322", "value": "1994-12-23", "rule": "us_release_day", "title": "Legends of the Fall", "imdb_year": 1994}
+{"tconst": "tt0111503", "value": "1994-07-15", "rule": "us_release_day", "title": "True Lies", "imdb_year": 1994}
+{"tconst": "tt0112471", "value": "1995-01-27", "rule": "us_release_day", "title": "Before Sunrise", "imdb_year": 1995}
+{"tconst": "tt0112573", "value": "1995-05-24", "rule": "us_release_day", "title": "Braveheart", "imdb_year": 1995}
+{"tconst": "tt0113133", "value": "1995-06-22", "rule": "earliest_premiere_day", "title": "Funny Bones", "imdb_year": 1995}
+{"tconst": "tt0113243", "value": "1995-09-15", "rule": "us_release_day", "title": "Hackers", "imdb_year": 1995}
+{"tconst": "tt0113725", "value": "1997-03-21", "rule": "us_release_day", "title": "Maborosi", "imdb_year": 1995}
+{"tconst": "tt0113957", "value": "1995-09-28", "rule": "earliest_premiere_day", "title": "The Net", "imdb_year": 1995}
+{"tconst": "tt0114536", "value": "1995", "rule": "year_only", "title": "Steal Big Steal Little", "imdb_year": 1995}
+{"tconst": "tt0114808", "value": "1996-07-11", "rule": "earliest_premiere_day", "title": "The Star Maker", "imdb_year": 1995}
+{"tconst": "tt0115862", "value": "1997-06-05", "rule": "earliest_premiere_day", "title": "The Chamber", "imdb_year": 1996}
+{"tconst": "tt0116908", "value": "1996-10-11", "rule": "us_release_day", "title": "The Long Kiss Goodnight", "imdb_year": 1996}
+{"tconst": "tt0117359", "value": "1997-03-14", "rule": "us_release_day", "title": "Ponette", "imdb_year": 1996}
+{"tconst": "tt0117718", "value": "1996-10-24", "rule": "earliest_premiere_day", "title": "The Spitfire Grill", "imdb_year": 1996}
+{"tconst": "tt0118076", "value": "1996", "rule": "year_only", "title": "Vice Girls", "imdb_year": 1997}
+{"tconst": "tt0118570", "value": "1997-08-01", "rule": "us_release_day", "title": "Air Bud", "imdb_year": 1997}
+{"tconst": "tt0118826", "value": "1997", "rule": "year_only", "title": "The Castle", "imdb_year": 1997}
+{"tconst": "tt0119054", "value": "1999", "rule": "year_only", "title": "Eight Days a Week", "imdb_year": 1997}
+{"tconst": "tt0119152", "value": "1997-11-18", "rule": "earliest_premiere_day", "title": "Free Willy 3: The Rescue", "imdb_year": 1997}
+{"tconst": "tt0119512", "value": "1999-08-12", "rule": "earliest_premiere_day", "title": "Left Luggage", "imdb_year": 1998}
+{"tconst": "tt0119630", "value": "1997", "rule": "year_only", "title": "Masterminds", "imdb_year": 1997}
+{"tconst": "tt0119891", "value": "1998-01-23", "rule": "us_release_day", "title": "Phantoms", "imdb_year": 1998}
+{"tconst": "tt0120586", "value": "1999-02-25", "rule": "earliest_premiere_day", "title": "American History X", "imdb_year": 1998}
+{"tconst": "tt0120631", "value": "1998-12-24", "rule": "earliest_premiere_day", "title": "Ever After: A Cinderella Story", "imdb_year": 1998}
+{"tconst": "tt0120660", "value": "1998-11-20", "rule": "us_release_day", "title": "Enemy of the State", "imdb_year": 1998}
+{"tconst": "tt0120710", "value": "1999", "rule": "year_only", "title": "In Dreams", "imdb_year": 1999}
+{"tconst": "tt0120913", "value": "2000-06-16", "rule": "us_release_day", "title": "Titan A.E.", "imdb_year": 2000}
+{"tconst": "tt0132512", "value": "1999-06-10", "rule": "earliest_premiere_day", "title": "At First Sight", "imdb_year": 1999}
+{"tconst": "tt0151568", "value": "1999-12-15", "rule": "us_release_day", "title": "Topsy-Turvy", "imdb_year": 1999}
+{"tconst": "tt0153000", "value": "1969", "rule": "year_only", "title": "That Tender Touch", "imdb_year": 1969}
+{"tconst": "tt0162269", "value": "1982", "rule": "year_only", "title": "Dark Circle", "imdb_year": 1982}
+{"tconst": "tt0162860", "value": "1971", "rule": "year_only", "title": "I Am a Jerusalemite", "imdb_year": 1971}
+{"tconst": "tt0164334", "value": "2001-07-12", "rule": "earliest_premiere_day", "title": "Along Came a Spider", "imdb_year": 2001}
+{"tconst": "tt0164707", "value": "1978", "rule": "year_only", "title": "Bandits vs. Samurai Squadron", "imdb_year": 1978}
+{"tconst": "tt0165982", "value": "2003-07-02", "rule": "earliest_premiere_day", "title": "Sinbad: Legend of the Seven Seas", "imdb_year": 2003}
+{"tconst": "tt0166158", "value": "2001", "rule": "year_only", "title": "Daddy and Them", "imdb_year": 2001}
+{"tconst": "tt0167752", "value": "2000-08-10", "rule": "earliest_premiere_day", "title": "The 4th Floor", "imdb_year": 1999}
+{"tconst": "tt0178737", "value": "1999-08-27", "rule": "earliest_premiere_day", "title": "Mansfield Park", "imdb_year": 1999}
+{"tconst": "tt0179116", "value": "2000-07-07", "rule": "us_release_day", "title": "But I'm a Cheerleader", "imdb_year": 1999}
+{"tconst": "tt0182789", "value": "1999-12-17", "rule": "us_release_day", "title": "Bicentennial Man", "imdb_year": 1999}
+{"tconst": "tt0202782", "value": "1999", "rule": "year_only", "title": "After the Rain", "imdb_year": 1999}
+{"tconst": "tt0204313", "value": "2004-08-18", "rule": "earliest_premiere_day", "title": "Exorcist: The Beginning", "imdb_year": 2004}
+{"tconst": "tt0210070", "value": "2001-10-23", "rule": "us_release_day", "title": "Ginger Snaps", "imdb_year": 2000}
+{"tconst": "tt0211443", "value": "2002-04-26", "rule": "us_release_day", "title": "Jason X", "imdb_year": 2001}
+{"tconst": "tt0229625", "value": "2000", "rule": "year_only", "title": "One More Kiss", "imdb_year": 1999}
+{"tconst": "tt0238660", "value": "2000", "rule": "year_only", "title": "There's Only One Jimmy Grimble", "imdb_year": 2000}
+{"tconst": "tt0241527", "value": "2001-11-16", "rule": "us_release_day", "title": "Harry Potter and the Sorcerer's Stone", "imdb_year": 2001}
+{"tconst": "tt0242653", "value": "2003-11-05", "rule": "us_release_day", "title": "The Matrix Revolutions", "imdb_year": 2003}
+{"tconst": "tt0251127", "value": "2003-01-27", "rule": "us_release_day", "title": "How to Lose a Guy in 10 Days", "imdb_year": 2003}
+{"tconst": "tt0263238", "value": "1963", "rule": "year_only", "title": "Crisis: Behind a Presidential Commitment", "imdb_year": 1963}
+{"tconst": "tt0265808", "value": "2003-02-13", "rule": "earliest_premiere_day", "title": "Stealing Harvard", "imdb_year": 2002}
+{"tconst": "tt0272338", "value": "2002-11-01", "rule": "us_release_day", "title": "Punch-Drunk Love", "imdb_year": 2002}
+{"tconst": "tt0273982", "value": "2002", "rule": "year_only", "title": "Poolhall Junkies", "imdb_year": 2002}
+{"tconst": "tt0275409", "value": "2002", "rule": "year_only", "title": "The Honeytrap", "imdb_year": 2002}
+{"tconst": "tt0277925", "value": "2001-07-25", "rule": "earliest_premiere_day", "title": "The Hidden Half", "imdb_year": 2001}
+{"tconst": "tt0280590", "value": "2002-06-28", "rule": "us_release_day", "title": "Mr. Deeds", "imdb_year": 2002}
+{"tconst": "tt0281889", "value": "2002", "rule": "year_only", "title": "Go for Broke", "imdb_year": 2002}
+{"tconst": "tt0284878", "value": "2000", "rule": "year_only", "title": "For Bad Boys Only", "imdb_year": 2000}
+{"tconst": "tt0287717", "value": "2002-08-07", "rule": "us_release_day", "title": "Spy Kids 2: Island of Lost Dreams", "imdb_year": 2002}
+{"tconst": "tt0287978", "value": "2003-02-14", "rule": "us_release_day", "title": "Daredevil", "imdb_year": 2003}
+{"tconst": "tt0289864", "value": "2002", "rule": "year_only", "title": "Big Ain't Bad", "imdb_year": 2002}
+{"tconst": "tt0292501", "value": "2002", "rule": "year_only", "title": "Love in the Time of Money", "imdb_year": 2002}
+{"tconst": "tt0295297", "value": "2002-11-15", "rule": "us_release_day", "title": "Harry Potter and the Chamber of Secrets", "imdb_year": 2002}
+{"tconst": "tt0304141", "value": "2004-06-04", "rule": "us_release_day", "title": "Harry Potter and the Prisoner of Azkaban", "imdb_year": 2004}
+{"tconst": "tt0306651", "value": "2001", "rule": "year_only", "title": "La Brassiere", "imdb_year": 2001}
+{"tconst": "tt0309725", "value": "2002", "rule": "year_only", "title": "Yes Nurse! No Nurse!", "imdb_year": 2002}
+{"tconst": "tt0317219", "value": "2006-06-09", "rule": "us_release_day", "title": "Cars", "imdb_year": 2006}
+{"tconst": "tt0317965", "value": "2002", "rule": "year_only", "title": "My Mother's Smile", "imdb_year": 2002}
+{"tconst": "tt0320661", "value": "2005-05-06", "rule": "us_release_day", "title": "Kingdom of Heaven", "imdb_year": 2005}
+{"tconst": "tt0320691", "value": "2003-09-19", "rule": "us_release_day", "title": "Underworld", "imdb_year": 2003}
+{"tconst": "tt0323939", "value": "2003", "rule": "year_only", "title": "Shade", "imdb_year": 2003}
+{"tconst": "tt0325710", "value": "2003-12-05", "rule": "us_release_day", "title": "The Last Samurai", "imdb_year": 2003}
+{"tconst": "tt0327056", "value": "2003-10-15", "rule": "us_release_day", "title": "Mystic River", "imdb_year": 2003}
+{"tconst": "tt0327137", "value": "2003-09-19", "rule": "us_release_day", "title": "Secondhand Lions", "imdb_year": 2003}
+{"tconst": "tt0328880", "value": "2003-10-24", "rule": "us_release_day", "title": "Brother Bear", "imdb_year": 2003}
+{"tconst": "tt0330373", "value": "2005-11-18", "rule": "us_release_day", "title": "Harry Potter and the Goblet of Fire", "imdb_year": 2005}
+{"tconst": "tt0330702", "value": "2004-03-12", "rule": "earliest_premiere_day", "title": "Don't Move", "imdb_year": 2004}
+{"tconst": "tt0332452", "value": "2004-05-14", "rule": "us_release_day", "title": "Troy", "imdb_year": 2004}
+{"tconst": "tt0335121", "value": "2004-07-08", "rule": "earliest_premiere_day", "title": "Godsend", "imdb_year": 2004}
+{"tconst": "tt0346156", "value": "2004-09-14", "rule": "earliest_premiere_day", "title": "Sky Captain and the World of Tomorrow", "imdb_year": 2004}
+{"tconst": "tt0346491", "value": "2004-11-24", "rule": "us_release_day", "title": "Alexander", "imdb_year": 2004}
+{"tconst": "tt0348150", "value": "2006-06-28", "rule": "us_release_day", "title": "Superman Returns", "imdb_year": 2006}
+{"tconst": "tt0349333", "value": "2003", "rule": "year_only", "title": "Darna Mana Hai", "imdb_year": 2003}
+{"tconst": "tt0349889", "value": "2004", "rule": "year_only", "title": "Unstoppable", "imdb_year": 2004}
+{"tconst": "tt0352248", "value": "2005-05-23", "rule": "earliest_premiere_day", "title": "Cinderella Man", "imdb_year": 2005}
+{"tconst": "tt0352343", "value": "2003-02-28", "rule": "earliest_premiere_day", "title": "Facing Windows", "imdb_year": 2003}
+{"tconst": "tt0357283", "value": "2003-08-15", "rule": "earliest_premiere_day", "title": "Silent Waters", "imdb_year": 2003}
+{"tconst": "tt0358082", "value": "2005-03-10", "rule": "earliest_premiere_day", "title": "Robots", "imdb_year": 2005}
+{"tconst": "tt0361715", "value": "2005", "rule": "year_only", "title": "Duma", "imdb_year": 2005}
+{"tconst": "tt0364745", "value": "2006", "rule": "year_only", "title": "Whirlygirl", "imdb_year": 2006}
+{"tconst": "tt0365748", "value": "2004-12-30", "rule": "earliest_premiere_day", "title": "Shaun of the Dead", "imdb_year": 2004}
+{"tconst": "tt0366526", "value": "2003-11-03", "rule": "earliest_premiere_day", "title": "Godzilla: Tokyo S.O.S.", "imdb_year": 2003}
+{"tconst": "tt0366780", "value": "2005-09-30", "rule": "us_release_day", "title": "Mirrormask", "imdb_year": 2005}
+{"tconst": "tt0367594", "value": "2005-07-15", "rule": "us_release_day", "title": "Charlie and the Chocolate Factory", "imdb_year": 2005}
+{"tconst": "tt0369436", "value": "2008-11-26", "rule": "us_release_day", "title": "Four Christmases", "imdb_year": 2008}
+{"tconst": "tt0371606", "value": "2005-11-04", "rule": "us_release_day", "title": "Chicken Little", "imdb_year": 2005}
+{"tconst": "tt0371746", "value": "2008-05-02", "rule": "us_release_day", "title": "Iron Man", "imdb_year": 2008}
+{"tconst": "tt0372183", "value": "2004-07-23", "rule": "us_release_day", "title": "The Bourne Supremacy", "imdb_year": 2004}
+{"tconst": "tt0372588", "value": "2004-10-15", "rule": "us_release_day", "title": "Team America: World Police", "imdb_year": 2004}
+{"tconst": "tt0373889", "value": "2007-07-11", "rule": "us_release_day", "title": "Harry Potter and the Order of the Phoenix", "imdb_year": 2007}
+{"tconst": "tt0376994", "value": "2006-05-26", "rule": "us_release_day", "title": "X-Men: The Last Stand", "imdb_year": 2006}
+{"tconst": "tt0384537", "value": "2006-04-21", "rule": "us_release_day", "title": "Silent Hill", "imdb_year": 2006}
+{"tconst": "tt0384814", "value": "2006-03-17", "rule": "earliest_premiere_day", "title": "Ask the Dust", "imdb_year": 2006}
+{"tconst": "tt0398375", "value": "2005-12-25", "rule": "us_release_day", "title": "Rumor Has It...", "imdb_year": 2005}
+{"tconst": "tt0399862", "value": "2005", "rule": "year_only", "title": "End of the Spear", "imdb_year": 2005}
+{"tconst": "tt0401855", "value": "2006-01-20", "rule": "us_release_day", "title": "Underworld: Evolution", "imdb_year": 2006}
+{"tconst": "tt0405296", "value": "2006-05-25", "rule": "earliest_premiere_day", "title": "A Scanner Darkly", "imdb_year": 2006}
+{"tconst": "tt0406038", "value": "2005", "rule": "year_only", "title": "Loggerheads", "imdb_year": 2005}
+{"tconst": "tt0407887", "value": "2006-10-06", "rule": "us_release_day", "title": "The Departed", "imdb_year": 2006}
+{"tconst": "tt0408777", "value": "2004-11-25", "rule": "earliest_premiere_day", "title": "The Edukators", "imdb_year": 2004}
+{"tconst": "tt0412922", "value": "2005-09-30", "rule": "us_release_day", "title": "Little Manhattan", "imdb_year": 2005}
+{"tconst": "tt0417741", "value": "2009-07-15", "rule": "us_release_day", "title": "Harry Potter and the Half-Blood Prince", "imdb_year": 2009}
+{"tconst": "tt0420332", "value": "2004-11-12", "rule": "earliest_premiere_day", "title": "Veer Zaara", "imdb_year": 2004}
+{"tconst": "tt0425061", "value": "2008-06-19", "rule": "earliest_premiere_day", "title": "Get Smart", "imdb_year": 2008}
+{"tconst": "tt0426089", "value": "2002", "rule": "year_only", "title": "Maggie and Annie", "imdb_year": 2002}
+{"tconst": "tt0435679", "value": "2008-04-11", "rule": "earliest_premiere_day", "title": "Keith", "imdb_year": 2008}
+{"tconst": "tt0443543", "value": "2006-04-27", "rule": "earliest_premiere_day", "title": "The Illusionist", "imdb_year": 2006}
+{"tconst": "tt0444653", "value": "2005", "rule": "year_only", "title": "Keeping Mum", "imdb_year": 2005}
+{"tconst": "tt0449159", "value": "2005", "rule": "year_only", "title": "15 Park Avenue", "imdb_year": 2005}
+{"tconst": "tt0449467", "value": "2006-05-23", "rule": "earliest_premiere_day", "title": "Babel", "imdb_year": 2006}
+{"tconst": "tt0449488", "value": "2006", "rule": "year_only", "title": "Purple Heart", "imdb_year": 2005}
+{"tconst": "tt0452637", "value": "2006-08-31", "rule": "earliest_premiere_day", "title": "Lady in the Water", "imdb_year": 2006}
+{"tconst": "tt0459293", "value": "2007", "rule": "year_only", "title": "Gandhi, My Father", "imdb_year": 2007}
+{"tconst": "tt0460792", "value": "2007-03-01", "rule": "earliest_premiere_day", "title": "Fast Food Nation", "imdb_year": 2006}
+{"tconst": "tt0462477", "value": "2005", "rule": "year_only", "title": "Pierrepoint: The Last Hangman", "imdb_year": 2005}
+{"tconst": "tt0466923", "value": "2005", "rule": "year_only", "title": "The Perfect Stranger", "imdb_year": 2005}
+{"tconst": "tt0467506", "value": "2005", "rule": "year_only", "title": "The Heirloom", "imdb_year": 2005}
+{"tconst": "tt0469062", "value": "2006", "rule": "year_only", "title": "Danika", "imdb_year": 2005}
+{"tconst": "tt0474791", "value": "2006-09-12", "rule": "us_release_day", "title": "The Maid", "imdb_year": 2005}
+{"tconst": "tt0486551", "value": "2006-09-28", "rule": "earliest_premiere_day", "title": "Beerfest", "imdb_year": 2006}
+{"tconst": "tt0491005", "value": "2007", "rule": "year_only", "title": "Kaw", "imdb_year": 2006}
+{"tconst": "tt0499166", "value": "2007-11-01", "rule": "earliest_premiere_day", "title": "It's Winter", "imdb_year": 2006}
+{"tconst": "tt0810945", "value": "2007-04-28", "rule": "earliest_premiere_day", "title": "Live!", "imdb_year": 2007}
+{"tconst": "tt0811124", "value": "2010", "rule": "year_only", "title": "The Lost Tribe", "imdb_year": 2010}
+{"tconst": "tt0825232", "value": "2008-01-24", "rule": "earliest_premiere_day", "title": "The Bucket List", "imdb_year": 2007}
+{"tconst": "tt0858436", "value": "2006", "rule": "year_only", "title": "Dragon", "imdb_year": 2006}
+{"tconst": "tt0858479", "value": "2008", "rule": "year_only", "title": "Smart People", "imdb_year": 2008}
+{"tconst": "tt0892769", "value": "2010-03-26", "rule": "us_release_day", "title": "How to Train Your Dragon", "imdb_year": 2010}
+{"tconst": "tt0926084", "value": "2010-11-19", "rule": "us_release_day", "title": "Harry Potter and the Deathly Hallows: Part 1", "imdb_year": 2010}
+{"tconst": "tt0926110", "value": "2007", "rule": "year_only", "title": "Missionary Man", "imdb_year": 2007}
+{"tconst": "tt0963346", "value": "2008", "rule": "year_only", "title": "Swing State", "imdb_year": 2008}
+{"tconst": "tt1034303", "value": "2008-12-31", "rule": "us_release_day", "title": "Defiance", "imdb_year": 2008}
+{"tconst": "tt1046171", "value": "2008", "rule": "year_only", "title": "You and I", "imdb_year": 2008}
+{"tconst": "tt1073498", "value": "2008-02-28", "rule": "earliest_premiere_day", "title": "Meet the Spartans", "imdb_year": 2008}
+{"tconst": "tt1080857", "value": "2008", "rule": "year_only", "title": "I'm Gonna Explode", "imdb_year": 2008}
+{"tconst": "tt1082577", "value": "2009", "rule": "year_only", "title": "Deadly Impact", "imdb_year": 2010}
+{"tconst": "tt1092026", "value": "2011-04-14", "rule": "earliest_premiere_day", "title": "Paul", "imdb_year": 2011}
+{"tconst": "tt1135503", "value": "2009-09-03", "rule": "earliest_premiere_day", "title": "Julie & Julia", "imdb_year": 2009}
+{"tconst": "tt1194236", "value": "2010", "rule": "year_only", "title": "Paathshaala", "imdb_year": 2010}
+{"tconst": "tt1201607", "value": "2011-07-15", "rule": "us_release_day", "title": "Harry Potter and the Deathly Hallows: Part 2", "imdb_year": 2011}
+{"tconst": "tt1226273", "value": "2010-01-29", "rule": "us_release_day", "title": "Edge of Darkness", "imdb_year": 2010}
+{"tconst": "tt1389137", "value": "2012-03-22", "rule": "earliest_premiere_day", "title": "We Bought a Zoo", "imdb_year": 2011}
+{"tconst": "tt1402488", "value": "2011-11-18", "rule": "us_release_day", "title": "Happy Feet Two", "imdb_year": 2011}
+{"tconst": "tt1421048", "value": "2011-05-20", "rule": "us_release_day", "title": "Bloodworth", "imdb_year": 2010}
+{"tconst": "tt1425252", "value": "2009", "rule": "year_only", "title": "The Crypt", "imdb_year": 2009}
+{"tconst": "tt1431133", "value": "2010-05-04", "rule": "us_release_day", "title": "Perfect Combination", "imdb_year": 2010}
+{"tconst": "tt1564367", "value": "2011-02-08", "rule": "earliest_premiere_day", "title": "Just Go with It", "imdb_year": 2011}
+{"tconst": "tt1605777", "value": "2011", "rule": "year_only", "title": "The Woman in the Fifth", "imdb_year": 2011}
+{"tconst": "tt1615147", "value": "2011-09-29", "rule": "earliest_premiere_day", "title": "Margin Call", "imdb_year": 2011}
+{"tconst": "tt1667691", "value": "2010-06-18", "rule": "earliest_premiere_day", "title": "Sasha", "imdb_year": 2010}
+{"tconst": "tt1680136", "value": "2010-12-16", "rule": "earliest_premiere_day", "title": "Klown", "imdb_year": 2010}
+{"tconst": "tt1693843", "value": "2011", "rule": "year_only", "title": "Poolboy: Drowning Out the Fury", "imdb_year": 2011}
+{"tconst": "tt1714203", "value": "2012-06-14", "rule": "earliest_premiere_day", "title": "Piranha 3DD", "imdb_year": 2012}

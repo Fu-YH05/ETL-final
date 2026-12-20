@@ -1,0 +1,579 @@
+{
+  "sample": 310,
+  "matched": 294,
+  "unmatched": [
+    "tt0068640",
+    "tt0098172",
+    "tt0104817",
+    "tt0107508",
+    "tt0258854",
+    "tt0261833",
+    "tt0262462",
+    "tt0269483",
+    "tt0301036",
+    "tt0365671",
+    "tt0468546",
+    "tt0982872",
+    "tt1340677",
+    "tt1616092",
+    "tt16749956",
+    "tt1808673"
+  ],
+  "selection_rules": {
+    "year_only": 109,
+    "earliest_premiere_day": 80,
+    "us_release_day": 102,
+    "month_only": 3,
+    "unmatched": 16
+  },
+  "distinct_countries": 108,
+  "country_labels": {
+    "Q1067286": {
+      "label": "Charlotte Motor Speedway",
+      "iso": null
+    },
+    "Q1070889": {
+      "label": "Taormina Film Fest",
+      "iso": null
+    },
+    "Q1073282": {
+      "label": "2003 Cannes Film Festival",
+      "iso": null
+    },
+    "Q1183": {
+      "label": "Puerto Rico",
+      "iso": "PR"
+    },
+    "Q12439": {
+      "label": "Detroit",
+      "iso": null
+    },
+    "Q1323689": {
+      "label": "BFI London Film Festival",
+      "iso": null
+    },
+    "Q134376037": {
+      "label": "10th Locarno Film Festival",
+      "iso": null
+    },
+    "Q1395889": {
+      "label": "Fantasy Filmfest",
+      "iso": null
+    },
+    "Q142": {
+      "label": "France",
+      "iso": "FR"
+    },
+    "Q145": {
+      "label": "United Kingdom",
+      "iso": "GB"
+    },
+    "Q1473": {
+      "label": "Davao City",
+      "iso": null
+    },
+    "Q1490": {
+      "label": "Tokyo",
+      "iso": null
+    },
+    "Q1492": {
+      "label": "Barcelona",
+      "iso": null
+    },
+    "Q15180": {
+      "label": "Soviet Union",
+      "iso": "SU"
+    },
+    "Q155": {
+      "label": "Brazil",
+      "iso": "BR"
+    },
+    "Q159": {
+      "label": "Russia",
+      "iso": "RU"
+    },
+    "Q16": {
+      "label": "Canada",
+      "iso": "CA"
+    },
+    "Q17": {
+      "label": "Japan",
+      "iso": "JP"
+    },
+    "Q1754": {
+      "label": "Stockholm",
+      "iso": null
+    },
+    "Q1777089": {
+      "label": "Bergen International Film Festival",
+      "iso": null
+    },
+    "Q1819947": {
+      "label": "Westwood",
+      "iso": null
+    },
+    "Q183": {
+      "label": "Germany",
+      "iso": "DE"
+    },
+    "Q189": {
+      "label": "Iceland",
+      "iso": "IS"
+    },
+    "Q191": {
+      "label": "Estonia",
+      "iso": "EE"
+    },
+    "Q1975525": {
+      "label": "Rättvik",
+      "iso": null
+    },
+    "Q20": {
+      "label": "Norway",
+      "iso": "NO"
+    },
+    "Q211": {
+      "label": "Latvia",
+      "iso": "LV"
+    },
+    "Q212": {
+      "label": "Ukraine",
+      "iso": "UA"
+    },
+    "Q213": {
+      "label": "Czech Republic",
+      "iso": "CZ"
+    },
+    "Q214": {
+      "label": "Slovakia",
+      "iso": "SK"
+    },
+    "Q214086": {
+      "label": "Romandy",
+      "iso": null
+    },
+    "Q215": {
+      "label": "Slovenia",
+      "iso": "SI"
+    },
+    "Q218": {
+      "label": "Romania",
+      "iso": "RO"
+    },
+    "Q219": {
+      "label": "Bulgaria",
+      "iso": "BG"
+    },
+    "Q229": {
+      "label": "Cyprus",
+      "iso": "CY"
+    },
+    "Q232": {
+      "label": "Kazakhstan",
+      "iso": "KZ"
+    },
+    "Q233": {
+      "label": "Malta",
+      "iso": "MT"
+    },
+    "Q239": {
+      "label": "Brussels",
+      "iso": null
+    },
+    "Q25648": {
+      "label": "New York Film Festival",
+      "iso": null
+    },
+    "Q258": {
+      "label": "South Africa",
+      "iso": "ZA"
+    },
+    "Q27": {
+      "label": "Republic of Ireland",
+      "iso": "IE"
+    },
+    "Q28": {
+      "label": "Hungary",
+      "iso": "HU"
+    },
+    "Q2807": {
+      "label": "Madrid",
+      "iso": null
+    },
+    "Q29": {
+      "label": "Spain",
+      "iso": "ES"
+    },
+    "Q298": {
+      "label": "Chile",
+      "iso": "CL"
+    },
+    "Q30": {
+      "label": "United States",
+      "iso": "US"
+    },
+    "Q3070716": {
+      "label": "Santa Barbara International Film Festival",
+      "iso": null
+    },
+    "Q31": {
+      "label": "Belgium",
+      "iso": "BE"
+    },
+    "Q32204": {
+      "label": "35th Berlin International Film Festival",
+      "iso": null
+    },
+    "Q326220": {
+      "label": "Montreal World Film Festival",
+      "iso": null
+    },
+    "Q33": {
+      "label": "Finland",
+      "iso": "FI"
+    },
+    "Q3325018": {
+      "label": "40th Venice International Film Festival",
+      "iso": null
+    },
+    "Q334": {
+      "label": "Singapore",
+      "iso": "SG"
+    },
+    "Q34": {
+      "label": "Sweden",
+      "iso": "SE"
+    },
+    "Q34006": {
+      "label": "Hollywood",
+      "iso": null
+    },
+    "Q34647": {
+      "label": "Johannesburg",
+      "iso": null
+    },
+    "Q35": {
+      "label": "Denmark",
+      "iso": "DK"
+    },
+    "Q36": {
+      "label": "Poland",
+      "iso": "PL"
+    },
+    "Q36433": {
+      "label": "Porto",
+      "iso": null
+    },
+    "Q37": {
+      "label": "Lithuania",
+      "iso": "LT"
+    },
+    "Q38": {
+      "label": "Italy",
+      "iso": "IT"
+    },
+    "Q39": {
+      "label": "Switzerland",
+      "iso": "CH"
+    },
+    "Q40": {
+      "label": "Austria",
+      "iso": "AT"
+    },
+    "Q408": {
+      "label": "Australia",
+      "iso": "AU"
+    },
+    "Q41": {
+      "label": "Greece",
+      "iso": "GR"
+    },
+    "Q41304": {
+      "label": "Weimar Republic",
+      "iso": null
+    },
+    "Q414": {
+      "label": "Argentina",
+      "iso": "AR"
+    },
+    "Q419": {
+      "label": "Peru",
+      "iso": "PE"
+    },
+    "Q42297734": {
+      "label": "MacArthur Theater",
+      "iso": null
+    },
+    "Q42369": {
+      "label": "Cannes Film Festival",
+      "iso": null
+    },
+    "Q43": {
+      "label": "Turkey",
+      "iso": "TR"
+    },
+    "Q43196": {
+      "label": "Cincinnati",
+      "iso": null
+    },
+    "Q45": {
+      "label": "Portugal",
+      "iso": "PT"
+    },
+    "Q4595178": {
+      "label": "1999 Toronto International Film Festival",
+      "iso": null
+    },
+    "Q4601907": {
+      "label": "2003 Toronto International Film Festival",
+      "iso": null
+    },
+    "Q4784991": {
+      "label": "ArcLight Hollywood",
+      "iso": null
+    },
+    "Q490": {
+      "label": "Milan",
+      "iso": null
+    },
+    "Q49024": {
+      "label": "Venice Film Festival",
+      "iso": null
+    },
+    "Q55": {
+      "label": "Netherlands",
+      "iso": null
+    },
+    "Q552209": {
+      "label": "7th Berlin International Film Festival",
+      "iso": null
+    },
+    "Q55602795": {
+      "label": "38th Karlovy Vary International Film Festival",
+      "iso": null
+    },
+    "Q579634": {
+      "label": "San Francisco International Film Festival",
+      "iso": null
+    },
+    "Q60": {
+      "label": "New York City",
+      "iso": null
+    },
+    "Q61": {
+      "label": "Washington, D.C.",
+      "iso": null
+    },
+    "Q649": {
+      "label": "Moscow",
+      "iso": null
+    },
+    "Q65": {
+      "label": "Los Angeles",
+      "iso": null
+    },
+    "Q664": {
+      "label": "New Zealand",
+      "iso": "NZ"
+    },
+    "Q668": {
+      "label": "India",
+      "iso": "IN"
+    },
+    "Q689055": {
+      "label": "German-speaking Switzerland",
+      "iso": null
+    },
+    "Q7127997": {
+      "label": "Palm Beach International Film Festival",
+      "iso": null
+    },
+    "Q717": {
+      "label": "Venezuela",
+      "iso": "VE"
+    },
+    "Q739": {
+      "label": "Colombia",
+      "iso": "CO"
+    },
+    "Q753437": {
+      "label": "Radio City Music Hall",
+      "iso": null
+    },
+    "Q77": {
+      "label": "Uruguay",
+      "iso": "UY"
+    },
+    "Q801": {
+      "label": "Israel",
+      "iso": "IL"
+    },
+    "Q804": {
+      "label": "Panama",
+      "iso": "PA"
+    },
+    "Q833": {
+      "label": "Malaysia",
+      "iso": "MY"
+    },
+    "Q84": {
+      "label": "London",
+      "iso": null
+    },
+    "Q851": {
+      "label": "Saudi Arabia",
+      "iso": "SA"
+    },
+    "Q8646": {
+      "label": "Hong Kong",
+      "iso": "HK"
+    },
+    "Q865": {
+      "label": "Taiwan",
+      "iso": "TW"
+    },
+    "Q869": {
+      "label": "Thailand",
+      "iso": "TH"
+    },
+    "Q884": {
+      "label": "South Korea",
+      "iso": "KR"
+    },
+    "Q913209": {
+      "label": "Kokomo",
+      "iso": null
+    },
+    "Q928": {
+      "label": "Philippines",
+      "iso": "PH"
+    },
+    "Q939281": {
+      "label": "18th Venice International Film Festival",
+      "iso": null
+    },
+    "Q945315": {
+      "label": "2006 Cannes Film Festival",
+      "iso": null
+    },
+    "Q96": {
+      "label": "Mexico",
+      "iso": "MX"
+    }
+  },
+  "day_level_movies": 182,
+  "day_level_rate": 0.5871,
+  "weekday_distribution": {
+    "1": 4,
+    "2": 12,
+    "3": 27,
+    "4": 46,
+    "5": 81,
+    "6": 8,
+    "7": 4
+  },
+  "month_distribution": {
+    "1": 12,
+    "2": 13,
+    "3": 15,
+    "4": 12,
+    "5": 14,
+    "6": 18,
+    "7": 18,
+    "8": 15,
+    "9": 16,
+    "10": 11,
+    "11": 19,
+    "12": 19
+  },
+  "quarter_distribution": {
+    "1": 40,
+    "2": 44,
+    "3": 49,
+    "4": 49
+  },
+  "existing_evidence_check": [
+    {
+      "movie_id": "4779c5d4-7a10-5b19-ba89-0cf446bdc291",
+      "title": "Harry Potter and the Goblet of Fire",
+      "tconst": "tt0330373",
+      "existing_value": "2005-11-18",
+      "wikidata_us_dates": [
+        "2005-11-18"
+      ],
+      "agreement": true
+    },
+    {
+      "movie_id": "5b7b2a8e-5f18-5d0f-928c-aef960b47aca",
+      "title": "Harry Potter and the Half-Blood Prince",
+      "tconst": "tt0417741",
+      "existing_value": "2009-07-15",
+      "wikidata_us_dates": [
+        "2009-07-15"
+      ],
+      "agreement": true
+    },
+    {
+      "movie_id": "66078283-ad07-5cde-b65b-5ecad719b211",
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "tconst": "tt0926084",
+      "existing_value": "2010-11-19",
+      "wikidata_us_dates": [
+        "2010-11-19"
+      ],
+      "agreement": true
+    },
+    {
+      "movie_id": "ccd2aed3-7cf7-52a2-ae11-1d513ac4caca",
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "tconst": "tt1201607",
+      "existing_value": "2011-07-15",
+      "wikidata_us_dates": [
+        "2011-07-15"
+      ],
+      "agreement": true
+    },
+    {
+      "movie_id": "31ea72b5-9342-5d3e-81b2-9c1af8341153",
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "tconst": "tt0241527",
+      "existing_value": "2001-11-16",
+      "wikidata_us_dates": [
+        "2001-11-16"
+      ],
+      "agreement": true
+    },
+    {
+      "movie_id": "066590b6-2032-5303-a3c7-b64736859047",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "tconst": "tt0304141",
+      "existing_value": "2004-06-04",
+      "wikidata_us_dates": [
+        "2004-06-04"
+      ],
+      "agreement": true
+    },
+    {
+      "movie_id": "19938d67-c023-5159-bc0a-e3ab8138a855",
+      "title": "Harry Potter and the Order of the Phoenix",
+      "tconst": "tt0373889",
+      "existing_value": "2007-07-11",
+      "wikidata_us_dates": [
+        "2007-07-11"
+      ],
+      "agreement": true
+    },
+    {
+      "movie_id": "1c3b544d-20cf-5543-bd5f-03fdba4ef5e6",
+      "title": "Harry Potter and the Chamber of Secrets",
+      "tconst": "tt0295297",
+      "existing_value": "2002-11-15",
+      "wikidata_us_dates": [
+        "2002-11-15"
+      ],
+      "agreement": true
+    }
+  ],
+  "multiple_date_movies": 168,
+  "year_conflict": 8
+}

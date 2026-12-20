@@ -1,0 +1,40 @@
+{
+  "rule_version": "release-normalize-v3",
+  "archive": "docs/evidence/release/full-20261220",
+  "batches": 252,
+  "movies": 15063,
+  "events": 31153,
+  "selection_rows": 20806,
+  "retrieved_from": "2026-12-19T19:17:46.449286+00:00",
+  "retrieved_to": "2026-12-19T19:52:48.167310+00:00",
+  "files": {
+    "entity-review.json": {
+      "bytes": 4615,
+      "sha256": "590f959d1095df9da5e1010d50dee15c9c7ced62a8b7c6dafa2204e704a3e005"
+    },
+    "events.jsonl.gz": {
+      "bytes": 1454682,
+      "sha256": "771cb08d8461f358d5e15d4df5de416d12c9672e86ca71cc7106c7795ff5670a"
+    },
+    "locations.json": {
+      "bytes": 144248,
+      "sha256": "834538cd3eb3717556abcc436a5e5d43cbbe848f0976c19a7989ad0fa265dd9f"
+    },
+    "quality.json": {
+      "bytes": 2130,
+      "sha256": "862c9af589f8aa4586c22ac807faedf0689cbb57fddb0b1debb1ddf204a0b229"
+    },
+    "reference.json.gz": {
+      "bytes": 706477,
+      "sha256": "190d006867e924aeb023da92a7c222f3eb5dfb9cea37508704b63b185d05afa1"
+    },
+    "selection.jsonl.gz": {
+      "bytes": 823648,
+      "sha256": "2f5d7ba900369e9c3a96bd2d63aebadab7177ac889741c7a2ce6b73262452db2"
+    },
+    "summary.json": {
+      "bytes": 3538,
+      "sha256": "bb33970ec5072574006c0c82227219249e6112ecd7597c848178df9b2bc875a1"
+    }
+  }
+}

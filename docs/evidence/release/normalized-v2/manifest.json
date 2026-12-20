@@ -1,0 +1,32 @@
+{
+  "rule_version": "release-normalize-v2",
+  "archive": "docs/evidence/release/full-20261220",
+  "batches": 252,
+  "movies": 15063,
+  "events": 31152,
+  "selection_rows": 20807,
+  "retrieved_from": "2026-12-19T19:17:46.449286+00:00",
+  "retrieved_to": "2026-12-19T19:52:48.167310+00:00",
+  "files": {
+    "events.jsonl.gz": {
+      "bytes": 1454824,
+      "sha256": "bcfd912825a29a8f01f98ee5e7e5d7be0ebac81dcadf093914b35c49ffa89000"
+    },
+    "locations.json": {
+      "bytes": 144248,
+      "sha256": "834538cd3eb3717556abcc436a5e5d43cbbe848f0976c19a7989ad0fa265dd9f"
+    },
+    "quality.json": {
+      "bytes": 1822,
+      "sha256": "869ca6cac7a1107d086f75fcbe3aed583ad197d8be793911c454ecfa65dcfa07"
+    },
+    "selection.jsonl.gz": {
+      "bytes": 820375,
+      "sha256": "367fef76271db0b809c0a48010a3f27abde411de020a114c14158c035f0b35fd"
+    },
+    "summary.json": {
+      "bytes": 3272,
+      "sha256": "f7b8ab284caa654889e7e167002c741dec801394c807917148216128e823648e"
+    }
+  }
+}
