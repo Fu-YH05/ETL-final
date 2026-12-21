@@ -1,0 +1,54 @@
+{
+  "snapshot": "bulk_release_v3",
+  "scope": {
+    "release_tables": [
+      "dim_date",
+      "movie_release_event",
+      "movie_release_selection"
+    ],
+    "base_tables_reference": "health.json",
+    "note": "health.json 只覆盖基础分析快照表；本文件覆盖上映扩展交换包与 Neo4j 关系核对"
+  },
+  "base_token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "release_exchange": {
+    "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+    "tables": {
+      "dim_date": 114321,
+      "movie_release_event": 31153,
+      "movie_release_selection": 20806
+    },
+    "created_at": null
+  },
+  "neo4j": {
+    "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+    "release_ready": true,
+    "release_token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+    "release_counts": {
+      "dates": 114321,
+      "events": 31153,
+      "has_release_event": 31153,
+      "multi_movie_events": 0,
+      "on_date": 20198,
+      "orphan_events": 0,
+      "selection": 19527
+    },
+    "relationships": {
+      "HAS_RELEASE_EVENT": 31153,
+      "SELECTED_RELEASE": 19527
+    }
+  },
+  "checks": {
+    "token_matches_base": true,
+    "token_matches_neo4j": true,
+    "events_match_manifest": true,
+    "dates_match_manifest": true,
+    "selection_match_manifest": true,
+    "no_orphan_events": true,
+    "no_multi_movie_events": true
+  },
+  "notes": {
+    "no_event_selections": 1279,
+    "selection_relations": "无上映事件的电影只保留 selection 行，不建 SELECTED_RELEASE 关系"
+  },
+  "consistent": true
+}

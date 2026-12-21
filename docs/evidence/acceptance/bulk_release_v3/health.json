@@ -1,0 +1,69 @@
+{
+  "snapshot": "bulk_release_v3",
+  "consistent": true,
+  "total_rows": 1140714,
+  "tables": 8,
+  "scope": {
+    "covers": [
+      "movie",
+      "edition",
+      "page",
+      "credit",
+      "genre",
+      "review",
+      "movie_stats",
+      "classification"
+    ],
+    "note": "仅基础分析快照的基础表；上映事件、上映选择与 dim_date 在 <快照名>-release 扩展包里单独核对"
+  },
+  "engines": {
+    "postgres": {
+      "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+      "version": "2",
+      "manifest_matches": true,
+      "tables_match": true,
+      "rows": {
+        "movie": 15063,
+        "edition": 253059,
+        "page": 623,
+        "credit": 159378,
+        "genre": 34507,
+        "review": 663016,
+        "movie_stats": 15063,
+        "classification": 5
+      }
+    },
+    "spark": {
+      "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+      "version": "2",
+      "manifest_matches": true,
+      "tables_match": true,
+      "rows": {
+        "movie": 15063,
+        "edition": 253059,
+        "page": 623,
+        "credit": 159378,
+        "genre": 34507,
+        "review": 663016,
+        "movie_stats": 15063,
+        "classification": 5
+      }
+    },
+    "neo4j": {
+      "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+      "version": "2",
+      "manifest_matches": true,
+      "tables_match": true,
+      "rows": {
+        "movie": 15063,
+        "edition": 253059,
+        "page": 623,
+        "credit": 159378,
+        "genre": 34507,
+        "review": 663016,
+        "movie_stats": 15063,
+        "classification": 5
+      }
+    }
+  }
+}

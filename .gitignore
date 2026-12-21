@@ -25,3 +25,4 @@ _ppt_text.txt
 data/lineage/*
 !data/lineage/lineage_demo.json
 !data/lineage/field_selection_report.json
+!data/lineage/movie-lineage-*.json

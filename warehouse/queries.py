@@ -248,6 +248,22 @@ QUERIES = {
         OPTIONAL MATCH (e)-[:EDITION_OF]->(m:Movie)
         RETURN e.classification AS classification, count(e) AS named_products, count(m) AS linked_editions
         ORDER BY classification''', '片名关键词用于候选范围，结果包含待确认商品。'),
+    'edition_lineage': Query('溯源 · 指定片名的商品→网页→作品合并路径', ('title', 'limit'), '''
+        SELECT m.movie_id, m.title, e.product_id, e.media_format, e.classification, e.crawl_status,
+               count(DISTINCT p.page_url) AS page_count
+        FROM movie m JOIN edition e ON e.movie_id = m.movie_id
+        LEFT JOIN page p ON p.product_id = e.product_id
+        WHERE instr(m.title_key, :title) > 0
+        GROUP BY m.movie_id, m.title, e.product_id, e.media_format, e.classification, e.crawl_status
+        ORDER BY m.movie_id, e.product_id LIMIT :limit''', '''
+        MATCH (m:Movie {snapshot:$snapshot})<-[:EDITION_OF]-(e:Edition)
+        WHERE m.title_key CONTAINS $title
+        OPTIONAL MATCH (e)-[:HAS_PAGE]->(p:Page)
+        RETURN m.movie_id AS movie_id, m.title AS title, e.product_id AS product_id,
+               e.media_format AS media_format, e.classification AS classification,
+               e.crawl_status AS crawl_status, count(DISTINCT p) AS page_count
+        ORDER BY movie_id, product_id LIMIT $limit''',
+        '每行一个 ASIN：分类、抓取状态与该版本归并到的 Amazon 网页数。作品级汇总见 series_pages，无证据时 page_count 为 0。'),
 }
 
 

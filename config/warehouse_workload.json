@@ -20,5 +20,14 @@
   {"id":"classification","query":"classification","parameters":{}},
   {"id":"harry-potter-series","query":"series_summary","parameters":{}},
   {"id":"harry-potter-product-candidates","query":"series_candidates","parameters":{}},
-  {"id":"harry-potter-first-film-pages","query":"series_pages","parameters":{"title":"Sorcerer's Stone"}}
+  {"id":"harry-potter-first-film-pages","query":"series_pages","parameters":{"title":"Sorcerer's Stone"}},
+  {"id":"harry-potter-evidence-sources","query":"series_evidence_sources","parameters":{"title":"Harry Potter"}},
+  {"id":"harry-potter-first-film-lineage","query":"edition_lineage","parameters":{"title":"Sorcerer's Stone"}},
+  {"id":"release-month-july","query":"release_month_calendar","parameters":{"month":7}},
+  {"id":"release-weekday-friday","query":"release_weekday_calendar","parameters":{"weekday":5}},
+  {"id":"release-quarter-summer","query":"release_quarter_calendar","parameters":{"quarter":3}},
+  {"id":"release-precision-default","query":"release_precision_mix","parameters":{}},
+  {"id":"release-year-reviews","query":"release_year_reviews","parameters":{}},
+  {"id":"release-us-vs-earliest","query":"release_date_comparison","parameters":{}},
+  {"id":"release-coverage","query":"release_coverage","parameters":{}}
 ]

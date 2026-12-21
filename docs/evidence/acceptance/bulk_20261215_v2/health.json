@@ -1,0 +1,56 @@
+{
+  "snapshot": "bulk_20261215_v2",
+  "consistent": true,
+  "total_rows": 1140714,
+  "tables": 8,
+  "engines": {
+    "postgres": {
+      "token": "8966326a-6a99-431c-9a14-4692a219e884",
+      "version": "2",
+      "manifest_matches": true,
+      "tables_match": true,
+      "rows": {
+        "movie": 15063,
+        "edition": 253059,
+        "page": 623,
+        "credit": 159378,
+        "genre": 34507,
+        "review": 663016,
+        "movie_stats": 15063,
+        "classification": 5
+      }
+    },
+    "spark": {
+      "token": "8966326a-6a99-431c-9a14-4692a219e884",
+      "version": "2",
+      "manifest_matches": true,
+      "tables_match": true,
+      "rows": {
+        "movie": 15063,
+        "edition": 253059,
+        "page": 623,
+        "credit": 159378,
+        "genre": 34507,
+        "review": 663016,
+        "movie_stats": 15063,
+        "classification": 5
+      }
+    },
+    "neo4j": {
+      "token": "8966326a-6a99-431c-9a14-4692a219e884",
+      "version": "2",
+      "manifest_matches": true,
+      "tables_match": true,
+      "rows": {
+        "movie": 15063,
+        "edition": 253059,
+        "page": 623,
+        "credit": 159378,
+        "genre": 34507,
+        "review": 663016,
+        "movie_stats": 15063,
+        "classification": 5
+      }
+    }
+  }
+}

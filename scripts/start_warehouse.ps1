@@ -1,4 +1,4 @@
-# Start PostgreSQL, the Docker warehouse stack and the dashboard, then run health checks.
+﻿# Start PostgreSQL, the Docker warehouse stack and the dashboard, then run health checks.
 # 默认发布 v3（含上映时间三表）；用 -Snapshot bulk_20261215_v2 可回到历史基线。
 param(
     [string]$Snapshot = 'bulk_release_v3'

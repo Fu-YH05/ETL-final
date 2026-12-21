@@ -1,0 +1,527 @@
+{
+  "generated_at": "2026-12-21T14:13:06.716867+00:00",
+  "title": "Harry Potter",
+  "summary": {
+    "page_links": 0,
+    "sum_movie_distinct_pages": 0,
+    "distinct_pages": 0,
+    "active_movies": 8,
+    "active_products": 17,
+    "needs_review_movies": 10,
+    "needs_review_products": 10,
+    "merged_movies": 0,
+    "merged_products": 0
+  },
+  "page_counting": {
+    "page_links": "版本×网页的关联数",
+    "sum_movie_distinct_pages": "各作品内部按规范化 URL 去重后相加，作品之间可能重复",
+    "distinct_pages": "整个片名检索范围内按规范化 URL 全局去重的网页数，用 COUNT(DISTINCT page_url) 独立计算"
+  },
+  "movies": [
+    {
+      "movie_id": "1c3b544d-20cf-5543-bd5f-03fdba4ef5e6",
+      "title": "Harry Potter and the Chamber of Secrets",
+      "status": "active",
+      "editions": [
+        {
+          "product_id": "B00008DDXB",
+          "relation_type": "edition_of",
+          "confidence": "0.99",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "VHS",
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Chamber of Secrets [VHS]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        },
+        {
+          "product_id": "B00008DDXC",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "DVD",
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Chamber of Secrets (Widescreen Edition) [DVD]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        },
+        {
+          "product_id": "B00008DDXL",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "DVD",
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Chamber of Secrets (Full-Screen Edition) [DVD]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        },
+        {
+          "product_id": "B00008DZ81",
+          "relation_type": "edition_of",
+          "confidence": "0.99",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Chamber of Secrets",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 4,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "66078283-ad07-5cde-b65b-5ecad719b211",
+      "title": "Harry Potter and the Deathly Hallows: Part 1",
+      "status": "active",
+      "editions": [
+        {
+          "product_id": "B001UV4XI8",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "Blu-ray",
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Deathly Hallows, Part 1 [Blu-ray]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "ccd2aed3-7cf7-52a2-ae11-1d513ac4caca",
+      "title": "Harry Potter and the Deathly Hallows: Part 2",
+      "status": "active",
+      "editions": [
+        {
+          "product_id": "B001UV4XIS",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "DVD",
+          "classification": "movie",
+          "title_raw": "HP7: Deathly Hallows, P2 (DVD)",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        },
+        {
+          "product_id": "B001UV4XJ2",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "Blu-ray",
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Deathly Hallows Part 2 (+ UltraViolet Digital Copy) [Blu-ray]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        },
+        {
+          "product_id": "B005O30Y5Y",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "Blu-ray",
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Deathly Hallows Part 2 (Movie-Only Edition + UltraViolet Digital Copy) [Blu-ray]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 3,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "4779c5d4-7a10-5b19-ba89-0cf446bdc291",
+      "title": "Harry Potter and the Goblet of Fire",
+      "status": "active",
+      "editions": [
+        {
+          "product_id": "B000E1MTYK",
+          "relation_type": "edition_of",
+          "confidence": "0.99",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "DVD",
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Goblet of Fire [HD DVD]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        },
+        {
+          "product_id": "B000E6EK3S",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Goblet of Fire",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 2,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "5b7b2a8e-5f18-5d0f-928c-aef960b47aca",
+      "title": "Harry Potter and the Half-Blood Prince",
+      "status": "active",
+      "editions": [
+        {
+          "product_id": "B000ZECQ08",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Half-Blood Prince",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        },
+        {
+          "product_id": "B004P9FAK2",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Half-Blood Prince",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 2,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "19938d67-c023-5159-bc0a-e3ab8138a855",
+      "title": "Harry Potter and the Order of the Phoenix",
+      "status": "active",
+      "editions": [
+        {
+          "product_id": "B00005JPI2",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Order of the Phoenix",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "066590b6-2032-5303-a3c7-b64736859047",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "status": "active",
+      "editions": [
+        {
+          "product_id": "B00005JMAH",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Prisoner of Azkaban",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "31ea72b5-9342-5d3e-81b2-9c1af8341153",
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "status": "active",
+      "editions": [
+        {
+          "product_id": "B00003CXI0",
+          "relation_type": "edition_of",
+          "confidence": "0.99",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "VHS",
+          "classification": "movie",
+          "title_raw": "Harry Potter & Sorcerer's Stone [VHS]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        },
+        {
+          "product_id": "B00003CXI1",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "DVD",
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Sorcerer's Stone (Widescreen Edition) [DVD]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        },
+        {
+          "product_id": "B000062TU1",
+          "relation_type": "edition_of",
+          "confidence": "1",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "DVD",
+          "classification": "movie",
+          "title_raw": "Harry Potter and the Sorcerer's Stone (Full Screen Edition) [DVD]",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 3,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "3da9ce8d-e82c-5878-a397-6c9dff7eeeac",
+      "title": "Biography: Harry Potter Kids",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B001CQS7KQ",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "pending",
+          "title_raw": "Biography: Harry Potter Kids",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "ac7ac342-7bc2-5e2a-bebc-fe61f848b680",
+      "title": "Discovering the Real World of Harry Potter",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B0000633SA",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "pending",
+          "title_raw": "Discovering the Real World of Harry Potter",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "20148691-3c21-5a81-a4dc-584c33a10146",
+      "title": "Harry Potter - Years 1-3 Collection (Harry Potter and the Sorcerer's Stone/Harry Potter and the Chamber of Secrets/Harry Potter and the Prisoner of Azkaban) (6-Disc DVD Set) (Full Screen Edition)",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B0002TV2WY",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": "DVD",
+          "classification": "boxset",
+          "title_raw": "Harry Potter - Years 1-3 Collection (Harry Potter and the Sorcerer's Stone/Harry Potter and the Chamber of Secrets/Harry Potter and the Prisoner of Azkaban) (6-Disc DVD Set) (Full Screen Edition)",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "2feb54ea-77ef-5c6a-9f4d-868a9cf888de",
+      "title": "Harry Potter - Years 1-4: (Harry Potter and the Sorcerer's Stone / Chamber of Secrets / Prisoner of Azkaban / Goblet of Fire)",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B000E6UZZK",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "boxset",
+          "title_raw": "Harry Potter - Years 1-4: (Harry Potter and the Sorcerer's Stone / Chamber of Secrets / Prisoner of Azkaban / Goblet of Fire)",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "4612f098-1376-5040-9454-37686b73f101",
+      "title": "Harry Potter Years 1-6 Gift set",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B002Q8GKLM",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "boxset",
+          "title_raw": "Harry Potter Years 1-6 Gift set",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "8e84c538-3e23-5666-81ce-511bd1d49d99",
+      "title": "Harry Potter: Innocent Entertainment? or Darkness Disguised?",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B0006UUPTA",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "pending",
+          "title_raw": "Harry Potter: Innocent Entertainment? or Darkness Disguised?",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "c60bbb9d-6300-5db6-862a-e49f580632eb",
+      "title": "Harry Potter: Wizard's Collection",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B007FSEAHY",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "boxset",
+          "title_raw": "Harry Potter: Wizard's Collection",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "7a8878f4-f00a-59d6-8611-8ef1c7eaa1da",
+      "title": "Harry Potter: Wizarding World Game",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B002Q9VPFC",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "pending",
+          "title_raw": "Harry Potter: Wizarding World Game",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "a3be32b9-c083-5e5a-9c4a-e51e395fcf72",
+      "title": "Harry Potter: Years 1-5",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B001DPHDJ2",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "boxset",
+          "title_raw": "Harry Potter: Years 1-5",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "83e091d1-a88e-5abb-858b-9f75271fa3be",
+      "title": "Seekers Guide To Harry Potter",
+      "status": "needs_review",
+      "editions": [
+        {
+          "product_id": "B003ZJ955Y",
+          "relation_type": "edition_of",
+          "confidence": "0.3",
+          "rule_version": "amazon-catalog-imdb-v1",
+          "media_format": null,
+          "classification": "pending",
+          "title_raw": "Seekers Guide To Harry Potter",
+          "crawl_status": "pending",
+          "page_links": 0,
+          "distinct_pages": 0
+        }
+      ],
+      "edition_count": 1,
+      "page_links": 0,
+      "distinct_pages": 0
+    }
+  ],
+  "merge_decisions": []
+}

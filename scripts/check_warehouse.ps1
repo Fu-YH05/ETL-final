@@ -1,4 +1,4 @@
-# Warehouse health check: services, storage, snapshot counts, dashboard API.
+﻿# Warehouse health check: services, storage, snapshot counts, dashboard API.
 # 默认检查 v3（含上映时间扩展），-Snapshot bulk_20261215_v2 可回到历史基线。
 param(
     [string]$Snapshot = 'bulk_release_v3'

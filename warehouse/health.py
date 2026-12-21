@@ -38,7 +38,11 @@ def verify(snapshot, database='etl', spark_root='hdfs://namenode:9000/warehouse'
                       and all(item['manifest_matches'] and item['tables_match']
                               for item in results.values()))
         return dict(snapshot=snapshot, consistent=consistent, total_rows=sum(expected.values()),
-                    tables=len(expected), engines=results)
+                    tables=len(expected),
+                    scope=dict(covers=list(TABLES),
+                               note='仅基础分析快照的基础表；上映事件、上映选择与 dim_date 在 '
+                                    '<快照名>-release 扩展包里单独核对'),
+                    engines=results)
     finally:
         neo4j.close()
         driver.close()
@@ -48,7 +52,7 @@ def verify(snapshot, database='etl', spark_root='hdfs://namenode:9000/warehouse'
 
 def main():
     parser = argparse.ArgumentParser(description='检查三引擎快照一致性')
-    parser.add_argument('snapshot', nargs='?', default='bulk_20261215_v2')
+    parser.add_argument('snapshot', nargs='?', default='bulk_release_v3')
     parser.add_argument('--database', default='etl')
     parser.add_argument('--spark-root', default='hdfs://namenode:9000/warehouse')
     parser.add_argument('--local-spark', action='store_true',

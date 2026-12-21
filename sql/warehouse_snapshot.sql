@@ -45,26 +45,8 @@ ALTER TABLE edition ADD PRIMARY KEY (product_id), ADD FOREIGN KEY (movie_id) REF
 CREATE INDEX edition_movie_idx ON edition(movie_id) WHERE movie_id IS NOT NULL;
 
 CREATE TABLE page AS
-SELECT DISTINCT p.product_id::text AS product_id, rtrim(split_part(split_part(p.url, '?', 1), '#', 1), '/') AS page_url
-FROM (
-    SELECT asin AS product_id, coalesce(nullif(final_url, ''), original_url) AS url
-    FROM public.crawl_manifest WHERE status = 'success' AND crawl_mode IN ('live','authorized_snapshot')
-) p JOIN edition e ON e.product_id = p.product_id::text
-WHERE p.url LIKE 'https://www.amazon.com/%' OR p.url LIKE 'http://www.amazon.com/%';
-INSERT INTO page
-SELECT DISTINCT a.entity_id, rtrim(split_part(split_part(s.locator->>'original_url', '?', 1), '#', 1), '/')
-FROM public.source_record s JOIN public.field_assertion a USING(source_record_id)
-JOIN edition e ON e.product_id = a.entity_id
-WHERE a.entity_type = 'product' AND s.source_type = 'reference_product_page'
-  AND s.locator->>'original_url' LIKE 'https://www.amazon.com/%'
-EXCEPT SELECT product_id, page_url FROM page;
-INSERT INTO page
-SELECT DISTINCT a.entity_id, 'https://www.amazon.com/dp/' || e.product_id
-FROM public.source_record s JOIN public.field_assertion a USING(source_record_id)
-JOIN edition e ON e.product_id=a.entity_id
-WHERE a.entity_type='product' AND s.source_type='amazon_product_page_archive'
-  AND s.locator->>'observed_amazon_url' IS NOT NULL
-EXCEPT SELECT product_id, page_url FROM page;
+SELECT DISTINCT p.product_id, p.page_url
+FROM ({{PAGE_EVIDENCE}}) p JOIN edition e ON e.product_id = p.product_id;
 ALTER TABLE page ADD PRIMARY KEY (product_id, page_url), ADD FOREIGN KEY (product_id) REFERENCES edition;
 
 CREATE TABLE credit AS

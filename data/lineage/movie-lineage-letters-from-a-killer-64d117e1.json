@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-21T14:13:07.588552+00:00",
+  "title": "Letters from a Killer",
+  "summary": {
+    "page_links": 2,
+    "sum_movie_distinct_pages": 2,
+    "distinct_pages": 2,
+    "active_movies": 1,
+    "active_products": 2,
+    "needs_review_movies": 0,
+    "needs_review_products": 0,
+    "merged_movies": 2,
+    "merged_products": 0
+  },
+  "page_counting": {
+    "page_links": "版本×网页的关联数",
+    "sum_movie_distinct_pages": "各作品内部按规范化 URL 去重后相加，作品之间可能重复",
+    "distinct_pages": "整个片名检索范围内按规范化 URL 全局去重的网页数，用 COUNT(DISTINCT page_url) 独立计算"
+  },
+  "movies": [
+    {
+      "movie_id": "6af43cd8-d0a5-59f3-9cc1-914731a0d38f",
+      "title": "Letters from a Killer",
+      "status": "active",
+      "editions": [
+        {
+          "product_id": "6305720096",
+          "relation_type": "edition_of",
+          "confidence": "0.65",
+          "rule_version": "movie-merge-v1",
+          "media_format": null,
+          "classification": "movie",
+          "title_raw": "Letters From a Killer",
+          "crawl_status": "pending",
+          "page_links": 1,
+          "distinct_pages": 1
+        },
+        {
+          "product_id": "630572010X",
+          "relation_type": "edition_of",
+          "confidence": "0.65",
+          "rule_version": "movie-merge-v1",
+          "media_format": null,
+          "classification": "movie",
+          "title_raw": "Letters from a Killer",
+          "crawl_status": "pending",
+          "page_links": 1,
+          "distinct_pages": 1
+        }
+      ],
+      "edition_count": 2,
+      "page_links": 2,
+      "distinct_pages": 2
+    },
+    {
+      "movie_id": "6422cd41-66fb-5b25-a466-6a328f0555e3",
+      "title": "Letters From a Killer",
+      "status": "merged",
+      "editions": [],
+      "edition_count": 0,
+      "page_links": 0,
+      "distinct_pages": 0
+    },
+    {
+      "movie_id": "d32aad45-34e4-5d11-8d3d-85ef7a14195b",
+      "title": "Letters from a Killer",
+      "status": "merged",
+      "editions": [],
+      "edition_count": 0,
+      "page_links": 0,
+      "distinct_pages": 0
+    }
+  ],
+  "merge_decisions": [
+    {
+      "decision": "merge",
+      "confidence": "0.65",
+      "rule_version": "movie-merge-v1",
+      "decided_at": "2026-11-04 18:47:24.476963+00:00",
+      "entity_a": "6422cd41-66fb-5b25-a466-6a328f0555e3",
+      "entity_b": "d32aad45-34e4-5d11-8d3d-85ef7a14195b",
+      "title_a": "Letters From a Killer",
+      "status_a": "merged",
+      "title_b": "Letters from a Killer",
+      "status_b": "merged",
+      "asin": null,
+      "shared_imdb_tconsts": "[\"tt0119522\"]"
+    },
+    {
+      "decision": "merge",
+      "confidence": "0.65",
+      "rule_version": "movie-merge-v2",
+      "decided_at": "2026-11-05 02:39:22.051497+00:00",
+      "entity_a": "6422cd41-66fb-5b25-a466-6a328f0555e3",
+      "entity_b": "6af43cd8-d0a5-59f3-9cc1-914731a0d38f",
+      "title_a": "Letters From a Killer",
+      "status_a": "merged",
+      "title_b": "Letters from a Killer",
+      "status_b": "active",
+      "asin": "6305720096",
+      "shared_imdb_tconsts": null
+    },
+    {
+      "decision": "merge",
+      "confidence": "0.65",
+      "rule_version": "movie-merge-v2",
+      "decided_at": "2026-11-05 02:39:22.052773+00:00",
+      "entity_a": "d32aad45-34e4-5d11-8d3d-85ef7a14195b",
+      "entity_b": "6af43cd8-d0a5-59f3-9cc1-914731a0d38f",
+      "title_a": "Letters from a Killer",
+      "status_a": "merged",
+      "title_b": "Letters from a Killer",
+      "status_b": "active",
+      "asin": "630572010X",
+      "shared_imdb_tconsts": null
+    }
+  ]
+}

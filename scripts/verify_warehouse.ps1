@@ -7,6 +7,11 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $snapshot = $Snapshot
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$config = switch ($snapshot) {
+    'bulk_release_v3' { 'config/warehouse_workload-v3.json' }
+    'bulk_20261215_v2' { 'config/warehouse_workload-v2.json' }
+    default { throw "没有为快照 $snapshot 冻结验收清单" }
+}
 $output = "data/reports/acceptance-$stamp.json"
 $report = "data/reports/acceptance-$stamp.md"
 
@@ -64,13 +69,15 @@ try {
 
     Stop-Dashboard
     docker exec etl-client-1 python3 -m warehouse.workload $snapshot `
-        --spark-root hdfs://namenode:9000/warehouse --repeats 1 --output $output
+        --spark-root hdfs://namenode:9000/warehouse --repeats 1 `
+        --config $config --output $output
     if ($LASTEXITCODE -ne 0) { throw 'workload failed' }
 
     docker exec etl-client-1 python3 -m warehouse.report $output --output $report
     if ($LASTEXITCODE -ne 0) { throw 'report rendering failed' }
 
     docker exec etl-client-1 python3 -m warehouse.acceptance report $output `
+        --config $config `
         --spark-root hdfs://namenode:9000/warehouse --snapshot $snapshot
     if ($LASTEXITCODE -ne 0) { throw 'acceptance record validation failed' }
 

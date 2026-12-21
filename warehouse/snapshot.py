@@ -9,6 +9,7 @@ from uuid import uuid4
 from psycopg import connect, sql
 
 from etl.local_db import dsn
+from etl.page_evidence import PAGE_SQL
 
 
 DDL = Path(__file__).resolve().parents[1] / 'sql/warehouse_snapshot.sql'
@@ -49,6 +50,11 @@ def manifest(conn):
     return result[0]
 
 
+def ddl_text():
+    """快照 DDL：网页证据只从 etl.page_evidence 取，保证构建与血缘同口径。"""
+    return DDL.read_text(encoding='utf-8').replace('{{PAGE_EVIDENCE}}', PAGE_SQL)
+
+
 def build(database, snapshot):
     with connect(dsn(database), connect_timeout=5) as conn:
         conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
@@ -65,7 +71,7 @@ def build(database, snapshot):
         else:
             conn.execute('''CREATE TEMP VIEW warehouse_body_sentiment AS
                 SELECT null::smallint AS source_file_id, null::integer AS record_no, null::text AS label WHERE false''')
-        conn.execute(DDL.read_text(encoding='utf-8'))
+        conn.execute(ddl_text())
         counts = {table: conn.execute(sql.SQL('SELECT count(*) FROM {}').format(sql.Identifier(table))).fetchone()[0]
                   for table in TABLES}
         quality = conn.execute('''SELECT

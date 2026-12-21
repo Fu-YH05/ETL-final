@@ -1,4 +1,4 @@
-# Spark experiment driver: stop dashboard -> two dual-worker runs -> two single-worker runs -> restore -> compare.
+﻿# Spark experiment driver: stop dashboard -> two dual-worker runs -> two single-worker runs -> restore -> compare.
 # Total cores stay at 4 and total worker memory at 8 GB; only the worker topology changes.
 # Every run writes an immutable run-<stamp>.json under docs/evidence/spark.
 # 13 项专项性能实验固定在 bulk_20261215_v2 基线上复现，不要改成 v3。

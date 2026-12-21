@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-12-21",
+  "scope": "只读分析；未修改 public 表、任何快照或批量中间产物",
+  "sources": {
+    "catalog_2014": {
+      "path": "data/external/amazon2014.gz",
+      "sha256": "8af9f02f7741a086ca1df60e17ea0277e8ef879ce3e0420f37d357b36a52fc0a"
+    },
+    "catalog_2018": {
+      "path": "data/external/ucsd2018_movies_metadata.json.gz",
+      "sha256": "b7362b6c0bf92a6c47fbbb7855aea2bffd45042f6f10af73bc3afa3d8716c3e9"
+    },
+    "imdb_basics": {
+      "path": "data/external/title.basics.tsv.gz",
+      "sha256": "b21a800d45e56eb07f8f8eb87053c63e828b71532cb1b31948c426acd3562c13"
+    },
+    "candidate_titles": "data/reports/bulk/titles.json",
+    "imdb_title_matches": "data/reports/bulk/matches.json",
+    "imdb_works": "data/reports/bulk/works.json",
+    "imdb_akas": "data/external/title.akas.tsv.gz"
+  },
+  "classification": {
+    "movie": {
+      "products": 16433,
+      "raw_reviews": 664273,
+      "valid_reviews": 664264
+    },
+    "series": {
+      "products": 3166,
+      "raw_reviews": 125798,
+      "valid_reviews": 125795
+    },
+    "boxset": {
+      "products": 1120,
+      "raw_reviews": 17706,
+      "valid_reviews": 17705
+    },
+    "non_movie": {
+      "products": 4,
+      "raw_reviews": 969,
+      "valid_reviews": 969
+    },
+    "pending": {
+      "products": 232336,
+      "raw_reviews": 7102938,
+      "valid_reviews": 7102862
+    },
+    "total": {
+      "products": 253059,
+      "raw_reviews": 7911684,
+      "valid_reviews": 7911595
+    }
+  },
+  "pending_layers": {
+    "named": {
+      "products": 513,
+      "raw_reviews": 13990,
+      "valid_reviews": 13989
+    },
+    "unique_candidate": {
+      "products": 73656,
+      "raw_reviews": 790612,
+      "valid_reviews": 790605
+    },
+    "conflict_candidate": {
+      "products": 14903,
+      "raw_reviews": 223257,
+      "valid_reviews": 223253
+    },
+    "no_candidate": {
+      "products": 143264,
+      "raw_reviews": 6075079,
+      "valid_reviews": 6075015,
+      "review_per_product_percentiles": {
+        "p50": 9,
+        "p90": 120,
+        "p99": 442
+      },
+      "products_ge_10_reviews": 71367
+    }
+  },
+  "candidate_evidence": {
+    "asin_with_titles": 109494,
+    "candidate_rows": 144386,
+    "candidate_rows_2014": 56872,
+    "candidate_rows_2018": 61754,
+    "unique_candidate_products": 73656,
+    "conflict_candidate_products": 14903,
+    "no_candidate_products": 143264,
+    "title_shape_unique": {
+      "single_like": 69480,
+      "boxset_like": 3279,
+      "series_like": 897
+    },
+    "title_shape_conflict": {
+      "single_like": 13560,
+      "boxset_like": 848,
+      "series_like": 495
+    },
+    "zero_imdb_movie_match": {
+      "products": 73127,
+      "valid_reviews": 748477
+    },
+    "catalog_probe_missing_asin": {
+      "sampled": 30,
+      "absent_from_both_catalogs": 26,
+      "present_with_null_title": 4
+    }
+  },
+  "single_movie_rule": {
+    "definition": "商品全部候选标题在可用 IMDb 电影（非成人、年份<=2013）中只收敛到一部，且与候选标题年份不冲突",
+    "by_bucket": {
+      "unique/primary": {
+        "products": 6406,
+        "works": 6070,
+        "works_in_snapshot": 210,
+        "works_new": 5860,
+        "valid_reviews": 56766
+      },
+      "conflict/primary": {
+        "products": 3395,
+        "works": 3366,
+        "works_in_snapshot": 323,
+        "works_new": 3043,
+        "valid_reviews": 87105
+      },
+      "unique/aka": {
+        "products": 7324,
+        "works": 6918,
+        "works_in_snapshot": 295,
+        "works_new": 6623,
+        "valid_reviews": 73327
+      },
+      "conflict/aka": {
+        "products": 3482,
+        "works": 3448,
+        "works_in_snapshot": 336,
+        "works_new": 3112,
+        "valid_reviews": 86068
+      }
+    },
+    "totals": {
+      "primary": {
+        "products": 9801,
+        "works_union": 9272,
+        "works_in_snapshot": 523,
+        "works_new": 8749,
+        "valid_reviews": 143871
+      },
+      "with_akas": {
+        "products": 10806,
+        "works_union": 10172,
+        "works_in_snapshot": 616,
+        "works_new": 9556,
+        "valid_reviews": 159395
+      }
+    }
+  },
+  "current_state": {
+    "movie_entities": 15063,
+    "classified_products": 20723,
+    "classified_valid_reviews": 808733
+  },
+  "projection": {
+    "movie_products": 27239,
+    "movie_entities": 24619,
+    "movie_valid_reviews": 823659,
+    "all_classified_valid_reviews": 968128,
+    "remaining_pending_products": 221530,
+    "remaining_pending_valid_reviews": 6943467
+  }
+}
