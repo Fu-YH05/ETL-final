@@ -64,8 +64,59 @@ function labelFor(result) {
   return [engines[result.engine], profiles[result.profile]].filter(Boolean).join(' · ');
 }
 
+function svgNode(tag, attrs, value = '') {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+  node.textContent = value;
+  return node;
+}
+
+function drawTrend(panel, rows) {
+  const actors = new Map(rows.map(r => [r.person_id, r.person_name]));
+  const picker = element('select');
+  picker.setAttribute('aria-label', '查看演员年度评分');
+  for (const [id, name] of actors) picker.add(new Option(name, id));
+  const chart = svgNode('svg', {viewBox: '0 0 820 230', role: 'img', 'aria-label': '按上映年统计平均星级'});
+  panel.append(element('h3', '平均星级随上映年变化'), picker, chart);
+  function draw() {
+    chart.replaceChildren();
+    const points = rows.filter(r => r.person_id === picker.value && r.avg_score_hundredths != null);
+    if (!points.length) {
+      chart.append(svgNode('text', {x: 40, y: 100}, '没有有效评分'));
+      return;
+    }
+    const first = points[0].release_year;
+    const last = points[points.length - 1].release_year;
+    const x = year => first === last ? 410 : 50 + (year - first) * 730 / (last - first);
+    const y = stars => 195 - stars * 35;
+    for (let i = 0; i <= 5; i++) {
+      chart.append(svgNode('line', {x1: 50, x2: 780, y1: y(i), y2: y(i), stroke: '#dae5eb'}),
+        svgNode('text', {x: 24, y: y(i) + 4}, i));
+    }
+    const path = points.map(r => [x(r.release_year), y(r.avg_score_hundredths / 100)].join(','));
+    chart.append(svgNode('polyline', {points: path.join(' '), stroke: '#087769', 'stroke-width': 2, fill: 'none'}));
+    let previous = -100;
+    for (const r of points) {
+      const cx = x(r.release_year);
+      const dot = svgNode('circle', {cx, cy: y(r.avg_score_hundredths / 100), r: 5, fill: '#087769'});
+      dot.append(svgNode('title', {}, `${r.release_year} 年 · ${r.avg_score_hundredths / 100} 星 · ${r.review_count} 条评论`));
+      chart.append(dot);
+      if (cx - previous > 50) {
+        chart.append(svgNode('text', {x: cx, y: 219, 'text-anchor': 'middle'}, r.release_year));
+        previous = cx;
+      }
+    }
+  }
+  picker.onchange = draw;
+  draw();
+}
+
 function renderRows() {
   const result = currentResults[Number(byId('result-source').value)];
+  const insight = byId('insight');
+  insight.replaceChildren();
+  if (federation && result.rows.length && result.rows[0].collaborations != null) drawTrend(insight, result.rows);
+  insight.hidden = !insight.childElementCount;
   if (!result.rows.length) {
     byId('rows').replaceChildren(element('p', '当前条件匹配 0 行。', 'muted'));
     return;

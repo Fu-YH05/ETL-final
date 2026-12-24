@@ -58,3 +58,9 @@ nav a[aria-current] { color: white; border-bottom: 2px solid #59d8c5; }
 #stages .track { min-width: 145px; }
 #stages .bar { min-width: 2px; }
 #stages td { white-space: nowrap; }
+
+
+#insight { overflow-x: auto; }
+#insight select { max-width: 320px; }
+#insight svg { display: block; width: 100%; min-width: 580px; max-width: 900px; margin: auto; }
+#insight text { font-size: 13px; fill: #344759; }
