@@ -1,0 +1,137 @@
+[
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "lineage_report",
+    "state": "success",
+    "start_date": "2026-12-24T11:15:50.600292+00:00",
+    "end_date": "2026-12-24T11:15:52.633166+00:00",
+    "duration": 2.033
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "generate_candidates",
+    "state": "success",
+    "start_date": "2026-12-24T10:57:11.002812+00:00",
+    "end_date": "2026-12-24T11:07:28.219092+00:00",
+    "duration": 617.216
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "dedupe_reviews",
+    "state": "success",
+    "start_date": "2026-12-24T10:23:08.187336+00:00",
+    "end_date": "2026-12-24T10:57:09.631989+00:00",
+    "duration": 2041.445
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "merge_movies",
+    "state": "success",
+    "start_date": "2026-12-24T11:07:29.866748+00:00",
+    "end_date": "2026-12-24T11:08:04.451060+00:00",
+    "duration": 34.584
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "merge_people",
+    "state": "success",
+    "start_date": "2026-12-24T11:08:06.117516+00:00",
+    "end_date": "2026-12-24T11:08:10.434230+00:00",
+    "duration": 4.317
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "select_fields",
+    "state": "success",
+    "start_date": "2026-12-24T11:08:11.807824+00:00",
+    "end_date": "2026-12-24T11:15:49.177549+00:00",
+    "duration": 457.37
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "env_check",
+    "state": "success",
+    "start_date": "2026-12-24T10:19:25.091125+00:00",
+    "end_date": "2026-12-24T10:19:25.797136+00:00",
+    "duration": 0.706
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "migrate_check",
+    "state": "success",
+    "start_date": "2026-12-24T10:19:27.486288+00:00",
+    "end_date": "2026-12-24T10:19:28.746274+00:00",
+    "duration": 1.26
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "raw_hash_verify",
+    "state": "success",
+    "start_date": "2026-12-24T10:19:30.091901+00:00",
+    "end_date": "2026-12-24T10:20:02.284846+00:00",
+    "duration": 32.193
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "load_reviews",
+    "state": "success",
+    "start_date": "2026-12-24T10:20:03.301568+00:00",
+    "end_date": "2026-12-24T10:22:38.115824+00:00",
+    "duration": 154.814
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "count_reconciliation",
+    "state": "success",
+    "start_date": "2026-12-24T10:22:39.005677+00:00",
+    "end_date": "2026-12-24T10:22:42.073729+00:00",
+    "duration": 3.068
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "product_list",
+    "state": "success",
+    "start_date": "2026-12-24T10:22:42.840119+00:00",
+    "end_date": "2026-12-24T10:22:44.792241+00:00",
+    "duration": 1.952
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "classify_products",
+    "state": "success",
+    "start_date": "2026-12-24T10:22:46.072259+00:00",
+    "end_date": "2026-12-24T10:23:06.622329+00:00",
+    "duration": 20.55
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "quality_gate",
+    "state": "success",
+    "start_date": "2026-12-24T11:15:53.346797+00:00",
+    "end_date": "2026-12-24T11:17:21.465148+00:00",
+    "duration": 88.118
+  },
+  {
+    "dag_id": "amazon_movies_full_replay",
+    "execution_date": "2026-12-24T10:19:23+00:00",
+    "task_id": "run_summary",
+    "state": "success",
+    "start_date": "2026-12-24T11:17:22.778192+00:00",
+    "end_date": "2026-12-24T11:17:24.006357+00:00",
+    "duration": 1.228
+  }
+]

@@ -15,6 +15,9 @@ h1, h2, p { margin: 0; }
 h1 { font-size: 1.65rem; letter-spacing: .03em; }
 h2 { font-size: 1.2rem; }
 #snapshot { color: #bdd1e0; overflow-wrap: anywhere; }
+.nav { display: flex; gap: 14px; align-items: center; margin-left: auto; }
+.nav a { color: #d6e8f5; text-decoration: none; border-bottom: 1px solid transparent; padding: 4px 0; }
+.nav a:hover, .nav a:focus-visible { border-bottom-color: #d6e8f5; }
 main { display: grid; gap: 16px; }
 .panel { padding: 22px; border: 1px solid #d9e2ea; border-radius: 12px; background: #fff; }
 form { margin-top: 16px; display: grid; gap: 14px; }
@@ -40,6 +43,25 @@ button:disabled { opacity: .6; cursor: default; }
 table { border-collapse: collapse; width: 100%; text-align: left; font-size: .9rem; }
 th, td { padding: 10px 12px; border-bottom: 1px solid #dce5ec; overflow-wrap: anywhere; }
 th { background: #eff5f8; position: sticky; top: 0; white-space: nowrap; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; margin-top: 14px; }
+.card { border: 1px solid #d9e2ea; border-radius: 10px; padding: 14px; background: #fbfdff; }
+.card .value { font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .label { color: #526777; font-size: .85rem; margin-top: 4px; }
+.card .hint { color: #6f8393; font-size: .78rem; margin-top: 4px; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.path .node { padding: 8px 12px; border-radius: 8px; background: #eaf3f7; border: 1px solid #b9d2df; }
+.path .arrow { color: #6f8393; }
+.movie-card { border: 1px solid #d9e2ea; border-radius: 10px; padding: 16px; margin-top: 14px; background: #fbfdff; }
+.movie-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eaf3f7; color: #24576b; font-size: .78rem; margin-right: 6px; }
+.pill.active { background: #e3f5ea; color: #1d6b3c; }
+.pill.pending { background: #fff4df; color: #8a5a00; }
+.pill.merged { background: #eef0f2; color: #4d5b66; }
+.warn { color: #9e322b; }
+.ok { color: #1d6b3c; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.examples button { min-height: 34px; padding: 4px 12px; background: #eef5f8; color: #17475a; border-color: #b9d2df; }
 @media (max-width: 550px) {
   .header-inner, main { padding: 14px; }
   .panel { padding: 15px; }

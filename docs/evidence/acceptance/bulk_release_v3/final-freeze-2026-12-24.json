@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-12-24T11:46:06.267926+00:00",
+  "git_head": "f9bf5fe3463290c9be4429b78f54bdd507df4def",
+  "working_tree_dirty_entries": 137,
+  "snapshot": "bulk_release_v3",
+  "snapshot_token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "acceptance_status": "31/31 complete and consistent",
+  "quality_gate": "17/17",
+  "tests": "217 passed (with WAREHOUSE_TEST_POSTGRES=1)",
+  "idempotency": "S1/S2 9 business tables identical=true",
+  "status": "working-tree-freeze; final git commit/tag to be made by the team",
+  "files": {
+    "config/warehouse_workload-v3.json": {
+      "working_sha256": "5e55fe89f637a141ab7e432ecb3810382e780ccae451f7562ce357b62e57a3c3",
+      "head_sha256": "608424acfe3dc53aee5e4097051f5a889f222daceec66153d75ae3826d13d332"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/workload-v3.json": {
+      "working_sha256": "5e55fe89f637a141ab7e432ecb3810382e780ccae451f7562ce357b62e57a3c3",
+      "head_sha256": "608424acfe3dc53aee5e4097051f5a889f222daceec66153d75ae3826d13d332"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/acceptance.json": {
+      "working_sha256": "19517bfa0faf6eeb150414d53a82e5e8710e01da7b14d5ec29c5074f882cda67",
+      "head_sha256": "c368c795cf9f4761dfad815cb8cadcf0775db16516e15200826b6f9caec59f8c"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/manifest.json": {
+      "working_sha256": "a39a4986c55ee0de20e06b3e6ba178f71b25c38a9698ee41aec18d3405e1afb2",
+      "head_sha256": "a39a4986c55ee0de20e06b3e6ba178f71b25c38a9698ee41aec18d3405e1afb2"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/health.json": {
+      "working_sha256": "e5c5c15261ffd4c9cf924fd68718a4a9eb7bd4a5628378407f0bd64fc0fb5ccb",
+      "head_sha256": "e5c5c15261ffd4c9cf924fd68718a4a9eb7bd4a5628378407f0bd64fc0fb5ccb"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/health-release.json": {
+      "working_sha256": "d098304f47dc4544ce6bd8f0fb44c9fa6765ac4f76467bac633efe11ea56443b",
+      "head_sha256": "d098304f47dc4544ce6bd8f0fb44c9fa6765ac4f76467bac633efe11ea56443b"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/validation.txt": {
+      "working_sha256": "7bdeb82a23f3454ffbaa8d991819853fd4819755be3cb743ec261f03f96514dd",
+      "head_sha256": "7bdeb82a23f3454ffbaa8d991819853fd4819755be3cb743ec261f03f96514dd"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/frozen-baseline-sha256.json": {
+      "working_sha256": "813877eb0e829fdbd86e38e4ca3045a94c2f7eda68bf05c1f7ab03cf6835e96a",
+      "head_sha256": null
+    },
+    "docs/evidence/acceptance/bulk_release_v3/FREEZE.md": {
+      "working_sha256": "42b1c7b305f446d08a8963d0358282584ca421d7f5fdc7c9fee127373ff45e4c",
+      "head_sha256": null
+    },
+    "etl/classify_products.py": {
+      "working_sha256": "c973dbc7127c156a664b7c50edbe1f1359dc7babf7916d5fa2d518e70cf8c9ac",
+      "head_sha256": "e4336be6da04162ecbb07e40a6893808531963f88d42785d4420defe00045b18"
+    },
+    "etl/merge_movies.py": {
+      "working_sha256": "585b2709fa6611bafe42a087fe903919497fb7b6425161d44b6fb4253a8482d0",
+      "head_sha256": "fdee68946b44309a48bedceb8d0d276a25a3165055b0d8b588786121ccdf10a2"
+    },
+    "etl/product_movie.py": {
+      "working_sha256": "b29d15ad96f595e255a53ac15680c0984eb0e629d1d796a17a00d3d1a08f196a",
+      "head_sha256": null
+    },
+    "etl/match_imdb_candidates.py": {
+      "working_sha256": "8e3cffb61833afcf19cf86d6f91525b8796dca7d7b3346aeafc714a6f6782b58",
+      "head_sha256": "5e3ef5cd051ff0e5eeb7f7e835be04ee8930a341e3e6cb18083b9806eb242f07"
+    },
+    "etl/enrich_catalog.py": {
+      "working_sha256": "6c2487ceca69abc867399af1e54f011bcc20efa00c8dae862012e96a51bc2a81",
+      "head_sha256": "33384a95a36f928842cbb2653289d09e4703cc0b2120e97ae9d625f1031f00d9"
+    },
+    "etl/local_db.py": {
+      "working_sha256": "838d31f40adfba8174f245ffc2a4837b15295548631d35ed8f2c5fe01e94804f",
+      "head_sha256": "1266b4a6e303add777b178a7420b199377adfca2501b75f694d6777bc7f62b26"
+    },
+    "warehouse/lineage.py": {
+      "working_sha256": "43bbdb35a01f689807a86162db24079289e96d0fe3eeb0e6a2dbc5b8d065c7e1",
+      "head_sha256": null
+    },
+    "warehouse/coverage.py": {
+      "working_sha256": "bcb56ae901255a3b91800202b0f291c0edb082cbcf5eef61956d39e9e1a4e80e",
+      "head_sha256": null
+    },
+    "scripts/idempotency_snapshot.py": {
+      "working_sha256": "3eb805f205736c14e93567c9ea0d814663efeab81691f2005d44a0219562879d",
+      "head_sha256": null
+    },
+    "scripts/cross_asin_overlap.py": {
+      "working_sha256": "fb53d4f666c6613060ab2f0d271ab6fe5e94cc0f7b08b4cbde6f2f9da886f6c5",
+      "head_sha256": null
+    },
+    "scripts/v4_quality_sample.py": {
+      "working_sha256": "9bbd94c936638ab938b714a2c25796b9ba70ee1adc62d3f0dc2c6b149e13a9ed",
+      "head_sha256": null
+    },
+    "tests/test_merge_movies_integration.py": {
+      "working_sha256": "7e1d31103e72aa72a553ec2fa6d160212697c70941ccba3d935e0080bc1a0aba",
+      "head_sha256": null
+    },
+    "tests/test_product_movie_upsert.py": {
+      "working_sha256": "3e7f49e7abb8c375fcdf8bf31e388deec2e73b51fd3500d2ee6732ec17815b45",
+      "head_sha256": null
+    },
+    "tests/test_candidate_upsert.py": {
+      "working_sha256": "c1b539c8ec86512cff9e8151d6eee172e7682b31b688e8c0f941bc2ec87d1053",
+      "head_sha256": null
+    },
+    "tests/test_classify_products.py": {
+      "working_sha256": "c1c3d99eddb0ca19f281c8d574d25480d09f57f730cbcac83d0ebf247a5a05fa",
+      "head_sha256": "e56512fb324b2d1ba6bcb6650066cd14105399b9ef938a84538b05fea0758362"
+    },
+    "docs/evidence/analysis/cross-asin-overlap-2026-12-24.md": {
+      "working_sha256": "045209cd8262a55445976146d6f786e4d683969beb882886c7106768ad2e9186",
+      "head_sha256": null
+    },
+    "docs/evidence/analysis/cross-asin-overlap-2026-12-24.json": {
+      "working_sha256": "167fde5083ea58a4b1c2371576dc202f36f05db4879a2668a5bb0eb795e94852",
+      "head_sha256": null
+    },
+    "docs/evidence/analysis/cross-asin-overlap-2026-12-24-pairs.csv": {
+      "working_sha256": "f11d51f7a1eec32e98b2c90a3905ba72248ae9617388baca8ddbcf021cdd06bb",
+      "head_sha256": null
+    },
+    "docs/evidence/analysis/cross-asin-overlap-2026-12-24-groups.csv": {
+      "working_sha256": "2c229ef7669f84c93aa8b80561b5de917914cb7eecdf295f91f5e006659c0e02",
+      "head_sha256": null
+    },
+    "docs/evidence/analysis/v4-quality-audit-2026-12-24.md": {
+      "working_sha256": "f855a407a3e7898e1c03482f4e9be3118367faaf20ec2a0f4c619c5c2692dcac",
+      "head_sha256": null
+    },
+    "docs/evidence/analysis/v4-quality-sample-2026-12-24.csv": {
+      "working_sha256": "19907fee0d854ec6d797644061e60320884ab7e1aa72e5084b6b8ec2feaf4284",
+      "head_sha256": null
+    },
+    "docs/evidence/analysis/v4-quality-labels-2026-12-24.csv": {
+      "working_sha256": "7f3277e76d99f219beae0b18fc7e2151e0d280edbb09b83a3a86a61d6eba63f4",
+      "head_sha256": null
+    },
+    "docs/evidence/idempotency/2026-12-24/README.md": {
+      "working_sha256": "865301edb9eaba8f03f23936bc438b72efa1184e9609127abc9102acd420f3ae",
+      "head_sha256": null
+    },
+    "docs/evidence/idempotency/2026-12-24/s2.compare.json": {
+      "working_sha256": "85e52bc4305a36debcf4abc717109389bc7469276158686d03015c1ed9559168",
+      "head_sha256": null
+    },
+    "docs/evidence/coverage/2026-12-24/pending-active-boundary.md": {
+      "working_sha256": "f77d8dbdcbed8438a7a79fc5f87bc8580e62fa71e559dfd39f7335985c0057e4",
+      "head_sha256": null
+    },
+    "docs/evidence/coverage/2026-12-24/pending-active-boundary.json": {
+      "working_sha256": "4e736e168f41194be167b9ce6c70ed69653ce71eacf8c6174b7e1a6029fbfee3",
+      "head_sha256": null
+    },
+    "docs/evidence/airflow/2026-12-24-idempotency/summary.md": {
+      "working_sha256": "9fe0ad3f5ae68485434ce21b83ffc6893f36344aed997d74ff52369443d46489",
+      "head_sha256": null
+    },
+    "docs/evidence/airflow/2026-12-24-idempotency/dag_run.json": {
+      "working_sha256": "f0002885e3e5c77927e538471cb5e6527337f0e1c2146f96ad50cca01a9e4952",
+      "head_sha256": null
+    },
+    "docs/项目报告.md": {
+      "working_sha256": "1877a1d59428ec89fb3c508a680c13fa11fe90265d6f99eba1233307ea01010b",
+      "head_sha256": "c5efb7c27896b33b56ccc4f4f9768ea71ba18e7881b60af9c9bc1edd008f4238"
+    },
+    "docs/数据存储设计说明书.md": {
+      "working_sha256": "6973650acf9c79e114b20e750cb483b3c0fad5b08752b90a662f0c4299eb2ec8",
+      "head_sha256": null
+    },
+    "docs/课程要求逐项验收.md": {
+      "working_sha256": "e5cc0a2e1d5664fef2f168395de7057277a6550f7ab06e87042493fa72ff0178",
+      "head_sha256": "1a943de38239d9b233b751492cbba006a9d40cf535032cdd63dec5c47cef9325"
+    },
+    "docs/期末数据仓库说明.md": {
+      "working_sha256": "2710ffacf8ffe9682bbb0d75ed202b67efcd66a964124e09fffeda214eae7cb4",
+      "head_sha256": "860738b50ceed77c182b6de419a2944cc16c83507f7ff272fd2f512b2cbe9cbd"
+    },
+    "docs/交付清单.md": {
+      "working_sha256": "49a89af6d3d6c1663a95e32a7017cfa232aa803154ed8b35e57a9645ba201945",
+      "head_sha256": null
+    },
+    "README.md": {
+      "working_sha256": "f4b196a2ef793b77414b76f8b7eb4f4563fa5ae8a042ad2bfbd1f391b6434caa",
+      "head_sha256": "0f6669bf769bd7d39face534fca981a39b2a824c4cf98a8ee945f9ca16353621"
+    },
+    "项目报告_终版.pdf": {
+      "working_sha256": "1ca5008b5607c6ce615fe455226ae96be0712c281e05ea4b8aa0f62f9d79f64d",
+      "head_sha256": null
+    },
+    "数据存储设计说明书.pdf": {
+      "working_sha256": "6e1a9d0c8ca35160739ed685605d908c8082da8094dc6c6d377b71da333106e5",
+      "head_sha256": null
+    }
+  },
+  "note": "V3 snapshot token and frozen config/acceptance files are unchanged. Code/test/evidence hashes identify the final working tree reviewed on 2026-12-24. The baseline manifest remains frozen-baseline-sha256.json. This manifest does not include itself."
+}

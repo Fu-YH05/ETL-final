@@ -1,11 +1,13 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from etl import incoming_evidence, raw_hash_verify
+from etl.local_db import dsn
 
 
 class IncomingEvidenceValidation(unittest.TestCase):
@@ -72,6 +74,15 @@ class RawManifestVerification(unittest.TestCase):
                     raw_hash_verify.run()
                 raw_hash_verify.run(record=True)
                 raw_hash_verify.run()
+
+
+class DatabaseOverride(unittest.TestCase):
+    def test_airflow_replay_database_override(self):
+        with patch.dict(os.environ, {
+            'ETL_DSN': 'postgresql://etl:secret@host.docker.internal:55432/etl',
+            'ETL_DATABASE_OVERRIDE': 'etl_airflow_replay',
+        }):
+            self.assertIn('dbname=etl_airflow_replay', dsn('etl'))
 
 
 if __name__ == '__main__':

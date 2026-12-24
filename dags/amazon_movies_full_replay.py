@@ -81,6 +81,6 @@ with DAG(
     )
 
     env_check >> migrate_check >> raw_hash_verify >> load_reviews >> count_reconciliation \
-        >> product_list >> generate_candidates >> merge_movies >> merge_people \
-        >> select_fields >> lineage_report \
+        >> product_list >> classify_products >> dedupe_reviews >> generate_candidates \
+        >> merge_movies >> merge_people >> select_fields >> lineage_report \
         >> quality_gate >> summary

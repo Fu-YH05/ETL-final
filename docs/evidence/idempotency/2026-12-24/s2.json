@@ -1,0 +1,57 @@
+{
+  "database": "etl_airflow_replay",
+  "captured_at": "2026-12-24T11:17:51.873778+00:00",
+  "tables": {
+    "product_edition": {
+      "count": 253059,
+      "hash_sum": "-1435574333698082399189"
+    },
+    "product_movie": {
+      "count": 21236,
+      "hash_sum": "547379536672132887524"
+    },
+    "movie": {
+      "count": 19948,
+      "hash_sum": "-205469241200543832819"
+    },
+    "external_work_candidate": {
+      "count": 22068,
+      "hash_sum": "423318286287290148300"
+    },
+    "merge_decision": {
+      "count": 1585,
+      "hash_sum": "-41122373976190099881"
+    },
+    "raw_review": {
+      "count": 7911684,
+      "hash_sum": "8553894811527580275902"
+    },
+    "review_mapping": {
+      "count": 7911684,
+      "hash_sum": "8487328903067643535218"
+    },
+    "merge_mapping_active": {
+      "count": 176,
+      "hash_sum": "34727417531094888441"
+    },
+    "field_selection_current": {
+      "count": 75323,
+      "hash_sum": "1114099799618412079670"
+    }
+  },
+  "audit": {
+    "field_assertion": {
+      "count": 175170,
+      "hash_sum": "-731854021535538618614"
+    },
+    "merge_mapping_all_count": {
+      "count": 186
+    },
+    "field_selection_all_count": {
+      "count": 75533
+    },
+    "etl_run_count": {
+      "count": 221
+    }
+  }
+}

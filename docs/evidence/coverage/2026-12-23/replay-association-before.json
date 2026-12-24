@@ -1,0 +1,199 @@
+{
+  "production": {
+    "B00005JPS8": [
+      {
+        "product_id": "B00005JPS8",
+        "movie_id": "53b9015c-2c3e-5ee2-a271-ace2d58da700",
+        "relation_type": "edition_of",
+        "confidence": "1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "reviewed_catalogue_imdb_match",
+          "tconst": "tt0371746",
+          "title_type": "movie",
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "2be4abce-39d8-5c67-9e1a-832b1aab9458",
+          "reviewed_source_url": "https://kissesandroses.blogspot.com/2008/08/years-hottest-new-super-hero-blasts-off.html",
+          "imdb_source_record_id": "ff6c50dc-dff2-50cf-850d-a973e12d24ad"
+        },
+        "rule_version": "amazon-catalog-imdb-v1",
+        "canonical_title": "Iron Man",
+        "status": "active"
+      }
+    ],
+    "079283965X": [
+      {
+        "product_id": "079283965X",
+        "movie_id": "57845577-14f7-5bbe-ae7c-c5a24ce4e1b5",
+        "relation_type": "edition_of",
+        "confidence": "0.97",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0120347",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000112": [
+              1,
+              6949870
+            ],
+            "nm0000159": [
+              1,
+              6949874
+            ],
+            "nm0000596": [
+              1,
+              6949957
+            ],
+            "nm0000706": [
+              1,
+              6949957
+            ],
+            "nm0000833": [
+              1,
+              6949882
+            ],
+            "nm0001132": [
+              1,
+              6949957
+            ],
+            "nm0001704": [
+              1,
+              6949884
+            ],
+            "nm0005155": [
+              1,
+              6949920
+            ],
+            "nm0006854": [
+              1,
+              6949874
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "782b7955-cca3-5d39-a746-29d4c6f4789a",
+          "first_review_year": 1998,
+          "imdb_source_record_id": "e365304f-ecdd-5c3f-8536-77da13a932c9"
+        },
+        "rule_version": "amazon-catalog-imdb-v1",
+        "canonical_title": "Tomorrow Never Dies",
+        "status": "active"
+      }
+    ],
+    "0792842731": [
+      {
+        "product_id": "0792842731",
+        "movie_id": "57845577-14f7-5bbe-ae7c-c5a24ce4e1b5",
+        "relation_type": "edition_of",
+        "confidence": "0.97",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0120347",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000112": [
+              1,
+              3627992
+            ],
+            "nm0000159": [
+              1,
+              3627908
+            ],
+            "nm0000596": [
+              1,
+              3627991
+            ],
+            "nm0000706": [
+              1,
+              3627991
+            ],
+            "nm0000833": [
+              1,
+              3627916
+            ],
+            "nm0001132": [
+              1,
+              3627991
+            ],
+            "nm0001704": [
+              1,
+              3627918
+            ],
+            "nm0005155": [
+              1,
+              3627954
+            ],
+            "nm0006854": [
+              1,
+              3627908
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "10eafb68-57f4-5c5f-a096-595cabc776bf",
+          "first_review_year": 1998,
+          "imdb_source_record_id": "e365304f-ecdd-5c3f-8536-77da13a932c9"
+        },
+        "rule_version": "amazon-catalog-imdb-v1",
+        "canonical_title": "Tomorrow Never Dies",
+        "status": "active"
+      }
+    ]
+  },
+  "replay": {
+    "B00005JPS8": [
+      {
+        "product_id": "B00005JPS8",
+        "movie_id": "863da3b6-5f90-53e9-b1d7-68d8e6106da2",
+        "relation_type": "edition_of",
+        "confidence": "0.3",
+        "evidence": {
+          "undo_of_merge": true,
+          "previous_canonical": "53b9015c-2c3e-5ee2-a271-ace2d58da700",
+          "tentative_work_identity": true
+        },
+        "rule_version": "movie-merge-v2",
+        "canonical_title": "Iron Man (Ultimate 2 Disc Edition)",
+        "status": "needs_review"
+      }
+    ],
+    "079283965X": [
+      {
+        "product_id": "079283965X",
+        "movie_id": "868960c3-0fa2-50ab-9a87-087e240efc3d",
+        "relation_type": "edition_of",
+        "confidence": "0.3",
+        "evidence": {
+          "undo_of_merge": true,
+          "previous_canonical": "57845577-14f7-5bbe-ae7c-c5a24ce4e1b5",
+          "tentative_work_identity": true
+        },
+        "rule_version": "movie-merge-v2",
+        "canonical_title": "Tomorrow Never Dies (Limited Edition Gift Pack) [VHS]",
+        "status": "needs_review"
+      }
+    ],
+    "0792842731": [
+      {
+        "product_id": "0792842731",
+        "movie_id": "31f460f3-f922-5295-bed0-4fe047c1ac47",
+        "relation_type": "edition_of",
+        "confidence": "0.3",
+        "evidence": {
+          "undo_of_merge": true,
+          "previous_canonical": "57845577-14f7-5bbe-ae7c-c5a24ce4e1b5",
+          "tentative_work_identity": true
+        },
+        "rule_version": "movie-merge-v2",
+        "canonical_title": "Tomorrow Never Dies [VHS]",
+        "status": "needs_review"
+      }
+    ]
+  }
+}

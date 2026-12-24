@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>覆盖率与数据质量看板</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/coverage.js" defer></script>
+</head>
+<body>
+  <header><div class="header-inner"><h1>覆盖率与数据质量看板</h1><nav class="nav"><a href="/">查询</a><a href="/lineage">数据溯源</a></nav><span id="snapshot"></span></div></header>
+  <main>
+    <section class="panel">
+      <div class="heading-row"><h2>核心覆盖率</h2><button id="refresh" type="button">刷新统计</button></div>
+      <div class="cards" id="cards"></div>
+      <p class="muted" id="notes"></p>
+    </section>
+    <section class="panel">
+      <h2>商品分类与评论分布</h2>
+      <div class="table-scroll" id="classification"></div>
+    </section>
+    <section class="panel">
+      <h2>待确认商品按评论量排序</h2>
+      <p class="muted">Top-N 表示按原始评论数排序的前 N 个待确认 ASIN；with_title 表示 UCSD 2014/2018 目录中存在候选标题。</p>
+      <div class="table-scroll" id="top-pending"></div>
+    </section>
+    <section class="panel">
+      <h2>待确认商品标题证据分层</h2>
+      <div class="table-scroll" id="layers"></div>
+    </section>
+    <section class="panel">
+      <h2>数据来源与快照</h2>
+      <div class="two-col">
+        <div id="sources"></div>
+        <div id="quality"></div>
+      </div>
+      <p class="muted">质量门结果来自最近一次存储的只读检查，不会在页面加载时重新执行；需要刷新时运行 <code>python -m warehouse.coverage --refresh-quality</code>。</p>
+    </section>
+    <section class="panel">
+      <h2>V4 候选分类（独立 schema，不修改 v3）</h2>
+      <div id="v4"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,294 @@
+{
+  "target": {
+    "database": "etl_airflow_replay",
+    "counts": {
+      "raw_review": 7911684,
+      "review_mapping": 7911684,
+      "product_edition": 253059,
+      "product_movie": 21236,
+      "movie": 19948,
+      "etl_run": 221
+    },
+    "etl_run": [
+      {
+        "run_id": "49cd3092-0ae4-46c5-ad84-7a4ad383e08a",
+        "job_name": "load_compact_reviews",
+        "status": "success",
+        "rule_version": "reviews-v2-product-boundary",
+        "started_at": "2026-12-24 06:07:39.039826+00:00",
+        "finished_at": "2026-12-24 06:10:03.339114+00:00",
+        "counters": {
+          "last_record": 7911684
+        },
+        "orchestrator_run_id": null,
+        "implementation_version": null
+      },
+      {
+        "run_id": "a3a6559e-1112-4c8b-8702-0442639a5e8e",
+        "job_name": "dedupe_reviews",
+        "status": "success",
+        "rule_version": "review-dedup-v2",
+        "started_at": "2026-12-24 06:11:01.771924+00:00",
+        "finished_at": "2026-12-24 06:25:16.919655+00:00",
+        "counters": {
+          "raw": 7911684,
+          "mapped": 7911684,
+          "logical": 7895824,
+          "dup_rate": 0.002005,
+          "by_reason": {
+            "unique": 7881890,
+            "primary": 13934,
+            "exact_duplicate": 15860
+          },
+          "duplicates": 15860,
+          "orchestrator_run_id": "manual__2026-12-24T06:06:02+00:00",
+          "implementation_version": "review-dedup-v2"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T06:06:02+00:00",
+        "implementation_version": "review-dedup-v2"
+      },
+      {
+        "run_id": "edea0003-44c7-4024-81fc-fabc0724ce81",
+        "job_name": "merge_movies",
+        "status": "success",
+        "rule_version": "movie-merge-v2",
+        "started_at": "2026-12-24 06:33:40.742094+00:00",
+        "finished_at": "2026-12-24 06:33:55.196591+00:00",
+        "counters": {
+          "seeded": 0,
+          "demoted_count": 0,
+          "executed_count": 26,
+          "promotion_count": 0,
+          "orchestrator_run_id": "manual__2026-12-24T06:06:02+00:00",
+          "implementation_version": "compact-006"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T06:06:02+00:00",
+        "implementation_version": "compact-006"
+      },
+      {
+        "run_id": "5a97b0fd-6f14-4013-9426-4397ed3d95f3",
+        "job_name": "merge_people",
+        "status": "success",
+        "rule_version": "person-merge-v2",
+        "started_at": "2026-12-24 06:33:58.215204+00:00",
+        "finished_at": "2026-12-24 06:34:00.201839+00:00",
+        "counters": {
+          "merged_count": 35,
+          "orchestrator_run_id": "manual__2026-12-24T06:06:02+00:00",
+          "implementation_version": "compact-006"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T06:06:02+00:00",
+        "implementation_version": "compact-006"
+      },
+      {
+        "run_id": "faee4823-8bd1-4c72-b2ba-6cacee12d17c",
+        "job_name": "select_fields",
+        "status": "success",
+        "rule_version": "field-select-v2",
+        "started_at": "2026-12-24 06:34:02.696168+00:00",
+        "finished_at": "2026-12-24 06:37:35.196178+00:00",
+        "counters": {
+          "genres": 15063,
+          "start_year": 15063,
+          "imdb_tconst": 15063,
+          "primary_title": 15063,
+          "original_title": 15063,
+          "orchestrator_run_id": "manual__2026-12-24T06:06:02+00:00",
+          "implementation_version": "compact-006"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T06:06:02+00:00",
+        "implementation_version": "compact-006"
+      },
+      {
+        "run_id": "aa6e818d-80df-49ec-9ad3-000a721e7ee7",
+        "job_name": "load_compact_reviews",
+        "status": "success",
+        "rule_version": "reviews-v2-product-boundary",
+        "started_at": "2026-12-24 09:11:43.789860+00:00",
+        "finished_at": "2026-12-24 09:14:46.084713+00:00",
+        "counters": {
+          "last_record": 7911684
+        },
+        "orchestrator_run_id": null,
+        "implementation_version": null
+      },
+      {
+        "run_id": "4a2bd1ff-35e5-4564-9108-94c319a9bef1",
+        "job_name": "dedupe_reviews",
+        "status": "success",
+        "rule_version": "review-dedup-v2",
+        "started_at": "2026-12-24 09:15:25.643954+00:00",
+        "finished_at": "2026-12-24 09:57:39.741468+00:00",
+        "counters": {
+          "raw": 7911684,
+          "mapped": 7911684,
+          "logical": 7895824,
+          "dup_rate": 0.002005,
+          "by_reason": {
+            "unique": 7881890,
+            "primary": 13934,
+            "exact_duplicate": 15860
+          },
+          "duplicates": 15860,
+          "orchestrator_run_id": "manual__2026-12-24T09:10:23+00:00",
+          "implementation_version": "review-dedup-v2"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T09:10:23+00:00",
+        "implementation_version": "review-dedup-v2"
+      },
+      {
+        "run_id": "400dc9d3-fae1-4c57-8bb2-c062009fee77",
+        "job_name": "merge_movies",
+        "status": "success",
+        "rule_version": "movie-merge-v2",
+        "started_at": "2026-12-24 10:07:41.852806+00:00",
+        "finished_at": "2026-12-24 10:08:03.259518+00:00",
+        "counters": {
+          "seeded": 0,
+          "demoted_count": 0,
+          "executed_count": 0,
+          "promotion_count": 0,
+          "orchestrator_run_id": "manual__2026-12-24T09:10:23+00:00",
+          "implementation_version": "compact-006"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T09:10:23+00:00",
+        "implementation_version": "compact-006"
+      },
+      {
+        "run_id": "16962d12-4fc7-4416-a045-34eeea86854c",
+        "job_name": "merge_people",
+        "status": "success",
+        "rule_version": "person-merge-v2",
+        "started_at": "2026-12-24 10:08:06.440134+00:00",
+        "finished_at": "2026-12-24 10:08:08.396959+00:00",
+        "counters": {
+          "merged_count": 35,
+          "orchestrator_run_id": "manual__2026-12-24T09:10:23+00:00",
+          "implementation_version": "compact-006"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T09:10:23+00:00",
+        "implementation_version": "compact-006"
+      },
+      {
+        "run_id": "55d62ec2-2c7f-461b-8d44-cc53475fa0e3",
+        "job_name": "select_fields",
+        "status": "success",
+        "rule_version": "field-select-v2",
+        "started_at": "2026-12-24 10:08:11.650256+00:00",
+        "finished_at": "2026-12-24 10:14:06.350276+00:00",
+        "counters": {
+          "genres": 15063,
+          "start_year": 15063,
+          "imdb_tconst": 15063,
+          "primary_title": 15063,
+          "original_title": 15063,
+          "orchestrator_run_id": "manual__2026-12-24T09:10:23+00:00",
+          "implementation_version": "compact-006"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T09:10:23+00:00",
+        "implementation_version": "compact-006"
+      },
+      {
+        "run_id": "73e8f2b4-e347-47de-ac18-6c84f64ae0dc",
+        "job_name": "load_compact_reviews",
+        "status": "success",
+        "rule_version": "reviews-v2-product-boundary",
+        "started_at": "2026-12-24 10:20:34.768352+00:00",
+        "finished_at": "2026-12-24 10:22:37.913546+00:00",
+        "counters": {
+          "last_record": 7911684
+        },
+        "orchestrator_run_id": null,
+        "implementation_version": null
+      },
+      {
+        "run_id": "6ad576e7-5a7d-4101-bc5c-79fcaf0e4f56",
+        "job_name": "dedupe_reviews",
+        "status": "success",
+        "rule_version": "review-dedup-v2",
+        "started_at": "2026-12-24 10:23:09.299335+00:00",
+        "finished_at": "2026-12-24 10:57:09.460066+00:00",
+        "counters": {
+          "raw": 7911684,
+          "mapped": 7911684,
+          "logical": 7895824,
+          "dup_rate": 0.002005,
+          "by_reason": {
+            "unique": 7881890,
+            "primary": 13934,
+            "exact_duplicate": 15860
+          },
+          "duplicates": 15860,
+          "orchestrator_run_id": "manual__2026-12-24T10:19:23+00:00",
+          "implementation_version": "review-dedup-v2"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T10:19:23+00:00",
+        "implementation_version": "review-dedup-v2"
+      },
+      {
+        "run_id": "abdd72a5-2fca-4658-8095-b1261942fb0c",
+        "job_name": "merge_movies",
+        "status": "success",
+        "rule_version": "movie-merge-v2",
+        "started_at": "2026-12-24 11:07:30.959255+00:00",
+        "finished_at": "2026-12-24 11:08:04.282503+00:00",
+        "counters": {
+          "seeded": 0,
+          "demoted_count": 0,
+          "executed_count": 0,
+          "promotion_count": 0,
+          "orchestrator_run_id": "manual__2026-12-24T10:19:23+00:00",
+          "implementation_version": "compact-006"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T10:19:23+00:00",
+        "implementation_version": "compact-006"
+      },
+      {
+        "run_id": "91c5ac4b-6a07-4082-9074-45971c04bdb4",
+        "job_name": "merge_people",
+        "status": "success",
+        "rule_version": "person-merge-v2",
+        "started_at": "2026-12-24 11:08:07.200092+00:00",
+        "finished_at": "2026-12-24 11:08:10.259563+00:00",
+        "counters": {
+          "merged_count": 35,
+          "orchestrator_run_id": "manual__2026-12-24T10:19:23+00:00",
+          "implementation_version": "compact-006"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T10:19:23+00:00",
+        "implementation_version": "compact-006"
+      },
+      {
+        "run_id": "4ce5c1df-fef1-44ca-93ca-6e24dfa678d0",
+        "job_name": "select_fields",
+        "status": "success",
+        "rule_version": "field-select-v2",
+        "started_at": "2026-12-24 11:08:12.910375+00:00",
+        "finished_at": "2026-12-24 11:15:49.016121+00:00",
+        "counters": {
+          "genres": 15063,
+          "start_year": 15063,
+          "imdb_tconst": 15063,
+          "primary_title": 15063,
+          "original_title": 15063,
+          "orchestrator_run_id": "manual__2026-12-24T10:19:23+00:00",
+          "implementation_version": "compact-006"
+        },
+        "orchestrator_run_id": "manual__2026-12-24T10:19:23+00:00",
+        "implementation_version": "compact-006"
+      }
+    ]
+  },
+  "production": {
+    "database": "etl",
+    "counts": {
+      "raw_review": 7911684,
+      "review_mapping": 7911684,
+      "product_edition": 253059,
+      "product_movie": 21236,
+      "movie": 19948,
+      "etl_run": 206
+    },
+    "etl_run": []
+  }
+}

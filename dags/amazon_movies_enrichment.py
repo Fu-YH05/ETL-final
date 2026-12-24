@@ -69,6 +69,6 @@ with DAG(
         env=module_env(),
     )
 
-    db_health >> migrate_check >> import_evidence >> generate_candidates \
+    db_health >> migrate_check >> import_evidence >> classify_products >> generate_candidates \
         >> merge_movies >> merge_people >> select_fields \
         >> lineage_report >> quality_gate >> summary

@@ -79,6 +79,13 @@ def confirmed_class(title_type):
     return 'non_movie'  # videoGame, audio, etc.
 
 
+def confirmed_by_link(link):
+    """Entity links may confirm product type only when they are not the
+    movie-merge-v2 entity-merge rule. Classification and entity matching stay
+    separate; a pending product linked to an active movie remains pending."""
+    return bool(link and link[1] == 'active' and link[2] != 'movie-merge-v2')
+
+
 def run(database='etl'):
     with psycopg.connect(dsn(database), autocommit=True) as conn:
         with conn.transaction():
@@ -105,11 +112,12 @@ def run(database='etl'):
             classified = Counter()
             confirmed_count = Counter()
             for product_id, title in titles:
-                link = conn.execute('''SELECT pm.movie_id, m.status FROM product_movie pm
+                link = conn.execute('''SELECT pm.movie_id, m.status, pm.rule_version FROM product_movie pm
                     JOIN movie m ON m.movie_id=pm.movie_id
-                    WHERE pm.product_id=%s LIMIT 1''', (product_id,)).fetchone()
+                    WHERE pm.product_id=%s
+                    ORDER BY pm.confidence DESC, pm.movie_id LIMIT 1''', (product_id,)).fetchone()
                 evidence = dict(rule=RULE)
-                if link and link[1] == 'active' and by_movie.get(str(link[0])) \
+                if confirmed_by_link(link) and by_movie.get(str(link[0])) \
                         and types.get(by_movie[str(link[0])]):
                     title_type = types[by_movie[str(link[0])]]
                     cls = confirmed_class(title_type)

@@ -125,8 +125,16 @@ def scalar(conn, query, params=None):
 
 
 def baseline_token(database):
-    """记录 v2 快照的 manifest token，用于确认本次导入没有改动既有快照。"""
+    """记录 v2 快照的 manifest token，用于确认本次导入没有改动既有快照。
+
+    v2 只是历史保护检查，不是 v3 构建的前置条件。干净环境中没有
+    ``wh_bulk_20261215_v2`` 时返回 ``None``，由验收阶段跳过 WHS-25。
+    """
     with connect(dsn(database), connect_timeout=10) as conn:
+        exists = conn.execute('SELECT to_regclass(%s) IS NOT NULL',
+                              (f'{schema_name(BASELINE)}.snapshot_manifest',)).fetchone()[0]
+        if not exists:
+            return None
         attach(conn, BASELINE)
         row = conn.execute('SELECT document->>\'token\' FROM snapshot_manifest').fetchone()
         return row[0] if row else None
@@ -271,9 +279,10 @@ def acceptance(database, snapshot, summary, token, expected):
         ('WHS-22', '多实体电影数', summary['ambiguous_movies'], multi),
         ('WHS-23', '地点实体数', summary['location_entities'], locations),
         ('WHS-24', '事件日期落在维度范围外', 0, outside),
-        ('WHS-25', f'v2 快照 {BASELINE} 未被改动', token, baseline_token(database)),
-        ('WHS-26', '默认口径分布', expected_rules, rules),
     ]
+    if token is not None:
+        checks.append(('WHS-25', f'v2 快照 {BASELINE} 未被改动', token, baseline_token(database)))
+    checks.append(('WHS-26', '默认口径分布', expected_rules, rules))
     results = [dict(code=code, label=label, expected=expected_value, actual=actual,
                     ok=expected_value == actual) for code, label, expected_value, actual in checks]
     return dict(
@@ -282,7 +291,8 @@ def acceptance(database, snapshot, summary, token, expected):
         events=dict(rows=events, movies=covered, first_date=str(event_span[0]), last_date=str(event_span[1])),
         selection=dict(rows=selection, primary=len(primary), no_event=no_event, rules=rules),
         checks=results,
-        failures=sum(1 for row in results if not row['ok']))
+        failures=sum(1 for row in results if not row['ok']),
+        baseline_checked=token is not None)
 
 
 def main(argv=None):
@@ -309,13 +319,15 @@ def main(argv=None):
                                                      dimension=dimension),
                   rule_version=summary['rule_version'],
                   evidence=Path(args.evidence).as_posix(),
+                  baseline_checked=token is not None,
                   ddl=dict(path='sql/release_dimensions.sql',
                            sha256=hashlib.sha256(DDL.read_bytes()).hexdigest()))
     report = Path(args.report)
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(dict(snapshot=result['snapshot'], loaded=result['loaded'],
-                          checks=len(result['checks']), failures=result['failures']),
+                          checks=len(result['checks']), failures=result['failures'],
+                          baseline_checked=result['baseline_checked']),
                      ensure_ascii=False, indent=2))
     return 0 if not result['failures'] else 1
 

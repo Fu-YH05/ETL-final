@@ -1,43 +1,37 @@
 {
-  "generated_at": "2026-11-07T17:13:15.623842+00:00",
+  "generated_at": "2026-12-24T11:15:52.169486+00:00",
   "examples": {
     "query1_movie_field": {
-      "movie_id": "0a90b1b4-aa78-5360-aea1-0b46a56221a8",
+      "movie_id": "000007b4-d51f-5799-9b9d-070256b2c730",
       "field_name": "genres",
       "rows": [
         {
           "field_name": "genres",
           "final_value": [
-            "Animation",
-            "Comedy",
-            "Crime"
+            "Comedy"
           ],
           "rationale": "multi_value_union; each member retains its own source records; role semantics not mixed",
           "rule_version": "field-select-v2",
           "disposition": "selected",
           "reason": "union_member",
           "raw_value": [
-            "Animation",
-            "Comedy",
-            "Crime"
+            "Comedy"
           ],
           "normalized_value": [
-            "Animation",
-            "Comedy",
-            "Crime"
+            "Comedy"
           ],
           "confidence": "1",
-          "quality_status": "selected",
+          "quality_status": "observed",
           "assertion_rule": "imdb-materialize-v1",
-          "source_record_id": "8f54f762-f06f-5a86-9e33-48e99b6b6e26",
+          "source_record_id": "69b5d928-3d94-539e-9dd1-b3bc6cfb664c",
           "source_type": "imdb_title_basics",
           "locator": {
-            "tconst": "tt0405296",
-            "dataset": "title.basics",
-            "line_no": 388072,
+            "url": "https://datasets.imdbws.com/title.basics.tsv.gz",
+            "tconst": "tt1047707",
+            "line_no": 1230285,
             "file_sha256": "b21a800d45e56eb07f8f8eb87053c63e828b71532cb1b31948c426acd3562c13"
           },
-          "raw_hash": "6b7d2fa95ae5fbad8f3de022c4987210bdf4ce2ed8fe9367e4b6caefd7b439de",
+          "raw_hash": "575545bdeda2eac8b4949b6ec3a38eb640e7098423ed267699da31c3e3d1a387",
           "acquired_at": null,
           "snapshot_path": null,
           "source_review_record_no": null
@@ -112,31 +106,26 @@
       ]
     },
     "query4_person": {
-      "person_id": "0019c2d3-c846-526d-a9ab-fb004fd4de27",
+      "person_id": "00018df1-8037-516f-af2b-c1307aa50049",
       "rows": [
         {
-          "person_id": "0019c2d3-c846-526d-a9ab-fb004fd4de27",
-          "canonical_name": "Natasha Janina Valdez",
+          "person_id": "00018df1-8037-516f-af2b-c1307aa50049",
+          "canonical_name": "Franco Garofalo",
           "status": "active",
-          "raw_name": "Natasha Janina Valdez",
-          "normalized_candidate": "natasha janina valdez",
+          "raw_name": null,
+          "normalized_candidate": null,
           "language_code": null,
-          "source_type": "imdb_name_basics",
-          "locator": {
-            "nconst": "nm2301348",
-            "dataset": "name.basics",
-            "line_no": 9461875,
-            "file_sha256": "eeff9e11fc02984cb52e9836bad414f0768fbff5b73476173374d6e1482a6406"
-          },
+          "source_type": null,
+          "locator": null,
           "decision": null,
           "confidence": null,
           "rule_version": null,
           "decided_at": null,
-          "movie_id": "0a90b1b4-aa78-5360-aea1-0b46a56221a8",
-          "canonical_title": "A Scanner Darkly",
+          "movie_id": "b0df67ce-25a0-5b93-93db-76e68d174c68",
+          "canonical_title": "The Other Hell",
           "role": "cast",
-          "raw_credit": "Natasha Janina Valdez",
-          "billing_order": 9,
+          "raw_credit": "Franco Garofalo",
+          "billing_order": 5,
           "starring_basis": null
         }
       ]

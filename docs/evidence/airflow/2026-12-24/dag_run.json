@@ -1,0 +1,8 @@
+{
+  "dag_id": "amazon_movies_full_replay",
+  "run_id": "manual__2026-12-24T04:39:18+00:00",
+  "state": "success",
+  "execution_date": "2026-12-24T04:39:18+00:00",
+  "start_date": "2026-12-24T04:39:18.751461+00:00",
+  "end_date": "2026-12-24T05:13:27.655605+00:00"
+}

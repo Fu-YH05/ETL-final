@@ -1,0 +1,21 @@
+{
+  "id": 13,
+  "dag_id": "amazon_movies_full_replay",
+  "queued_at": "2026-12-23T09:23:32.302920+00:00",
+  "execution_date": "2026-12-23T09:23:32+00:00",
+  "start_date": "2026-12-23T09:23:32.885898+00:00",
+  "end_date": "2026-12-23T10:31:47.656672+00:00",
+  "state": "success",
+  "run_id": "manual__2026-12-23T09:23:32+00:00",
+  "creating_job_id": null,
+  "external_trigger": true,
+  "run_type": "manual",
+  "conf": "b'\\x80\\x05}\\x94.'",
+  "data_interval_start": "2026-12-23T09:23:32+00:00",
+  "data_interval_end": "2026-12-23T09:23:32+00:00",
+  "last_scheduling_decision": "2026-12-23T10:31:47.648527+00:00",
+  "dag_hash": "9d6f603041b22165a2143ff90d7e1a05",
+  "log_template_id": 2,
+  "updated_at": "2026-12-23T10:31:47.657502+00:00",
+  "clear_number": 0
+}

@@ -1,0 +1,16 @@
+{
+  "identical": false,
+  "differences": [
+    {
+      "table": "product_edition",
+      "before": {
+        "count": 253059,
+        "hash_sum": "-1435574333698082399189"
+      },
+      "after": {
+        "count": 253059,
+        "hash_sum": "-1433139773012675137398"
+      }
+    }
+  ]
+}

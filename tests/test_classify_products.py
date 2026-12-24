@@ -1,7 +1,7 @@
 """Semantic tests for product classification rules (作业口径)."""
 import unittest
 
-from etl.classify_products import classify_title, confirmed_class
+from etl.classify_products import classify_title, confirmed_by_link, confirmed_class
 
 
 class ClassifyTitleTests(unittest.TestCase):
@@ -41,6 +41,11 @@ class ConfirmedClassTests(unittest.TestCase):
     def test_series_type_set(self):
         for title_type in ('tvSeries', 'tvMiniSeries', 'tvEpisode'):
             self.assertEqual(confirmed_class(title_type), 'series')
+
+    def test_entity_merge_v2_link_does_not_confirm_product_classification(self):
+        self.assertTrue(confirmed_by_link(('movie-1', 'active', 'imdb-candidate-v1')))
+        self.assertFalse(confirmed_by_link(('movie-1', 'active', 'movie-merge-v2')))
+        self.assertFalse(confirmed_by_link(('movie-1', 'needs_review', 'movie-merge-v1')))
 
 
 if __name__ == '__main__':

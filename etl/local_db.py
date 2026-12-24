@@ -67,16 +67,23 @@ def setup():
     return config
 
 
-def dsn(dbname='etl'):
+def dsn(dbname='etl', allow_override=True):
     """Connection info for `dbname`.
 
     Locally this reads .local/database.json.  Inside Airflow containers the project
     checkout is mounted read-only and the local database does not exist, so set
     ETL_DSN (e.g. postgresql://etl:password@host.docker.internal:55432/etl) and the
     host/port/user/password come from there; the requested dbname still wins.
+    allow_override=False is for reconciliation code that must always compare the
+    explicitly named databases, even inside an Airflow replay environment.
     """
     import os
     from psycopg.conninfo import make_conninfo
+    # Airflow replay isolation: force every module to one database without
+    # changing the DAG task arguments.  The production/default value is unset.
+    override_database = os.environ.get('ETL_DATABASE_OVERRIDE') if allow_override else None
+    if override_database:
+        dbname = override_database
     override = os.environ.get('ETL_DSN')
     if override:
         parts = override.rsplit('/', 1)
