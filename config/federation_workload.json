@@ -1,0 +1,8 @@
+[
+  {"id":"adventure-pairs","query":"popular_cast","parameters":{"genre":"Adventure","size":2}},
+  {"id":"adventure-triples","query":"popular_cast","parameters":{"genre":"Adventure","size":3,"start":2000,"end":2010}},
+  {"id":"two-hop","query":"actor_network","parameters":{"actor":"Tom Hanks","depth":2}},
+  {"id":"similar-films","query":"recommendation","parameters":{"seed":"Letters From a Killer"}},
+  {"id":"annual-trend","query":"director_trend","parameters":{"director":"Steven Spielberg"}},
+  {"id":"quality-pairs","query":"quality_network","parameters":{"threshold":1000,"minimum":40}}
+]
