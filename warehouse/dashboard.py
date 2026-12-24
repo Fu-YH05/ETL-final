@@ -4,10 +4,13 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from .benchmark import Benchmark
+from .federation.benchmark import run as run_federation
+from .federation.catalog import catalog
+from .federation.coordinator import StageError
 from .queries import FIELDS, QUERIES
 
 STATIC = Path(__file__).with_name('static')
-ASSETS = {'/': ('index.html', 'text/html'), '/app.css': ('app.css', 'text/css'),
+ASSETS = {'/federation': ('index.html', 'text/html'), '/': ('index.html', 'text/html'), '/app.css': ('app.css', 'text/css'),
           '/app.js': ('app.js', 'text/javascript')}
 
 
@@ -34,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ASSETS:
             file, mime = ASSETS[self.path]
             self.send_body((STATIC / file).read_bytes(), mime)
+        elif self.path == '/api/federation/catalog':
+            self.send_json(dict(snapshot=self.server.runner.snapshot, queries=catalog()))
         elif self.path == '/api/catalog':
             self.send_json(dict(snapshot=self.server.runner.snapshot, queries=[
                 dict(id=key, title=entry.title, note=entry.note, fields=[
@@ -44,7 +49,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
-        if self.path != '/api/run':
+        if self.path not in ('/api/run', '/api/federation/run'):
             self.send_error(404)
             return
         if self.headers.get_content_type() != 'application/json':
@@ -58,7 +63,14 @@ class Handler(BaseHTTPRequestHandler):
             if (not isinstance(body, dict) or not isinstance(body.get('query'), str)
                     or not isinstance(body.get('parameters'), dict)):
                 raise ValueError('查询或参数格式错误')
-            answer = self.server.runner.run(body['query'], body['parameters'], body.get('repeats', 3))
+            args = (body['query'], body['parameters'], body.get('repeats', 3))
+            if self.path == '/api/federation/run':
+                answer = run_federation(self.server.runner, *args, mode=body.get('mode', 'parallel'))
+            else:
+                answer = self.server.runner.run(*args)
+        except StageError as exc:
+            self.send_json(dict(error=str(exc)), 503)
+            return
         except ValueError as exc:
             self.send_json(dict(error=str(exc)), 400)
             return

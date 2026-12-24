@@ -1,7 +1,17 @@
+const federation = location.pathname === '/federation';
+const api = federation ? '/api/federation' : '/api';
+document.querySelector('nav a[href="' + location.pathname + '"]')?.setAttribute('aria-current', 'page');
+if (federation) {
+  document.getElementById('strategy').hidden = false;
+  document.getElementById('workload-title').textContent = '多数据库协作';
+}
 const byId = (id) => document.getElementById(id);
-const engines = {postgres: 'PostgreSQL', spark: 'Spark SQL', neo4j: 'Neo4j'};
-const profiles = {baseline: '基线', optimized: '优化'};
+const engines = {federated: '多库', python: 'Python', postgres: 'PostgreSQL', spark: 'Spark SQL', neo4j: 'Neo4j'};
+const profiles = {serial: '串行', parallel: '并行', baseline: '基线', optimized: '优化'};
 const columns = {
+  depth: '合作距离', positive_pct: '高分率 (%)', collaborations: '合作总数', shared: '共同演员数',
+  same_director: '共同导演', similarity: '类型重合度', recommendation: '推荐指数',
+  films_a: 'A 参演数', films_b: 'B 参演数', qualified: '入选电影数',
   movie_id: '电影 ID', title: '片名', product_id: 'ASIN', media_format: '载体', crawl_status: '采集状态',
   release_year: '上映年', publication_date: '商品发售日', publication_precision: '发售日精度',
   release_month: '上映月', release_weekday: '上映星期（周一为 1）', release_quarter: '上映季度',
@@ -43,6 +53,7 @@ function changeQuery() {
       input.required = field.default !== null;
     } else {
       input.maxLength = 200;
+      input.required = Boolean(field.required);
     }
     label.append(input);
     return label;
@@ -50,11 +61,100 @@ function changeQuery() {
 }
 
 function labelFor(result) {
+  if (result.profile === 'parallel' && result.stages?.every(s => !s.parallel_group)) {
+    return '多库 · 依赖顺序执行';
+  }
   return [engines[result.engine], profiles[result.profile]].filter(Boolean).join(' · ');
+}
+
+function svgNode(tag, attrs, value = '') {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+  node.textContent = value;
+  return node;
+}
+
+function drawTrend(panel, rows) {
+  const actors = new Map(rows.map(r => [r.person_id, r.person_name]));
+  const picker = element('select');
+  picker.setAttribute('aria-label', '查看演员年度评分');
+  for (const [id, name] of actors) picker.add(new Option(name, id));
+  const chart = svgNode('svg', {viewBox: '0 0 820 230', role: 'img', 'aria-label': '按上映年统计平均星级'});
+  panel.append(element('h3', '平均星级随上映年变化'), picker, chart);
+  function draw() {
+    chart.replaceChildren();
+    const points = rows.filter(r => r.person_id === picker.value && r.avg_score_hundredths != null);
+    if (!points.length) {
+      chart.append(svgNode('text', {x: 40, y: 100}, '没有有效评分'));
+      return;
+    }
+    const first = points[0].release_year;
+    const last = points[points.length - 1].release_year;
+    const x = year => first === last ? 410 : 50 + (year - first) * 730 / (last - first);
+    const y = stars => 195 - stars * 35;
+    for (let i = 0; i <= 5; i++) {
+      chart.append(svgNode('line', {x1: 50, x2: 780, y1: y(i), y2: y(i), stroke: '#dae5eb'}),
+        svgNode('text', {x: 24, y: y(i) + 4}, i));
+    }
+    const path = points.map(r => [x(r.release_year), y(r.avg_score_hundredths / 100)].join(','));
+    chart.append(svgNode('polyline', {points: path.join(' '), stroke: '#087769', 'stroke-width': 2, fill: 'none'}));
+    let previous = -100;
+    for (const r of points) {
+      const cx = x(r.release_year);
+      const dot = svgNode('circle', {cx, cy: y(r.avg_score_hundredths / 100), r: 5, fill: '#087769'});
+      dot.append(svgNode('title', {}, `${r.release_year} 年 · ${r.avg_score_hundredths / 100} 星 · ${r.review_count} 条评论`));
+      chart.append(dot);
+      if (cx - previous > 50) {
+        chart.append(svgNode('text', {x: cx, y: 219, 'text-anchor': 'middle'}, r.release_year));
+        previous = cx;
+      }
+    }
+  }
+  picker.onchange = draw;
+  draw();
+}
+
+function drawNetwork(panel, rows) {
+  const people = new Map();
+  for (const row of rows) {
+    people.set(row.person_a, row.name_a);
+    people.set(row.person_b, row.name_b);
+  }
+  const picker = element('select');
+  picker.setAttribute('aria-label', '切换中心演员');
+  for (const [id, name] of people) picker.add(new Option(name, id));
+  const chart = svgNode('svg', {role: 'img', 'aria-label': '演员及合作伙伴'});
+  panel.append(element('h3', '高口碑电影合作网络'), picker,
+    element('p', '展示排名结果中该演员合作最多的 12 位伙伴，连线越粗表示共同作品越多。', 'muted'), chart);
+  function draw() {
+    const key = picker.value;
+    const edges = rows.filter(r => r.person_a === key || r.person_b === key).slice(0, 12);
+    const height = Math.max(155, edges.length * 36 + 30);
+    chart.setAttribute('viewBox', '0 0 820 ' + height);
+    chart.replaceChildren();
+    const center = height / 2;
+    chart.append(svgNode('text', {x: 255, y: center + 4, 'text-anchor': 'end'}, people.get(key)));
+    edges.forEach((r, i) => {
+      const other = r.person_a === key ? r.person_b : r.person_a;
+      const y = (i + 1) * height / (edges.length + 1);
+      chart.append(svgNode('line', {x1: 280, y1: center, x2: 485, y2: y,
+        stroke: '#70afaa', 'stroke-width': 1 + 6 * r.movie_count / edges[0].movie_count}),
+        svgNode('circle', {cx: 485, cy: y, r: 6, fill: '#087769'}),
+        svgNode('text', {x: 502, y: y + 4}, people.get(other) + ' · ' + r.movie_count + ' 部'));
+    });
+    chart.append(svgNode('circle', {cx: 280, cy: center, r: 12, fill: '#132839'}));
+  }
+  picker.onchange = draw;
+  draw();
 }
 
 function renderRows() {
   const result = currentResults[Number(byId('result-source').value)];
+  const insight = byId('insight');
+  insight.replaceChildren();
+  if (federation && result.rows.length && result.rows[0].collaborations != null) drawTrend(insight, result.rows);
+  if (federation && result.rows.length && result.rows[0].qualified != null) drawNetwork(insight, result.rows);
+  insight.hidden = !insight.childElementCount;
   if (!result.rows.length) {
     byId('rows').replaceChildren(element('p', '当前条件匹配 0 行。', 'muted'));
     return;
@@ -72,6 +172,7 @@ function renderRows() {
     const record = body.insertRow();
     for (const key of keys) {
       let value = row[key] ?? '—';
+      if (typeof value === 'boolean') value = value ? '是' : '否';
       if (key === 'extra_pages' && row[key] === null) value = '暂无有效证据';
       if (key === 'avg_score_hundredths' && row[key] !== null) value = (row[key] / 100).toFixed(2);
       if (key === 'publication_date' && row[key] !== null) {
@@ -115,8 +216,50 @@ function timingTable(results) {
   return table;
 }
 
+function showStages(results) {
+  const panel = byId('stages');
+  const runs = results.filter((item) => item.stages?.length);
+  panel.hidden = !runs.length;
+  if (!runs.length) return;
+  panel.replaceChildren(element('h2', '协作执行时间线'),
+    element('p', '起点和耗时取各阶段中位数。输入为上游行数之和，中间结果大小按预热时的 JSON 估算，不代表网络流量。', 'muted'));
+  const scale = Math.max(1, ...runs.flatMap(r => r.stages.map(s => s.start_ms + s.elapsed_ms)));
+  for (const run of runs) {
+    const title = [labelFor(run)];
+    if (run.profile === 'parallel' && !run.stages.some(s => s.parallel_group)) {
+      title.push('无可并行阶段');
+    }
+    if (run.speedup != null) title.push(`相对最快单库 ${run.speedup.toFixed(2)}×`);
+    if (run.serial_speedup != null) title.push(`相对串行 ${run.serial_speedup.toFixed(2)}×`);
+    panel.append(element('h3', title.join('　')));
+    const scroll = element('div', '', 'table-scroll');
+    const table = element('table');
+    table.createTHead().insertRow().append(...['任务', '引擎', '依赖', '上游行数', '输出行数',
+      '中间结果', '时间线', '耗时 (ms)'].map(v => element('th', v)));
+    const body = table.createTBody();
+    for (const stage of run.stages) {
+      const row = body.insertRow();
+      const track = element('div', '', 'track');
+      const bar = element('div', '', 'bar ' + run.profile);
+      bar.style.marginLeft = 100 * stage.start_ms / scale + '%';
+      bar.style.width = 100 * stage.elapsed_ms / scale + '%';
+      bar.title = `开始于 ${stage.start_ms.toFixed(2)} ms`;
+      track.append(bar);
+      const cell = element('td');
+      cell.append(track);
+      row.append(element('td', stage.stage), element('td', engines[stage.engine]),
+        element('td', stage.needs.join('、') || '—'), element('td', stage.needs.length ? stage.input_rows : '—'),
+        element('td', stage.output_rows), element('td', stage.payload_bytes == null ? '—'
+          : (stage.payload_bytes / 1024).toFixed(2) + ' KiB'), cell, element('td', stage.elapsed_ms.toFixed(3)));
+    }
+    scroll.append(table);
+    panel.append(scroll);
+  }
+}
+
 function render(data) {
   currentResults = data.results.filter((result) => !result.error);
+  if (federation) showStages(currentResults);
   const max = Math.max(1, ...currentResults.map((result) => result.median_ms));
   byId('chart').replaceChildren(...data.results.map((result) => {
     const row = element('div', '', 'bar-row');
@@ -135,7 +278,10 @@ function render(data) {
   }));
   const consistency = byId('consistency');
   consistency.textContent = data.consistent === false ? '查询结果不一致，请从下方切换引擎核对结果。'
-    : data.complete ? '三种引擎均已完成，六组结果一致。' : '部分引擎未完成，完整比对尚不可用。';
+    : !data.complete ? '部分执行失败，无法完整比对。'
+    : data.consistent === null ? '仅执行一种策略，未进行跨策略比对。'
+    : federation ? `已完成 ${currentResults.length} 组查询，结果及顺序一致。`
+    : '三种引擎均已完成，六组结果一致。';
   consistency.classList.toggle('error', data.consistent === false);
   byId('timing-table').replaceChildren(timingTable(data.results));
   byId('timing').hidden = false;
@@ -157,14 +303,16 @@ byId('query-form').addEventListener('submit', async (event) => {
   const status = byId('status');
   status.textContent = '正在预热并执行计时查询…';
   status.classList.remove('error');
+  byId('stages').hidden = true;
   byId('timing').hidden = true;
   byId('results').hidden = true;
   byId('run').disabled = true;
+  byId('query').disabled = byId('mode').disabled = true;
   const parameters = Object.fromEntries(new FormData(event.currentTarget));
   try {
-    const response = await fetch('/api/run', {
+    const response = await fetch(api + '/run', {
       method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({query: byId('query').value, repeats: Number(byId('repeats').value), parameters}),
+      body: JSON.stringify({mode: federation ? byId('mode').value : undefined, query: byId('query').value, repeats: Number(byId('repeats').value), parameters}),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
@@ -174,13 +322,14 @@ byId('query-form').addEventListener('submit', async (event) => {
     status.textContent = error.message;
     status.classList.add('error');
   } finally {
+    byId('query').disabled = byId('mode').disabled = false;
     byId('run').disabled = false;
   }
 });
 
 async function init() {
   try {
-    const response = await fetch('/api/catalog');
+    const response = await fetch(api + '/catalog');
     if (!response.ok) throw new Error('查询目录不可用');
     const data = await response.json();
     catalog = data.queries;

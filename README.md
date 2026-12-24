@@ -2,6 +2,8 @@
 
 期末数据仓库扩展的安装、三引擎快照发布、查询演示和验收计划见 [期末数据仓库说明](docs/期末数据仓库说明.md)。下文保留原 ETL 作业的复现说明。
 
+多数据库协作扩展由 PostgreSQL、Neo4j 和 Spark 共同完成五类查询。了解引擎分工与统计口径见[多数据库协作查询](docs/多数据库协作查询.md)，使用工作台、命令行或 HTTP 接口见[协作查询运行与验收](docs/协作查询运行与验收.md)。协作模式尚待三引擎联调。
+
 作业要求与完成情况见 [项目报告](docs/项目报告.md)。旧 `etl.run_pipeline` 全范围 IMDb 导入入口已停用。当前主模型以 `sql/compact_schema.sql` 为基础，应用迁移后为 `compact-006`。IMDb 只围绕已确认的 Amazon 作品按需筛选。见 [合并与选择规则](docs/合并与选择规则.md)。
 
 全量解析 v2 已完成并与作业说明精确对齐：7,911,684 条评论、253,059 个产品、889,176 个非空用户；其中 7,911,595 条通过字段校验，89 条保留并标记异常。报告位于 `data/reconciliation-v2/full_reconciliation.json`，完整产品清单位于 `data/reconciliation-v2/product_manifest.csv.gz`。
