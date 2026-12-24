@@ -127,8 +127,47 @@ function timingTable(results) {
   return table;
 }
 
+function showStages(results) {
+  const panel = byId('stages');
+  const runs = results.filter((item) => item.stages?.length);
+  panel.hidden = !runs.length;
+  if (!runs.length) return;
+  panel.replaceChildren(element('h2', '协作执行时间线'),
+    element('p', '起点和耗时取各阶段中位数。输入为上游行数之和，中间结果大小按预热时的 JSON 估算，不代表网络流量。', 'muted'));
+  const scale = Math.max(1, ...runs.flatMap(r => r.stages.map(s => s.start_ms + s.elapsed_ms)));
+  for (const run of runs) {
+    const title = [labelFor(run)];
+    if (run.speedup != null) title.push(`相对最快单库 ${run.speedup.toFixed(2)}×`);
+    if (run.serial_speedup != null) title.push(`相对串行 ${run.serial_speedup.toFixed(2)}×`);
+    panel.append(element('h3', title.join('　')));
+    const scroll = element('div', '', 'table-scroll');
+    const table = element('table');
+    table.createTHead().insertRow().append(...['任务', '引擎', '依赖', '上游行数', '输出行数',
+      '中间结果', '时间线', '耗时 (ms)'].map(v => element('th', v)));
+    const body = table.createTBody();
+    for (const stage of run.stages) {
+      const row = body.insertRow();
+      const track = element('div', '', 'track');
+      const bar = element('div', '', 'bar ' + run.profile);
+      bar.style.marginLeft = 100 * stage.start_ms / scale + '%';
+      bar.style.width = 100 * stage.elapsed_ms / scale + '%';
+      bar.title = `开始于 ${stage.start_ms.toFixed(2)} ms`;
+      track.append(bar);
+      const cell = element('td');
+      cell.append(track);
+      row.append(element('td', stage.stage), element('td', engines[stage.engine]),
+        element('td', stage.needs.join('、') || '—'), element('td', stage.needs.length ? stage.input_rows : '—'),
+        element('td', stage.output_rows), element('td', stage.payload_bytes == null ? '—'
+          : (stage.payload_bytes / 1024).toFixed(2) + ' KiB'), cell, element('td', stage.elapsed_ms.toFixed(3)));
+    }
+    scroll.append(table);
+    panel.append(scroll);
+  }
+}
+
 function render(data) {
   currentResults = data.results.filter((result) => !result.error);
+  if (federation) showStages(currentResults);
   const max = Math.max(1, ...currentResults.map((result) => result.median_ms));
   byId('chart').replaceChildren(...data.results.map((result) => {
     const row = element('div', '', 'bar-row');
@@ -150,7 +189,7 @@ function render(data) {
     : !data.complete ? '部分执行失败，无法完整比对。'
     : data.consistent === null ? '仅执行一种策略，未进行跨策略比对。'
     : federation ? `已完成 ${currentResults.length} 组查询，结果及顺序一致。`
-    : data.complete ? '三种引擎均已完成，六组结果一致。' : '部分引擎未完成，完整比对尚不可用。';
+    : '三种引擎均已完成，六组结果一致。';
   consistency.classList.toggle('error', data.consistent === false);
   byId('timing-table').replaceChildren(timingTable(data.results));
   byId('timing').hidden = false;

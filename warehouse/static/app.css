@@ -52,3 +52,9 @@ nav a { color: #bdd1e0; text-decoration: none; padding: 6px 0; }
 nav a[aria-current] { color: white; border-bottom: 2px solid #59d8c5; }
 .bar.parallel { background: #087769; }
 .bar.serial { background: #805398; }
+
+
+#stages .muted { margin-top: 10px; }
+#stages .track { min-width: 145px; }
+#stages .bar { min-width: 2px; }
+#stages td { white-space: nowrap; }
