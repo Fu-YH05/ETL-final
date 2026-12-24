@@ -10,7 +10,7 @@ from .federation.coordinator import StageError
 from .queries import FIELDS, QUERIES
 
 STATIC = Path(__file__).with_name('static')
-ASSETS = {'/': ('index.html', 'text/html'), '/app.css': ('app.css', 'text/css'),
+ASSETS = {'/federation': ('index.html', 'text/html'), '/': ('index.html', 'text/html'), '/app.css': ('app.css', 'text/css'),
           '/app.js': ('app.js', 'text/javascript')}
 
 

@@ -45,3 +45,10 @@ th { background: #eff5f8; position: sticky; top: 0; white-space: nowrap; }
   .panel { padding: 15px; }
   .bar-row { grid-template-columns: 105px minmax(18px, 1fr) 100px; gap: 6px; font-size: .85rem; }
 }
+
+
+nav { display: flex; gap: 16px; }
+nav a { color: #bdd1e0; text-decoration: none; padding: 6px 0; }
+nav a[aria-current] { color: white; border-bottom: 2px solid #59d8c5; }
+.bar.parallel { background: #087769; }
+.bar.serial { background: #805398; }

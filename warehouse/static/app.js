@@ -1,7 +1,17 @@
+const federation = location.pathname === '/federation';
+const api = federation ? '/api/federation' : '/api';
+document.querySelector('nav a[href="' + location.pathname + '"]')?.setAttribute('aria-current', 'page');
+if (federation) {
+  document.getElementById('strategy').hidden = false;
+  document.getElementById('workload-title').textContent = '多数据库协作';
+}
 const byId = (id) => document.getElementById(id);
-const engines = {postgres: 'PostgreSQL', spark: 'Spark SQL', neo4j: 'Neo4j'};
-const profiles = {baseline: '基线', optimized: '优化'};
+const engines = {federated: '多库', python: 'Python', postgres: 'PostgreSQL', spark: 'Spark SQL', neo4j: 'Neo4j'};
+const profiles = {serial: '串行', parallel: '并行', baseline: '基线', optimized: '优化'};
 const columns = {
+  depth: '合作距离', positive_pct: '高分率 (%)', collaborations: '合作总数', shared: '共同演员数',
+  same_director: '共同导演', similarity: '类型重合度', recommendation: '推荐指数',
+  films_a: 'A 参演数', films_b: 'B 参演数', qualified: '入选电影数',
   movie_id: '电影 ID', title: '片名', product_id: 'ASIN', media_format: '载体', crawl_status: '采集状态',
   release_year: '上映年', publication_date: '商品发售日', publication_precision: '发售日精度',
   release_month: '上映月', release_weekday: '上映星期（周一为 1）', release_quarter: '上映季度',
@@ -43,6 +53,7 @@ function changeQuery() {
       input.required = field.default !== null;
     } else {
       input.maxLength = 200;
+      input.required = Boolean(field.required);
     }
     label.append(input);
     return label;
@@ -72,6 +83,7 @@ function renderRows() {
     const record = body.insertRow();
     for (const key of keys) {
       let value = row[key] ?? '—';
+      if (typeof value === 'boolean') value = value ? '是' : '否';
       if (key === 'extra_pages' && row[key] === null) value = '暂无有效证据';
       if (key === 'avg_score_hundredths' && row[key] !== null) value = (row[key] / 100).toFixed(2);
       if (key === 'publication_date' && row[key] !== null) {
@@ -135,6 +147,9 @@ function render(data) {
   }));
   const consistency = byId('consistency');
   consistency.textContent = data.consistent === false ? '查询结果不一致，请从下方切换引擎核对结果。'
+    : !data.complete ? '部分执行失败，无法完整比对。'
+    : data.consistent === null ? '仅执行一种策略，未进行跨策略比对。'
+    : federation ? `已完成 ${currentResults.length} 组查询，结果及顺序一致。`
     : data.complete ? '三种引擎均已完成，六组结果一致。' : '部分引擎未完成，完整比对尚不可用。';
   consistency.classList.toggle('error', data.consistent === false);
   byId('timing-table').replaceChildren(timingTable(data.results));
@@ -157,14 +172,15 @@ byId('query-form').addEventListener('submit', async (event) => {
   const status = byId('status');
   status.textContent = '正在预热并执行计时查询…';
   status.classList.remove('error');
+  byId('stages').hidden = true;
   byId('timing').hidden = true;
   byId('results').hidden = true;
   byId('run').disabled = true;
   const parameters = Object.fromEntries(new FormData(event.currentTarget));
   try {
-    const response = await fetch('/api/run', {
+    const response = await fetch(api + '/run', {
       method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({query: byId('query').value, repeats: Number(byId('repeats').value), parameters}),
+      body: JSON.stringify({mode: federation ? byId('mode').value : undefined, query: byId('query').value, repeats: Number(byId('repeats').value), parameters}),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error);
@@ -180,7 +196,7 @@ byId('query-form').addEventListener('submit', async (event) => {
 
 async function init() {
   try {
-    const response = await fetch('/api/catalog');
+    const response = await fetch(api + '/catalog');
     if (!response.ok) throw new Error('查询目录不可用');
     const data = await response.json();
     catalog = data.queries;

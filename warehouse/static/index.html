@@ -8,13 +8,19 @@
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header><div class="header-inner"><h1>电影数据仓库</h1><span id="snapshot"></span></div></header>
+  <header><div class="header-inner"><h1>电影数据仓库</h1>
+      <nav><a href="/">单库分析</a><a href="/federation">多数据库协作</a></nav><span id="snapshot"></span></div></header>
   <main>
     <section class="panel" aria-labelledby="workload-title">
       <h2 id="workload-title">分析查询</h2>
       <form id="query-form">
         <div class="form-grid">
           <label class="query-choice">查询场景<select id="query" required></select></label>
+          <label id="strategy" hidden>执行模式<select id="mode">
+            <option value="parallel">并行协作</option>
+            <option value="serial">串行协作</option>
+            <option value="compare">全部对比</option>
+          </select></label>
           <label>计时轮数<input id="repeats" type="number" min="1" max="15" value="3" required></label>
         </div>
         <p id="note"></p>
@@ -25,10 +31,11 @@
     </section>
     <section class="panel" id="timing" aria-labelledby="timing-title" hidden>
       <div class="heading-row"><h2 id="timing-title">引擎耗时</h2><span class="muted">预热后中位数 · 毫秒</span></div>
-      <div id="chart" aria-label="三种存储引擎耗时条形图"></div>
-      <div id="timing-table" class="table-scroll" aria-label="三种存储引擎耗时明细"></div>
+      <div id="chart" aria-label="执行策略耗时条形图"></div>
+      <div id="timing-table" class="table-scroll" aria-label="执行策略耗时明细"></div>
       <p class="muted" id="consistency"></p>
     </section>
+    <section class="panel" id="stages" hidden></section>
     <section class="panel" id="results" aria-labelledby="results-title" hidden>
       <div class="heading-row"><h2 id="results-title">查询结果</h2><label>结果来源<select id="result-source"></select></label></div>
       <div id="rows" class="table-scroll" tabindex="0"></div>
