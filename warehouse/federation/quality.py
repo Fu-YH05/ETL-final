@@ -1,8 +1,5 @@
-from collections import Counter
-from itertools import combinations
-
 from .coordinator import Step
-from .data import FILTER, batches, cast, group, ids
+from .data import FILTER, batches, cast, ids
 
 
 def qualified(spark, p):
@@ -21,20 +18,31 @@ def select(pg, p, candidates):
     return rows
 
 
-def network(_, p, films, credits):
-    names = {r['person_id']: r['person_name'] for r in credits}
-    counts = Counter(r['person_id'] for r in credits)
-    pairs = Counter()
-    for people in group(credits, 'movie_id', 'person_id').values():
-        pairs.update(combinations(sorted(people), 2))
-    return [dict(person_a=a, name_a=names[a], films_a=counts[a], person_b=b, name_b=names[b],
-                 films_b=counts[b], movie_count=pairs[a, b], qualified=len(films))
-            for a, b in sorted(pairs, key=lambda pair: (-pairs[pair], pair))[:p['limit']]]
+def network(spark, p, films, credits):
+    if not credits:
+        return []
+    spark.session.createDataFrame(credits, 'movie_id STRING, person_id STRING, person_name STRING'
+                                  ).createOrReplaceTempView('quality_cast')
+    try:
+        return spark.fetch("""
+            WITH actors AS (
+                SELECT *, count(*) OVER (PARTITION BY person_id) AS films
+                FROM quality_cast
+            )
+            SELECT a.person_id AS person_a, a.person_name AS name_a, max(a.films) AS films_a,
+                   b.person_id AS person_b, b.person_name AS name_b, max(b.films) AS films_b,
+                   count(*) AS movie_count, :qualified AS qualified
+            FROM actors a JOIN actors b ON a.movie_id=b.movie_id AND a.person_id<b.person_id
+            GROUP BY a.person_id, a.person_name, b.person_id, b.person_name
+            ORDER BY movie_count DESC, person_a, person_b LIMIT :limit
+        """, {'qualified': len(films), 'limit': p['limit']})
+    finally:
+        spark.session.catalog.dropTempView('quality_cast')
 
 
 PLAN = (
     Step('筛选高口碑电影', 'spark', qualified),
     Step('限定年份与类型', 'postgres', select, ('筛选高口碑电影',)),
     Step('提取去重演员关系', 'neo4j', cast, ('限定年份与类型',)),
-    Step('合作网络排名', 'python', network, ('限定年份与类型', '提取去重演员关系')),
+    Step('合作网络排名', 'spark', network, ('限定年份与类型', '提取去重演员关系')),
 )
