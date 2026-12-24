@@ -1,0 +1,80 @@
+{
+  "snapshot": "bulk_release_v3",
+  "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "review_totals": {
+    "n": 663016,
+    "scored": 663016,
+    "null_scores": 0
+  },
+  "movies_without_review_stats": 0,
+  "quality_network_default": {
+    "strict": 17,
+    "inclusive": 17,
+    "exactly_1000_reviews": 0,
+    "exactly_40_avg": 1246
+  },
+  "quality_boundary_examples": [
+    {
+      "movie_id": "79519a66-7566-5498-936b-78d31dbf6953",
+      "title": "Bride of Chucky",
+      "review_count": 162,
+      "avg_score": "40.00"
+    },
+    {
+      "movie_id": "2f244904-16fb-5dc3-b09e-7c85eb250637",
+      "title": "Deuce Bigalow: Male Gigolo",
+      "review_count": 130,
+      "avg_score": "40.00"
+    },
+    {
+      "movie_id": "0a6a3fdb-659f-55a5-8b19-7f005a8bee14",
+      "title": "The Bank Job",
+      "review_count": 109,
+      "avg_score": "40.00"
+    },
+    {
+      "movie_id": "df51e9da-6bb9-506a-a2e0-f3d3fbda4e02",
+      "title": "Obsession: Radical Islam's War Against the West",
+      "review_count": 105,
+      "avg_score": "40.00"
+    },
+    {
+      "movie_id": "b9f1ca2f-252b-540c-aae1-245b8fb4412c",
+      "title": "The Philadelphia Experiment",
+      "review_count": 96,
+      "avg_score": "40.00"
+    }
+  ],
+  "ratings_thresholds": {
+    "30": {
+      "strict": 12543,
+      "inclusive": 13265,
+      "exact": 722
+    },
+    "40": {
+      "strict": 6499,
+      "inclusive": 7745,
+      "exact": 1246
+    }
+  },
+  "movie_stats_mismatches": 0,
+  "movies_without_release_year": 0,
+  "credit_roles": [
+    {
+      "role": "cast",
+      "n": 100451,
+      "people": 59197
+    },
+    {
+      "role": "director",
+      "n": 16424,
+      "people": 8635
+    },
+    {
+      "role": "starring",
+      "n": 42503,
+      "people": 19513
+    }
+  ],
+  "conflicting_actor_names_in_one_movie": 0
+}

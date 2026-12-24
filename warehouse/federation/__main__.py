@@ -34,7 +34,7 @@ def main():
             results.append(dict(id=case['id'], **result))
     print(json.dumps(results, ensure_ascii=False, indent=2))
     if any(not r['complete'] or r['consistent'] is False
-           or (args.require_rows and any(not item['row_count'] for item in r['results']))
+           or (args.require_rows and not r['nonempty'])
            for r in results):
         raise SystemExit(1)
 

@@ -71,6 +71,7 @@ def run(runner, query, supplied, repeats=3, mode='parallel'):
     valid = [r for r in results if 'rows' in r]
     consistent = all(r['rows'] == valid[0]['rows'] for r in valid) if len(valid) > 1 else None
     complete = len(valid) == len(results)
+    nonempty = bool(valid) and all(r.get('row_count', 0) > 0 for r in valid)
     if complete and consistent:
         controls = [r['median_ms'] for r in valid if r['engine'] != 'federated']
         serial, parallel = valid[-2:]
@@ -81,4 +82,5 @@ def run(runner, query, supplied, repeats=3, mode='parallel'):
                 if r['median_ms']:
                     r['speedup'] = min(controls) / r['median_ms']
     return dict(snapshot=runner.snapshot, token=pg.metadata['token'], query=query, parameters=p,
-                repeats=repeats, consistent=consistent, complete=complete, results=results)
+                repeats=repeats, consistent=consistent, complete=complete, nonempty=nonempty,
+                results=results)

@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from warehouse.federation import __main__ as cli
+from warehouse.federation import benchmark as federation_benchmark
 from warehouse.federation import network, recommend, trend
 from warehouse.federation.catalog import parameters
 from warehouse.federation.coordinator import Step, execute
@@ -56,12 +57,45 @@ def test_invalid_range():
 
 def test_empty_results_fail_strict_acceptance(monkeypatch):
     monkeypatch.setattr(cli, 'Benchmark', lambda *_: SimpleNamespace(close=lambda: None))
-    monkeypatch.setattr(cli, 'run', lambda *_: dict(complete=True, consistent=True,
+    monkeypatch.setattr(cli, 'run', lambda *_: dict(complete=True, consistent=True, nonempty=False,
                                                    results=[dict(row_count=0)]))
     monkeypatch.setattr('sys.argv', ['federation', 'fixture', '--case', 'two-hop', '--require-rows'])
     with pytest.raises(SystemExit) as exc:
         cli.main()
     assert exc.value.code == 1
+
+
+def test_require_rows_accepts_nonempty_results(monkeypatch, capsys):
+    monkeypatch.setattr(cli, 'Benchmark', lambda *_: SimpleNamespace(close=lambda: None))
+    monkeypatch.setattr(cli, 'run', lambda *_: dict(complete=True, consistent=True, nonempty=True,
+                                                   results=[dict(row_count=1)]))
+    monkeypatch.setattr('sys.argv', ['federation', 'fixture', '--case', 'two-hop', '--require-rows'])
+    cli.main()
+    assert '"nonempty": true' in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('rows, expected', [([], False), ([{'x': 1}], True)])
+def test_nonempty_flag_reflects_returned_rows(monkeypatch, rows, expected):
+    class FakePostgres:
+        def __init__(self, *args, **kwargs):
+            self.metadata = {'token': 'test-token'}
+
+        def close(self):
+            pass
+
+    def fake_measure(engine, profile, run, repeats):
+        return dict(engine=engine, profile=profile, rows=rows, row_count=len(rows),
+                    median_ms=1.0, samples_ms=[1.0], stages=[])
+
+    monkeypatch.setattr(federation_benchmark, 'Postgres', FakePostgres)
+    monkeypatch.setattr(federation_benchmark, 'ENGINES', ('postgres',))
+    monkeypatch.setattr(federation_benchmark, 'PROFILES', ('optimized',))
+    monkeypatch.setattr(federation_benchmark, 'measure', fake_measure)
+    runner = SimpleNamespace(database='etl', snapshot='bulk_release_v3',
+                             verified_backend=lambda *args: object())
+    result = federation_benchmark.run(runner, 'popular_cast', {'genre': 'Adventure', 'size': 2}, 1, 'serial')
+    assert result['complete'] is True
+    assert result['nonempty'] is expected
 
 
 def test_dashboard_combines_all_four_views():

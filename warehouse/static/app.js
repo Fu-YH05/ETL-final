@@ -231,6 +231,9 @@ function showStages(results) {
     }
     if (run.speedup != null) title.push(`相对最快单库 ${run.speedup.toFixed(2)}×`);
     if (run.serial_speedup != null) title.push(`相对串行 ${run.serial_speedup.toFixed(2)}×`);
+    if (run.samples_ms?.length === 1 && (run.speedup != null || run.serial_speedup != null)) {
+      title.push('单轮样本，仅供排查，不作性能结论');
+    }
     panel.append(element('h3', title.join('　')));
     const scroll = element('div', '', 'table-scroll');
     const table = element('table');
@@ -283,6 +286,7 @@ function render(data) {
     : data.consistent === null ? '仅执行一种策略，未进行跨策略比对。'
     : federation ? `已完成 ${currentResults.length} 组查询，结果及顺序一致。`
     : '三种引擎均已完成，六组结果一致。';
+  if (data.repeats === 1) consistency.textContent += ' 当前只有 1 轮计时，不能据此判断性能或并行收益。';
   consistency.classList.toggle('error', data.consistent === false);
   byId('timing-table').replaceChildren(timingTable(data.results));
   byId('timing').hidden = false;

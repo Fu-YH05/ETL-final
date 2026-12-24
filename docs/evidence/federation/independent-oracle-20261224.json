@@ -1,0 +1,269 @@
+{
+  "snapshot": "bulk_release_v3",
+  "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "method": "PostgreSQL-only brute-force oracle from raw tables",
+  "evidence": "docs/evidence/federation/v3-local-2.json",
+  "evidence_sha256": "13d45bffa5c40519bb58578a27b12b2533b5099af90de63fff26b41b988dd708",
+  "cases": [
+    {
+      "id": "adventure-pairs",
+      "query": "popular_cast",
+      "parameters": {
+        "start": null,
+        "end": null,
+        "genre": "Adventure",
+        "size": 2,
+        "limit": 10
+      },
+      "expected_rows": 10,
+      "groups": [
+        {
+          "engine": "postgres",
+          "profile": "baseline",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "postgres",
+          "profile": "optimized",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "spark",
+          "profile": "baseline",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "spark",
+          "profile": "optimized",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "neo4j",
+          "profile": "baseline",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "neo4j",
+          "profile": "optimized",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "federated",
+          "profile": "serial",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "federated",
+          "profile": "parallel",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "adventure-triples",
+      "query": "popular_cast",
+      "parameters": {
+        "start": 2000,
+        "end": 2010,
+        "genre": "Adventure",
+        "size": 3,
+        "limit": 10
+      },
+      "expected_rows": 10,
+      "groups": [
+        {
+          "engine": "postgres",
+          "profile": "baseline",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "postgres",
+          "profile": "optimized",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "spark",
+          "profile": "baseline",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "spark",
+          "profile": "optimized",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "neo4j",
+          "profile": "baseline",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "neo4j",
+          "profile": "optimized",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "federated",
+          "profile": "serial",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "federated",
+          "profile": "parallel",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "two-hop",
+      "query": "actor_network",
+      "parameters": {
+        "actor": "Tom Hanks",
+        "depth": 2,
+        "start": null,
+        "end": null,
+        "genre": "",
+        "limit": 10
+      },
+      "expected_rows": 10,
+      "groups": [
+        {
+          "engine": "federated",
+          "profile": "serial",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "federated",
+          "profile": "parallel",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "similar-films",
+      "query": "recommendation",
+      "parameters": {
+        "seed": "Letters From a Killer",
+        "limit": 10
+      },
+      "expected_rows": 10,
+      "groups": [
+        {
+          "engine": "federated",
+          "profile": "serial",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "federated",
+          "profile": "parallel",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "annual-trend",
+      "query": "director_trend",
+      "parameters": {
+        "director": "Steven Spielberg",
+        "start": null,
+        "end": null,
+        "genre": "",
+        "limit": 10
+      },
+      "expected_rows": 22,
+      "groups": [
+        {
+          "engine": "federated",
+          "profile": "serial",
+          "row_count": 22,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "federated",
+          "profile": "parallel",
+          "row_count": 22,
+          "passed": true,
+          "first_difference": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "quality-pairs",
+      "query": "quality_network",
+      "parameters": {
+        "threshold": 1000,
+        "minimum": 40,
+        "start": null,
+        "end": null,
+        "genre": "",
+        "limit": 10
+      },
+      "expected_rows": 10,
+      "groups": [
+        {
+          "engine": "federated",
+          "profile": "serial",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        },
+        {
+          "engine": "federated",
+          "profile": "parallel",
+          "row_count": 10,
+          "passed": true,
+          "first_difference": null
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "total_groups": 24,
+  "passed_groups": 24
+}
