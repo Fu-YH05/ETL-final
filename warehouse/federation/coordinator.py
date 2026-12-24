@@ -1,3 +1,4 @@
+import json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from time import perf_counter
@@ -16,7 +17,7 @@ class StageError(RuntimeError):
     pass
 
 
-def execute(plan, backends, params, parallel):
+def execute(plan, backends, params, parallel, measure_payload=False):
     outputs = {}
     trace = []
     pending = list(plan)
@@ -48,10 +49,16 @@ def execute(plan, backends, params, parallel):
             jobs = {}
             for step in ready.values():
                 inputs = [outputs[key] for key in step.needs]
-                jobs[step] = pool.submit(invoke, step, inputs) if len(ready) > 1 else None
+                jobs[step] = pool.submit(invoke, step, inputs) if len(ready) > 1 else invoke(step, inputs)
             for step, job in jobs.items():
-                outputs[step.name], metric = job.result() if job else invoke(step, inputs)
+                outputs[step.name], metric = job.result() if len(ready) > 1 else job
                 trace.append(metric)
                 pending.remove(step)
     elapsed = (perf_counter()-start)*1000
+    if measure_payload:
+        # Estimated logical result sizes, excluding protocol and compression overhead.
+        for item in trace[:-1]:
+            rows = outputs[item['stage']]
+            item['payload_bytes'] = 2 + sum(len(json.dumps(row, ensure_ascii=False,
+                separators=(',', ':')).encode('utf8')) for row in rows) + max(0, len(rows)-1)
     return outputs[plan[-1].name], elapsed, trace
