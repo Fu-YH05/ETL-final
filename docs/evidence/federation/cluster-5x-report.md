@@ -70,5 +70,6 @@
 
 - 实验提交 0441cb5 的全量回归：**234 passed in 43.94s**（含 `WAREHOUSE_TEST_POSTGRES=1`，无失败、无跳过），见[回归记录](full-regression-20261224.json)。
 - 2026-12-25 恢复本地 PostgreSQL 后，在最新集成工作区复跑全量 **236 passed in 33.34s**，无失败、无跳过，见[回归记录](full-regression-20261225.json)。
+- 复现工具修复后新增 7 项测试，全量 **243 passed in 43.53s**，无失败、无跳过，见[回归记录](full-regression-20261225-repro-fixes.json)。
 - 全量回归运行在独立集成目录，使用本机 PostgreSQL；测试临时目录因当前沙箱权限受限，采用预创建的临时目录池。
 - 独立复算脚本新增默认 workload 完整性校验：6 个用例 ID、快照名/token、24 个结果组身份、非空检查与逐行相等缺一不可；空列表、缺组、重复组都会被拒绝。

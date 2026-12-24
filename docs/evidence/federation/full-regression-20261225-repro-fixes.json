@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-25",
+  "snapshot": "bulk_release_v3",
+  "code_state": "d5a5bff plus reproduction-tool fixes and new tests",
+  "pytest": {
+    "collected": 243,
+    "passed": 243,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 43.53,
+    "command": "python -m pytest -q -p no:cacheprovider",
+    "environment": {
+      "ETL_DSN": "localhost PostgreSQL 55432",
+      "WAREHOUSE_TEST_POSTGRES": "1"
+    }
+  },
+  "new_tests": {
+    "file": "tests/test_federation_cluster_tools.py",
+    "cases": 7,
+    "scope": [
+      "even and single-sample statistics",
+      "summary overwrite protection",
+      "execution mode from metadata",
+      "experiment acceptance criteria",
+      "nonzero exit for rejected or unsaved results"
+    ]
+  },
+  "notes": [
+    "在最新复现工具修复后运行全量测试",
+    "原有 236 项加上新增 7 项复现工具测试"
+  ]
+}

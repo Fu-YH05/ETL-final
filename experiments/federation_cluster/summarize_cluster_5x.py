@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import statistics
 
@@ -16,18 +17,29 @@ def _rounded(value):
     return int(value) if value == int(value) else value
 
 
+def _percentile(values, fraction):
+    position = (len(values) - 1) * fraction
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    if lower == upper:
+        return values[lower]
+    return values[lower] + (values[upper] - values[lower]) * (position - lower)
+
+
 def stats(samples):
+    if not samples:
+        raise ValueError('samples must not be empty')
     values = sorted(samples)
     n = len(values)
     return {
         'n': n,
         'min_ms': _rounded(values[0]),
-        'q1_ms': _rounded(values[int((n - 1) * 0.25)]),
-        'median_ms': _rounded(values[int((n - 1) * 0.5)]),
-        'q3_ms': _rounded(values[int((n - 1) * 0.75)]),
+        'q1_ms': _rounded(_percentile(values, 0.25)),
+        'median_ms': _rounded(statistics.median(values)),
+        'q3_ms': _rounded(_percentile(values, 0.75)),
         'max_ms': _rounded(values[-1]),
         'mean_ms': _rounded(statistics.mean(values)),
-        'stdev_ms': _rounded(statistics.stdev(values)),
+        'stdev_ms': _rounded(statistics.stdev(values)) if n > 1 else None,
     }
 
 
@@ -36,13 +48,18 @@ def main(argv=None):
     parser.add_argument('--evidence', type=Path, default=EVIDENCE)
     parser.add_argument('--metadata', type=Path, default=METADATA)
     parser.add_argument('--output', type=Path, default=OUTPUT)
+    parser.add_argument('--force', action='store_true', help='overwrite an existing summary file')
     args = parser.parse_args(argv)
+    if args.output.exists() and not args.force:
+        parser.error(f'output already exists: {args.output}; choose a new path or pass --force')
     raw = args.evidence.read_bytes()
     cases = json.loads(raw)
     meta = json.loads(args.metadata.read_text(encoding='utf-8'))
+    if 'execution_mode' not in meta:
+        parser.error('metadata must include execution_mode (run mode is not inferred from code)')
     spark = meta['spark']
-    launcher = meta['launcher_driver']
-    app = meta['query_app']
+    launcher = meta.get('launcher_driver') or {}
+    app = meta.get('query_app') or {}
     summary = {
         'snapshot': cases[0]['snapshot'], 'token': cases[0]['token'],
         'repeats': cases[0]['repeats'], 'cases': len(cases),
@@ -56,12 +73,12 @@ def main(argv=None):
         'cluster': {
             'spark_version': spark['version'], 'master_url': spark['master_url'],
             'workers': spark['workers'], 'total_cluster_cores': spark['total_cluster_cores'],
-            'query_executor_cores': app['executor_cores'],
-            'launcher_driver_cores': launcher['cores'],
-            'app_id': app['id'], 'app_state': app['state'],
-            'launcher_driver_id': launcher['id'], 'launcher_driver_state': launcher['state'],
+            'query_executor_cores': app.get('executor_cores'),
+            'launcher_driver_cores': launcher.get('cores'),
+            'app_id': app.get('id'), 'app_state': app.get('state'),
+            'launcher_driver_id': launcher.get('id'), 'launcher_driver_state': launcher.get('state'),
             'jdk': meta['runtime']['jdk'],
-            'launcher': 'cluster-mode Java launcher -> Python driver inside worker',
+            'launcher': meta['execution_mode'],
             'spark_root': meta['runtime']['spark_root'],
         },
         'stats': [],

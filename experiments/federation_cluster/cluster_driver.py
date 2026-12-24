@@ -38,6 +38,27 @@ def post_result(payload):
     return False
 
 
+def expected_group_count(query):
+    return 8 if query == 'popular_cast' else 2
+
+
+def experiment_accepted(results, workload):
+    """Six cases, all accepted, and all 24 result groups must be present."""
+    if len(results) != len(workload):
+        return False
+    for case, result in zip(workload, results):
+        if result.get('id') != case['id'] or result.get('accepted') is not True:
+            return False
+        if len(result.get('results', [])) != expected_group_count(case['query']):
+            return False
+    return True
+
+
+def exit_code(payload, saved):
+    """Return zero only when the experiment passed and its result was persisted."""
+    return 0 if payload.get('ok') is True and saved else 1
+
+
 def main():
     os.environ['ETL_DSN'] = setting('ETL_DSN', 'ETL_DSN', '')
     os.environ['WAREHOUSE_NEO4J_URI'] = setting('NEO4J_URI', 'WAREHOUSE_NEO4J_URI', 'bolt://neo4j:7687')
@@ -70,11 +91,23 @@ def main():
                 result = run(runner, case['query'], case['parameters'], 5, 'compare')
                 results.append(dict(id=case['id'], **result))
                 print('CASE', case['id'], result['accepted'], result['complete'], result['consistent'], result['nonempty'], round(time.time()-started, 2), flush=True)
-        payload = dict(ok=True, results=results, completed_at=time.time())
+        ok = experiment_accepted(results, workload)
+        payload = dict(ok=ok, results=results, completed_at=time.time())
+        if not ok:
+            payload['error'] = 'six cases were not all accepted with 24 result groups'
     except Exception:
         payload = dict(ok=False, error=traceback.format_exc(), results=results, completed_at=time.time())
-    post_result(payload)
+    try:
+        saved = post_result(payload)
+    except Exception:
+        print('POST_FAILED', traceback.format_exc(), flush=True)
+        saved = False
+    if payload.get('ok') is not True:
+        print('EXPERIMENT_NOT_ACCEPTED', flush=True)
+    if not saved:
+        print('RESULT_NOT_SAVED', flush=True)
+    return exit_code(payload, saved) == 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(0 if main() else 1)
