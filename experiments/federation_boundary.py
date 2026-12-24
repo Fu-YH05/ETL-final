@@ -17,8 +17,10 @@ def main():
         totals = q('SELECT count(*) AS n, count(score_tenths) AS scored, count(*)-count(score_tenths) AS null_scores FROM review')[0]
         zero = q('SELECT count(*) AS n FROM movie m LEFT JOIN movie_stats s USING(movie_id) WHERE s.movie_id IS NULL')[0]['n']
         quality = q('''SELECT
-            count(*) FILTER (WHERE review_count > 1000 AND score_sum > 40*scored_count) AS strict,
-            count(*) FILTER (WHERE review_count >= 1000 AND score_sum >= 40*scored_count) AS inclusive,
+            count(*) FILTER (WHERE review_count > 1000 AND score_sum > 40*scored_count) AS gt_reviews_gt_avg,
+            count(*) FILTER (WHERE review_count >= 1000 AND score_sum > 40*scored_count) AS ge_reviews_gt_avg,
+            count(*) FILTER (WHERE review_count > 1000 AND score_sum >= 40*scored_count) AS gt_reviews_ge_avg,
+            count(*) FILTER (WHERE review_count >= 1000 AND score_sum >= 40*scored_count) AS ge_reviews_ge_avg,
             count(*) FILTER (WHERE review_count = 1000) AS exactly_1000_reviews,
             count(*) FILTER (WHERE scored_count > 0 AND score_sum = 40*scored_count) AS exactly_40_avg
             FROM movie_stats''')[0]

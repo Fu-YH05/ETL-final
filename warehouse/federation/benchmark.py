@@ -13,6 +13,12 @@ from .reference import reference
 LOG = logging.getLogger(__name__)
 
 
+def is_accepted(complete, consistent, nonempty, mode):
+    """Official acceptance requires complete, non-empty results and compare agreement."""
+    return bool(complete and nonempty and
+                (consistent is True if mode == 'compare' else consistent is None))
+
+
 def measure(engine, profile, run, repeats):
     try:
         rows, _, warm = run(True)
@@ -72,6 +78,7 @@ def run(runner, query, supplied, repeats=3, mode='parallel'):
     consistent = all(r['rows'] == valid[0]['rows'] for r in valid) if len(valid) > 1 else None
     complete = len(valid) == len(results)
     nonempty = bool(valid) and all(r.get('row_count', 0) > 0 for r in valid)
+    accepted = is_accepted(complete, consistent, nonempty, mode)
     if complete and consistent:
         controls = [r['median_ms'] for r in valid if r['engine'] != 'federated']
         serial, parallel = valid[-2:]
@@ -83,4 +90,4 @@ def run(runner, query, supplied, repeats=3, mode='parallel'):
                     r['speedup'] = min(controls) / r['median_ms']
     return dict(snapshot=runner.snapshot, token=pg.metadata['token'], query=query, parameters=p,
                 repeats=repeats, consistent=consistent, complete=complete, nonempty=nonempty,
-                results=results)
+                accepted=accepted, results=results)

@@ -58,7 +58,7 @@ def test_invalid_range():
 def test_empty_results_fail_strict_acceptance(monkeypatch):
     monkeypatch.setattr(cli, 'Benchmark', lambda *_: SimpleNamespace(close=lambda: None))
     monkeypatch.setattr(cli, 'run', lambda *_: dict(complete=True, consistent=True, nonempty=False,
-                                                   results=[dict(row_count=0)]))
+                                                   accepted=False, results=[dict(row_count=0)]))
     monkeypatch.setattr('sys.argv', ['federation', 'fixture', '--case', 'two-hop', '--require-rows'])
     with pytest.raises(SystemExit) as exc:
         cli.main()
@@ -68,7 +68,7 @@ def test_empty_results_fail_strict_acceptance(monkeypatch):
 def test_require_rows_accepts_nonempty_results(monkeypatch, capsys):
     monkeypatch.setattr(cli, 'Benchmark', lambda *_: SimpleNamespace(close=lambda: None))
     monkeypatch.setattr(cli, 'run', lambda *_: dict(complete=True, consistent=True, nonempty=True,
-                                                   results=[dict(row_count=1)]))
+                                                   accepted=True, results=[dict(row_count=1)]))
     monkeypatch.setattr('sys.argv', ['federation', 'fixture', '--case', 'two-hop', '--require-rows'])
     cli.main()
     assert '"nonempty": true' in capsys.readouterr().out
@@ -96,6 +96,16 @@ def test_nonempty_flag_reflects_returned_rows(monkeypatch, rows, expected):
     result = federation_benchmark.run(runner, 'popular_cast', {'genre': 'Adventure', 'size': 2}, 1, 'serial')
     assert result['complete'] is True
     assert result['nonempty'] is expected
+    assert result['accepted'] is expected
+
+
+def test_acceptance_status_requires_complete_consistent_and_nonempty():
+    assert federation_benchmark.is_accepted(True, True, True, 'compare')
+    assert not federation_benchmark.is_accepted(False, None, True, 'compare')
+    assert not federation_benchmark.is_accepted(True, None, True, 'compare')
+    assert not federation_benchmark.is_accepted(True, False, True, 'compare')
+    assert not federation_benchmark.is_accepted(True, True, False, 'compare')
+    assert federation_benchmark.is_accepted(True, None, True, 'serial')
 
 
 def test_dashboard_combines_all_four_views():

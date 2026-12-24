@@ -8,8 +8,10 @@
   },
   "movies_without_review_stats": 0,
   "quality_network_default": {
-    "strict": 17,
-    "inclusive": 17,
+    "gt_reviews_gt_avg": 17,
+    "ge_reviews_gt_avg": 17,
+    "gt_reviews_ge_avg": 17,
+    "ge_reviews_ge_avg": 17,
     "exactly_1000_reviews": 0,
     "exactly_40_avg": 1246
   },

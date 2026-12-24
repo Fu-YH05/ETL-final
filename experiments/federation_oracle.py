@@ -5,6 +5,7 @@ tables.  This deliberately does not import warehouse.federation query
 implementations, so it can catch cross-engine logic that merely agrees with
 itself.  Run with the snapshot attached through Postgres('etl', snapshot).
 """
+import argparse
 from collections import defaultdict
 from contextlib import closing
 from decimal import Decimal, ROUND_HALF_UP
@@ -21,6 +22,16 @@ SNAPSHOT = 'bulk_release_v3'
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / 'docs/evidence/federation/v3-local-2.json'
 OUTPUT = ROOT / 'docs/evidence/federation/independent-oracle-20261224.json'
+WORKLOAD = ROOT / 'config/federation_workload.json'
+EXPECTED_CASE_IDS = ('adventure-pairs', 'adventure-triples', 'two-hop',
+                      'similar-films', 'annual-trend', 'quality-pairs')
+POPULAR_GROUPS = frozenset({
+    ('postgres', 'baseline'), ('postgres', 'optimized'),
+    ('spark', 'baseline'), ('spark', 'optimized'),
+    ('neo4j', 'baseline'), ('neo4j', 'optimized'),
+    ('federated', 'serial'), ('federated', 'parallel'),
+})
+FEDERATED_GROUPS = frozenset({('federated', 'serial'), ('federated', 'parallel')})
 
 
 def average_hundredths(score_sum, scored_count):
@@ -246,44 +257,169 @@ class Oracle:
         return getattr(self, query)(p)
 
 
-def main():
-    saved = json.loads(EVIDENCE.read_text(encoding='utf-8'))
-    evidence_bytes = EVIDENCE.read_bytes()
-    with closing(Postgres('etl', SNAPSHOT)) as pg:
-        report = dict(snapshot=SNAPSHOT, token=pg.metadata['token'],
-                      method='PostgreSQL-only brute-force oracle from raw tables',
-                      evidence=str(EVIDENCE.relative_to(ROOT)).replace('\\', '/'),
-                      evidence_sha256=sha256(evidence_bytes).hexdigest(), cases=[], all_passed=True)
-        oracle = Oracle(pg)
-        for case in saved:
-            expected = oracle.run(case['query'], case['parameters'])
-            groups = []
-            for result in case['results']:
-                if 'rows' not in result:
-                    groups.append(dict(engine=result.get('engine'), profile=result.get('profile'),
-                                       passed=False, error='missing rows: ' + str(result.get('error'))))
+def expected_groups(query):
+    return POPULAR_GROUPS if query == 'popular_cast' else FEDERATED_GROUPS
+
+
+def validate_evidence(saved, workload, token, expected_by_case=None):
+    """Validate the complete acceptance manifest before accepting row equality."""
+    errors = []
+    add = errors.append
+    if not isinstance(saved, list):
+        return ['evidence root must be a JSON list']
+    if not isinstance(workload, list):
+        return ['default workload must be a JSON list']
+    if len(workload) != len(EXPECTED_CASE_IDS):
+        add(f'default workload must contain {len(EXPECTED_CASE_IDS)} cases, got {len(workload)}')
+    wl = {}
+    for item in workload:
+        if not isinstance(item, dict) or 'id' not in item:
+            add('default workload contains an invalid case')
+            continue
+        if item['id'] in wl:
+            add(f'duplicate workload id: {item["id"]}')
+        wl[item['id']] = item
+    if set(wl) != set(EXPECTED_CASE_IDS):
+        add(f'workload ids differ from expected: missing={sorted(set(EXPECTED_CASE_IDS)-set(wl))}, unexpected={sorted(set(wl)-set(EXPECTED_CASE_IDS))}')
+    if len(saved) != len(EXPECTED_CASE_IDS):
+        add(f'evidence must contain {len(EXPECTED_CASE_IDS)} cases, got {len(saved)}')
+    seen = {}
+    for index, case in enumerate(saved):
+        if not isinstance(case, dict):
+            add(f'case #{index} is not an object')
+            continue
+        cid = case.get('id')
+        if cid not in EXPECTED_CASE_IDS:
+            add(f'unexpected case id: {cid!r}')
+        if cid in seen:
+            add(f'duplicate case id: {cid}')
+            continue
+        seen[cid] = case
+        if case.get('snapshot') != SNAPSHOT:
+            add(f'{cid}: snapshot mismatch: {case.get("snapshot")!r}')
+        if not isinstance(token, str) or not token:
+            add('database token is empty')
+        elif case.get('token') != token:
+            add(f'{cid}: token mismatch')
+        if case.get('complete') is not True:
+            add(f'{cid}: complete is not true')
+        if case.get('consistent') is not True:
+            add(f'{cid}: consistent is not true')
+        expected_wl = wl.get(cid)
+        query = case.get('query')
+        if expected_wl is not None:
+            if query != expected_wl.get('query'):
+                add(f'{cid}: query does not match default workload')
+            params = case.get('parameters')
+            if not isinstance(params, dict):
+                add(f'{cid}: parameters is not an object')
+            else:
+                for key, value in expected_wl.get('parameters', {}).items():
+                    if params.get(key) != value:
+                        add(f'{cid}: parameter {key} does not match default workload')
+        results = case.get('results')
+        if not isinstance(results, list):
+            add(f'{cid}: results is not a list')
+            continue
+        expected_ids = expected_groups(expected_wl.get('query') if expected_wl else query)
+        actual_ids = []
+        for result in results:
+            if not isinstance(result, dict):
+                add(f'{cid}: result group is not an object')
+                continue
+            key = (result.get('engine'), result.get('profile'))
+            actual_ids.append(key)
+            if key not in expected_ids:
+                add(f'{cid}: unexpected result group {key}')
+            rows = result.get('rows')
+            if not isinstance(rows, list):
+                add(f'{cid} {key}: missing rows: {result.get("error")}')
+                continue
+            if not rows:
+                add(f'{cid} {key}: empty rows')
+            if result.get('row_count') != len(rows):
+                add(f'{cid} {key}: row_count mismatch')
+            if result.get('error'):
+                add(f'{cid} {key}: error field present')
+            if expected_by_case is not None:
+                if cid not in expected_by_case:
+                    add(f'{cid}: no independent expected rows were computed')
                     continue
-                actual = result['rows']
-                same = actual == expected
-                detail = None
-                if not same:
-                    for i, (a, b) in enumerate(zip(actual, expected)):
-                        if a != b:
-                            detail = dict(index=i, actual=a, expected=b)
+                expected = expected_by_case[cid]
+                if rows != expected:
+                    detail = None
+                    for pos, (actual_row, expected_row) in enumerate(zip(rows, expected)):
+                        if actual_row != expected_row:
+                            detail = f'row {pos}'
                             break
                     if detail is None:
-                        detail = dict(actual_len=len(actual), expected_len=len(expected))
-                groups.append(dict(engine=result.get('engine'), profile=result.get('profile'),
-                                   row_count=len(actual), passed=same, first_difference=detail))
-            passed = all(g.get('passed') for g in groups)
-            report['all_passed'] &= passed
-            report['cases'].append(dict(id=case['id'], query=case['query'], parameters=case['parameters'],
-                                        expected_rows=len(expected), groups=groups, passed=passed))
-    report['total_groups'] = sum(len(c['groups']) for c in report['cases'])
-    report['passed_groups'] = sum(sum(1 for g in c['groups'] if g.get('passed')) for c in report['cases'])
-    OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps(dict(output=str(OUTPUT), all_passed=report['all_passed'],
+                        detail = f'lengths {len(rows)} != {len(expected)}'
+                    add(f'{cid} {key}: independent oracle mismatch at {detail}')
+        if len(actual_ids) != len(expected_ids):
+            add(f'{cid}: expected {len(expected_ids)} result groups, got {len(actual_ids)}')
+        if len(set(actual_ids)) != len(actual_ids):
+            add(f'{cid}: duplicate result group identities')
+        missing = expected_ids - set(actual_ids)
+        if missing:
+            add(f'{cid}: missing result groups {sorted(missing)}')
+    missing_cases = set(EXPECTED_CASE_IDS) - set(seen)
+    if missing_cases:
+        add(f'missing cases: {sorted(missing_cases)}')
+    return errors
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Independently recompute federation workload evidence')
+    parser.add_argument('--evidence', type=Path, default=EVIDENCE)
+    parser.add_argument('--output', type=Path, default=OUTPUT)
+    args = parser.parse_args(argv)
+    evidence_path = args.evidence.resolve()
+    output_path = args.output.resolve()
+    saved = json.loads(evidence_path.read_text(encoding='utf-8'))
+    workload = json.loads(WORKLOAD.read_text(encoding='utf-8'))
+    evidence_bytes = evidence_path.read_bytes()
+    with closing(Postgres('etl', SNAPSHOT)) as pg:
+        token = pg.metadata['token']
+        errors = validate_evidence(saved, workload, token)
+        expected_by_case = {}
+        if not errors:
+            oracle = Oracle(pg)
+            for case in saved:
+                expected_by_case[case['id']] = oracle.run(case['query'], case['parameters'])
+            errors = validate_evidence(saved, workload, token, expected_by_case)
+        report = dict(snapshot=SNAPSHOT, token=token,
+                      method='PostgreSQL-only brute-force oracle from raw tables',
+                      evidence=str(evidence_path.relative_to(ROOT)).replace('\\', '/') if evidence_path.is_relative_to(ROOT) else str(evidence_path),
+                      evidence_sha256=sha256(evidence_bytes).hexdigest(), cases=[],
+                      validation_errors=errors, all_passed=False)
+        if not errors:
+            for case in saved:
+                expected = expected_by_case[case['id']]
+                groups = []
+                for result in case['results']:
+                    actual = result['rows']
+                    same = actual == expected
+                    detail = None
+                    if not same:
+                        for pos, (actual_row, expected_row) in enumerate(zip(actual, expected)):
+                            if actual_row != expected_row:
+                                detail = dict(index=pos, actual=actual_row, expected=expected_row)
+                                break
+                        if detail is None:
+                            detail = dict(actual_len=len(actual), expected_len=len(expected))
+                    groups.append(dict(engine=result.get('engine'), profile=result.get('profile'),
+                                       row_count=len(actual), passed=same, first_difference=detail))
+                passed = bool(groups) and len(groups) == len(expected_groups(case['query'])) and all(g['passed'] for g in groups)
+                report['cases'].append(dict(id=case['id'], query=case['query'], parameters=case['parameters'],
+                                            expected_rows=len(expected), groups=groups, passed=passed))
+        report['total_groups'] = sum(len(c['groups']) for c in report['cases'])
+        report['passed_groups'] = sum(sum(1 for g in c['groups'] if g.get('passed')) for c in report['cases'])
+        report['all_passed'] = (not errors and report['total_groups'] == 24
+                                and report['passed_groups'] == 24 and all(c['passed'] for c in report['cases']))
+    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(dict(output=str(output_path), all_passed=report['all_passed'],
                           passed_groups=report['passed_groups'], total_groups=report['total_groups'],
+                          validation_errors=errors,
                           cases=[(c['id'], c['passed'], c['expected_rows']) for c in report['cases']]),
                      ensure_ascii=False))
     raise SystemExit(0 if report['all_passed'] else 1)

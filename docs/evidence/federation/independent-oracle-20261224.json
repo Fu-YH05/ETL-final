@@ -263,6 +263,7 @@
       "passed": true
     }
   ],
+  "validation_errors": [],
   "all_passed": true,
   "total_groups": 24,
   "passed_groups": 24
