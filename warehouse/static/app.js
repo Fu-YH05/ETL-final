@@ -61,6 +61,9 @@ function changeQuery() {
 }
 
 function labelFor(result) {
+  if (result.profile === 'parallel' && result.stages?.every(s => !s.parallel_group)) {
+    return '多库 · 依赖顺序执行';
+  }
   return [engines[result.engine], profiles[result.profile]].filter(Boolean).join(' · ');
 }
 
@@ -223,6 +226,9 @@ function showStages(results) {
   const scale = Math.max(1, ...runs.flatMap(r => r.stages.map(s => s.start_ms + s.elapsed_ms)));
   for (const run of runs) {
     const title = [labelFor(run)];
+    if (run.profile === 'parallel' && !run.stages.some(s => s.parallel_group)) {
+      title.push('无可并行阶段');
+    }
     if (run.speedup != null) title.push(`相对最快单库 ${run.speedup.toFixed(2)}×`);
     if (run.serial_speedup != null) title.push(`相对串行 ${run.serial_speedup.toFixed(2)}×`);
     panel.append(element('h3', title.join('　')));
@@ -301,6 +307,7 @@ byId('query-form').addEventListener('submit', async (event) => {
   byId('timing').hidden = true;
   byId('results').hidden = true;
   byId('run').disabled = true;
+  byId('query').disabled = byId('mode').disabled = true;
   const parameters = Object.fromEntries(new FormData(event.currentTarget));
   try {
     const response = await fetch(api + '/run', {
@@ -315,6 +322,7 @@ byId('query-form').addEventListener('submit', async (event) => {
     status.textContent = error.message;
     status.classList.add('error');
   } finally {
+    byId('query').disabled = byId('mode').disabled = false;
     byId('run').disabled = false;
   }
 });

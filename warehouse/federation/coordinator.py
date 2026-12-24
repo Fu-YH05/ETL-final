@@ -52,6 +52,7 @@ def execute(plan, backends, params, parallel, measure_payload=False):
                 jobs[step] = pool.submit(invoke, step, inputs) if len(ready) > 1 else invoke(step, inputs)
             for step, job in jobs.items():
                 outputs[step.name], metric = job.result() if len(ready) > 1 else job
+                metric['parallel_group'] = len(ready) > 1
                 trace.append(metric)
                 pending.remove(step)
     elapsed = (perf_counter()-start)*1000

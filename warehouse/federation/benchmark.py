@@ -74,7 +74,7 @@ def run(runner, query, supplied, repeats=3, mode='parallel'):
     if complete and consistent:
         controls = [r['median_ms'] for r in valid if r['engine'] != 'federated']
         serial, parallel = valid[-2:]
-        if parallel['median_ms']:
+        if parallel['median_ms'] and any(s['parallel_group'] for s in parallel['stages']):
             parallel['serial_speedup'] = serial['median_ms'] / parallel['median_ms']
         if controls:
             for r in (serial, parallel):

@@ -1,12 +1,12 @@
 import re
 
-from ..queries import FIELDS
+from ..queries import FIELDS as BASE_FIELDS
 from . import network, popular, quality, recommend, trend
 
 
 FILTERS = ('start', 'end', 'genre')
 FIELDS = {
-    **FIELDS,
+    **BASE_FIELDS,
     'start': ('起始上映年', 1888, 2200, None),
     'end': ('截止上映年', 1888, 2200, None),
     'depth': ('最短合作距离', 1, 3, 2),
