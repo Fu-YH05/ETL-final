@@ -32,6 +32,14 @@ POPULAR_GROUPS = frozenset({
     ('federated', 'serial'), ('federated', 'parallel'),
 })
 FEDERATED_GROUPS = frozenset({('federated', 'serial'), ('federated', 'parallel')})
+PINNED_PARAMETERS = {
+    'adventure-pairs': {'start': None, 'end': None, 'genre': 'Adventure', 'size': 2, 'limit': 10},
+    'adventure-triples': {'start': 2000, 'end': 2010, 'genre': 'Adventure', 'size': 3, 'limit': 10},
+    'two-hop': {'actor': 'Tom Hanks', 'depth': 2, 'start': None, 'end': None, 'genre': '', 'limit': 10},
+    'similar-films': {'seed': 'Letters From a Killer', 'limit': 10},
+    'annual-trend': {'director': 'Steven Spielberg', 'start': None, 'end': None, 'genre': '', 'limit': 10},
+    'quality-pairs': {'threshold': 1000, 'minimum': 40, 'start': None, 'end': None, 'genre': '', 'limit': 10},
+}
 
 
 def average_hundredths(score_sum, scored_count):
@@ -317,6 +325,8 @@ def validate_evidence(saved, workload, token, expected_by_case=None):
                 for key, value in expected_wl.get('parameters', {}).items():
                     if params.get(key) != value:
                         add(f'{cid}: parameter {key} does not match default workload')
+                if cid in PINNED_PARAMETERS and params != PINNED_PARAMETERS[cid]:
+                    add(f'{cid}: full query parameters do not match pinned acceptance config')
         results = case.get('results')
         if not isinstance(results, list):
             add(f'{cid}: results is not a list')

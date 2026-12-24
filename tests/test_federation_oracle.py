@@ -19,6 +19,15 @@ def test_default_evidence_manifest_is_complete():
     assert sum(len(case['results']) for case in saved) == 24
 
 
+def test_cluster_evidence_manifest_and_pinned_parameters_pass():
+    path = oracle.ROOT / 'docs/evidence/federation/v3-cluster-5x.json'
+    saved = json.loads(path.read_text(encoding='utf-8'))
+    workload = json.loads(oracle.WORKLOAD.read_text(encoding='utf-8'))
+    assert oracle.validate_evidence(saved, workload, saved[0]['token']) == []
+    assert saved[0]['repeats'] == 5
+    assert sum(len(case['results']) for case in saved) == 24
+
+
 def test_empty_or_partial_evidence_is_rejected():
     saved, workload, token = load_manifest()
     assert oracle.validate_evidence([], workload, token)
@@ -59,3 +68,27 @@ def test_default_workload_requires_all_six_ids():
     saved, workload, token = load_manifest()
     changed = copy.deepcopy(workload[:-1])
     assert any('workload' in error for error in oracle.validate_evidence(saved, changed, token))
+
+
+def test_changed_default_limit_or_extra_filter_is_rejected_even_if_rows_shrink():
+    saved, workload, token = load_manifest()
+    changed = copy.deepcopy(saved)
+    changed[0]['parameters']['limit'] = 1
+    for result in changed[0]['results']:
+        result['rows'] = result['rows'][:1]
+        result['row_count'] = 1
+    expected = {case['id']: case['results'][0]['rows'] for case in changed}
+    errors = oracle.validate_evidence(changed, workload, token, expected)
+    assert any('full query parameters' in error for error in errors)
+
+    extra_filter = copy.deepcopy(saved)
+    extra_filter[0]['parameters']['start'] = 2000
+    errors = oracle.validate_evidence(extra_filter, workload, token)
+    assert any('full query parameters' in error for error in errors)
+
+    changed_workload = copy.deepcopy(workload)
+    changed_workload[0]['parameters']['limit'] = 1
+    errors = oracle.validate_evidence(saved, changed_workload, token)
+    assert any('parameter limit' in error for error in errors)
+    errors = oracle.validate_evidence(changed, changed_workload, token, expected)
+    assert any('full query parameters' in error for error in errors)

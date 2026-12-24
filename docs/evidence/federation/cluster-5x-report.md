@@ -23,6 +23,8 @@
 | 结果 | [`v3-cluster-5x.json`](v3-cluster-5x.json) |
 | 独立复算 | [`independent-oracle-cluster-5x.json`](independent-oracle-cluster-5x.json) |
 | 统计摘要 | [`cluster-5x-summary.json`](cluster-5x-summary.json) |
+| 运行元数据 | [`cluster-5x-run-metadata.json`](cluster-5x-run-metadata.json) |
+| 复现材料 | [`experiments/federation_cluster/README.md`](../../../experiments/federation_cluster/README.md) |
 
 开始前已确认旧单库工作台的 `Amazon Movie Warehouse` 应用（`app-20261224112827-0000`）占满 4 核且不支持协作路由；
 通过 Spark Master 的 kill 操作停止该应用后，集群可用核心变为 4。实验结束后 Master 显示无活动应用、`coresused=0`。
@@ -54,7 +56,7 @@
 - **热门二人组合**：并行总中位 889.30 ms；Spark“组合与排名”约 493.1 ms，Neo4j 演员提取约 383.5 ms（15,016 行，估算载荷约 1.95 MiB），Spark 评论聚合约 340.5 ms（1,526 行，约 185 KiB）。并行确实重叠了 Neo4j 与 Spark 聚合，但最后 Spark 组合/排名仍是大头。
 - **热门三人组合**：并行总中位 718.87 ms；Spark“组合与排名”约 474.2 ms，Spark 评论聚合约 250.7 ms（482 行），Neo4j 演员提取约 117.7 ms（4,690 行，约 610 KiB）。
 - **相似电影推荐**：并行总中位 249.84 ms，Spark 评论聚合约 237.8 ms，Neo4j 候选查询只有约 6.4 ms；把很少的工作并行化，收益不足以抵消调度和等待。
-- **多跳演员合作**：PostgreSQL 返 45,770 行参演电影（估算约 5.95 MiB）花约 428.6 ms，Spark 评论聚合约 416.1 ms；这是驱动侧大数据传递的典型成本。
+- **多跳演员合作**：PostgreSQL 阶段输出 45,770 行参演记录（按 UTF-8 JSON 估算中间结果约 5.95 MiB），阶段耗时约 428.6 ms；Python 协调器进一步提取并去重电影 ID 后提交给 Spark 聚合评论（Spark 阶段约 416.1 ms）。这个数字是阶段输出的 JSON 估算大小，不是 PostgreSQL 到 Spark 的实际网络流量；它体现了跨库协作中的中间结果物化与数据交换成本。
 - **导演口碑趋势 / 高口碑合作网络**：分别主要受 Spark 评论聚合（约 216 ms）和两个 Spark 阶段（约 171 ms + 169 ms）支配。
 
 ## 局限与下一步

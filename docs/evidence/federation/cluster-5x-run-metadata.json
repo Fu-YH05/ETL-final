@@ -1,0 +1,61 @@
+{
+  "experiment": "v3-cluster-5x",
+  "date": "2026-12-24",
+  "snapshot": "bulk_release_v3",
+  "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "source_commit": "0441cb546b0b562bc7bc4af3dad9adc28e5bf563",
+  "mode": "compare",
+  "warmup_rounds": 1,
+  "repeats": 5,
+  "cases": 6,
+  "result_groups": 24,
+  "samples": 120,
+  "spark": {
+    "version": "4.0.1",
+    "master_url": "spark://127.0.0.1:7077",
+    "workers": 2,
+    "worker_cores": 2,
+    "worker_memory_mb": 4096,
+    "total_cluster_cores": 4
+  },
+  "launcher_driver": {
+    "id": "driver-20261224153941-0008",
+    "state": "FINISHED",
+    "cores": 1,
+    "memory_mb": 1024,
+    "worker": "worker-20261224090727-172.18.0.8-32855",
+    "main_class": "RunPython"
+  },
+  "query_app": {
+    "id": "app-20261224153945-0002",
+    "name": "FederationV3Cluster5-Python",
+    "state": "FINISHED",
+    "executor_cores": 3,
+    "user": "spark"
+  },
+  "before_experiment": {
+    "active_app": {
+      "id": "app-20261224112827-0000",
+      "name": "Amazon Movie Warehouse",
+      "state": "KILLED",
+      "cores": 4
+    },
+    "coresused": 4
+  },
+  "after_experiment": {
+    "active_apps": [],
+    "coresused": 0,
+    "workers_alive": 2
+  },
+  "runtime": {
+    "jdk": "21.0.13.1+2",
+    "pyspark": "4.0.1",
+    "spark_image": "spark:4.0.1-scala2.13-java17-python3-ubuntu",
+    "spark_root": "hdfs://namenode:9000/warehouse",
+    "python_driver": "inside Spark worker"
+  },
+  "notes": [
+    "Spark Master history was cleared by a later Docker Desktop restart; this metadata is reconstructed from captured session output.",
+    "One of four cluster cores was held by the cluster-mode Java launcher; the Python query application received 3 executor cores."
+  ]
+}
