@@ -15,6 +15,7 @@ STATIC = Path(__file__).with_name('static')
 ASSETS = {'/federation': ('index.html', 'text/html'),
           '/': ('index.html', 'text/html'), '/app.css': ('app.css', 'text/css'),
           '/app.js': ('app.js', 'text/javascript'),
+          '/favicon.svg': ('favicon.svg', 'image/svg+xml'),
           '/coverage': ('coverage.html', 'text/html'),
           '/coverage.js': ('coverage.js', 'text/javascript'),
           '/lineage': ('lineage.html', 'text/html'),

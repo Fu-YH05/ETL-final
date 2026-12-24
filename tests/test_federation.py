@@ -116,3 +116,5 @@ def test_dashboard_combines_all_four_views():
         for target in ('/', '/federation', '/coverage', '/lineage'):
             assert f'href="{target}"' in html
     assert ASSETS['/federation'] == ASSETS['/']
+    assert ASSETS['/favicon.svg'] == ('favicon.svg', 'image/svg+xml')
+    assert (STATIC / 'favicon.svg').is_file()

@@ -30,9 +30,13 @@
   },
   "source_commit": "0441cb546b0b562bc7bc4af3dad9adc28e5bf563",
   "latest_status": {
-    "after_commit": "ecdb916",
+    "after_commit": "3a8892f",
     "collected": 236,
-    "focused_tests_passed": 20,
-    "full_suite": "pending because local PostgreSQL recovery is blocked by sandbox"
+    "passed": 236,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 33.34,
+    "run_date": "2026-12-25",
+    "record": "full-regression-20261225.json"
   }
 }
