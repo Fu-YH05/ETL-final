@@ -68,6 +68,7 @@
 
 ## 回归与验收
 
-- 最新代码全量回归：**234 passed in 43.94s**（含 `WAREHOUSE_TEST_POSTGRES=1`，无失败、无跳过），见[回归记录](full-regression-20261224.json)。
+- 实验提交 0441cb5 的全量回归：**234 passed in 43.94s**（含 `WAREHOUSE_TEST_POSTGRES=1`，无失败、无跳过），见[回归记录](full-regression-20261224.json)。
+- 后续验收加固提交 ecdb916 共收集 236 项测试，相关专项 20 passed（见[专项测试记录](p0-targeted-tests-20261225.json)）；因本地 PostgreSQL 当前未能恢复，最新 236 项全量回归待复跑。
 - 全量回归运行在独立集成目录，使用本机 PostgreSQL；测试临时目录因当前沙箱权限受限，采用预创建的临时目录池。
 - 独立复算脚本新增默认 workload 完整性校验：6 个用例 ID、快照名/token、24 个结果组身份、非空检查与逐行相等缺一不可；空列表、缺组、重复组都会被拒绝。

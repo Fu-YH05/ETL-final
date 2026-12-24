@@ -27,5 +27,12 @@
   "acceptance": {
     "oracle_validation": "default workload 6 IDs, snapshot/token, 24 group identities, non-empty rows, row equality",
     "all_passed": true
+  },
+  "source_commit": "0441cb546b0b562bc7bc4af3dad9adc28e5bf563",
+  "latest_status": {
+    "after_commit": "ecdb916",
+    "collected": 236,
+    "focused_tests_passed": 20,
+    "full_suite": "pending because local PostgreSQL recovery is blocked by sandbox"
   }
 }

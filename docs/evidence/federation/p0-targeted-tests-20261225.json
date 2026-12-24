@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-25",
+  "commit": "ecdb916",
+  "collected": 236,
+  "focused_tests": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_federation_oracle.py tests/test_federation.py tests/test_dashboard_api.py",
+    "passed": 20,
+    "failed": 0
+  },
+  "not_run": "full 236-test suite after ecdb916",
+  "reason": "Local PostgreSQL recovery blocked by workspace-write sandbox; no DB-dependent test could run"
+}
