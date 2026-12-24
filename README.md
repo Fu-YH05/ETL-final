@@ -1,8 +1,8 @@
-# ETL 作业基础实现
+# Amazon 电影数据仓库
 
-期末数据仓库扩展的安装、三引擎快照发布、查询演示和验收计划见 [期末数据仓库说明](docs/期末数据仓库说明.md)。下文保留原 ETL 作业的复现说明。
+正式快照为 `bulk_release_v3`。三引擎部署、查询演示和验收见 [期末数据仓库说明](docs/期末数据仓库说明.md)、[三引擎部署](docs/三引擎部署.md) 与 [课程要求逐项验收](docs/课程要求逐项验收.md)。最终报告见 [项目报告](docs/项目报告.md)（PDF：[项目报告_终版.pdf](项目报告_终版.pdf)），存储设计见 [数据存储设计说明书](docs/数据存储设计说明书.md)（PDF：[数据存储设计说明书.pdf](数据存储设计说明书.pdf)），提交前文件清单见 [交付清单](docs/交付清单.md)。查询界面另提供 `/lineage` 通用数据溯源中心和 `/coverage` 覆盖率看板；V4 主标题候选层与 Top 100 试点证据见 [docs/evidence/coverage/2026-12-23](docs/evidence/coverage/2026-12-23/)，本轮 P0 收尾、高置信度映射修复与 pending+active 边界证据见 [docs/evidence/coverage/2026-12-24](docs/evidence/coverage/2026-12-24/)。Airflow full replay 已在独立数据库副本上验证：2026-12-23 原始重放见 [docs/evidence/airflow/2026-12-23](docs/evidence/airflow/2026-12-23/)，2026-12-24 P0 收尾后的完整重放见 [docs/evidence/airflow/2026-12-24](docs/evidence/airflow/2026-12-24/)，修复 26 条高置信度映射退化后的再次完整重放（r2）见 [docs/evidence/airflow/2026-12-24-r2](docs/evidence/airflow/2026-12-24-r2/)，同规则幂等性验证见 [docs/evidence/airflow/2026-12-24-idempotency](docs/evidence/airflow/2026-12-24-idempotency/)，跨 ASIN 评论重合实验见 [docs/evidence/analysis/cross-asin-overlap-2026-12-24.md](docs/evidence/analysis/cross-asin-overlap-2026-12-24.md)，V4 抽样质量评估见 [docs/evidence/analysis/v4-quality-audit-2026-12-24.md](docs/evidence/analysis/v4-quality-audit-2026-12-24.md)，V3 工作区冻结见 [FREEZE.md](docs/evidence/acceptance/bulk_release_v3/FREEZE.md)。下文保留原 ETL 作业的复现说明。
 
-多数据库协作扩展由 PostgreSQL、Neo4j 和 Spark 共同完成五类查询。了解引擎分工与统计口径见[多数据库协作查询](docs/多数据库协作查询.md)，使用工作台、命令行或 HTTP 接口见[协作查询运行与验收](docs/协作查询运行与验收.md)。协作模式尚待三引擎联调。
+多数据库协作扩展由 PostgreSQL、Neo4j 和 Spark 共同完成五类查询。了解引擎分工与统计口径见[多数据库协作查询](docs/多数据库协作查询.md)，使用工作台、命令行或 HTTP 接口见[协作查询运行与验收](docs/协作查询运行与验收.md)。六个用例已完成 Spark Standalone 两 worker/四核五轮实验（24 组、120 个样本、独立复算 24/24；3 个 executor 核 + 1 个 launcher 核）。热门二人/三人组合并行加速 1.342×/1.143×，但仍慢于最快单库 Neo4j；详见[集群五轮报告](docs/evidence/federation/cluster-5x-report.md)。
 
 作业要求与完成情况见 [项目报告](docs/项目报告.md)。旧 `etl.run_pipeline` 全范围 IMDb 导入入口已停用。当前主模型以 `sql/compact_schema.sql` 为基础，应用迁移后为 `compact-006`。IMDb 只围绕已确认的 Amazon 作品按需筛选。见 [合并与选择规则](docs/合并与选择规则.md)。
 

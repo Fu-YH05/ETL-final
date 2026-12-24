@@ -1,0 +1,152 @@
+[
+  {
+    "task_id": "env_check",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T09:23:33.393442+00:00",
+    "end_date": "2026-12-23T09:23:34.143846+00:00",
+    "duration": 0.750404,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "migrate_check",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T09:23:35.753322+00:00",
+    "end_date": "2026-12-23T09:23:37.137274+00:00",
+    "duration": 1.383952,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "raw_hash_verify",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T09:23:38.262790+00:00",
+    "end_date": "2026-12-23T09:24:17.582328+00:00",
+    "duration": 39.319538,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "load_reviews",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T09:24:19.142539+00:00",
+    "end_date": "2026-12-23T09:27:12.424556+00:00",
+    "duration": 173.282017,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "count_reconciliation",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T09:27:13.467355+00:00",
+    "end_date": "2026-12-23T09:27:47.413045+00:00",
+    "duration": 33.94569,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "product_list",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T09:27:48.736144+00:00",
+    "end_date": "2026-12-23T09:27:50.431142+00:00",
+    "duration": 1.694998,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "classify_products",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T09:27:51.210212+00:00",
+    "end_date": "2026-12-23T09:28:11.976948+00:00",
+    "duration": 20.766736,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "dedupe_reviews",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T09:28:12.848888+00:00",
+    "end_date": "2026-12-23T10:08:42.232934+00:00",
+    "duration": 2429.384046,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "generate_candidates",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T10:08:44.335107+00:00",
+    "end_date": "2026-12-23T10:19:54.926772+00:00",
+    "duration": 670.591665,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "merge_movies",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T10:19:56.269981+00:00",
+    "end_date": "2026-12-23T10:20:27.294061+00:00",
+    "duration": 31.02408,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "merge_people",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T10:20:28.813905+00:00",
+    "end_date": "2026-12-23T10:20:33.878937+00:00",
+    "duration": 5.065032,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "select_fields",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T10:20:35.173603+00:00",
+    "end_date": "2026-12-23T10:27:15.586395+00:00",
+    "duration": 400.412792,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "lineage_report",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T10:27:17.088745+00:00",
+    "end_date": "2026-12-23T10:27:19.568492+00:00",
+    "duration": 2.479747,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "quality_gate",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T10:27:21.459244+00:00",
+    "end_date": "2026-12-23T10:31:43.249325+00:00",
+    "duration": 261.790081,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  },
+  {
+    "task_id": "run_summary",
+    "state": "success",
+    "try_number": 1,
+    "start_date": "2026-12-23T10:31:44.901473+00:00",
+    "end_date": "2026-12-23T10:31:46.448497+00:00",
+    "duration": 1.547024,
+    "operator": "BashOperator",
+    "hostname": "1ff8cb3110b5"
+  }
+]

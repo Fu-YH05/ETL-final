@@ -1,0 +1,138 @@
+{
+  "started_at": "2026-12-24T17:52:37.090Z",
+  "userAgent": "Edg/159.0.4402.78",
+  "source_commit": "3a8892f",
+  "mainInitial": {
+    "title": "电影数据仓库",
+    "snapshot": "快照 bulk_release_v3",
+    "nav": [
+      {
+        "href": "/",
+        "text": "单库分析",
+        "current": "page"
+      },
+      {
+        "href": "/federation",
+        "text": "多数据库协作",
+        "current": null
+      },
+      {
+        "href": "/coverage",
+        "text": "覆盖率看板",
+        "current": null
+      },
+      {
+        "href": "/lineage",
+        "text": "数据溯源",
+        "current": null
+      }
+    ],
+    "queries": 26,
+    "runDisabled": false,
+    "icon": "/favicon.svg"
+  },
+  "mainQuery": {
+    "status": "",
+    "consistency": "三种引擎均已完成，六组结果一致。 当前只有 1 轮计时，不能据此判断性能或并行收益。",
+    "timingRows": 6,
+    "resultSources": 6,
+    "resultSource": [
+      "PostgreSQL · 基线 · 100 行",
+      "PostgreSQL · 优化 · 100 行",
+      "Spark SQL · 基线 · 100 行",
+      "Spark SQL · 优化 · 100 行",
+      "Neo4j · 基线 · 100 行",
+      "Neo4j · 优化 · 100 行"
+    ],
+    "rowsText": "上映年\t电影数\n1912\t1\n1913\t1\n1915\t2\n1916\t1\n1917\t1\n1918\t4\n1919\t8\n1920\t8\n1921\t6\n1922\t5\n1923\t11\n1924\t9\n1925\t10\n1926\t8\n1927\t17\n1928\t11\n1929\t19\n1930\t22\n1931\t38\n1932\t47\n1933"
+  },
+  "federationInitial": {
+    "title": "电影数据仓库",
+    "workloadTitle": "多数据库协作",
+    "strategyHidden": false,
+    "snapshot": "快照 bulk_release_v3",
+    "current": "page"
+  },
+  "federationQuery": {
+    "status": "",
+    "consistency": "仅执行一种策略，未进行跨策略比对。 当前只有 1 轮计时，不能据此判断性能或并行收益。",
+    "timingRows": 1,
+    "stageRows": 4,
+    "stageTitle": "多库 · 并行",
+    "stagesHidden": false,
+    "resultSources": [
+      "多库 · 并行 · 10 行"
+    ],
+    "rowsText": "人物 A ID\t人物 A\t人物 B ID\t人物 B\t人物 C ID\t人物 C\t电影数\t逻辑评论数\t平均星级\n1dba27bf-8259-56a9-b21c-21883c535895\tEmma Watson\t7e0dfa7d-ac18-571b-929f-21c771c01649\tDaniel Radcliffe\t—\t—\t8\t5710\t4.00\n1dba27bf-8259-56a9-b21c-21883c535895\tEmma Watso"
+  },
+  "coverageInitial": {
+    "title": "覆盖率与数据质量看板",
+    "snapshot": "快照 bulk_release_v3",
+    "cards": "253,059\n商品总数\n16,433\n已确认电影商品\n6.49% 的商品\n664,264\n电影有效评论\n8.4% 的有效评论\n232,336\n待确认商品\n91.81% 的商品\n7,102,862\n待确认有效评论\n89.78% 的有效评论\n109,494\n外部目录候选标题 ASIN",
+    "layers": "层\t商品数\t原始评论\t有效评论\nnamed\t513\t13,990\t13,989\nunique_candidate\t73,656\t790,612\t790,605\nconflict_candidate\t14,903\t223,257\t223,253\nno_candidate\t143,264\t6,075,079\t6,075,0",
+    "nav": [
+      "/",
+      "/federation",
+      "/coverage",
+      "/lineage"
+    ],
+    "current": "page"
+  },
+  "coverageRefresh": {
+    "cards": "253,059\n商品总数\n16,433\n已确认电影商品\n6.49% 的商品\n664,264\n电影有效评论\n8.4% 的有效评论\n232,336\n待确认商品\n91.81% 的商品\n7,102,862\n待确认有效评论\n89.78% 的有效评论\n",
+    "status": "覆盖率与 31/31 一致性验收是两个不同指标；31/31 只证明三引擎结果一致。 pending 是未知，不是已确认的非电影；待确认中的电影占比需抽样估计。 top-N 按待确认 ASIN 的原始评论量排序；with_title 表示在 UCSD 2014/2018 候选标题中存在标题。 quality_gate 是最近一次存储的只读检查结果；需要重新检查时执行 python -m warehouse.coverage --refresh-quality。"
+  },
+  "lineageQuery": {
+    "title": "数据溯源中心",
+    "snapshot": "快照 bulk_release_v3",
+    "kind": "title",
+    "value": "Harry Potter",
+    "summary": "8\n有效电影作品\n17\n已确认电影版本\n0\n已关联候选电影（商品待确认）\n10\n待审核商品\n0\n历史合并关联\n27\n全部命中商品\n0\n查询范围去重网页\n0\n电影去重网页\n0\n历史合并实体\n0\n合并决策",
+    "status": "",
+    "moviesVisible": true,
+    "nav": [
+      "/",
+      "/federation",
+      "/coverage",
+      "/lineage"
+    ],
+    "current": "page"
+  },
+  "browserErrors": [],
+  "finished_at": "2026-12-24T17:53:19.626Z",
+  "directorTrend": {
+    "consistency": "仅执行一种策略，未进行跨策略比对。 当前只有 1 轮计时，不能据此判断性能或并行收益。",
+    "resultSources": [
+      "多库 · 依赖顺序执行 · 22 行"
+    ],
+    "insightHidden": false,
+    "insightHeading": "平均星级随上映年变化",
+    "insightSvg": true,
+    "insightPickerOptions": 10,
+    "rowsText": "人物 ID\t人物姓名\t合作总数\t上映年\t电影数\t逻辑评论数\t平均星级\t高分率 (%)\n77bff928-bb16-5809-9496-eb6a5623903d\tHarrison Ford\t3\t1981\t1\t98\t4.86\t98.98\n77bff928-bb16-5809-9496-eb6a5623903d\tHarrison Ford\t3\t1989\t1\t104\t4.75\t98.08\n77bff928-bb16-5809-9496-eb6a"
+  },
+  "qualityNetwork": {
+    "consistency": "仅执行一种策略，未进行跨策略比对。 当前只有 1 轮计时，不能据此判断性能或并行收益。",
+    "resultSources": [
+      "多库 · 依赖顺序执行 · 10 行"
+    ],
+    "insightHidden": false,
+    "insightHeading": "高口碑电影合作网络",
+    "insightSvg": true,
+    "insightPickerOptions": 12,
+    "rowsText": "人物 A ID\t人物 A\tA 参演数\t人物 B ID\t人物 B\tB 参演数\t电影数\t入选电影数\n008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b\tToby Jones\t1\t1dba27bf-8259-56a9-b21c-21883c535895\tEmma Watson\t1\t1\t17\n008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b\tToby Jones\t1\t21e54e19-c940-5b"
+  },
+  "popularCompare": {
+    "consistency": "已完成 8 组查询，结果及顺序一致。 当前只有 1 轮计时，不能据此判断性能或并行收益。",
+    "timingRows": 8,
+    "chartBars": 8,
+    "stageSections": 2,
+    "stageTitles": [
+      "多库 · 串行　相对最快单库 0.23×　单轮样本，仅供排查，不作性能结论",
+      "多库 · 并行　相对最快单库 0.28×　相对串行 1.19×　单轮样本，仅供排查，不作性能结论"
+    ],
+    "resultSources": 8
+  },
+  "extraBrowserErrors": [],
+  "code_state": "3a8892f plus favicon fix and live acceptance evidence"
+}

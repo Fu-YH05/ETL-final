@@ -19,6 +19,7 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from .fault import GuardedConnection
 from .local_db import dsn
+from .product_movie import PRODUCT_MOVIE_UPSERT
 from .report_io import write_report
 
 RULE = 'movie-merge-v2'
@@ -38,7 +39,8 @@ def norm_title(value):
 
 
 def boxset_like(value):
-    return bool(re.search(r'box\s*set|collection|multi[- ]?film|double feature|pack\b', value or '', re.I))
+    return bool(re.search(r'box\s*set|collection|multi[- ]?film|double feature|triple feature|quadrilogy|anthology',
+                          value or '', re.I))
 
 
 def title_years(value):
@@ -55,6 +57,22 @@ def movie_id_for_imdb(tconst):
 
 def tentative_movie_id(asin):
     return uuid5(NAMESPACE_URL, f'movie-product:{asin}')
+
+
+def protected_link(conn, asin, movie_id):
+    """A strong active link is prior evidence and must not be undone by a weak pair."""
+    row = conn.execute('''
+        SELECT pm.confidence, m.status
+        FROM product_movie pm JOIN movie m ON m.movie_id=pm.movie_id
+        WHERE pm.product_id=%s AND pm.movie_id=%s
+    ''', (asin, movie_id)).fetchone()
+    return bool(row and row[1] == 'active' and row[0] is not None and float(row[0]) >= 0.95)
+
+
+def protection_split(conn, pair, canonical):
+    protected = [asin for asin in pair if protected_link(conn, asin, canonical)]
+    weak = [asin for asin in pair if asin not in protected]
+    return protected, weak
 
 
 def cluster_check(by_pair):
@@ -204,7 +222,7 @@ def run(database='etl'):
     clusters, downgraded = cluster_check(by_pair)
 
     link_of = dict(current_links)
-    report = dict(rule_version=RULE, promotions=[], executed=[], demoted=[], seeded=0,
+    report = dict(rule_version=RULE, promotions=[], executed=[], demoted=[], protected=[], seeded=0,
                   already_unified=[], decision_rows=len(decisions))
     with psycopg.connect(dsn(database), autocommit=True) as conn:
         with conn.transaction():
@@ -218,9 +236,7 @@ def run(database='etl'):
                 conn.execute('''INSERT INTO movie(movie_id,canonical_title,status)
                     VALUES (%s,%s,'needs_review') ON CONFLICT(movie_id) DO NOTHING''',
                     (tentative_movie_id(asin), info['title']))
-                conn.execute('''INSERT INTO product_movie(product_id,movie_id,relation_type,confidence,evidence,rule_version)
-                    VALUES (%s,%s,'edition_of',%s,%s,%s) ON CONFLICT(product_id,movie_id) DO UPDATE SET
-                    confidence=excluded.confidence,evidence=excluded.evidence,rule_version=excluded.rule_version''',
+                conn.execute(PRODUCT_MOVIE_UPSERT,
                     (asin, tentative_movie_id(asin), TENTATIVE_CONFIDENCE,
                      Jsonb(dict(tentative_work_identity=True, basis='title_only_no_external_confirmation')), RULE))
                 link_of[asin] = tentative_movie_id(asin)
@@ -291,28 +307,38 @@ def run(database='etl'):
                     (decision_id, entity_of.get(a), entity_of.get(b), d['decision'], d['confidence'],
                      Jsonb(dict(**d['evidence'], conflicts=d['conflicts'])), RULE, datetime.now(timezone.utc)))
                 if d['decision'] != 'merge' and shared_entity and entity_of[a] != tentative_movie_id(a):
-                    # Undo a previously executed merge of this pair whose evidence is now insufficient.
                     old_canonical = entity_of[a]
-                    for asin in (a, b):
+                    protected_asins, weak_asins = protection_split(conn, (a, b), old_canonical)
+                    for asin in protected_asins:
+                        report['protected'].append(dict(
+                            pair=[a, b], canonical=str(old_canonical), asin=asin,
+                            conflicts=d['conflicts'], reason='existing_high_confidence_active_link'))
+                    if not weak_asins:
+                        continue
+                    # Undo only the weak side of a previously executed merge. A strong
+                    # active link on the other side must not be revoked by this pair.
+                    for asin in weak_asins:
                         conn.execute('''INSERT INTO movie(movie_id,canonical_title,status)
                             VALUES (%s,%s,'needs_review') ON CONFLICT(movie_id) DO UPDATE SET status='needs_review' ''',
                             (tentative_movie_id(asin), by_asin[asin]['title']))
-                        conn.execute('''INSERT INTO product_movie(product_id,movie_id,relation_type,confidence,
-                            evidence,rule_version) VALUES (%s,%s,'edition_of',%s,%s,%s)
-                            ON CONFLICT(product_id,movie_id) DO UPDATE SET
-                            confidence=excluded.confidence,evidence=excluded.evidence,rule_version=excluded.rule_version''',
+                        conn.execute(PRODUCT_MOVIE_UPSERT,
                             (asin, tentative_movie_id(asin), TENTATIVE_CONFIDENCE,
                              Jsonb(dict(tentative_work_identity=True, undo_of_merge=True,
                                         previous_canonical=str(old_canonical))), RULE))
                         conn.execute('DELETE FROM product_movie WHERE product_id=%s AND movie_id=%s',
                                      (asin, old_canonical))
                         entity_of[asin] = tentative_movie_id(asin)
-                    conn.execute('''UPDATE merge_mapping SET active=false WHERE entity_type='movie'
-                        AND ((to_entity=%s AND kind='cross_product')
-                          OR (from_entity=ANY(%s) AND kind='promotion')) ''',
-                        (old_canonical, [tentative_movie_id(asin) for asin in (a, b)]))
-                    # One undo EVENT per restored entity; events are history, never active.
-                    for asin in (a, b):
+                        conn.execute('''UPDATE merge_mapping SET active=false WHERE entity_type='movie'
+                            AND from_entity=%s AND kind='promotion' ''',
+                            (tentative_movie_id(asin),))
+                    # Deactivate shared cross-product mappings only when no product
+                    # still points at the old canonical. A protected side keeps it active.
+                    if not conn.execute('SELECT 1 FROM product_movie WHERE movie_id=%s LIMIT 1',
+                                        (old_canonical,)).fetchone():
+                        conn.execute('''UPDATE merge_mapping SET active=false WHERE entity_type='movie'
+                            AND to_entity=%s AND kind='cross_product' ''', (old_canonical,))
+                    # One undo EVENT per restored weak entity; events are history, never active.
+                    for asin in weak_asins:
                         conn.execute('''INSERT INTO merge_mapping(entity_type,from_entity,to_entity,decision_id,
                             kind,rule_version,active) SELECT 'movie',%s,%s,%s,'undo',%s,false
                             WHERE NOT EXISTS (SELECT 1 FROM merge_mapping mm
@@ -324,6 +350,8 @@ def run(database='etl'):
                         AND NOT EXISTS (SELECT 1 FROM product_movie pm WHERE pm.movie_id=%s)''',
                         (old_canonical, old_canonical))
                     report['demoted'].append(dict(pair=[a, b], previous_canonical=str(old_canonical),
+                                                  demoted_asins=weak_asins,
+                                                  protected_asins=protected_asins,
                                                   conflicts=d['conflicts']))
                 if d['decision'] == 'merge':
                     shared = d['evidence']['shared_imdb_tconsts']
@@ -336,11 +364,18 @@ def run(database='etl'):
                     conn.execute("INSERT INTO movie(movie_id,canonical_title,status) VALUES (%s,%s,'active') "
                                  "ON CONFLICT(movie_id) DO UPDATE SET canonical_title=excluded.canonical_title,status='active'",
                                  (canonical, title))
+                    executed_protected = []
                     for asin in (a, b):
                         old = entity_of[asin]
-                        conn.execute('''INSERT INTO product_movie(product_id,movie_id,relation_type,confidence,evidence,rule_version)
-                            VALUES (%s,%s,'edition_of',%s,%s,%s) ON CONFLICT(product_id,movie_id) DO UPDATE SET
-                            confidence=excluded.confidence,evidence=excluded.evidence,rule_version=excluded.rule_version''',
+                        if old != canonical and protected_link(conn, asin, old):
+                            executed_protected.append(asin)
+                            report['protected'].append(dict(
+                                pair=[a, b], canonical=str(old), target_canonical=str(canonical),
+                                asin=asin,
+                                conflicts=list(d.get('conflicts', [])) + ['cross_movie_high_confidence_conflict'],
+                                reason='existing_high_confidence_active_link_different_movie'))
+                            continue
+                        conn.execute(PRODUCT_MOVIE_UPSERT,
                             (asin, canonical, d['confidence'], Jsonb(dict(**d['evidence'], conflicts=d['conflicts'],
                                 shared_imdb_tconst=shared[0] if len(shared) == 1 else None)), RULE))
                         if old != canonical:
@@ -354,14 +389,15 @@ def run(database='etl'):
                                 (old, canonical, decision_id, RULE, old, canonical, decision_id))
                         entity_of[asin] = canonical
                     report['executed'].append(dict(pair=[a, b], movie_id=str(canonical),
-                                                   shared_tconst=shared[0] if len(shared) == 1 else None))
+                                                   shared_tconst=shared[0] if len(shared) == 1 else None,
+                                                   protected_asins=executed_protected))
             # Tentative entities stay needs_review unless they carry a confirmed link.
             conn.execute('''UPDATE movie m SET status='needs_review' WHERE m.status='active'
                 AND m.movie_id = ANY(%s) AND NOT EXISTS (SELECT 1 FROM product_movie pm
                 WHERE pm.movie_id=m.movie_id AND pm.confidence>%s)''',
                 ([tentative_movie_id(asin) for asin in by_asin], TENTATIVE_CONFIDENCE))
             # Normalize history to the current semantics: undo rows are events (never
-            # active) and every demotion records BOTH restored entities.
+            # active) and a partial demotion records only the weak restored entity.
             conn.execute("UPDATE merge_mapping SET active=false WHERE kind='undo'")
             backfill = conn.execute('''SELECT evidence->>'previous_canonical' AS c, movie_id
                 FROM product_movie WHERE evidence->>'undo_of_merge'='true' ''').fetchall()

@@ -1,0 +1,98 @@
+{
+  "source": "live_read_only",
+  "database": "etl",
+  "snapshot": "bulk_release_v3",
+  "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "checked_at": "2026-12-24T04:14:11.506528+00:00",
+  "duration_ms": 108380,
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "mapping_consistency",
+      "ok": true,
+      "detail": "stale active mappings: 0"
+    },
+    {
+      "name": "one_active_mapping_per_source_entity",
+      "ok": true,
+      "detail": "multi-active: 0"
+    },
+    {
+      "name": "every_merged_movie_has_exactly_one_active_mapping",
+      "ok": true,
+      "detail": "missing: 0"
+    },
+    {
+      "name": "every_merged_person_has_exactly_one_active_mapping",
+      "ok": true,
+      "detail": "missing: 0"
+    },
+    {
+      "name": "active_movies_have_product_links",
+      "ok": true,
+      "detail": "orphan active movies: 0"
+    },
+    {
+      "name": "no_duplicate_assertion_groups",
+      "ok": true,
+      "detail": "duplicate groups: 0"
+    },
+    {
+      "name": "semantic_separation_start_year",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "one_work_link_per_titled_product",
+      "ok": true,
+      "detail": "products with !=1 link: 0"
+    },
+    {
+      "name": "previous_rule_selections_closed_and_queryable",
+      "ok": true,
+      "detail": "open v1 selections: 0 of 210"
+    },
+    {
+      "name": "review_mapping_complete",
+      "ok": true,
+      "detail": "unmapped raw reviews: 0"
+    },
+    {
+      "name": "review_mapping_single_primary",
+      "ok": true,
+      "detail": "groups with !=1 primary: 0"
+    },
+    {
+      "name": "all_products_have_classification_evidence",
+      "ok": true,
+      "detail": "without evidence: 0"
+    },
+    {
+      "name": "no_movie_classification_from_carrier_words_only",
+      "ok": true,
+      "detail": "carrier-word movies: 0"
+    },
+    {
+      "name": "all_classification_evidence_is_classify_v2",
+      "ok": true,
+      "detail": "stale classification rules: 0"
+    },
+    {
+      "name": "all_review_mappings_are_review_dedup_v2",
+      "ok": true,
+      "detail": "stale mapping rules: 0"
+    },
+    {
+      "name": "dedup_groups_consistent_time_score",
+      "ok": true,
+      "detail": "inconsistent groups: 0"
+    },
+    {
+      "name": "dedup_groups_have_complete_identity_key",
+      "ok": true,
+      "detail": "duplicates with incomplete key: 0"
+    }
+  ]
+}

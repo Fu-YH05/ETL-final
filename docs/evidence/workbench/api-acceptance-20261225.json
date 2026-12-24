@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-25",
+  "source_commit": "3a8892f",
+  "snapshot": "bulk_release_v3",
+  "get": {
+    "catalog": {
+      "status": 200,
+      "summary": {
+        "snapshot": "bulk_release_v3",
+        "queries": 26
+      }
+    },
+    "federation_catalog": {
+      "status": 200,
+      "summary": {
+        "snapshot": "bulk_release_v3",
+        "queries": 5
+      }
+    },
+    "coverage": {
+      "status": 200,
+      "summary": {
+        "snapshot": {
+          "name": "bulk_release_v3",
+          "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+          "version": 2,
+          "counts": {
+            "page": 623,
+            "genre": 34507,
+            "movie": 15063,
+            "credit": 159378,
+            "review": 663016,
+            "edition": 253059,
+            "movie_stats": 15063,
+            "classification": 5
+          },
+          "quality": {
+            "editions_not_linked": 236626,
+            "movies_without_year": 0,
+            "pages_outside_amazon": 0,
+            "reviews_without_time": 0,
+            "invalid_review_scores": 0,
+            "movies_without_reviews": 0
+          }
+        },
+        "totals": {
+          "products": 253059,
+          "raw_reviews": 7911684,
+          "valid_reviews": 7911595,
+          "movie_products": 16433,
+          "movie_raw_reviews": 664273,
+          "movie_valid_reviews": 664264,
+          "pending_products": 232336,
+          "pending_raw_reviews": 7102938,
+          "pending_valid_reviews": 7102862,
+          "movie_product_share": 6.49,
+          "movie_valid_review_share": 8.4,
+          "pending_product_share": 91.81,
+          "pending_valid_review_share": 89.78
+        },
+        "pending_layers": [
+          {
+            "layer": "named",
+            "products": 513,
+            "raw_reviews": 13990,
+            "valid_reviews": 13989
+          },
+          {
+            "layer": "unique_candidate",
+            "products": 73656,
+            "raw_reviews": 790612,
+            "valid_reviews": 790605
+          },
+          {
+            "layer": "conflict_candidate",
+            "products": 14903,
+            "raw_reviews": 223257,
+            "valid_reviews": 223253
+          },
+          {
+            "layer": "no_candidate",
+            "products": 143264,
+            "raw_reviews": 6075079,
+            "valid_reviews": 6075015
+          }
+        ]
+      }
+    },
+    "lineage_title": {
+      "status": 200,
+      "summary": {
+        "kind": "title",
+        "value": "Harry Potter",
+        "summary": {
+          "page_links": 0,
+          "sum_movie_distinct_pages": 0,
+          "distinct_pages": 0,
+          "active_movies": 8,
+          "active_products": 17,
+          "needs_review_movies": 10,
+          "needs_review_products": 10,
+          "merged_movies": 0,
+          "merged_products": 0,
+          "movie_entities": 18,
+          "editions": 27,
+          "confirmed_products": 17,
+          "pending_active_products": 0,
+          "movie_page_links": 0,
+          "movie_distinct_pages": 0,
+          "query_page_links": 0,
+          "query_distinct_pages": 0,
+          "merge_decisions": 0
+        }
+      }
+    },
+    "lineage_asin": {
+      "status": 200,
+      "summary": {
+        "kind": "asin",
+        "value": "B00003CXI0",
+        "summary": {
+          "active_movies": 1,
+          "merged_movies": 0,
+          "needs_review_movies": 0,
+          "movie_entities": 1,
+          "editions": 3,
+          "active_products": 3,
+          "confirmed_products": 3,
+          "pending_active_products": 0,
+          "needs_review_products": 0,
+          "merged_products": 0,
+          "movie_page_links": 0,
+          "movie_distinct_pages": 0,
+          "query_page_links": 0,
+          "query_distinct_pages": 0,
+          "merge_decisions": 0
+        }
+      }
+    }
+  },
+  "post": {
+    "single": {
+      "status": 200,
+      "elapsed_s": 1.91,
+      "query": "release_year",
+      "parameters": {
+        "year": null
+      },
+      "complete": true,
+      "consistent": true,
+      "repeats": 1,
+      "groups": [
+        {
+          "engine": "postgres",
+          "profile": "baseline",
+          "rows": 100,
+          "error": null
+        },
+        {
+          "engine": "postgres",
+          "profile": "optimized",
+          "rows": 100,
+          "error": null
+        },
+        {
+          "engine": "spark",
+          "profile": "baseline",
+          "rows": 100,
+          "error": null
+        },
+        {
+          "engine": "spark",
+          "profile": "optimized",
+          "rows": 100,
+          "error": null
+        },
+        {
+          "engine": "neo4j",
+          "profile": "baseline",
+          "rows": 100,
+          "error": null
+        },
+        {
+          "engine": "neo4j",
+          "profile": "optimized",
+          "rows": 100,
+          "error": null
+        }
+      ],
+      "first_rows": [
+        {
+          "release_year": 1912,
+          "movie_count": 1
+        },
+        {
+          "release_year": 1913,
+          "movie_count": 1
+        },
+        {
+          "release_year": 1915,
+          "movie_count": 2
+        }
+      ]
+    },
+    "federation": {
+      "status": 200,
+      "elapsed_s": 3.54,
+      "query": "popular_cast",
+      "parameters": {
+        "start": null,
+        "end": null,
+        "genre": "Adventure",
+        "size": 2,
+        "limit": 10
+      },
+      "complete": true,
+      "consistent": null,
+      "nonempty": true,
+      "accepted": true,
+      "repeats": 1,
+      "groups": [
+        {
+          "engine": "federated",
+          "profile": "parallel",
+          "rows": 10,
+          "error": null,
+          "samples": 1
+        }
+      ],
+      "top_rows": [
+        {
+          "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+          "name_a": "Emma Watson",
+          "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+          "name_b": "Daniel Radcliffe",
+          "person_c": null,
+          "name_c": null,
+          "movie_count": 8,
+          "review_count": 5710,
+          "avg_score_hundredths": 400
+        },
+        {
+          "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+          "name_a": "Emma Watson",
+          "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+          "name_b": "Rupert Grint",
+          "person_c": null,
+          "name_c": null,
+          "movie_count": 8,
+          "review_count": 5710,
+          "avg_score_hundredths": 400
+        },
+        {
+          "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+          "name_a": "Daniel Radcliffe",
+          "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+          "name_b": "Rupert Grint",
+          "person_c": null,
+          "name_c": null,
+          "movie_count": 8,
+          "review_count": 5710,
+          "avg_score_hundredths": 400
+        }
+      ]
+    }
+  },
+  "code_state": "3a8892f plus favicon fix and live acceptance evidence"
+}

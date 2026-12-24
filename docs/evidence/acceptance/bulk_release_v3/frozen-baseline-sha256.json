@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-24T06:48:59.418458+00:00",
+  "git_head": "f9bf5fe3463290c9be4429b78f54bdd507df4def",
+  "snapshot": "bulk_release_v3",
+  "snapshot_token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "files": {
+    "config/warehouse_workload-v3.json": {
+      "working_sha256": "5e55fe89f637a141ab7e432ecb3810382e780ccae451f7562ce357b62e57a3c3",
+      "head_sha256": "608424acfe3dc53aee5e4097051f5a889f222daceec66153d75ae3826d13d332"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/workload-v3.json": {
+      "working_sha256": "5e55fe89f637a141ab7e432ecb3810382e780ccae451f7562ce357b62e57a3c3",
+      "head_sha256": "608424acfe3dc53aee5e4097051f5a889f222daceec66153d75ae3826d13d332"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/acceptance.json": {
+      "working_sha256": "19517bfa0faf6eeb150414d53a82e5e8710e01da7b14d5ec29c5074f882cda67",
+      "head_sha256": "c368c795cf9f4761dfad815cb8cadcf0775db16516e15200826b6f9caec59f8c"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/acceptance-20261223-221809.json": {
+      "working_sha256": "19517bfa0faf6eeb150414d53a82e5e8710e01da7b14d5ec29c5074f882cda67",
+      "head_sha256": null
+    },
+    "docs/evidence/acceptance/bulk_release_v3/acceptance-20261223-154135.json": {
+      "working_sha256": "a48c4e28adf2ddd6bfa798d94c13ca7e56a1bfecfdb5b4644821a8dd3661748c",
+      "head_sha256": null
+    },
+    "docs/evidence/acceptance/bulk_release_v3/manifest.json": {
+      "working_sha256": "a39a4986c55ee0de20e06b3e6ba178f71b25c38a9698ee41aec18d3405e1afb2",
+      "head_sha256": "a39a4986c55ee0de20e06b3e6ba178f71b25c38a9698ee41aec18d3405e1afb2"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/health.json": {
+      "working_sha256": "e5c5c15261ffd4c9cf924fd68718a4a9eb7bd4a5628378407f0bd64fc0fb5ccb",
+      "head_sha256": "e5c5c15261ffd4c9cf924fd68718a4a9eb7bd4a5628378407f0bd64fc0fb5ccb"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/health-release.json": {
+      "working_sha256": "d098304f47dc4544ce6bd8f0fb44c9fa6765ac4f76467bac633efe11ea56443b",
+      "head_sha256": "d098304f47dc4544ce6bd8f0fb44c9fa6765ac4f76467bac633efe11ea56443b"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/validation.txt": {
+      "working_sha256": "7bdeb82a23f3454ffbaa8d991819853fd4819755be3cb743ec261f03f96514dd",
+      "head_sha256": "7bdeb82a23f3454ffbaa8d991819853fd4819755be3cb743ec261f03f96514dd"
+    },
+    "docs/evidence/acceptance/bulk_release_v3/warehouse-three-engine-v9.json": {
+      "working_sha256": "eb485132c3455e67efcd71e0c2076d6f04b258a67328bda71e77910559c03c57",
+      "head_sha256": null
+    }
+  },
+  "notes": [
+    "V3 data snapshot token is unchanged.",
+    "The working tree and HEAD hashes are both recorded; the explicit Harry Potter title change in workload config was made before this manifest and is preserved in history files.",
+    "This manifest is a point-in-time digest; it does not replace a Git commit/tag."
+  ]
+}

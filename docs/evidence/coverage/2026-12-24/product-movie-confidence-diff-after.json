@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-12-24T14:40:00+08:00",
+  "metric": "active movie mappings with confidence/evidence/rule diff",
+  "production_count": 16433,
+  "replay_count": 16433,
+  "diff_count": 0,
+  "diffs": []
+}

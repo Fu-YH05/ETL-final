@@ -1,0 +1,588 @@
+{
+  "generated_at": "2026-12-24",
+  "selection": "Top 100 pending untitled ASIN pilot",
+  "asin_count": 100,
+  "raw_review_count": 85287,
+  "unique_review_identities": 13763,
+  "unique_text_hashes": 13756,
+  "identity_rule": "reviewer_id + text_norm_hash + review_time_unix + score (ASIN excluded)",
+  "positive_overlap_pairs": 907,
+  "high_overlap_pairs": 437,
+  "high_overlap_jaccard_threshold": 0.9,
+  "overlap_components": 16,
+  "text_identity_positive_overlap_pairs": 907,
+  "text_identity_high_overlap_pairs": 437,
+  "text_identity_overlap_components": 16,
+  "strong_matched_groups": 8,
+  "strong_matched_asins": 64,
+  "strong_matched_movies": 8,
+  "strong_matched_raw_reviews": 54874,
+  "strong_matched_unique_reviews": 6881,
+  "strong_matched_duplicate_reviews": 47993,
+  "new_unique_reviews_from_matches": 9,
+  "no_strong_match_asins": 36,
+  "groups": [
+    {
+      "group_id": 1,
+      "size": 18,
+      "asins": [
+        "B00005JNTX",
+        "B0009PBNFW",
+        "B0009VCSXW",
+        "B000A1C68S",
+        "B000ARIS52",
+        "B000BCKFWK",
+        "B000BU0B6W",
+        "B000ML0YTE",
+        "B000ML11RI",
+        "B000ML18KS",
+        "B000ML4VKC",
+        "B001R4KQDE",
+        "B004AH59TG",
+        "B004SIP9Z6",
+        "B004SIPA0A",
+        "B004SIPA4G",
+        "B0065AVS0K",
+        "B0065AVWGU"
+      ],
+      "raw_reviews": 14922,
+      "unique_reviews": 829,
+      "duplicate_reviews": 14093,
+      "strong_movie_entities": 0,
+      "matched_movie": null,
+      "strong_hits": [],
+      "new_unique_reviews": null
+    },
+    {
+      "group_id": 2,
+      "size": 12,
+      "asins": [
+        "B000A468Y8",
+        "B000AGTPUA",
+        "B000AGTPUK",
+        "B000AGTPUU",
+        "B000AM6MKU",
+        "B000I2JKCO",
+        "B000Q7ZO8U",
+        "B0011TNVLY",
+        "B001F12J3Y",
+        "B001F12J48",
+        "B002NZTZ8S",
+        "B00447G29S"
+      ],
+      "raw_reviews": 10380,
+      "unique_reviews": 863,
+      "duplicate_reviews": 9517,
+      "strong_movie_entities": 1,
+      "matched_movie": {
+        "movie_id": "4ed60966-7e41-5c94-9288-4bf851ef46af",
+        "title": "The Polar Express",
+        "shared_reviews": 863,
+        "containment": 1.0,
+        "confirmed_products": 1
+      },
+      "strong_hits": [
+        {
+          "movie_id": "4ed60966-7e41-5c94-9288-4bf851ef46af",
+          "title": "The Polar Express",
+          "shared_reviews": 863,
+          "containment": 1.0,
+          "confirmed_products": 1
+        }
+      ],
+      "new_unique_reviews": 0
+    },
+    {
+      "group_id": 3,
+      "size": 11,
+      "asins": [
+        "B004MPEFBE",
+        "B004OBQDH0",
+        "B004WMKSH2",
+        "B004WO6BPS",
+        "B004WO774M",
+        "B004WQ1LLA",
+        "B004WX8HFG",
+        "B0064ORVCQ",
+        "B006AM4UUS",
+        "B006FXJVHY",
+        "B008UZ7MUI"
+      ],
+      "raw_reviews": 9152,
+      "unique_reviews": 832,
+      "duplicate_reviews": 8320,
+      "strong_movie_entities": 1,
+      "matched_movie": {
+        "movie_id": "66078283-ad07-5cde-b65b-5ecad719b211",
+        "title": "Harry Potter and the Deathly Hallows: Part 1",
+        "shared_reviews": 832,
+        "containment": 1.0,
+        "confirmed_products": 1
+      },
+      "strong_hits": [
+        {
+          "movie_id": "66078283-ad07-5cde-b65b-5ecad719b211",
+          "title": "Harry Potter and the Deathly Hallows: Part 1",
+          "shared_reviews": 832,
+          "containment": 1.0,
+          "confirmed_products": 1
+        }
+      ],
+      "new_unique_reviews": 0
+    },
+    {
+      "group_id": 4,
+      "size": 10,
+      "asins": [
+        "B000NGTJTY",
+        "B000NHPCS0",
+        "B000V7O0GM",
+        "B0010DRYS2",
+        "B0010DRYSC",
+        "B002VWOMLI",
+        "B004L9GLKE",
+        "B005GHP32W",
+        "B0083SI9AY",
+        "B0090XJJT6"
+      ],
+      "raw_reviews": 8470,
+      "unique_reviews": 842,
+      "duplicate_reviews": 7628,
+      "strong_movie_entities": 1,
+      "matched_movie": {
+        "movie_id": "5ab04412-3205-5d63-85ea-084c7f9e0ccb",
+        "title": "The Departed",
+        "shared_reviews": 842,
+        "containment": 1.0,
+        "confirmed_products": 5
+      },
+      "strong_hits": [
+        {
+          "movie_id": "5ab04412-3205-5d63-85ea-084c7f9e0ccb",
+          "title": "The Departed",
+          "shared_reviews": 842,
+          "containment": 1.0,
+          "confirmed_products": 5
+        }
+      ],
+      "new_unique_reviews": 0
+    },
+    {
+      "group_id": 5,
+      "size": 10,
+      "asins": [
+        "B000W7F5SS",
+        "B000W7GFG4",
+        "B000W7GKWI",
+        "B0010SQYE2",
+        "B0012GE91W",
+        "B0024NSG48",
+        "B004GJYRAK",
+        "B004OOJ1Y4",
+        "B004P9FAJS",
+        "B004P9FAKW"
+      ],
+      "raw_reviews": 8260,
+      "unique_reviews": 822,
+      "duplicate_reviews": 7438,
+      "strong_movie_entities": 1,
+      "matched_movie": {
+        "movie_id": "19938d67-c023-5159-bc0a-e3ab8138a855",
+        "title": "Harry Potter and the Order of the Phoenix",
+        "shared_reviews": 822,
+        "containment": 1.0,
+        "confirmed_products": 1
+      },
+      "strong_hits": [
+        {
+          "movie_id": "19938d67-c023-5159-bc0a-e3ab8138a855",
+          "title": "Harry Potter and the Order of the Phoenix",
+          "shared_reviews": 822,
+          "containment": 1.0,
+          "confirmed_products": 1
+        }
+      ],
+      "new_unique_reviews": 0
+    },
+    {
+      "group_id": 6,
+      "size": 8,
+      "asins": [
+        "B000H5U832",
+        "B000H7I6CU",
+        "B000V1Y43W",
+        "B002LW9ITY",
+        "B0049J3QF4",
+        "B004I654WQ",
+        "B004OBQDJ8",
+        "B005ZMUQCK"
+      ],
+      "raw_reviews": 7218,
+      "unique_reviews": 910,
+      "duplicate_reviews": 6308,
+      "strong_movie_entities": 1,
+      "matched_movie": {
+        "movie_id": "c0c1d7b4-96df-535a-b570-d25f35c5a741",
+        "title": "Cars",
+        "shared_reviews": 901,
+        "containment": 1.0,
+        "confirmed_products": 3
+      },
+      "strong_hits": [
+        {
+          "movie_id": "c0c1d7b4-96df-535a-b570-d25f35c5a741",
+          "title": "Cars",
+          "shared_reviews": 901,
+          "containment": 1.0,
+          "confirmed_products": 3
+        }
+      ],
+      "new_unique_reviews": 9
+    },
+    {
+      "group_id": 7,
+      "size": 6,
+      "asins": [
+        "B001FD5KJM",
+        "B001FZ9AAU",
+        "B001GAPC1K",
+        "B001HUHBE0",
+        "B001I1NGHY",
+        "B004JMSIRC"
+      ],
+      "raw_reviews": 5547,
+      "unique_reviews": 924,
+      "duplicate_reviews": 4623,
+      "strong_movie_entities": 1,
+      "matched_movie": {
+        "movie_id": "53b9015c-2c3e-5ee2-a271-ace2d58da700",
+        "title": "Iron Man",
+        "shared_reviews": 924,
+        "containment": 1.0,
+        "confirmed_products": 3
+      },
+      "strong_hits": [
+        {
+          "movie_id": "53b9015c-2c3e-5ee2-a271-ace2d58da700",
+          "title": "Iron Man",
+          "shared_reviews": 924,
+          "containment": 1.0,
+          "confirmed_products": 3
+        }
+      ],
+      "new_unique_reviews": 0
+    },
+    {
+      "group_id": 8,
+      "size": 5,
+      "asins": [
+        "B001DTPZNY",
+        "B001E75QGG",
+        "B001FZ9AAK",
+        "B001HUHBDQ",
+        "B001IA2PTK"
+      ],
+      "raw_reviews": 4115,
+      "unique_reviews": 822,
+      "duplicate_reviews": 3293,
+      "strong_movie_entities": 1,
+      "matched_movie": {
+        "movie_id": "7b19b78b-0238-5235-a1e2-93a5a98c03e7",
+        "title": "Indiana Jones and the Kingdom of the Crystal Skull",
+        "shared_reviews": 822,
+        "containment": 1.0,
+        "confirmed_products": 1
+      },
+      "strong_hits": [
+        {
+          "movie_id": "7b19b78b-0238-5235-a1e2-93a5a98c03e7",
+          "title": "Indiana Jones and the Kingdom of the Crystal Skull",
+          "shared_reviews": 822,
+          "containment": 1.0,
+          "confirmed_products": 1
+        }
+      ],
+      "new_unique_reviews": 0
+    },
+    {
+      "group_id": 9,
+      "size": 4,
+      "asins": [
+        "B000W494SI",
+        "B000W4B0Z8",
+        "B001DWNUE2",
+        "B008UBYTRG"
+      ],
+      "raw_reviews": 3544,
+      "unique_reviews": 886,
+      "duplicate_reviews": 2658,
+      "strong_movie_entities": 0,
+      "matched_movie": null,
+      "strong_hits": [],
+      "new_unique_reviews": null
+    },
+    {
+      "group_id": 10,
+      "size": 4,
+      "asins": [
+        "B00118T63C",
+        "B0011BE3K0",
+        "B001MP44K4",
+        "B001QIVEUK"
+      ],
+      "raw_reviews": 3276,
+      "unique_reviews": 819,
+      "duplicate_reviews": 2457,
+      "strong_movie_entities": 0,
+      "matched_movie": null,
+      "strong_hits": [],
+      "new_unique_reviews": null
+    },
+    {
+      "group_id": 11,
+      "size": 3,
+      "asins": [
+        "B000NPNDFQ",
+        "B000S5KGH4",
+        "B001KEGR8Y"
+      ],
+      "raw_reviews": 2570,
+      "unique_reviews": 860,
+      "duplicate_reviews": 1710,
+      "strong_movie_entities": 0,
+      "matched_movie": null,
+      "strong_hits": [],
+      "new_unique_reviews": null
+    },
+    {
+      "group_id": 12,
+      "size": 3,
+      "asins": [
+        "B002LBKDYE",
+        "B002UZ5CHO",
+        "B002VRZEYM"
+      ],
+      "raw_reviews": 2628,
+      "unique_reviews": 876,
+      "duplicate_reviews": 1752,
+      "strong_movie_entities": 0,
+      "matched_movie": null,
+      "strong_hits": [],
+      "new_unique_reviews": null
+    },
+    {
+      "group_id": 13,
+      "size": 2,
+      "asins": [
+        "B001D2WUAC",
+        "B0032CNOK6"
+      ],
+      "raw_reviews": 1660,
+      "unique_reviews": 827,
+      "duplicate_reviews": 833,
+      "strong_movie_entities": 0,
+      "matched_movie": null,
+      "strong_hits": [],
+      "new_unique_reviews": null
+    },
+    {
+      "group_id": 14,
+      "size": 2,
+      "asins": [
+        "B001KEHAFI",
+        "B001OHS8BQ"
+      ],
+      "raw_reviews": 1732,
+      "unique_reviews": 866,
+      "duplicate_reviews": 866,
+      "strong_movie_entities": 1,
+      "matched_movie": {
+        "movie_id": "30371a46-8202-5584-9cb0-6a08ace5658b",
+        "title": "Fireproof",
+        "shared_reviews": 866,
+        "containment": 1.0,
+        "confirmed_products": 1
+      },
+      "strong_hits": [
+        {
+          "movie_id": "30371a46-8202-5584-9cb0-6a08ace5658b",
+          "title": "Fireproof",
+          "shared_reviews": 866,
+          "containment": 1.0,
+          "confirmed_products": 1
+        }
+      ],
+      "new_unique_reviews": 0
+    },
+    {
+      "group_id": 15,
+      "size": 1,
+      "asins": [
+        "B001684L0A"
+      ],
+      "raw_reviews": 857,
+      "unique_reviews": 857,
+      "duplicate_reviews": 0,
+      "strong_movie_entities": 0,
+      "matched_movie": null,
+      "strong_hits": [],
+      "new_unique_reviews": null
+    },
+    {
+      "group_id": 16,
+      "size": 1,
+      "asins": [
+        "B007FQDPL8"
+      ],
+      "raw_reviews": 956,
+      "unique_reviews": 955,
+      "duplicate_reviews": 1,
+      "strong_movie_entities": 0,
+      "matched_movie": null,
+      "strong_hits": [],
+      "new_unique_reviews": null
+    }
+  ],
+  "top_pairs": [
+    {
+      "asin_a": "B001FD5KJM",
+      "asin_b": "B001GAPC1K",
+      "shared_reviews": 924,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001FD5KJM",
+      "asin_b": "B001I1NGHY",
+      "shared_reviews": 924,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001GAPC1K",
+      "asin_b": "B001I1NGHY",
+      "shared_reviews": 924,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001FD5KJM",
+      "asin_b": "B001FZ9AAU",
+      "shared_reviews": 923,
+      "jaccard": 0.9989177489177489,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001FD5KJM",
+      "asin_b": "B001HUHBE0",
+      "shared_reviews": 923,
+      "jaccard": 0.9989177489177489,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001FD5KJM",
+      "asin_b": "B004JMSIRC",
+      "shared_reviews": 923,
+      "jaccard": 0.9989177489177489,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001FZ9AAU",
+      "asin_b": "B001HUHBE0",
+      "shared_reviews": 923,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001FZ9AAU",
+      "asin_b": "B004JMSIRC",
+      "shared_reviews": 923,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001GAPC1K",
+      "asin_b": "B001FZ9AAU",
+      "shared_reviews": 923,
+      "jaccard": 0.9989177489177489,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001GAPC1K",
+      "asin_b": "B001HUHBE0",
+      "shared_reviews": 923,
+      "jaccard": 0.9989177489177489,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001GAPC1K",
+      "asin_b": "B004JMSIRC",
+      "shared_reviews": 923,
+      "jaccard": 0.9989177489177489,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001HUHBE0",
+      "asin_b": "B004JMSIRC",
+      "shared_reviews": 923,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001I1NGHY",
+      "asin_b": "B001FZ9AAU",
+      "shared_reviews": 923,
+      "jaccard": 0.9989177489177489,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001I1NGHY",
+      "asin_b": "B001HUHBE0",
+      "shared_reviews": 923,
+      "jaccard": 0.9989177489177489,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B001I1NGHY",
+      "asin_b": "B004JMSIRC",
+      "shared_reviews": 923,
+      "jaccard": 0.9989177489177489,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B000H5U832",
+      "asin_b": "B000V1Y43W",
+      "shared_reviews": 901,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B000H5U832",
+      "asin_b": "B002LW9ITY",
+      "shared_reviews": 901,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B000H5U832",
+      "asin_b": "B0049J3QF4",
+      "shared_reviews": 901,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B000H5U832",
+      "asin_b": "B004I654WQ",
+      "shared_reviews": 901,
+      "jaccard": 1.0,
+      "containment": 1.0
+    },
+    {
+      "asin_a": "B000H5U832",
+      "asin_b": "B004OBQDJ8",
+      "shared_reviews": 901,
+      "jaccard": 1.0,
+      "containment": 1.0
+    }
+  ]
+}

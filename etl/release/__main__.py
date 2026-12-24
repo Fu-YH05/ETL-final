@@ -21,11 +21,11 @@ def main(argv=None):
     pack.add_argument('--mapping', help='movie_id → tconst 的 JSON 文件；省略时读取数据库')
     ref = sub.add_parser('reference', help='从 v2 快照导出精简参考数据')
     ref.add_argument('target')
-    ref.add_argument('--exchange', default='data/warehouse-exchange/bulk_20261215_v2')
+    ref.add_argument('--exchange', default='data/warehouse-exchange/bulk_release_v3')
     rebuild = sub.add_parser('build', help='从归档离线重建规范化结果')
     rebuild.add_argument('--archive', default='docs/evidence/release/full-20261220')
     rebuild.add_argument('--out', default='.tmp/release-normalized')
-    rebuild.add_argument('--exchange', default='data/warehouse-exchange/bulk_20261215_v2')
+    rebuild.add_argument('--exchange', default='data/warehouse-exchange/bulk_release_v3')
     rebuild.add_argument('--locations', default='docs/evidence/release/normalized-v3/locations.json',
                          help='地点实体缓存；离线重建时必须已存在')
     rebuild.add_argument('--offline', action='store_true', help='禁止访问 Wikidata')

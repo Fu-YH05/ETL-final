@@ -1,0 +1,22 @@
+[2026-12-24T05:08:20.516+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T05:08:20.558+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: amazon_movies_full_replay.select_fields manual__2026-12-24T04:39:18+00:00 [queued]>
+[2026-12-24T05:08:20.568+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: amazon_movies_full_replay.select_fields manual__2026-12-24T04:39:18+00:00 [queued]>
+[2026-12-24T05:08:20.568+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T05:08:20.579+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): select_fields> on 2026-12-24 04:39:18+00:00
+[2026-12-24T05:08:20.584+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'amazon_movies_full_replay', 'select_fields', 'manual__2026-12-24T04:39:18+00:00', '--job-id', '118', '--raw', '--subdir', 'DAGS_FOLDER/amazon_movies_full_replay.py', '--cfg-path', '/tmp/tmpvk9ebztu']
+[2026-12-24T05:08:20.585+0000] {standard_task_runner.py:105} INFO - Job 118: Subtask select_fields
+[2026-12-24T05:08:20.586+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=1763) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T05:08:20.586+0000] {standard_task_runner.py:72} INFO - Started process 1764 to run task
+[2026-12-24T05:08:20.711+0000] {task_command.py:467} INFO - Running <TaskInstance: amazon_movies_full_replay.select_fields manual__2026-12-24T04:39:18+00:00 [running]> on host 1ff8cb3110b5
+[2026-12-24T05:08:20.872+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='etl' AIRFLOW_CTX_DAG_ID='amazon_movies_full_replay' AIRFLOW_CTX_TASK_ID='select_fields' AIRFLOW_CTX_EXECUTION_DATE='2026-12-24T04:39:18+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-24T04:39:18+00:00'
+[2026-12-24T05:08:20.872+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T05:08:20.882+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T05:08:20.883+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/etl && python -m etl.select_fields ']
+[2026-12-24T05:08:20.888+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T05:11:15.542+0000] {subprocess.py:106} INFO - {"selections": {"primary_title": 15063, "original_title": 15063, "start_year": 15063, "imdb_tconst": 15063, "genres": 15063}, "inferred": [], "pre_order_skipped": [], "conflicts": [], "closed_previous": 0, "seeded": 82295, "semantic_separation": {"start_year_assertions_from_product_pages": 0, "passed": true}, "history": {"closed_v1_selections": 210, "duplicate_assertion_groups": 0}}
+[2026-12-24T05:11:15.565+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T05:11:15.661+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T05:11:15.661+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=amazon_movies_full_replay, task_id=select_fields, run_id=manual__2026-12-24T04:39:18+00:00, execution_date=20261224T043918, start_date=20261224T050820, end_date=20261224T051115
+[2026-12-24T05:11:15.756+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T05:11:15.817+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-24T05:11:15.818+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

@@ -1,0 +1,22 @@
+[2026-12-24T06:33:39.354+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-24T06:33:39.400+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: amazon_movies_full_replay.merge_movies manual__2026-12-24T06:06:02+00:00 [queued]>
+[2026-12-24T06:33:39.409+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: amazon_movies_full_replay.merge_movies manual__2026-12-24T06:06:02+00:00 [queued]>
+[2026-12-24T06:33:39.409+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-24T06:33:39.419+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): merge_movies> on 2026-12-24 06:06:02+00:00
+[2026-12-24T06:33:39.424+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'amazon_movies_full_replay', 'merge_movies', 'manual__2026-12-24T06:06:02+00:00', '--job-id', '132', '--raw', '--subdir', 'DAGS_FOLDER/amazon_movies_full_replay.py', '--cfg-path', '/tmp/tmpy003kft3']
+[2026-12-24T06:33:39.425+0000] {standard_task_runner.py:105} INFO - Job 132: Subtask merge_movies
+[2026-12-24T06:33:39.426+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=1602) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-24T06:33:39.426+0000] {standard_task_runner.py:72} INFO - Started process 1603 to run task
+[2026-12-24T06:33:39.663+0000] {task_command.py:467} INFO - Running <TaskInstance: amazon_movies_full_replay.merge_movies manual__2026-12-24T06:06:02+00:00 [running]> on host 22d8987a48a6
+[2026-12-24T06:33:39.929+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='etl' AIRFLOW_CTX_DAG_ID='amazon_movies_full_replay' AIRFLOW_CTX_TASK_ID='merge_movies' AIRFLOW_CTX_EXECUTION_DATE='2026-12-24T06:06:02+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-24T06:06:02+00:00'
+[2026-12-24T06:33:39.930+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-24T06:33:39.939+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-24T06:33:39.939+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/etl && python -m etl.merge_movies ']
+[2026-12-24T06:33:39.945+0000] {subprocess.py:99} INFO - Output:
+[2026-12-24T06:33:55.269+0000] {subprocess.py:106} INFO - {"products_with_title": 21236, "seeded": 0, "candidate_pairs": 1935, "decisions": {"merge": 1577, "needs_review": 358, "no_merge": 0}, "cluster_checks": {"clusters": 1239, "downgraded": []}, "promotion_count": 0, "executed_count": 26, "demoted_count": 0, "movie_counts": {"before": 19948, "after": 19948, "by_status": {"active": 15063, "merged": 106, "needs_review": 4777, "retired": 2}}, "products_linked": 21236, "history": {"undo_events": 4, "retired_movies": 2, "active_mappings": 106, "multi_active": 0, "merged_without_active": 0}}
+[2026-12-24T06:33:55.288+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-24T06:33:55.377+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-24T06:33:55.377+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=amazon_movies_full_replay, task_id=merge_movies, run_id=manual__2026-12-24T06:06:02+00:00, execution_date=20261224T060602, start_date=20261224T063339, end_date=20261224T063355
+[2026-12-24T06:33:55.488+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-24T06:33:55.542+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-24T06:33:55.544+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

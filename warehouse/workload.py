@@ -2,6 +2,7 @@
 import argparse
 from contextlib import closing
 from datetime import datetime, timezone
+import hashlib
 import json
 from pathlib import Path
 import platform
@@ -23,7 +24,8 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         parser.error('输出报告已存在，请使用新路径')
-    queries = json.loads(args.config.read_text(encoding='utf-8'))
+    config_bytes = args.config.read_bytes()
+    queries = json.loads(config_bytes.decode('utf-8'))
     ids = set()
     for entry in queries:
         if entry['id'] in ids or entry['query'] not in QUERIES:
@@ -34,6 +36,7 @@ def main():
     engines = list(dict.fromkeys(args.engine or ENGINES))
     with closing(Benchmark(args.database, args.snapshot, args.spark_root)) as runner:
         report = dict(snapshot=args.snapshot, engines=engines, spark_root=args.spark_root,
+                      config=dict(path=str(args.config), sha256=hashlib.sha256(config_bytes).hexdigest()),
                       platform=platform.platform(),
                       python=platform.python_version(), started_at=datetime.now(timezone.utc).isoformat(), cases=[])
         for entry in queries:

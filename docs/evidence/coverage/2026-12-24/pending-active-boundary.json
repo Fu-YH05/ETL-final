@@ -1,0 +1,765 @@
+{
+  "changed_count": 26,
+  "raw_review_count": 1508,
+  "overlap_with_confidence_degradation": [],
+  "executed_merge_groups": 26,
+  "executed_groups_with_confidence_asins": 26,
+  "changes": [
+    {
+      "asin": "0780622383",
+      "production": {
+        "asin": "0780622383",
+        "movie_id": "3b95fcdd-670d-5b72-a427-33519b6e9257",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Dolores Claiborne",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "0780622383",
+        "movie_id": "a995a72b-437e-526a-8458-55ab8fa97659",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Dolores Claiborne",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "6301332806",
+      "production": {
+        "asin": "6301332806",
+        "movie_id": "1f85177a-0998-5e6a-aabc-93f20128bbf5",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Enchanted Journey",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "6301332806",
+        "movie_id": "986724f2-98e4-5fde-9d93-0460da572018",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Enchanted Journey",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "6305746303",
+      "production": {
+        "asin": "6305746303",
+        "movie_id": "7a3c48e4-3b60-5455-9ce3-f5ee7eb6bb22",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Femalien",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "6305746303",
+        "movie_id": "87f2598f-0185-5297-acc5-e14f9896d9ab",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Femalien",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "6305911045",
+      "production": {
+        "asin": "6305911045",
+        "movie_id": "00e2f5b3-7715-52df-bae0-10e1a48abaf8",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Interceptor Force",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "6305911045",
+        "movie_id": "3ff162e2-8a50-5ed6-80f2-cd504ef69909",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Interceptor Force",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "630595061X",
+      "production": {
+        "asin": "630595061X",
+        "movie_id": "046590c2-b280-5c85-b877-4664355a5d23",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Strange Impersonation",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "630595061X",
+        "movie_id": "9ca27333-3fbb-5f15-ae04-d9e4bbddaf5a",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Strange Impersonation",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B00004CLK6",
+      "production": {
+        "asin": "B00004CLK6",
+        "movie_id": "b99541e2-5a25-5241-beaa-d7b4ddc9dacd",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Look Who's Talking Too [VHS]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B00004CLK6",
+        "movie_id": "be6b7b54-7b8f-51ab-a93f-d7328ff92b24",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Look Who's Talking Too",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B00004RFFL",
+      "production": {
+        "asin": "B00004RFFL",
+        "movie_id": "e36352c9-0fb1-5047-bd0c-d1fe6355e2e8",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "The Astronaut's Wife [VHS]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B00004RFFL",
+        "movie_id": "01e2653e-8bc9-5864-96a5-cb8d1a08ab81",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "The Astronaut's Wife",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B00004RTKX",
+      "production": {
+        "asin": "B00004RTKX",
+        "movie_id": "26494ff2-b46d-5997-82b8-8e965524a9c2",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "101 Dalmatians [VHS]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B00004RTKX",
+        "movie_id": "2376f188-f922-5047-bf29-003e720c9463",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "101 Dalmatians",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B00004U8NO",
+      "production": {
+        "asin": "B00004U8NO",
+        "movie_id": "906490dd-8ae8-56d4-815c-9f292e6359e4",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "He xing dao shou tang lang tui",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B00004U8NO",
+        "movie_id": "ea6347f5-df55-5f1d-9cdf-c00e3165d263",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Death Duel of Kung Fu",
+        "confidence": "0.6",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B0000558QB",
+      "production": {
+        "asin": "B0000558QB",
+        "movie_id": "05ff2c2d-3e7d-5a3a-8d61-1c62e9f733e2",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Dung fong tuk ying",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B0000558QB",
+        "movie_id": "f87c1c94-2613-5262-b172-0d0350871f5d",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Eastern Condors",
+        "confidence": "0.6",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B000056KQM",
+      "production": {
+        "asin": "B000056KQM",
+        "movie_id": "03ab8880-23ff-5427-8c46-9f755c17a053",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Chariots of Fire",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B000056KQM",
+        "movie_id": "dfcbe3d5-f54b-5aa1-8ba1-0dd1bf0b3df6",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Chariots of Fire",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B000059RNN",
+      "production": {
+        "asin": "B000059RNN",
+        "movie_id": "de78f048-8f64-53e8-a3a2-f0b93290a2ff",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Portrait of Jennie",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B000059RNN",
+        "movie_id": "d326ce9e-4a17-56ed-82e1-9d6da2861654",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Portrait of Jennie",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B00005ALQU",
+      "production": {
+        "asin": "B00005ALQU",
+        "movie_id": "04fba0cc-56b4-5289-9dc4-046b4276dfa0",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Jesse James at Bay [VHS]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B00005ALQU",
+        "movie_id": "2fc70212-8372-5057-bdae-c00cad1544c5",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Jesse James at Bay",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B000063UUM",
+      "production": {
+        "asin": "B000063UUM",
+        "movie_id": "aacfcb0c-8d7a-571c-a9ea-8c234c156765",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Me Myself & Irene [VHS]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B000063UUM",
+        "movie_id": "e0c6f1fc-1226-55f8-9128-4c693c802709",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Me, Myself & Irene",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B00006672P",
+      "production": {
+        "asin": "B00006672P",
+        "movie_id": "68bd7e38-7e4f-5a64-961c-9ff114753930",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Zebrahead [DVD]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B00006672P",
+        "movie_id": "e81f066e-542a-5117-a5e1-3fdf7e0f0082",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Zebrahead",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B00006FI5M",
+      "production": {
+        "asin": "B00006FI5M",
+        "movie_id": "a3e68976-3e7d-544b-aaa4-56d73cc3fb3a",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Brotherhood of the Wolf [VHS]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B00006FI5M",
+        "movie_id": "68f7f6f0-3778-5af7-948e-9ca5a235115e",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Brotherhood of the Wolf",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B0000A9GHJ",
+      "production": {
+        "asin": "B0000A9GHJ",
+        "movie_id": "2935e76d-3774-5a61-801d-3085a6149daa",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Once in the Life",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B0000A9GHJ",
+        "movie_id": "52d77a84-9e78-50a2-a033-44fecb505cc5",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Once in the Life",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B0000AZT6B",
+      "production": {
+        "asin": "B0000AZT6B",
+        "movie_id": "92eef2cd-eb6c-5fe8-9d15-7933d2246e0a",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Ordinary Sinner [VHS]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B0000AZT6B",
+        "movie_id": "a6874449-122b-5cc2-b62a-95bf8abe062f",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Ordinary Sinner",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B00069GD56",
+      "production": {
+        "asin": "B00069GD56",
+        "movie_id": "0b5fc48b-16b8-5b20-a542-47f280e71291",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Drums In The Deep South",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B00069GD56",
+        "movie_id": "fb854cb0-429b-556e-89ce-eaaa584920b2",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Drums in the Deep South",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B000AJJMQ4",
+      "production": {
+        "asin": "B000AJJMQ4",
+        "movie_id": "a325483a-8a94-585f-bddf-a9f78483d3d8",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "The Seniors",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B000AJJMQ4",
+        "movie_id": "5179c0b2-d8f6-51fa-bdad-c22af29aa42a",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "The Seniors",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B000F1IQEQ",
+      "production": {
+        "asin": "B000F1IQEQ",
+        "movie_id": "e6ae2a4a-39d4-536f-89f1-ccbef665d826",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Mia aioniotita Kai mia mera",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B000F1IQEQ",
+        "movie_id": "26e7c39d-2776-509f-8169-7aca1a78538b",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Eternity and a Day",
+        "confidence": "0.6",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B000I0QM04",
+      "production": {
+        "asin": "B000I0QM04",
+        "movie_id": "088c8779-beb9-5072-b854-392a0c199bf1",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Sky Captain and the World of Tomorrow [Blu-ray]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B000I0QM04",
+        "movie_id": "2cd1f83c-4dd1-564c-abb2-7ef494bd759a",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Sky Captain and the World of Tomorrow",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B000MEYFXW",
+      "production": {
+        "asin": "B000MEYFXW",
+        "movie_id": "a086caec-c7c5-5a24-ab1e-b8c4a8d5d2ab",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Beerfest (Completely Totally Unrated) [Blu-ray]",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B000MEYFXW",
+        "movie_id": "cb777c7a-0682-5f66-a385-039bc361bb78",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Beerfest",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B000O599Y4",
+      "production": {
+        "asin": "B000O599Y4",
+        "movie_id": "3030158b-1afd-5ba8-9541-ba37ebf30c69",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Cahill - United States Marshal",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B000O599Y4",
+        "movie_id": "1255dac2-ae27-5331-b6a2-e8f4c8bfe53c",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Cahill U.S. Marshal",
+        "confidence": "0.6",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B000RKXMS0",
+      "production": {
+        "asin": "B000RKXMS0",
+        "movie_id": "ebebfcc1-5401-54c0-9113-6b0d09b0a6d8",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "Rage At Dawn",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B000RKXMS0",
+        "movie_id": "520e9923-29f6-5b15-a573-a483ee0185f9",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "Rage at Dawn",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    },
+    {
+      "asin": "B0038QN3D4",
+      "production": {
+        "asin": "B0038QN3D4",
+        "movie_id": "37cae82d-4a59-5e3b-8c6f-e5389e693a6b",
+        "classification": "pending",
+        "status": "needs_review",
+        "canonical_title": "So This Is College",
+        "confidence": "0.3",
+        "rule_version": "movie-merge-v1"
+      },
+      "replay": {
+        "asin": "B0038QN3D4",
+        "movie_id": "158ffb59-fe33-5e5b-8db4-be4b173dfb02",
+        "classification": "pending",
+        "status": "active",
+        "canonical_title": "So This Is College",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2"
+      }
+    }
+  ],
+  "merge_executed": [
+    {
+      "pair": [
+        "0767855000",
+        "B00004CLK6"
+      ],
+      "movie_id": "be6b7b54-7b8f-51ab-a93f-d7328ff92b24",
+      "shared_tconst": "tt0100050"
+    },
+    {
+      "pair": [
+        "0780622383",
+        "0780623126"
+      ],
+      "movie_id": "a995a72b-437e-526a-8458-55ab8fa97659",
+      "shared_tconst": "tt0109642"
+    },
+    {
+      "pair": [
+        "0780628551",
+        "B00004RFFL"
+      ],
+      "movie_id": "01e2653e-8bc9-5864-96a5-cb8d1a08ab81",
+      "shared_tconst": "tt0138304"
+    },
+    {
+      "pair": [
+        "0790731010",
+        "B000056KQM"
+      ],
+      "movie_id": "dfcbe3d5-f54b-5aa1-8ba1-0dd1bf0b3df6",
+      "shared_tconst": "tt0082158"
+    },
+    {
+      "pair": [
+        "0800116275",
+        "B00006672P"
+      ],
+      "movie_id": "e81f066e-542a-5117-a5e1-3fdf7e0f0082",
+      "shared_tconst": "tt0105885"
+    },
+    {
+      "pair": [
+        "6301332806",
+        "B0000A02VP"
+      ],
+      "movie_id": "986724f2-98e4-5fde-9d93-0460da572018",
+      "shared_tconst": "tt0087202"
+    },
+    {
+      "pair": [
+        "6305078629",
+        "6305746303"
+      ],
+      "movie_id": "87f2598f-0185-5297-acc5-e14f9896d9ab",
+      "shared_tconst": "tt0116294"
+    },
+    {
+      "pair": [
+        "6305493820",
+        "B000RKXMS0"
+      ],
+      "movie_id": "520e9923-29f6-5b15-a573-a483ee0185f9",
+      "shared_tconst": "tt0048535"
+    },
+    {
+      "pair": [
+        "6305503451",
+        "B00069GD56"
+      ],
+      "movie_id": "fb854cb0-429b-556e-89ce-eaaa584920b2",
+      "shared_tconst": "tt0043482"
+    },
+    {
+      "pair": [
+        "6305911045",
+        "630591110X"
+      ],
+      "movie_id": "3ff162e2-8a50-5ed6-80f2-cd504ef69909",
+      "shared_tconst": "tt0167215"
+    },
+    {
+      "pair": [
+        "630595061X",
+        "6305950660"
+      ],
+      "movie_id": "9ca27333-3fbb-5f15-ae04-d9e4bbddaf5a",
+      "shared_tconst": "tt0038986"
+    },
+    {
+      "pair": [
+        "B00000I1RH",
+        "B0000558QB"
+      ],
+      "movie_id": "f87c1c94-2613-5262-b172-0d0350871f5d",
+      "shared_tconst": "tt0090956"
+    },
+    {
+      "pair": [
+        "B00000ICYG",
+        "B000059RNN"
+      ],
+      "movie_id": "d326ce9e-4a17-56ed-82e1-9d6da2861654",
+      "shared_tconst": "tt0040705"
+    },
+    {
+      "pair": [
+        "B00003CXE4",
+        "B000063UUM"
+      ],
+      "movie_id": "e0c6f1fc-1226-55f8-9128-4c693c802709",
+      "shared_tconst": "tt0183505"
+    },
+    {
+      "pair": [
+        "B00004RTKX",
+        "B00006AW63"
+      ],
+      "movie_id": "2376f188-f922-5047-bf29-003e720c9463",
+      "shared_tconst": "tt0115433"
+    },
+    {
+      "pair": [
+        "B00004U8NO",
+        "B000059XUB"
+      ],
+      "movie_id": "ea6347f5-df55-5f1d-9cdf-c00e3165d263",
+      "shared_tconst": "tt0079035"
+    },
+    {
+      "pair": [
+        "B000056VP9",
+        "B0000A9GHJ"
+      ],
+      "movie_id": "52d77a84-9e78-50a2-a033-44fecb505cc5",
+      "shared_tconst": "tt0177068"
+    },
+    {
+      "pair": [
+        "B00005ALQU",
+        "B00009MEDU"
+      ],
+      "movie_id": "2fc70212-8372-5057-bdae-c00cad1544c5",
+      "shared_tconst": "tt0033771"
+    },
+    {
+      "pair": [
+        "B00005LQ2Y",
+        "B000F1IQEQ"
+      ],
+      "movie_id": "26e7c39d-2776-509f-8169-7aca1a78538b",
+      "shared_tconst": "tt0156794"
+    },
+    {
+      "pair": [
+        "B00006ADEM",
+        "B00006FI5M"
+      ],
+      "movie_id": "68f7f6f0-3778-5af7-948e-9ca5a235115e",
+      "shared_tconst": "tt0237534"
+    },
+    {
+      "pair": [
+        "B00008WJBG",
+        "B000O599Y4"
+      ],
+      "movie_id": "1255dac2-ae27-5331-b6a2-e8f4c8bfe53c",
+      "shared_tconst": "tt0069834"
+    },
+    {
+      "pair": [
+        "B0000AZT6B",
+        "B0000AZT6C"
+      ],
+      "movie_id": "a6874449-122b-5cc2-b62a-95bf8abe062f",
+      "shared_tconst": "tt0259054"
+    },
+    {
+      "pair": [
+        "B0002GLWO0",
+        "B000AJJMQ4"
+      ],
+      "movie_id": "5179c0b2-d8f6-51fa-bdad-c22af29aa42a",
+      "shared_tconst": "tt0078228"
+    },
+    {
+      "pair": [
+        "B0006IIPIK",
+        "B000I0QM04"
+      ],
+      "movie_id": "2cd1f83c-4dd1-564c-abb2-7ef494bd759a",
+      "shared_tconst": "tt0346156"
+    },
+    {
+      "pair": [
+        "B000JJ4DNW",
+        "B000MEYFXW"
+      ],
+      "movie_id": "cb777c7a-0682-5f66-a385-039bc361bb78",
+      "shared_tconst": "tt0486551"
+    },
+    {
+      "pair": [
+        "B0038QN3D4",
+        "B003MK2VGG"
+      ],
+      "movie_id": "158ffb59-fe33-5e5b-8db4-be4b173dfb02",
+      "shared_tconst": "tt0020425"
+    }
+  ]
+}

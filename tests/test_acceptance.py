@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -31,6 +32,24 @@ def write(tmp_path, data, name='report.json'):
 
 def test_live_config_matches_frozen_v3():
     assert json.loads(LIVE.read_text(encoding='utf-8')) == json.loads(CONFIG_V3.read_text(encoding='utf-8'))
+
+
+def test_v3_config_archive_and_report_hash_match():
+    config_bytes = CONFIG_V3.read_bytes()
+    archived = V3_DIR / 'workload-v3.json'
+    assert archived.read_bytes() == config_bytes
+    report = read(CURRENT)
+    assert report['config']['path'] == 'config/warehouse_workload-v3.json'
+    assert report['config']['sha256'] == hashlib.sha256(config_bytes).hexdigest()
+
+
+def test_frozen_baseline_digest_matches_working_files():
+    digest = read(V3_DIR / 'frozen-baseline-sha256.json')
+    assert digest['snapshot_token'] == '4ec836e5-cda4-48a9-ad6f-f6824b35929b'
+    for path in ('config/warehouse_workload-v3.json',
+                 'docs/evidence/acceptance/bulk_release_v3/acceptance.json'):
+        assert digest['files'][path]['working_sha256'] == \
+            hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
 
 def test_frozen_v3_covers_every_template():

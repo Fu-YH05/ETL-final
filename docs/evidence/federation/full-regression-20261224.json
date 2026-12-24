@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-24",
+  "snapshot": "bulk_release_v3",
+  "pytest": {
+    "collected": 234,
+    "passed": 234,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 43.94,
+    "command": "python -m pytest -q -p no:cacheprovider -p pytest_tmp_plugin",
+    "environment": {
+      "ETL_DSN": "localhost PostgreSQL 55432",
+      "WAREHOUSE_TEST_POSTGRES": "1"
+    },
+    "notes": [
+      "运行于独立集成目录 F:\\ETL\\.tmp_v3_review",
+      "本机沙箱下 pytest tmp_path 使用预创建临时目录池；生成目录数据 titles.json 从原始工作区复制",
+      "Spark/Neo4j 可选集成开关未启用",
+      "最终复跑使用相同环境，结果 234 passed"
+    ]
+  },
+  "new_tests": {
+    "federation": "tests/test_federation.py",
+    "oracle_manifest": "tests/test_federation_oracle.py",
+    "added_test_cases": 9
+  },
+  "acceptance": {
+    "oracle_validation": "default workload 6 IDs, snapshot/token, 24 group identities, non-empty rows, row equality",
+    "all_passed": true
+  },
+  "source_commit": "0441cb546b0b562bc7bc4af3dad9adc28e5bf563",
+  "latest_status": {
+    "after_commit": "3a8892f",
+    "collected": 236,
+    "passed": 236,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 33.34,
+    "run_date": "2026-12-25",
+    "record": "full-regression-20261225.json"
+  }
+}

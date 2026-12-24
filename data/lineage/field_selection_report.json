@@ -20,10 +20,10 @@
     "closed_v1_selections": 210,
     "duplicate_assertion_groups": 0
   },
-  "run_id": "ed0eb85a-32da-43ca-b3c1-1c187c61e568",
+  "run_id": "b5ec2d07-1ed4-47c3-99aa-f27765427856",
   "database": "etl",
   "implementation_version": "compact-006",
-  "started_at": "2026-11-07T17:11:48.412222+00:00",
-  "finished_at": "2026-11-07T17:11:48.726675+00:00",
+  "started_at": "2026-11-09T14:18:13.417420+00:00",
+  "finished_at": "2026-11-09T14:18:13.610390+00:00",
   "status": "success"
 }

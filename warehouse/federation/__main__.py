@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--case', action='append', help='仅执行指定任务 ID，可重复')
     parser.add_argument('--mode', choices=('compare', 'serial', 'parallel'), default='compare')
     parser.add_argument('--repeats', type=int, choices=range(1, 16), default=3)
+    parser.add_argument('--require-rows', action='store_true', help='验收时任一策略返回空结果即失败')
     args = parser.parse_args()
     cases = json.loads(args.workload.read_text(encoding='utf-8'))
     selected = [case for case in cases if not args.case or case['id'] in args.case]
@@ -32,7 +33,9 @@ def main():
             result = run(runner, case['query'], case['parameters'], args.repeats, args.mode)
             results.append(dict(id=case['id'], **result))
     print(json.dumps(results, ensure_ascii=False, indent=2))
-    if any(not r['complete'] or r['consistent'] is False for r in results):
+    if any(not r['complete'] or r['consistent'] is False
+           or (args.require_rows and not r['accepted'])
+           for r in results):
         raise SystemExit(1)
 
 

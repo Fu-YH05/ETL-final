@@ -3,9 +3,10 @@ person-merge-v2, field-select-v2). Pure functions only; DB integration is exerci
 by tests/verify_merge_select.py."""
 import unittest
 from datetime import date, datetime, timezone
+from decimal import Decimal
 
-from etl.merge_movies import (AUTO_MERGE_MIN, cluster_check, decide_pair, norm_title,
-                              tentative_movie_id, title_years)
+from etl.merge_movies import (AUTO_MERGE_MIN, boxset_like, cluster_check, decide_pair, norm_title,
+                              protection_split, protected_link, tentative_movie_id, title_years)
 from etl.merge_people import (norm_name, person_id_for_imdb, score_raw_imdb,
                               tentative_person_id)
 from etl.select_fields import decide_multi, decide_scalar, is_pre_order
@@ -13,6 +14,22 @@ from etl.select_fields import decide_multi, decide_scalar, is_pre_order
 
 def info(title, top_score=0.65):
     return dict(title=title, top_score=top_score)
+
+
+class FakeCursor:
+    def __init__(self, row):
+        self.row = row
+
+    def fetchone(self):
+        return self.row
+
+
+class FakeConnection:
+    def __init__(self, rows):
+        self.rows = rows
+
+    def execute(self, query, params):
+        return FakeCursor(self.rows.get(params[0]))
 
 
 class MovieMergeDecision(unittest.TestCase):
@@ -70,9 +87,40 @@ class MovieMergeDecision(unittest.TestCase):
         self.assertEqual(norm_title('The  Matrix  [VHS]'), 'the matrix')
         self.assertEqual(title_years('Jungle Heat (1957)'), {1957})
 
+    def test_gift_pack_is_not_a_boxset_conflict(self):
+        self.assertFalse(boxset_like('Tomorrow Never Dies (Limited Edition Gift Pack) [VHS]'))
+        decision, confidence, conflicts = decide_pair(
+            info('Tomorrow Never Dies [VHS]', 0.97),
+            info('Tomorrow Never Dies (Limited Edition Gift Pack) [VHS]', 0.97),
+            {'tt0120347'}, {'tt0120347'}, {'tt0120347'}, {'tt0120347'}, set(), set())
+        self.assertEqual(decision, 'merge')
+        self.assertNotIn('boxset_vs_single', conflicts)
+        self.assertGreaterEqual(confidence, AUTO_MERGE_MIN)
+
     def test_tentative_movie_id_stable_per_asin(self):
         self.assertEqual(tentative_movie_id('B000000001'), tentative_movie_id('B000000001'))
         self.assertNotEqual(tentative_movie_id('B000000001'), tentative_movie_id('B000000002'))
+
+    def test_single_sided_protection_keeps_only_strong_link(self):
+        conn = FakeConnection({
+            'A': (Decimal('1.0'), 'active'),
+            'B': (Decimal('0.65'), 'active'),
+        })
+        self.assertTrue(protected_link(conn, 'A', 'movie-1'))
+        self.assertFalse(protected_link(conn, 'B', 'movie-1'))
+        self.assertEqual(protection_split(conn, ('A', 'B'), 'movie-1'), (['A'], ['B']))
+
+    def test_both_sides_protected_and_both_weak(self):
+        both = FakeConnection({
+            'A': (Decimal('0.97'), 'active'),
+            'B': (Decimal('0.97'), 'active'),
+        })
+        self.assertEqual(protection_split(both, ('A', 'B'), 'movie-1'), (['A', 'B'], []))
+        weak = FakeConnection({
+            'A': (Decimal('0.65'), 'active'),
+            'B': (Decimal('0.30'), 'active'),
+        })
+        self.assertEqual(protection_split(weak, ('A', 'B'), 'movie-1'), ([], ['A', 'B']))
 
 
 class ClusterConsistency(unittest.TestCase):

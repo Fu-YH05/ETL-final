@@ -15,6 +15,7 @@ x-airflow-common-env: &airflow-common-env
   AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
   AIRFLOW__CORE__LOAD_EXAMPLES: "false"
   ETL_DSN: ${ETL_DSN:?Set ETL_DSN in the shell before starting Airflow}
+  ETL_DATABASE_OVERRIDE: ${ETL_DATABASE_OVERRIDE:-}
 
 services:
   airflow-init:

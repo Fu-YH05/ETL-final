@@ -1,0 +1,15 @@
+﻿<Task(BashOperator): env_check>
+    <Task(BashOperator): migrate_check>
+        <Task(BashOperator): raw_hash_verify>
+            <Task(BashOperator): load_reviews>
+                <Task(BashOperator): count_reconciliation>
+                    <Task(BashOperator): product_list>
+                        <Task(BashOperator): classify_products>
+                            <Task(BashOperator): dedupe_reviews>
+                                <Task(BashOperator): generate_candidates>
+                                    <Task(BashOperator): merge_movies>
+                                        <Task(BashOperator): merge_people>
+                                            <Task(BashOperator): select_fields>
+                                                <Task(BashOperator): lineage_report>
+                                                    <Task(BashOperator): quality_gate>
+                                                        <Task(BashOperator): run_summary>

@@ -19,6 +19,7 @@ from .local_db import dsn
 from .match_imdb_candidates import integer, norm, source_id
 from .merge_movies import RULE as MERGE_RULE, TENTATIVE_CONFIDENCE, tentative_movie_id
 from .parse_reviews import write_json
+from .product_movie import PRODUCT_MOVIE_UPSERT
 from .select_fields import SEED_RULE, seed_assertion_id, select_movie
 
 
@@ -238,9 +239,7 @@ def apply_row(conn, item, catalog_source, imdb_source, releases):
     conn.execute('''INSERT INTO movie(movie_id,canonical_title,status) VALUES (%s,%s,%s)
         ON CONFLICT(movie_id) DO UPDATE SET status='active' WHERE excluded.status='active' AND movie.status='needs_review' ''',
         (target, work['title'] if work else item['title'], 'active' if work else 'needs_review'))
-    conn.execute('''INSERT INTO product_movie(product_id,movie_id,relation_type,confidence,evidence,rule_version)
-        VALUES (%s,%s,'edition_of',%s,%s,%s) ON CONFLICT(product_id,movie_id) DO UPDATE SET
-        confidence=excluded.confidence,evidence=excluded.evidence,rule_version=excluded.rule_version''',
+    conn.execute(PRODUCT_MOVIE_UPSERT,
         (asin,target,score if work else TENTATIVE_CONFIDENCE,Jsonb(evidence),RULE))
     if work and (tentative,) in existing and tentative != target:
         merge_id = uuid5(NAMESPACE_URL, f'{MERGE_RULE}:promote:{asin}')

@@ -1,0 +1,167 @@
+{
+  "source": "top100-pilot.csv",
+  "asins": 100,
+  "review_sample_rows": 300,
+  "unique_review_sample_combinations": 16,
+  "groups": [
+    {
+      "group_id": "G01",
+      "asins": 18,
+      "raw_reviews": 14922,
+      "example_asins": [
+        "B00005JNTX",
+        "B0009PBNFW",
+        "B0009VCSXW"
+      ]
+    },
+    {
+      "group_id": "G02",
+      "asins": 12,
+      "raw_reviews": 10380,
+      "example_asins": [
+        "B000A468Y8",
+        "B000AGTPUA",
+        "B000AGTPUK"
+      ]
+    },
+    {
+      "group_id": "G03",
+      "asins": 11,
+      "raw_reviews": 9152,
+      "example_asins": [
+        "B004MPEFBE",
+        "B004OBQDH0",
+        "B004WMKSH2"
+      ]
+    },
+    {
+      "group_id": "G04",
+      "asins": 10,
+      "raw_reviews": 8470,
+      "example_asins": [
+        "B000NGTJTY",
+        "B000NHPCS0",
+        "B000V7O0GM"
+      ]
+    },
+    {
+      "group_id": "G05",
+      "asins": 10,
+      "raw_reviews": 8260,
+      "example_asins": [
+        "B000W7F5SS",
+        "B000W7GFG4",
+        "B000W7GKWI"
+      ]
+    },
+    {
+      "group_id": "G06",
+      "asins": 8,
+      "raw_reviews": 7218,
+      "example_asins": [
+        "B000H7I6CU",
+        "B000H5U832",
+        "B000V1Y43W"
+      ]
+    },
+    {
+      "group_id": "G07",
+      "asins": 6,
+      "raw_reviews": 5547,
+      "example_asins": [
+        "B001FD5KJM",
+        "B001GAPC1K",
+        "B001I1NGHY"
+      ]
+    },
+    {
+      "group_id": "G08",
+      "asins": 5,
+      "raw_reviews": 4115,
+      "example_asins": [
+        "B001DTPZNY",
+        "B001E75QGG",
+        "B001FZ9AAK"
+      ]
+    },
+    {
+      "group_id": "G09",
+      "asins": 4,
+      "raw_reviews": 3544,
+      "example_asins": [
+        "B000W494SI",
+        "B000W4B0Z8",
+        "B001DWNUE2"
+      ]
+    },
+    {
+      "group_id": "G10",
+      "asins": 4,
+      "raw_reviews": 3276,
+      "example_asins": [
+        "B00118T63C",
+        "B0011BE3K0",
+        "B001MP44K4"
+      ]
+    },
+    {
+      "group_id": "G11",
+      "asins": 3,
+      "raw_reviews": 2570,
+      "example_asins": [
+        "B000NPNDFQ",
+        "B000S5KGH4",
+        "B001KEGR8Y"
+      ]
+    },
+    {
+      "group_id": "G12",
+      "asins": 3,
+      "raw_reviews": 2628,
+      "example_asins": [
+        "B002LBKDYE",
+        "B002UZ5CHO",
+        "B002VRZEYM"
+      ]
+    },
+    {
+      "group_id": "G13",
+      "asins": 2,
+      "raw_reviews": 1660,
+      "example_asins": [
+        "B001D2WUAC",
+        "B0032CNOK6"
+      ]
+    },
+    {
+      "group_id": "G14",
+      "asins": 2,
+      "raw_reviews": 1732,
+      "example_asins": [
+        "B001KEHAFI",
+        "B001OHS8BQ"
+      ]
+    },
+    {
+      "group_id": "G15",
+      "asins": 1,
+      "raw_reviews": 857,
+      "example_asins": [
+        "B001684L0A"
+      ]
+    },
+    {
+      "group_id": "G16",
+      "asins": 1,
+      "raw_reviews": 956,
+      "example_asins": [
+        "B007FQDPL8"
+      ]
+    }
+  ],
+  "top20": {
+    "asins": 20,
+    "groups": 5
+  },
+  "note": "三条评论正文完全相同的 ASIN 被分到同一组；Top 20 只有 5 组，因此 15/20 不是独立准确率估计。"
+}

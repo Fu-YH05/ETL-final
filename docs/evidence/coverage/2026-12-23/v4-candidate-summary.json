@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-23T14:14:40.312215+00:00",
+  "rule_version": "v4-t1-primary-v1",
+  "scope": "pending + untitled_not_inspected，IMDb titleType=movie，年份<=2013；仅主标题匹配，未含 title.akas 别名扩展",
+  "pending_products": 231823,
+  "current": {
+    "movie_products": 16433,
+    "movie_entities": 15063,
+    "movie_valid_reviews": 664264
+  },
+  "unique_title_candidates": {
+    "unique_products": 9806,
+    "unique_works": 9277,
+    "works_in_snapshot": 524,
+    "new_works": 8753,
+    "unique_valid_reviews": 143895,
+    "high_confidence_products": 40,
+    "high_confidence_valid_reviews": 539,
+    "candidate_products": 9766,
+    "candidate_valid_reviews": 143356,
+    "ambiguous_products": 5640,
+    "ambiguous_valid_reviews": 121585,
+    "unresolved_products": 216377,
+    "unresolved_valid_reviews": 6823393,
+    "tiers": {
+      "B": 9766,
+      "A": 40
+    },
+    "counts_by_status": {
+      "movie/ambiguous/C": 5640,
+      "movie/candidate/B": 9766,
+      "movie/high_confidence/A": 40,
+      "pending/unresolved/E": 216377
+    }
+  },
+  "analysis_reference": {
+    "products": 9801,
+    "works": 9272,
+    "works_in_snapshot": 523,
+    "new_works": 8749,
+    "valid_reviews": 143871,
+    "note": "docs/evidence/analysis/classification-coverage-analysis.json 的 primary 结果；本脚本独立复算为 9,806 个商品、9,277 部作品，差异 5 个商品，需按边缘规则人工确认。"
+  },
+  "conditional_projection": {
+    "movie_products": 26239,
+    "movie_entities": 23816,
+    "movie_valid_reviews": 808159,
+    "label": "仅当全部唯一标题候选都通过验证时成立；当前没有新增人工确认电影"
+  },
+  "notes": [
+    "本表位于独立 schema v4_candidate，未修改 public.product_edition 或 bulk_release_v3。",
+    "entity_match_status=high_confidence 表示唯一匹配且有年份证据；candidate 表示仅标题唯一；ambiguous 表示多个候选；unresolved 表示无候选。",
+    "classification=movie 只是电影类候选；只有独立人工复核后才能写成 confirmed。当前没有新增 confirmed 商品。",
+    "classification 与实体匹配分开：movie 可以是 high_confidence/candidate/ambiguous，pending 可以是 unresolved。",
+    "title.akas 别名扩展尚未纳入本脚本；参考分析中的 10,806/159,395 为含别名结果。"
+  ]
+}

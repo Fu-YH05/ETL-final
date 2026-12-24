@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-25",
+  "snapshot": "bulk_release_v3",
+  "code_state": "3a8892f plus favicon/acceptance working-tree changes",
+  "pytest": {
+    "collected": 236,
+    "passed": 236,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 33.34,
+    "command": "python -m pytest -q -p no:cacheprovider",
+    "environment": {
+      "ETL_DSN": "localhost PostgreSQL 55432",
+      "WAREHOUSE_TEST_POSTGRES": "1"
+    }
+  },
+  "notes": [
+    "在恢复 PostgreSQL 后运行最新集成工作区全量测试",
+    "包含新增的默认参数完整校验、集群证据校验与 favicon 测试"
+  ]
+}
