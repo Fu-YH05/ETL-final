@@ -1,0 +1,2612 @@
+{
+  "generated_at": "2026-12-24T13:40:00+08:00",
+  "metric": "active movie mappings with confidence/evidence/rule diff",
+  "production_count": 16433,
+  "replay_count": 16433,
+  "diff_count": 26,
+  "diffs": [
+    {
+      "asin": "0767855000",
+      "movie_id": "be6b7b54-7b8f-51ab-a93f-d7328ff92b24",
+      "canonical_title": "Look Who's Talking Too",
+      "production": {
+        "asin": "0767855000",
+        "movie_id": "be6b7b54-7b8f-51ab-a93f-d7328ff92b24",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0100050",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000237": [
+              1,
+              6959359
+            ],
+            "nm0000246": [
+              1,
+              6959347
+            ],
+            "nm0000263": [
+              1,
+              6959355
+            ],
+            "nm0001156": [
+              1,
+              6959359
+            ],
+            "nm0001683": [
+              1,
+              6959347
+            ],
+            "nm0331906": [
+              1,
+              6959363
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "553f2a56-58fd-56ca-82ee-0178912095a3",
+          "first_review_year": 2001,
+          "imdb_source_record_id": "6a9858ba-1048-5612-b897-b233159aaecc"
+        },
+        "canonical_title": "Look Who's Talking Too",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "0767855000",
+        "movie_id": "be6b7b54-7b8f-51ab-a93f-d7328ff92b24",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            "VHS"
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0100050"
+          ],
+          "tconsts_b": [
+            "tt0100050"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Look Who's Talking Too",
+            "Look Who's Talking Too [VHS]"
+          ],
+          "shared_imdb_tconst": "tt0100050",
+          "unique_top_tconsts": [
+            [
+              "tt0100050"
+            ],
+            [
+              "tt0100050"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0100050"
+          ]
+        },
+        "canonical_title": "Look Who's Talking Too",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "0780623126",
+      "movie_id": "a995a72b-437e-526a-8458-55ab8fa97659",
+      "canonical_title": "Dolores Claiborne",
+      "production": {
+        "asin": "0780623126",
+        "movie_id": "a995a72b-437e-526a-8458-55ab8fa97659",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0109642",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000431": [
+              1,
+              5820113
+            ],
+            "nm0000492": [
+              1,
+              5820113
+            ],
+            "nm0000604": [
+              1,
+              5820163
+            ],
+            "nm0000657": [
+              1,
+              5820131
+            ],
+            "nm0000870": [
+              1,
+              5820126
+            ],
+            "nm0001626": [
+              1,
+              5820113
+            ],
+            "nm0616091": [
+              1,
+              5820149
+            ],
+            "nm0661407": [
+              1,
+              5820113
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "3af7fb13-5066-566e-95bf-5e541c162698",
+          "first_review_year": 1999,
+          "imdb_source_record_id": "1704ca43-5335-5747-9f29-4419d1740ded"
+        },
+        "canonical_title": "Dolores Claiborne",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "0780623126",
+        "movie_id": "a995a72b-437e-526a-8458-55ab8fa97659",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            "VHS"
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0109642",
+            "tt7328876"
+          ],
+          "tconsts_b": [
+            "tt0109642"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Dolores Claiborne",
+            "Dolores Claiborne (Widescreen Edition) [VHS]"
+          ],
+          "shared_imdb_tconst": "tt0109642",
+          "unique_top_tconsts": [
+            [
+              "tt0109642"
+            ],
+            [
+              "tt0109642"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0109642"
+          ]
+        },
+        "canonical_title": "Dolores Claiborne",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "0780628551",
+      "movie_id": "01e2653e-8bc9-5864-96a5-cb8d1a08ab81",
+      "canonical_title": "The Astronaut's Wife",
+      "production": {
+        "asin": "0780628551",
+        "movie_id": "01e2653e-8bc9-5864-96a5-cb8d1a08ab81",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0138304",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000136": [
+              1,
+              599600
+            ],
+            "nm0000234": [
+              1,
+              599600
+            ],
+            "nm0001024": [
+              1,
+              599558
+            ],
+            "nm0001974": [
+              1,
+              599547
+            ],
+            "nm0006888": [
+              1,
+              599542
+            ],
+            "nm0245112": [
+              1,
+              599532
+            ],
+            "nm0344196": [
+              1,
+              599542
+            ],
+            "nm0608012": [
+              1,
+              599562
+            ],
+            "nm0614220": [
+              1,
+              599562
+            ],
+            "nm0712444": [
+              1,
+              599575
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "addb4422-6857-5a21-8e8c-62c15032f367",
+          "first_review_year": 1999,
+          "imdb_source_record_id": "46c3c2c8-a464-50d7-95cb-bef74e737cd5"
+        },
+        "canonical_title": "The Astronaut's Wife",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "0780628551",
+        "movie_id": "01e2653e-8bc9-5864-96a5-cb8d1a08ab81",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            "VHS"
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0138304"
+          ],
+          "tconsts_b": [
+            "tt0138304"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "The Astronaut's Wife",
+            "The Astronaut's Wife [VHS]"
+          ],
+          "shared_imdb_tconst": "tt0138304",
+          "unique_top_tconsts": [
+            [
+              "tt0138304"
+            ],
+            [
+              "tt0138304"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0138304"
+          ]
+        },
+        "canonical_title": "The Astronaut's Wife",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "0790731010",
+      "movie_id": "dfcbe3d5-f54b-5aa1-8ba1-0dd1bf0b3df6",
+      "canonical_title": "Chariots of Fire",
+      "production": {
+        "asin": "0790731010",
+        "movie_id": "dfcbe3d5-f54b-5aa1-8ba1-0dd1bf0b3df6",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0082158",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000024": [
+              1,
+              240821
+            ],
+            "nm0000453": [
+              1,
+              240907
+            ],
+            "nm0000755": [
+              1,
+              240821
+            ],
+            "nm0002027": [
+              1,
+              240907
+            ],
+            "nm0132293": [
+              1,
+              240853
+            ],
+            "nm0153182": [
+              1,
+              240907
+            ],
+            "nm0202638": [
+              1,
+              240839
+            ],
+            "nm0268297": [
+              1,
+              240811
+            ],
+            "nm0314776": [
+              1,
+              240839
+            ],
+            "nm0369814": [
+              1,
+              240907
+            ],
+            "nm0399853": [
+              1,
+              240907
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "d6412cb1-0dc1-5ce4-8385-8f62cb03eff2",
+          "first_review_year": 1999,
+          "imdb_source_record_id": "c92b7f44-3808-5195-9ff5-e413e92a5f29"
+        },
+        "canonical_title": "Chariots of Fire",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "0790731010",
+        "movie_id": "dfcbe3d5-f54b-5aa1-8ba1-0dd1bf0b3df6",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0082158"
+          ],
+          "tconsts_b": [
+            "tt0082158",
+            "tt0604707",
+            "tt1916963",
+            "tt2291016",
+            "tt2316087",
+            "tt27458651",
+            "tt2804934",
+            "tt29438372"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Chariots of Fire",
+            "Chariots of Fire"
+          ],
+          "shared_imdb_tconst": "tt0082158",
+          "unique_top_tconsts": [
+            [
+              "tt0082158"
+            ],
+            [
+              "tt0082158"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0082158"
+          ]
+        },
+        "canonical_title": "Chariots of Fire",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "0800116275",
+      "movie_id": "e81f066e-542a-5117-a5e1-3fdf7e0f0082",
+      "canonical_title": "Zebrahead",
+      "production": {
+        "asin": "0800116275",
+        "movie_id": "e81f066e-542a-5117-a5e1-3fdf7e0f0082",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0105885",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0001650": [
+              1,
+              5443085
+            ],
+            "nm0145261": [
+              1,
+              5443084
+            ],
+            "nm0237292": [
+              1,
+              5443084
+            ],
+            "nm0788829": [
+              1,
+              5443085
+            ],
+            "nm0942668": [
+              1,
+              5443084
+            ],
+            "nm1835558": [
+              1,
+              5443084
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "837613af-5017-5875-ad8e-6850fa85a6b6",
+          "first_review_year": 2002,
+          "imdb_source_record_id": "7adc6335-ef8b-5f2e-a7d7-2896d0f94567"
+        },
+        "canonical_title": "Zebrahead",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "0800116275",
+        "movie_id": "e81f066e-542a-5117-a5e1-3fdf7e0f0082",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            "VHS",
+            "DVD"
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0105885"
+          ],
+          "tconsts_b": [
+            "tt0105885"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Zebrahead [VHS]",
+            "Zebrahead [DVD]"
+          ],
+          "shared_imdb_tconst": "tt0105885",
+          "unique_top_tconsts": [
+            [
+              "tt0105885"
+            ],
+            [
+              "tt0105885"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0105885"
+          ]
+        },
+        "canonical_title": "Zebrahead",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "6305078629",
+      "movie_id": "87f2598f-0185-5297-acc5-e14f9896d9ab",
+      "canonical_title": "Femalien",
+      "production": {
+        "asin": "6305078629",
+        "movie_id": "87f2598f-0185-5297-acc5-e14f9896d9ab",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0116294",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0522550": [
+              1,
+              2326341
+            ],
+            "nm0848286": [
+              1,
+              2326341
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "92fe3019-8be8-5dc3-a4de-e3f0805ae318",
+          "first_review_year": 2000,
+          "imdb_source_record_id": "db701d0b-1879-5260-a268-b88c8dc64ed9"
+        },
+        "canonical_title": "Femalien",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "6305078629",
+        "movie_id": "87f2598f-0185-5297-acc5-e14f9896d9ab",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0116294"
+          ],
+          "tconsts_b": [
+            "tt0116294"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Femalien",
+            "Femalien"
+          ],
+          "shared_imdb_tconst": "tt0116294",
+          "unique_top_tconsts": [
+            [
+              "tt0116294"
+            ],
+            [
+              "tt0116294"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0116294"
+          ]
+        },
+        "canonical_title": "Femalien",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "6305493820",
+      "movie_id": "520e9923-29f6-5b15-a573-a483ee0185f9",
+      "canonical_title": "Rage at Dawn",
+      "production": {
+        "asin": "6305493820",
+        "movie_id": "520e9923-29f6-5b15-a573-a483ee0185f9",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0048535",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000068": [
+              1,
+              3685136
+            ],
+            "nm0118000": [
+              1,
+              3685144
+            ],
+            "nm0286704": [
+              1,
+              3685134
+            ],
+            "nm0372271": [
+              1,
+              3685144
+            ],
+            "nm0619798": [
+              1,
+              3685134
+            ],
+            "nm0677962": [
+              1,
+              3685144
+            ],
+            "nm0694580": [
+              1,
+              3685144
+            ],
+            "nm0701500": [
+              1,
+              3685144
+            ],
+            "nm0853576": [
+              1,
+              3685134
+            ],
+            "nm0875861": [
+              1,
+              3685144
+            ],
+            "nm0924065": [
+              1,
+              3685134
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "3adc8615-74e8-5a13-8cd0-efcd103c68dc",
+          "first_review_year": 2001,
+          "imdb_source_record_id": "39a2bbf9-3d45-5880-af63-7ae19d871ce5"
+        },
+        "canonical_title": "Rage at Dawn",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "6305493820",
+        "movie_id": "520e9923-29f6-5b15-a573-a483ee0185f9",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0048535"
+          ],
+          "tconsts_b": [
+            "tt0048535",
+            "tt38016324",
+            "tt4486062"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Rage at Dawn",
+            "Rage At Dawn"
+          ],
+          "shared_imdb_tconst": "tt0048535",
+          "unique_top_tconsts": [
+            [
+              "tt0048535"
+            ],
+            [
+              "tt0048535"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0048535"
+          ]
+        },
+        "canonical_title": "Rage at Dawn",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "6305503451",
+      "movie_id": "fb854cb0-429b-556e-89ce-eaaa584920b2",
+      "canonical_title": "Drums in the Deep South",
+      "production": {
+        "asin": "6305503451",
+        "movie_id": "fb854cb0-429b-556e-89ce-eaaa584920b2",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0043482",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0185883": [
+              1,
+              5337832
+            ],
+            "nm0534972": [
+              1,
+              5337832
+            ],
+            "nm0580017": [
+              1,
+              5337832
+            ],
+            "nm0668510": [
+              1,
+              5337839
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "fa9fac16-73e5-57a5-aff7-a5365bc3eb10",
+          "first_review_year": 2001,
+          "imdb_source_record_id": "d5892149-e249-5793-943d-7b1badea69ea"
+        },
+        "canonical_title": "Drums in the Deep South",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "6305503451",
+        "movie_id": "fb854cb0-429b-556e-89ce-eaaa584920b2",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            "VHS",
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0043482"
+          ],
+          "tconsts_b": [
+            "tt0043482",
+            "tt4661940"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Drums in the Deep South [VHS]",
+            "Drums In The Deep South"
+          ],
+          "shared_imdb_tconst": "tt0043482",
+          "unique_top_tconsts": [
+            [
+              "tt0043482"
+            ],
+            [
+              "tt0043482"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0043482"
+          ]
+        },
+        "canonical_title": "Drums in the Deep South",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "630591110X",
+      "movie_id": "3ff162e2-8a50-5ed6-80f2-cd504ef69909",
+      "canonical_title": "Interceptor Force",
+      "production": {
+        "asin": "630591110X",
+        "movie_id": "3ff162e2-8a50-5ed6-80f2-cd504ef69909",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0167215",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000374": [
+              1,
+              7441386
+            ],
+            "nm0001368": [
+              1,
+              7441386
+            ],
+            "nm0687625": [
+              1,
+              7441386
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "fa3aac70-0b76-5270-98cb-ab2efed279dc",
+          "first_review_year": 2004,
+          "imdb_source_record_id": "d326fc75-8747-5db9-ab21-5aee30baeae4"
+        },
+        "canonical_title": "Interceptor Force",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "630591110X",
+        "movie_id": "3ff162e2-8a50-5ed6-80f2-cd504ef69909",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0167215"
+          ],
+          "tconsts_b": [
+            "tt0167215"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Interceptor Force",
+            "Interceptor Force"
+          ],
+          "shared_imdb_tconst": "tt0167215",
+          "unique_top_tconsts": [
+            [
+              "tt0167215"
+            ],
+            [
+              "tt0167215"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0167215"
+          ]
+        },
+        "canonical_title": "Interceptor Force",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "6305950660",
+      "movie_id": "9ca27333-3fbb-5f15-ae04-d9e4bbddaf5a",
+      "canonical_title": "Strange Impersonation",
+      "production": {
+        "asin": "6305950660",
+        "movie_id": "9ca27333-3fbb-5f15-ae04-d9e4bbddaf5a",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0038986",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0111702": [
+              1,
+              3435012
+            ],
+            "nm0285864": [
+              1,
+              3435012
+            ],
+            "nm0307326": [
+              1,
+              3435012
+            ],
+            "nm0542649": [
+              1,
+              3435011
+            ],
+            "nm0550782": [
+              1,
+              3435011
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "8d407127-4eba-58fe-85b7-424581a630e4",
+          "first_review_year": 2000,
+          "imdb_source_record_id": "3c28dce9-b930-5114-a5f5-22f1fb1250a8"
+        },
+        "canonical_title": "Strange Impersonation",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "6305950660",
+        "movie_id": "9ca27333-3fbb-5f15-ae04-d9e4bbddaf5a",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0038986",
+            "tt9910458"
+          ],
+          "tconsts_b": [
+            "tt0038986"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Strange Impersonation",
+            "Strange Impersonation"
+          ],
+          "shared_imdb_tconst": "tt0038986",
+          "unique_top_tconsts": [
+            [
+              "tt0038986"
+            ],
+            [
+              "tt0038986"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0038986"
+          ]
+        },
+        "canonical_title": "Strange Impersonation",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B00000I1RH",
+      "movie_id": "f87c1c94-2613-5262-b172-0d0350871f5d",
+      "canonical_title": "Eastern Condors",
+      "production": {
+        "asin": "B00000I1RH",
+        "movie_id": "f87c1c94-2613-5262-b172-0d0350871f5d",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0090956",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0323922": [
+              1,
+              191388
+            ],
+            "nm0628955": [
+              1,
+              191391
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "c41298fd-20b0-5420-a7eb-d1dcf4072803",
+          "first_review_year": 2000,
+          "imdb_source_record_id": "4074831e-5408-5d7e-b6bf-974414d3d884"
+        },
+        "canonical_title": "Eastern Condors",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B00000I1RH",
+        "movie_id": "f87c1c94-2613-5262-b172-0d0350871f5d",
+        "confidence": "0.6",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0090956"
+          ],
+          "tconsts_b": [
+            "tt0090956"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Eastern Condors",
+            "Dung fong tuk ying"
+          ],
+          "shared_imdb_tconst": "tt0090956",
+          "unique_top_tconsts": [
+            [
+              "tt0090956"
+            ],
+            [
+              "tt0090956"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0090956"
+          ]
+        },
+        "canonical_title": "Eastern Condors",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B00000ICYG",
+      "movie_id": "d326ce9e-4a17-56ed-82e1-9d6da2861654",
+      "canonical_title": "Portrait of Jennie",
+      "production": {
+        "asin": "B00000ICYG",
+        "movie_id": "d326ce9e-4a17-56ed-82e1-9d6da2861654",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0040705",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000856": [
+              1,
+              1261183
+            ],
+            "nm0001072": [
+              1,
+              1261183
+            ],
+            "nm0001273": [
+              1,
+              1261183
+            ],
+            "nm0060904": [
+              1,
+              1261190
+            ],
+            "nm0107795": [
+              1,
+              1261206
+            ],
+            "nm0226189": [
+              1,
+              1261206
+            ],
+            "nm0428354": [
+              1,
+              1261183
+            ],
+            "nm0445523": [
+              1,
+              1261183
+            ],
+            "nm0789185": [
+              1,
+              1261206
+            ],
+            "nm0915536": [
+              1,
+              1261183
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "3192141a-847a-5575-a1b6-aa02810b7ba5",
+          "first_review_year": 1999,
+          "imdb_source_record_id": "b4750804-7e5f-5471-8c6c-d023a6405e93"
+        },
+        "canonical_title": "Portrait of Jennie",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B00000ICYG",
+        "movie_id": "d326ce9e-4a17-56ed-82e1-9d6da2861654",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            "VHS",
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0040705"
+          ],
+          "tconsts_b": [
+            "tt0040705",
+            "tt0064830"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Portrait of Jennie [VHS]",
+            "Portrait of Jennie"
+          ],
+          "shared_imdb_tconst": "tt0040705",
+          "unique_top_tconsts": [
+            [
+              "tt0040705"
+            ],
+            [
+              "tt0040705"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0040705"
+          ]
+        },
+        "canonical_title": "Portrait of Jennie",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B00003CXE4",
+      "movie_id": "e0c6f1fc-1226-55f8-9128-4c693c802709",
+      "canonical_title": "Me, Myself & Irene",
+      "production": {
+        "asin": "B00003CXE4",
+        "movie_id": "e0c6f1fc-1226-55f8-9128-4c693c802709",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0183505",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000120": [
+              1,
+              6156095
+            ],
+            "nm0125803": [
+              1,
+              6156060
+            ],
+            "nm0268380": [
+              1,
+              6156019
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "34591c63-578d-5d7c-994f-f2fb55a42c7e",
+          "first_review_year": 2000,
+          "imdb_source_record_id": "00474102-04ec-5b8a-9cd0-bf5ef95db195"
+        },
+        "canonical_title": "Me, Myself & Irene",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B00003CXE4",
+        "movie_id": "e0c6f1fc-1226-55f8-9128-4c693c802709",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            "VHS"
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0183505"
+          ],
+          "tconsts_b": [
+            "tt0183505",
+            "tt1979568",
+            "tt36159794"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Me, Myself & Irene (Special Edition)",
+            "Me Myself & Irene [VHS]"
+          ],
+          "shared_imdb_tconst": "tt0183505",
+          "unique_top_tconsts": [
+            [
+              "tt0183505"
+            ],
+            [
+              "tt0183505"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0183505"
+          ]
+        },
+        "canonical_title": "Me, Myself & Irene",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B000056VP9",
+      "movie_id": "52d77a84-9e78-50a2-a033-44fecb505cc5",
+      "canonical_title": "Once in the Life",
+      "production": {
+        "asin": "B000056VP9",
+        "movie_id": "52d77a84-9e78-50a2-a033-44fecb505cc5",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0177068",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000401": [
+              1,
+              1417812
+            ],
+            "nm0002138": [
+              1,
+              1417810
+            ],
+            "nm0151033": [
+              1,
+              1417810
+            ],
+            "nm0920038": [
+              1,
+              1417808
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "f726095a-2b6d-5e49-ae3a-775f7215f285",
+          "first_review_year": 2001,
+          "imdb_source_record_id": "b78414b3-1a18-5708-bcc7-24ae7ced731e"
+        },
+        "canonical_title": "Once in the Life",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B000056VP9",
+        "movie_id": "52d77a84-9e78-50a2-a033-44fecb505cc5",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0177068"
+          ],
+          "tconsts_b": [
+            "tt0177068"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Once in the Life",
+            "Once in the Life"
+          ],
+          "shared_imdb_tconst": "tt0177068",
+          "unique_top_tconsts": [
+            [
+              "tt0177068"
+            ],
+            [
+              "tt0177068"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0177068"
+          ]
+        },
+        "canonical_title": "Once in the Life",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B000059XUB",
+      "movie_id": "ea6347f5-df55-5f1d-9cdf-c00e3165d263",
+      "canonical_title": "Death Duel of Kung Fu",
+      "production": {
+        "asin": "B000059XUB",
+        "movie_id": "ea6347f5-df55-5f1d-9cdf-c00e3165d263",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0079035",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0514956": [
+              1,
+              1012409
+            ],
+            "nm0939038": [
+              1,
+              1012414
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "759a033e-aabb-5ba8-8635-18e7f8cecfb2",
+          "first_review_year": 2001,
+          "imdb_source_record_id": "ee252685-934d-57e5-bad2-0fe09e137233"
+        },
+        "canonical_title": "Death Duel of Kung Fu",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B000059XUB",
+        "movie_id": "ea6347f5-df55-5f1d-9cdf-c00e3165d263",
+        "confidence": "0.6",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0079035"
+          ],
+          "tconsts_b": [
+            "tt0079035"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "He xing dao shou tang lang tui",
+            "Death Duel of Kung Fu"
+          ],
+          "shared_imdb_tconst": "tt0079035",
+          "unique_top_tconsts": [
+            [
+              "tt0079035"
+            ],
+            [
+              "tt0079035"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0079035"
+          ]
+        },
+        "canonical_title": "Death Duel of Kung Fu",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B00005LQ2Y",
+      "movie_id": "26e7c39d-2776-509f-8169-7aca1a78538b",
+      "canonical_title": "Eternity and a Day",
+      "production": {
+        "asin": "B00005LQ2Y",
+        "movie_id": "26e7c39d-2776-509f-8169-7aca1a78538b",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0156794",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0004486": [
+              1,
+              211732
+            ],
+            "nm0072768": [
+              1,
+              211732
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "184ad31c-a95c-5a76-b738-521c810ea2d3",
+          "first_review_year": 2000,
+          "imdb_source_record_id": "fdd81dbb-2fca-5731-905f-d44ec72a831f"
+        },
+        "canonical_title": "Eternity and a Day",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B00005LQ2Y",
+        "movie_id": "26e7c39d-2776-509f-8169-7aca1a78538b",
+        "confidence": "0.6",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            "VHS",
+            "DVD"
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0156794"
+          ],
+          "tconsts_b": [
+            "tt0156794"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Eternity and a Day [VHS]",
+            "Mia aioniotita Kai mia mera"
+          ],
+          "shared_imdb_tconst": "tt0156794",
+          "unique_top_tconsts": [
+            [
+              "tt0156794"
+            ],
+            [
+              "tt0156794"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0156794"
+          ]
+        },
+        "canonical_title": "Eternity and a Day",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B00006ADEM",
+      "movie_id": "68f7f6f0-3778-5af7-948e-9ca5a235115e",
+      "canonical_title": "Brotherhood of the Wolf",
+      "production": {
+        "asin": "B00006ADEM",
+        "movie_id": "68f7f6f0-3778-5af7-948e-9ca5a235115e",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0237534",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000899": [
+              1,
+              7818512
+            ],
+            "nm0001092": [
+              1,
+              7818678
+            ],
+            "nm0001993": [
+              1,
+              7818502
+            ],
+            "nm0304521": [
+              1,
+              7818678
+            ],
+            "nm0494078": [
+              1,
+              7818678
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "404a1b35-b498-546b-ad91-26a465f63669",
+          "first_review_year": 2001,
+          "imdb_source_record_id": "73c06238-51bb-5316-8833-3ea8c86c535b"
+        },
+        "canonical_title": "Brotherhood of the Wolf",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B00006ADEM",
+        "movie_id": "68f7f6f0-3778-5af7-948e-9ca5a235115e",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            "VHS"
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0237534"
+          ],
+          "tconsts_b": [
+            "tt0237534"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Brotherhood of the Wolf",
+            "Brotherhood of the Wolf [VHS]"
+          ],
+          "shared_imdb_tconst": "tt0237534",
+          "unique_top_tconsts": [
+            [
+              "tt0237534"
+            ],
+            [
+              "tt0237534"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0237534"
+          ]
+        },
+        "canonical_title": "Brotherhood of the Wolf",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B00006AW63",
+      "movie_id": "2376f188-f922-5047-bf29-003e720c9463",
+      "canonical_title": "101 Dalmatians",
+      "production": {
+        "asin": "B00006AW63",
+        "movie_id": "2376f188-f922-5047-bf29-003e720c9463",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0115433",
+          "catalog": "2018",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000335": [
+              1,
+              3225964
+            ],
+            "nm0000613": [
+              1,
+              3225935
+            ],
+            "nm0001099": [
+              1,
+              3225935
+            ],
+            "nm0491402": [
+              1,
+              3225935
+            ],
+            "nm0687506": [
+              1,
+              3225940
+            ],
+            "nm0931247": [
+              1,
+              3225935
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "d8bd7cfa-e98d-51d6-8dc1-e86706a47550",
+          "first_review_year": 1999,
+          "imdb_source_record_id": "88d4691b-10dd-5ff7-8382-39ed380b387d"
+        },
+        "canonical_title": "101 Dalmatians",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B00006AW63",
+        "movie_id": "2376f188-f922-5047-bf29-003e720c9463",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            "VHS",
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0115433",
+            "tt1185295",
+            "tt36455304",
+            "tt5289602"
+          ],
+          "tconsts_b": [
+            "tt0115433"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "101 Dalmatians [VHS]",
+            "101 Dalmatians"
+          ],
+          "shared_imdb_tconst": "tt0115433",
+          "unique_top_tconsts": [
+            [
+              "tt0115433"
+            ],
+            [
+              "tt0115433"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0115433"
+          ]
+        },
+        "canonical_title": "101 Dalmatians",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B00008WJBG",
+      "movie_id": "1255dac2-ae27-5331-b6a2-e8f4c8bfe53c",
+      "canonical_title": "Cahill U.S. Marshal",
+      "production": {
+        "asin": "B00008WJBG",
+        "movie_id": "1255dac2-ae27-5331-b6a2-e8f4c8bfe53c",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0069834",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000078": [
+              1,
+              6501442
+            ],
+            "nm0001421": [
+              1,
+              6501424
+            ],
+            "nm0104507": [
+              1,
+              6501445
+            ],
+            "nm0200455": [
+              1,
+              6501458
+            ],
+            "nm0342201": [
+              1,
+              6501427
+            ],
+            "nm0572132": [
+              1,
+              6501428
+            ],
+            "nm0639475": [
+              1,
+              6501427
+            ],
+            "nm0667133": [
+              1,
+              6501457
+            ],
+            "nm0883013": [
+              1,
+              6501457
+            ],
+            "nm0934798": [
+              1,
+              6501458
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "07dde88e-4c30-5781-8fd2-1fd37f1111ac",
+          "first_review_year": 2000,
+          "imdb_source_record_id": "dff550a6-b913-5906-bd79-d2988e51e337"
+        },
+        "canonical_title": "Cahill U.S. Marshal",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B00008WJBG",
+        "movie_id": "1255dac2-ae27-5331-b6a2-e8f4c8bfe53c",
+        "confidence": "0.6",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0069834"
+          ],
+          "tconsts_b": [
+            "tt0069834"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Cahill: United States Marshal",
+            "Cahill - United States Marshal"
+          ],
+          "shared_imdb_tconst": "tt0069834",
+          "unique_top_tconsts": [
+            [
+              "tt0069834"
+            ],
+            [
+              "tt0069834"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0069834"
+          ]
+        },
+        "canonical_title": "Cahill U.S. Marshal",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B00009MEDU",
+      "movie_id": "2fc70212-8372-5057-bdae-c00cad1544c5",
+      "canonical_title": "Jesse James at Bay",
+      "production": {
+        "asin": "B00009MEDU",
+        "movie_id": "2fc70212-8372-5057-bdae-c00cad1544c5",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0033771",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0001678": [
+              1,
+              7103444
+            ],
+            "nm0437356": [
+              1,
+              7103444
+            ],
+            "nm0668426": [
+              1,
+              7103444
+            ],
+            "nm0832561": [
+              1,
+              7103444
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "6db59fc9-302b-5e3b-be37-2fd6faf2eaac",
+          "first_review_year": 2007,
+          "imdb_source_record_id": "dfca0fa7-cf2e-51cb-83af-797024b7cdf1"
+        },
+        "canonical_title": "Jesse James at Bay",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B00009MEDU",
+        "movie_id": "2fc70212-8372-5057-bdae-c00cad1544c5",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            "VHS",
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0033771"
+          ],
+          "tconsts_b": [
+            "tt0033771"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Jesse James at Bay [VHS]",
+            "Jesse James at Bay"
+          ],
+          "shared_imdb_tconst": "tt0033771",
+          "unique_top_tconsts": [
+            [
+              "tt0033771"
+            ],
+            [
+              "tt0033771"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0033771"
+          ]
+        },
+        "canonical_title": "Jesse James at Bay",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B0000A02VP",
+      "movie_id": "986724f2-98e4-5fde-9d93-0460da572018",
+      "canonical_title": "Enchanted Journey",
+      "production": {
+        "asin": "B0000A02VP",
+        "movie_id": "986724f2-98e4-5fde-9d93-0460da572018",
+        "confidence": "0.96",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "unique_title_credit_name",
+          "policy": "bulk-v1",
+          "tconst": "tt0087202",
+          "catalog": "2014",
+          "confidence": 0.96,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000822": [
+              1,
+              7030272
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "6af27a7f-6ba7-52f4-be1d-fb29a9be5295",
+          "first_review_year": 2005,
+          "imdb_source_record_id": "d4b15df8-258a-55ee-870f-9ee51709112e"
+        },
+        "canonical_title": "Enchanted Journey",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B0000A02VP",
+        "movie_id": "986724f2-98e4-5fde-9d93-0460da572018",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0087202"
+          ],
+          "tconsts_b": [
+            "tt0087202"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Enchanted Journey",
+            "Enchanted Journey"
+          ],
+          "shared_imdb_tconst": "tt0087202",
+          "unique_top_tconsts": [
+            [
+              "tt0087202"
+            ],
+            [
+              "tt0087202"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0087202"
+          ]
+        },
+        "canonical_title": "Enchanted Journey",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B0000AZT6C",
+      "movie_id": "a6874449-122b-5cc2-b62a-95bf8abe062f",
+      "canonical_title": "Ordinary Sinner",
+      "production": {
+        "asin": "B0000AZT6C",
+        "movie_id": "a6874449-122b-5cc2-b62a-95bf8abe062f",
+        "confidence": "0.96",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "unique_title_credit_name",
+          "policy": "bulk-v1",
+          "tconst": "tt0259054",
+          "catalog": "2014",
+          "confidence": 0.96,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0553436": [
+              1,
+              3863273
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "c3b24f04-33aa-59bb-8127-a5cc04f62bf6",
+          "first_review_year": 2003,
+          "imdb_source_record_id": "8e6d6aab-7c21-575c-ba0a-3398a2b979a0"
+        },
+        "canonical_title": "Ordinary Sinner",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B0000AZT6C",
+        "movie_id": "a6874449-122b-5cc2-b62a-95bf8abe062f",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            "VHS",
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0259054"
+          ],
+          "tconsts_b": [
+            "tt0259054"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Ordinary Sinner [VHS]",
+            "Ordinary Sinner"
+          ],
+          "shared_imdb_tconst": "tt0259054",
+          "unique_top_tconsts": [
+            [
+              "tt0259054"
+            ],
+            [
+              "tt0259054"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0259054"
+          ]
+        },
+        "canonical_title": "Ordinary Sinner",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B0002GLWO0",
+      "movie_id": "5179c0b2-d8f6-51fa-bdad-c22af29aa42a",
+      "canonical_title": "The Seniors",
+      "production": {
+        "asin": "B0002GLWO0",
+        "movie_id": "5179c0b2-d8f6-51fa-bdad-c22af29aa42a",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0078228",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000598": [
+              1,
+              1463532
+            ],
+            "nm0028647": [
+              1,
+              1463533
+            ],
+            "nm0055733": [
+              1,
+              1463533
+            ],
+            "nm0126397": [
+              1,
+              1463533
+            ],
+            "nm0282424": [
+              1,
+              1463533
+            ],
+            "nm0408189": [
+              1,
+              1463533
+            ],
+            "nm0715284": [
+              1,
+              1463533
+            ],
+            "nm0724224": [
+              1,
+              1463533
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "6709b83a-71e6-5ad9-9b5b-f40ce59d74f3",
+          "first_review_year": 2004,
+          "imdb_source_record_id": "380fb18d-90b4-5f3b-b768-6b9c09b4748e"
+        },
+        "canonical_title": "The Seniors",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B0002GLWO0",
+        "movie_id": "5179c0b2-d8f6-51fa-bdad-c22af29aa42a",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0078228"
+          ],
+          "tconsts_b": [
+            "tt0078228",
+            "tt18931098"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "The Seniors",
+            "The Seniors"
+          ],
+          "shared_imdb_tconst": "tt0078228",
+          "unique_top_tconsts": [
+            [
+              "tt0078228"
+            ],
+            [
+              "tt0078228"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0078228"
+          ]
+        },
+        "canonical_title": "The Seniors",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B0006IIPIK",
+      "movie_id": "2cd1f83c-4dd1-564c-abb2-7ef494bd759a",
+      "canonical_title": "Sky Captain and the World of Tomorrow",
+      "production": {
+        "asin": "B0006IIPIK",
+        "movie_id": "2cd1f83c-4dd1-564c-abb2-7ef494bd759a",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0346156",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0000179": [
+              1,
+              1043384
+            ],
+            "nm0000499": [
+              1,
+              1043349
+            ],
+            "nm0000569": [
+              1,
+              1043384
+            ],
+            "nm0000610": [
+              1,
+              1043576
+            ],
+            "nm0001401": [
+              1,
+              1043384
+            ],
+            "nm0002091": [
+              1,
+              1043349
+            ],
+            "nm0062827": [
+              1,
+              1043478
+            ],
+            "nm0175775": [
+              1,
+              1043441
+            ],
+            "nm0229084": [
+              1,
+              1043608
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "58141eee-ab1e-5a78-81e9-f5ad33a34510",
+          "first_review_year": 2004,
+          "imdb_source_record_id": "a3f20785-1343-5500-adca-80f672e23c86"
+        },
+        "canonical_title": "Sky Captain and the World of Tomorrow",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B0006IIPIK",
+        "movie_id": "2cd1f83c-4dd1-564c-abb2-7ef494bd759a",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            "Blu-ray"
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0346156"
+          ],
+          "tconsts_b": [
+            "tt0346156",
+            "tt15066746"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Sky Captain and the World of Tomorrow (Widescreen Special Collector's Edition)",
+            "Sky Captain and the World of Tomorrow [Blu-ray]"
+          ],
+          "shared_imdb_tconst": "tt0346156",
+          "unique_top_tconsts": [
+            [
+              "tt0346156"
+            ],
+            [
+              "tt0346156"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0346156"
+          ]
+        },
+        "canonical_title": "Sky Captain and the World of Tomorrow",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B000JJ4DNW",
+      "movie_id": "cb777c7a-0682-5f66-a385-039bc361bb78",
+      "canonical_title": "Beerfest",
+      "production": {
+        "asin": "B000JJ4DNW",
+        "movie_id": "cb777c7a-0682-5f66-a385-039bc361bb78",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0486551",
+          "catalog": "2014",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0001458": [
+              1,
+              2651037
+            ],
+            "nm0151540": [
+              1,
+              2651029
+            ],
+            "nm0373571": [
+              1,
+              2651029
+            ],
+            "nm0501399": [
+              1,
+              2651024
+            ],
+            "nm0815418": [
+              1,
+              2651029
+            ],
+            "nm0831479": [
+              1,
+              2651029
+            ],
+            "nm2162637": [
+              1,
+              2651109
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "b13019b2-9339-5286-9d3e-331fa3db2894",
+          "first_review_year": 2006,
+          "imdb_source_record_id": "d6e2ef86-3cdb-502c-a8f2-eb25a9b79294"
+        },
+        "canonical_title": "Beerfest",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B000JJ4DNW",
+        "movie_id": "cb777c7a-0682-5f66-a385-039bc361bb78",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            "Blu-ray"
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0486551"
+          ],
+          "tconsts_b": [
+            "tt0486551",
+            "tt0854156",
+            "tt24056444",
+            "tt27629498",
+            "tt2774218"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "Beerfest (Unrated Widescreen Edition)",
+            "Beerfest (Completely Totally Unrated) [Blu-ray]"
+          ],
+          "shared_imdb_tconst": "tt0486551",
+          "unique_top_tconsts": [
+            [
+              "tt0486551"
+            ],
+            [
+              "tt0486551"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0486551"
+          ]
+        },
+        "canonical_title": "Beerfest",
+        "status": "active"
+      }
+    },
+    {
+      "asin": "B003MK2VGG",
+      "movie_id": "158ffb59-fe33-5e5b-8db4-be4b173dfb02",
+      "canonical_title": "So This Is College",
+      "production": {
+        "asin": "B003MK2VGG",
+        "movie_id": "158ffb59-fe33-5e5b-8db4-be4b173dfb02",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "evidence": {
+          "rule": "classify-v2",
+          "basis": "title_two_credit_names",
+          "policy": "bulk-v1",
+          "tconst": "tt0020425",
+          "catalog": "2018",
+          "confidence": 0.97,
+          "title_type": "movie",
+          "credit_hits": {
+            "nm0249893": [
+              1,
+              1328058
+            ],
+            "nm0599910": [
+              1,
+              1328058
+            ],
+            "nm0637790": [
+              1,
+              1328058
+            ],
+            "nm0823597": [
+              1,
+              1328058
+            ]
+          },
+          "enrichment_rule": "amazon-catalog-imdb-v1",
+          "source_record_id": "c4cc4847-9a66-57b5-b4c9-6b691ea218b3",
+          "first_review_year": 2010,
+          "imdb_source_record_id": "1e30cf78-4639-5c64-8c40-5efc0c61b067"
+        },
+        "canonical_title": "So This Is College",
+        "status": "active"
+      },
+      "replay": {
+        "asin": "B003MK2VGG",
+        "movie_id": "158ffb59-fe33-5e5b-8db4-be4b173dfb02",
+        "confidence": "0.65",
+        "rule_version": "movie-merge-v2",
+        "evidence": {
+          "media": [
+            null,
+            null
+          ],
+          "boxset": [
+            false,
+            false
+          ],
+          "conflicts": [],
+          "directors": [
+            [],
+            []
+          ],
+          "tconsts_a": [
+            "tt0020425",
+            "tt11126174"
+          ],
+          "tconsts_b": [
+            "tt0020425"
+          ],
+          "title_years": [
+            [],
+            []
+          ],
+          "product_titles": [
+            "So This Is College",
+            "So This Is College"
+          ],
+          "shared_imdb_tconst": "tt0020425",
+          "unique_top_tconsts": [
+            [
+              "tt0020425"
+            ],
+            [
+              "tt0020425"
+            ]
+          ],
+          "shared_imdb_tconsts": [
+            "tt0020425"
+          ]
+        },
+        "canonical_title": "So This Is College",
+        "status": "active"
+      }
+    }
+  ]
+}

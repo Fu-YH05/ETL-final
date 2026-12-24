@@ -1,0 +1,48 @@
+{
+  "database": "etl_airflow_replay",
+  "raw_review": 7911684,
+  "review_mapping": 7911684,
+  "product_edition": 253059,
+  "etl_run": [
+    {
+      "job_name": "load_compact_reviews",
+      "status": "success",
+      "started_at": "2026-12-23T09:24:53.178756+00:00",
+      "finished_at": "2026-12-23T09:27:12.276275+00:00",
+      "orchestrator_run_id": null,
+      "implementation_version": null
+    },
+    {
+      "job_name": "dedupe_reviews",
+      "status": "success",
+      "started_at": "2026-12-23T09:28:14.364886+00:00",
+      "finished_at": "2026-12-23T10:08:41.984232+00:00",
+      "orchestrator_run_id": "manual__2026-12-23T09:23:32+00:00",
+      "implementation_version": "review-dedup-v2"
+    },
+    {
+      "job_name": "merge_movies",
+      "status": "success",
+      "started_at": "2026-12-23T10:19:57.816466+00:00",
+      "finished_at": "2026-12-23T10:20:27.024844+00:00",
+      "orchestrator_run_id": "manual__2026-12-23T09:23:32+00:00",
+      "implementation_version": "compact-006"
+    },
+    {
+      "job_name": "merge_people",
+      "status": "success",
+      "started_at": "2026-12-23T10:20:30.450508+00:00",
+      "finished_at": "2026-12-23T10:20:33.620824+00:00",
+      "orchestrator_run_id": "manual__2026-12-23T09:23:32+00:00",
+      "implementation_version": "compact-006"
+    },
+    {
+      "job_name": "select_fields",
+      "status": "success",
+      "started_at": "2026-12-23T10:20:36.792185+00:00",
+      "finished_at": "2026-12-23T10:27:15.341013+00:00",
+      "orchestrator_run_id": "manual__2026-12-23T09:23:32+00:00",
+      "implementation_version": "compact-006"
+    }
+  ]
+}

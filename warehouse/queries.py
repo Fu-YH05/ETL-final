@@ -22,7 +22,7 @@ FIELDS = {
     'director': ('导演全名', None, None, ''),
     'actor': ('演员全名', None, None, ''),
     'genre': ('类型，例如 Action', None, None, ''),
-    'minimum': ('平均评分须高于（每 10 表示一星）', 0, 50, 30),
+    'minimum': ('平均评分须不低于（每 10 表示一星）', 0, 50, 30),
     'positive': ('最少高分评论数（4 星及以上）', 0, 10000000, 0),
     'size': ('演员组合人数', 2, 3, 2),
     'limit': ('最大结果行数', 1, 500, 50),
@@ -40,8 +40,6 @@ def parameters(query_id, supplied):
     for field in query.fields:
         label, minimum, maximum, default = FIELDS[field]
         value = supplied.get(field, default)
-        if field == 'title' and query_id.startswith('series_') and (value is None or isinstance(value, str) and not value.strip()):
-            value = 'Harry Potter'
         if minimum is None:
             if not isinstance(value, str) or len(value) > 200:
                 raise ValueError(f'{label}须为 200 字以内的文本')
@@ -81,14 +79,14 @@ def graph_stats(profile):
 
 
 QUERIES = {
-    'release_year': Query('电影上映年份', ('year', 'limit'), '''
+    'release_year': Query('电影上映年份', ('year',), '''
         SELECT release_year, count(*) AS movie_count FROM movie
         WHERE release_year IS NOT NULL AND (:year IS NULL OR release_year = :year)
-        GROUP BY release_year ORDER BY release_year LIMIT :limit''', '''
+        GROUP BY release_year ORDER BY release_year''', '''
         MATCH (m:Movie {snapshot:$snapshot})
         WHERE m.release_year IS NOT NULL AND ($year IS NULL OR m.release_year = $year)
-        RETURN m.release_year AS release_year, count(*) AS movie_count ORDER BY release_year LIMIT $limit''',
-        '读取权威上映年。电影的上映月份、日期和星期缺少来源时保持空值。'),
+        RETURN m.release_year AS release_year, count(*) AS movie_count ORDER BY release_year''',
+        '读取权威上映年，返回全部有年份的电影。电影的上映月份、日期和星期缺少来源时保持空值。'),
     'publication': Query('电影商品发售日历', ('year', 'month', 'quarter', 'weekday'), '''
         SELECT count(*) AS edition_count, count(DISTINCT movie_id) AS movie_count FROM edition
         WHERE movie_id IS NOT NULL AND publication_year IS NOT NULL
@@ -102,14 +100,15 @@ QUERIES = {
           AND ($weekday IS NULL OR e.publication_weekday = $weekday)
         RETURN count(e) AS edition_count, count(DISTINCT m) AS movie_count''',
         '按可用日期精度查询电影商品发售。星期只使用精确到日的记录。'),
-    'us_release_calendar': Query('电影北美院线上映日历', ('year', 'month', 'quarter', 'weekday'), '''
+    'us_release_calendar': Query('电影北美首轮广泛院线上映（旧字段）', ('year', 'month', 'quarter', 'weekday'), '''
         SELECT count(*) AS movie_count FROM movie WHERE us_release_year IS NOT NULL
           AND (:year IS NULL OR us_release_year = :year) AND (:month IS NULL OR us_release_month = :month)
           AND (:quarter IS NULL OR us_release_quarter = :quarter) AND (:weekday IS NULL OR us_release_weekday = :weekday)''', '''
         MATCH (m:Movie {snapshot:$snapshot}) WHERE m.us_release_year IS NOT NULL
           AND ($year IS NULL OR m.us_release_year = $year) AND ($month IS NULL OR m.us_release_month = $month)
           AND ($quarter IS NULL OR m.us_release_quarter = $quarter) AND ($weekday IS NULL OR m.us_release_weekday = $weekday)
-        RETURN count(m) AS movie_count''', '仅计入有来源证据的北美首轮广泛院线上映日。'),
+        RETURN count(m) AS movie_count''',
+        '仅统计 movie.us_release_* 旧字段中有来源证据的北美首轮广泛院线上映日（当前 8 部）；全量上映事件请使用 release_month_calendar 等时间模板。'),
     'review_activity': Query('电影评论时间分布', ('year', 'month', 'quarter', 'weekday', 'limit'), '''
         WITH activity AS (
             SELECT movie_id, to_timestamp(review_time_unix) AT TIME ZONE 'UTC' AS reviewed_at
@@ -172,14 +171,14 @@ QUERIES = {
         SELECT m.movie_id, m.title, s.review_count, s.positive_count,
                cast(round(10.0 * s.score_sum / s.scored_count) AS BIGINT) AS avg_score_hundredths
         FROM movie m JOIN {stats} s ON s.movie_id = m.movie_id
-        WHERE s.scored_count > 0 AND s.score_sum > :minimum * s.scored_count AND s.positive_count >= :positive
+        WHERE s.scored_count > 0 AND s.score_sum >= :minimum * s.scored_count AND s.positive_count >= :positive
         ORDER BY s.review_count DESC, m.movie_id LIMIT :limit''', '''
         MATCH (m:Movie {snapshot:$snapshot}) {stats}
-        WHERE scored_count > 0 AND score_sum > $minimum * scored_count AND positive_count >= $positive
+        WHERE scored_count > 0 AND score_sum >= $minimum * scored_count AND positive_count >= $positive
         RETURN m.movie_id AS movie_id, m.title AS title, review_count, positive_count,
                toInteger(round(10.0 * score_sum / scored_count)) AS avg_score_hundredths
         ORDER BY review_count DESC, movie_id LIMIT $limit''',
-        '平均分列以百分之一星计。高分是评分信号，4 星及以上计一条。'),
+        '平均分列以百分之一星计，筛选条件为平均分不低于阈值。高分是评分信号，4 星及以上计一条。'),
     'positive_body': Query('电影评论正文情感估计', ('title', 'limit'), '''
         SELECT m.movie_id, m.title, s.body_scored_count, s.body_positive_count FROM movie m
         JOIN {body_stats} s ON s.movie_id=m.movie_id
@@ -210,7 +209,7 @@ QUERIES = {
         MATCH (c:Classification {snapshot:$snapshot})
         RETURN c.classification AS classification, c.product_count AS product_count, c.raw_review_count AS raw_review_count
         ORDER BY classification''', 'series 与 non_movie 等分类分别展示。pending 是待确认，unassigned 是无商品关联的评论。'),
-    'series_pages': Query('溯源 · 哈利波特或指定系列作品的版本与网页', ('title', 'limit'), '''
+    'series_pages': Query('溯源 · 指定作品/系列的版本与来源网页', ('title', 'limit'), '''
         SELECT m.movie_id, m.title, count(DISTINCT e.product_id) AS edition_count,
                count(DISTINCT p.page_url) AS observed_pages,
                CASE WHEN count(DISTINCT p.page_url) > 0 THEN count(DISTINCT p.page_url) - 1 END AS extra_pages
@@ -224,7 +223,7 @@ QUERIES = {
                CASE WHEN observed_pages > 0 THEN observed_pages - 1 ELSE null END AS extra_pages
         ORDER BY movie_id LIMIT $limit''',
         '每行是一部已确认电影。只统计有采集或存档证据的 Amazon 商品页。'),
-    'series_summary': Query('溯源 · 哈利波特或指定系列的总数', ('title',), '''
+    'series_summary': Query('溯源 · 指定作品/系列的总数', ('title',), '''
         SELECT count(DISTINCT m.movie_id) AS movie_count, count(DISTINCT e.product_id) AS edition_count,
                count(DISTINCT p.page_url) AS observed_pages
         FROM movie m JOIN edition e ON e.movie_id=m.movie_id LEFT JOIN page p ON p.product_id=e.product_id
@@ -233,7 +232,7 @@ QUERIES = {
         OPTIONAL MATCH (e)-[:HAS_PAGE]->(p:Page)
         RETURN count(DISTINCT m) AS movie_count, count(DISTINCT e) AS edition_count, count(DISTINCT p) AS observed_pages''',
         '按片名关键词汇总已确认作品、ASIN 版本和有证据的 Amazon 商品页。'),
-    'series_evidence_sources': Query('溯源 · 指定系列版本的外部复核页面', ('title', 'limit'), '''
+    'series_evidence_sources': Query('溯源 · 指定作品/系列的外部复核页面', ('title', 'limit'), '''
         SELECT m.movie_id, m.title, e.product_id, e.evidence_url FROM movie m JOIN edition e ON e.movie_id=m.movie_id
         WHERE instr(m.title_key,:title) > 0 AND e.evidence_url IS NOT NULL
         ORDER BY m.movie_id,e.product_id LIMIT :limit''', '''
@@ -241,7 +240,7 @@ QUERIES = {
         WHERE m.title_key CONTAINS $title AND e.evidence_url IS NOT NULL
         RETURN m.movie_id AS movie_id,m.title AS title,e.product_id AS product_id,e.evidence_url AS evidence_url
         ORDER BY movie_id,product_id LIMIT $limit''', '展示用于确认商品版本的外部资料链接。'),
-    'series_candidates': Query('溯源 · 哈利波特或指定系列商品匹配状态', ('title',), '''
+    'series_candidates': Query('溯源 · 指定作品/系列的商品匹配状态', ('title',), '''
         SELECT classification, count(*) AS named_products, count(movie_id) AS linked_editions
         FROM edition WHERE instr(title_key, :title) > 0 GROUP BY classification ORDER BY classification''', '''
         MATCH (e:Edition {snapshot:$snapshot}) WHERE e.title_key CONTAINS $title

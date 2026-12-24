@@ -1,0 +1,3850 @@
+[
+  {
+    "id": "adventure-pairs",
+    "snapshot": "bulk_release_v3",
+    "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+    "query": "popular_cast",
+    "parameters": {
+      "start": null,
+      "end": null,
+      "genre": "Adventure",
+      "size": 2,
+      "limit": 10
+    },
+    "repeats": 1,
+    "consistent": true,
+    "complete": true,
+    "results": [
+      {
+        "engine": "postgres",
+        "profile": "baseline",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "c2dccd0b-fd59-5562-a6f3-9f97c6970211",
+            "name_a": "Larry the Cable Guy",
+            "person_b": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "name_b": "Owen Wilson",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 2,
+            "review_count": 3166,
+            "avg_score_hundredths": 443
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_a": "Rupert Grint",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 567.8127239989408,
+        "samples_ms": [
+          567.8127239989408
+        ],
+        "stages": []
+      },
+      {
+        "engine": "postgres",
+        "profile": "optimized",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "c2dccd0b-fd59-5562-a6f3-9f97c6970211",
+            "name_a": "Larry the Cable Guy",
+            "person_b": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "name_b": "Owen Wilson",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 2,
+            "review_count": 3166,
+            "avg_score_hundredths": 443
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_a": "Rupert Grint",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 328.73310599825345,
+        "samples_ms": [
+          328.73310599825345
+        ],
+        "stages": []
+      },
+      {
+        "engine": "spark",
+        "profile": "baseline",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "c2dccd0b-fd59-5562-a6f3-9f97c6970211",
+            "name_a": "Larry the Cable Guy",
+            "person_b": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "name_b": "Owen Wilson",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 2,
+            "review_count": 3166,
+            "avg_score_hundredths": 443
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_a": "Rupert Grint",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 1238.7161259975983,
+        "samples_ms": [
+          1238.7161259975983
+        ],
+        "stages": []
+      },
+      {
+        "engine": "spark",
+        "profile": "optimized",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "c2dccd0b-fd59-5562-a6f3-9f97c6970211",
+            "name_a": "Larry the Cable Guy",
+            "person_b": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "name_b": "Owen Wilson",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 2,
+            "review_count": 3166,
+            "avg_score_hundredths": 443
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_a": "Rupert Grint",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 565.8002480013238,
+        "samples_ms": [
+          565.8002480013238
+        ],
+        "stages": []
+      },
+      {
+        "engine": "neo4j",
+        "profile": "baseline",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "c2dccd0b-fd59-5562-a6f3-9f97c6970211",
+            "name_a": "Larry the Cable Guy",
+            "person_b": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "name_b": "Owen Wilson",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 2,
+            "review_count": 3166,
+            "avg_score_hundredths": 443
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_a": "Rupert Grint",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 437.1662489975279,
+        "samples_ms": [
+          437.1662489975279
+        ],
+        "stages": []
+      },
+      {
+        "engine": "neo4j",
+        "profile": "optimized",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "c2dccd0b-fd59-5562-a6f3-9f97c6970211",
+            "name_a": "Larry the Cable Guy",
+            "person_b": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "name_b": "Owen Wilson",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 2,
+            "review_count": 3166,
+            "avg_score_hundredths": 443
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_a": "Rupert Grint",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 255.00153599932673,
+        "samples_ms": [
+          255.00153599932673
+        ],
+        "stages": []
+      },
+      {
+        "engine": "federated",
+        "profile": "serial",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "c2dccd0b-fd59-5562-a6f3-9f97c6970211",
+            "name_a": "Larry the Cable Guy",
+            "person_b": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "name_b": "Owen Wilson",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 2,
+            "review_count": 3166,
+            "avg_score_hundredths": 443
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_a": "Rupert Grint",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 1213.5983029984345,
+        "samples_ms": [
+          1213.5983029984345
+        ],
+        "stages": [
+          {
+            "stage": "筛选电影",
+            "engine": "postgres",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 1526,
+            "start_ms": 0.04624199937097728,
+            "elapsed_ms": 7.033917001535883,
+            "parallel_group": false,
+            "payload_bytes": 79353
+          },
+          {
+            "stage": "提取去重演员关系",
+            "engine": "neo4j",
+            "needs": [
+              "筛选电影"
+            ],
+            "input_rows": 1526,
+            "output_rows": 15016,
+            "start_ms": 7.1004810015438125,
+            "elapsed_ms": 350.20986599920434,
+            "parallel_group": false,
+            "payload_bytes": 1998836
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "筛选电影"
+            ],
+            "input_rows": 1526,
+            "output_rows": 1526,
+            "start_ms": 357.31999700146844,
+            "elapsed_ms": 356.98661799688125,
+            "parallel_group": false,
+            "payload_bytes": 189164
+          },
+          {
+            "stage": "组合与排名",
+            "engine": "spark",
+            "needs": [
+              "提取去重演员关系",
+              "聚合电影评论"
+            ],
+            "input_rows": 16542,
+            "output_rows": 10,
+            "start_ms": 714.3223630009743,
+            "elapsed_ms": 499.25307299781707,
+            "parallel_group": false
+          }
+        ],
+        "speedup": 0.21012021471132172
+      },
+      {
+        "engine": "federated",
+        "profile": "parallel",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 8,
+            "review_count": 5710,
+            "avg_score_hundredths": 400
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "c2dccd0b-fd59-5562-a6f3-9f97c6970211",
+            "name_a": "Larry the Cable Guy",
+            "person_b": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "name_b": "Owen Wilson",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 2,
+            "review_count": 3166,
+            "avg_score_hundredths": 443
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_a": "Rupert Grint",
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "person_c": null,
+            "name_c": null,
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 908.1643860008626,
+        "samples_ms": [
+          908.1643860008626
+        ],
+        "stages": [
+          {
+            "stage": "筛选电影",
+            "engine": "postgres",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 1526,
+            "start_ms": 0.0414809983340092,
+            "elapsed_ms": 10.345825001422781,
+            "parallel_group": false,
+            "payload_bytes": 79353
+          },
+          {
+            "stage": "提取去重演员关系",
+            "engine": "neo4j",
+            "needs": [
+              "筛选电影"
+            ],
+            "input_rows": 1526,
+            "output_rows": 15016,
+            "start_ms": 10.658404000423616,
+            "elapsed_ms": 406.9746179993672,
+            "parallel_group": true,
+            "payload_bytes": 1998836
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "筛选电影"
+            ],
+            "input_rows": 1526,
+            "output_rows": 1526,
+            "start_ms": 12.133592997997766,
+            "elapsed_ms": 382.1319950002362,
+            "parallel_group": true,
+            "payload_bytes": 189164
+          },
+          {
+            "stage": "组合与排名",
+            "engine": "spark",
+            "needs": [
+              "提取去重演员关系",
+              "聚合电影评论"
+            ],
+            "input_rows": 16542,
+            "output_rows": 10,
+            "start_ms": 417.77656100020977,
+            "elapsed_ms": 490.1899910000793,
+            "parallel_group": false
+          }
+        ],
+        "serial_speedup": 1.3363200778468776,
+        "speedup": 0.28078786168023606
+      }
+    ]
+  },
+  {
+    "id": "adventure-triples",
+    "snapshot": "bulk_release_v3",
+    "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+    "query": "popular_cast",
+    "parameters": {
+      "start": 2000,
+      "end": 2010,
+      "genre": "Adventure",
+      "size": 3,
+      "limit": 10
+    },
+    "repeats": 1,
+    "consistent": true,
+    "complete": true,
+    "results": [
+      {
+        "engine": "postgres",
+        "profile": "baseline",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 7,
+            "review_count": 5680,
+            "avg_score_hundredths": 401
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_c": "Daniel Radcliffe",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "name_c": "Kevin Spacey",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "127a5645-0c75-5893-9203-8e9ed2094957",
+            "name_c": "James Marsden",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "1ad638f4-d98c-50ee-98df-14c2695a924d",
+            "name_c": "Brandon Routh",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 414.5075980013644,
+        "samples_ms": [
+          414.5075980013644
+        ],
+        "stages": []
+      },
+      {
+        "engine": "postgres",
+        "profile": "optimized",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 7,
+            "review_count": 5680,
+            "avg_score_hundredths": 401
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_c": "Daniel Radcliffe",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "name_c": "Kevin Spacey",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "127a5645-0c75-5893-9203-8e9ed2094957",
+            "name_c": "James Marsden",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "1ad638f4-d98c-50ee-98df-14c2695a924d",
+            "name_c": "Brandon Routh",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 147.79332100079046,
+        "samples_ms": [
+          147.79332100079046
+        ],
+        "stages": []
+      },
+      {
+        "engine": "spark",
+        "profile": "baseline",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 7,
+            "review_count": 5680,
+            "avg_score_hundredths": 401
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_c": "Daniel Radcliffe",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "name_c": "Kevin Spacey",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "127a5645-0c75-5893-9203-8e9ed2094957",
+            "name_c": "James Marsden",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "1ad638f4-d98c-50ee-98df-14c2695a924d",
+            "name_c": "Brandon Routh",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 1109.3964040010178,
+        "samples_ms": [
+          1109.3964040010178
+        ],
+        "stages": []
+      },
+      {
+        "engine": "spark",
+        "profile": "optimized",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 7,
+            "review_count": 5680,
+            "avg_score_hundredths": 401
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_c": "Daniel Radcliffe",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "name_c": "Kevin Spacey",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "127a5645-0c75-5893-9203-8e9ed2094957",
+            "name_c": "James Marsden",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "1ad638f4-d98c-50ee-98df-14c2695a924d",
+            "name_c": "Brandon Routh",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 509.3004509981256,
+        "samples_ms": [
+          509.3004509981256
+        ],
+        "stages": []
+      },
+      {
+        "engine": "neo4j",
+        "profile": "baseline",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 7,
+            "review_count": 5680,
+            "avg_score_hundredths": 401
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_c": "Daniel Radcliffe",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "name_c": "Kevin Spacey",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "127a5645-0c75-5893-9203-8e9ed2094957",
+            "name_c": "James Marsden",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "1ad638f4-d98c-50ee-98df-14c2695a924d",
+            "name_c": "Brandon Routh",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 323.306780999701,
+        "samples_ms": [
+          323.306780999701
+        ],
+        "stages": []
+      },
+      {
+        "engine": "neo4j",
+        "profile": "optimized",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 7,
+            "review_count": 5680,
+            "avg_score_hundredths": 401
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_c": "Daniel Radcliffe",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "name_c": "Kevin Spacey",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "127a5645-0c75-5893-9203-8e9ed2094957",
+            "name_c": "James Marsden",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "1ad638f4-d98c-50ee-98df-14c2695a924d",
+            "name_c": "Brandon Routh",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 255.59935799901723,
+        "samples_ms": [
+          255.59935799901723
+        ],
+        "stages": []
+      },
+      {
+        "engine": "federated",
+        "profile": "serial",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 7,
+            "review_count": 5680,
+            "avg_score_hundredths": 401
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_c": "Daniel Radcliffe",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "name_c": "Kevin Spacey",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "127a5645-0c75-5893-9203-8e9ed2094957",
+            "name_c": "James Marsden",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "1ad638f4-d98c-50ee-98df-14c2695a924d",
+            "name_c": "Brandon Routh",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 796.6801679976925,
+        "samples_ms": [
+          796.6801679976925
+        ],
+        "stages": [
+          {
+            "stage": "筛选电影",
+            "engine": "postgres",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 482,
+            "start_ms": 0.02650299938977696,
+            "elapsed_ms": 6.224919001397211,
+            "parallel_group": false,
+            "payload_bytes": 25065
+          },
+          {
+            "stage": "提取去重演员关系",
+            "engine": "neo4j",
+            "needs": [
+              "筛选电影"
+            ],
+            "input_rows": 482,
+            "output_rows": 4690,
+            "start_ms": 6.264406998525374,
+            "elapsed_ms": 97.19776700148941,
+            "parallel_group": false,
+            "payload_bytes": 624679
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "筛选电影"
+            ],
+            "input_rows": 482,
+            "output_rows": 482,
+            "start_ms": 103.47232400090434,
+            "elapsed_ms": 271.48588199997903,
+            "parallel_group": false,
+            "payload_bytes": 60307
+          },
+          {
+            "stage": "组合与排名",
+            "engine": "spark",
+            "needs": [
+              "提取去重演员关系",
+              "聚合电影评论"
+            ],
+            "input_rows": 5172,
+            "output_rows": 10,
+            "start_ms": 374.9722100001236,
+            "elapsed_ms": 421.6880839994701,
+            "parallel_group": false
+          }
+        ],
+        "speedup": 0.18551148495668154
+      },
+      {
+        "engine": "federated",
+        "profile": "parallel",
+        "rows": [
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 7,
+            "review_count": 5680,
+            "avg_score_hundredths": 401
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_c": "Daniel Radcliffe",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_b": "Bonnie Wright",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "217cfbcd-1259-571d-9e35-3cfd8b24651e",
+            "name_a": "Bonnie Wright",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_c": "Rupert Grint",
+            "movie_count": 3,
+            "review_count": 3431,
+            "avg_score_hundredths": 385
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_a": "Emma Watson",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_a": "Daniel Radcliffe",
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "person_c": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_c": "Harry Melling",
+            "movie_count": 5,
+            "review_count": 3081,
+            "avg_score_hundredths": 415
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "name_c": "Kevin Spacey",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "127a5645-0c75-5893-9203-8e9ed2094957",
+            "name_c": "James Marsden",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          },
+          {
+            "person_a": "000c9c90-c2ff-59a4-a3ee-a868d718b36d",
+            "name_a": "Kate Bosworth",
+            "person_b": "059594b8-74de-5477-903a-d62c1d962bf5",
+            "name_b": "Eva Marie Saint",
+            "person_c": "1ad638f4-d98c-50ee-98df-14c2695a924d",
+            "name_c": "Brandon Routh",
+            "movie_count": 1,
+            "review_count": 2923,
+            "avg_score_hundredths": 349
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 846.1279880029906,
+        "samples_ms": [
+          846.1279880029906
+        ],
+        "stages": [
+          {
+            "stage": "筛选电影",
+            "engine": "postgres",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 482,
+            "start_ms": 0.03535300129442476,
+            "elapsed_ms": 4.936908000672702,
+            "parallel_group": false,
+            "payload_bytes": 25065
+          },
+          {
+            "stage": "提取去重演员关系",
+            "engine": "neo4j",
+            "needs": [
+              "筛选电影"
+            ],
+            "input_rows": 482,
+            "output_rows": 4690,
+            "start_ms": 5.172458000743063,
+            "elapsed_ms": 161.87149400138878,
+            "parallel_group": true,
+            "payload_bytes": 624679
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "筛选电影"
+            ],
+            "input_rows": 482,
+            "output_rows": 482,
+            "start_ms": 6.194390000018757,
+            "elapsed_ms": 345.8788830030244,
+            "parallel_group": true,
+            "payload_bytes": 60307
+          },
+          {
+            "stage": "组合与排名",
+            "engine": "spark",
+            "needs": [
+              "提取去重演员关系",
+              "聚合电影评论"
+            ],
+            "input_rows": 5172,
+            "output_rows": 10,
+            "start_ms": 352.1465680023539,
+            "elapsed_ms": 493.66942099732114,
+            "parallel_group": false
+          }
+        ],
+        "serial_speedup": 0.9415598813578977,
+        "speedup": 0.1746701717663405
+      }
+    ]
+  },
+  {
+    "id": "two-hop",
+    "snapshot": "bulk_release_v3",
+    "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+    "query": "actor_network",
+    "parameters": {
+      "actor": "Tom Hanks",
+      "depth": 2,
+      "start": null,
+      "end": null,
+      "genre": "",
+      "limit": 10
+    },
+    "repeats": 1,
+    "consistent": true,
+    "complete": true,
+    "results": [
+      {
+        "engine": "federated",
+        "profile": "serial",
+        "rows": [
+          {
+            "person_id": "43efb302-50b2-5b80-b970-cae10bc0cfc3",
+            "person_name": "Jack Nicholson",
+            "depth": 2,
+            "movie_count": 31,
+            "review_count": 8647,
+            "avg_score_hundredths": 419,
+            "positive_pct": 79.84
+          },
+          {
+            "person_id": "f75f716f-5faa-5228-b045-bc3266f09b3e",
+            "person_name": "Christopher Plummer",
+            "depth": 2,
+            "movie_count": 37,
+            "review_count": 8243,
+            "avg_score_hundredths": 419,
+            "positive_pct": 78.04
+          },
+          {
+            "person_id": "bb876cc5-0f93-5df8-b6d2-612693d4ae57",
+            "person_name": "Ray Winstone",
+            "depth": 2,
+            "movie_count": 18,
+            "review_count": 7937,
+            "avg_score_hundredths": 381,
+            "positive_pct": 67.47
+          },
+          {
+            "person_id": "f67f1e73-de6c-53c0-b6fe-bf205c16cdd9",
+            "person_name": "Alec Baldwin",
+            "depth": 2,
+            "movie_count": 31,
+            "review_count": 7528,
+            "avg_score_hundredths": 398,
+            "positive_pct": 73.21
+          },
+          {
+            "person_id": "d7a217b5-2a09-5f30-94b9-7e4ba3158028",
+            "person_name": "Johnny Depp",
+            "depth": 2,
+            "movie_count": 22,
+            "review_count": 7071,
+            "avg_score_hundredths": 392,
+            "positive_pct": 70.43
+          },
+          {
+            "person_id": "a17ee26d-fd39-5a83-a228-ec16a9c5c322",
+            "person_name": "Mark Wahlberg",
+            "depth": 2,
+            "movie_count": 16,
+            "review_count": 7054,
+            "avg_score_hundredths": 395,
+            "positive_pct": 72.6
+          },
+          {
+            "person_id": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "person_name": "Owen Wilson",
+            "depth": 2,
+            "movie_count": 25,
+            "review_count": 6856,
+            "avg_score_hundredths": 409,
+            "positive_pct": 75.64
+          },
+          {
+            "person_id": "cd3d1f6f-152c-50c3-bf31-95bda49527be",
+            "person_name": "Brian Cox",
+            "depth": 2,
+            "movie_count": 30,
+            "review_count": 6669,
+            "avg_score_hundredths": 382,
+            "positive_pct": 67.25
+          },
+          {
+            "person_id": "253361f5-37f5-5150-8c74-fc0fca944297",
+            "person_name": "Hugh Jackman",
+            "depth": 2,
+            "movie_count": 12,
+            "review_count": 6555,
+            "avg_score_hundredths": 364,
+            "positive_pct": 61.43
+          },
+          {
+            "person_id": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "person_name": "Kevin Spacey",
+            "depth": 2,
+            "movie_count": 27,
+            "review_count": 6528,
+            "avg_score_hundredths": 385,
+            "positive_pct": 68.31
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 1043.6083700005838,
+        "samples_ms": [
+          1043.6083700005838
+        ],
+        "stages": [
+          {
+            "stage": "按层遍历合作网络",
+            "engine": "neo4j",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 8944,
+            "start_ms": 0.03695499981404282,
+            "elapsed_ms": 155.11537000202225,
+            "parallel_group": false,
+            "payload_bytes": 348817
+          },
+          {
+            "stage": "筛选参演电影",
+            "engine": "postgres",
+            "needs": [
+              "按层遍历合作网络"
+            ],
+            "input_rows": 8944,
+            "output_rows": 45770,
+            "start_ms": 155.17449600156397,
+            "elapsed_ms": 394.6204290004971,
+            "parallel_group": false,
+            "payload_bytes": 6092121
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "筛选参演电影"
+            ],
+            "input_rows": 45770,
+            "output_rows": 10566,
+            "start_ms": 549.8172160005197,
+            "elapsed_ms": 454.4837040011771,
+            "parallel_group": false,
+            "payload_bytes": 1304337
+          },
+          {
+            "stage": "演员排名",
+            "engine": "python",
+            "needs": [
+              "筛选参演电影",
+              "聚合电影评论"
+            ],
+            "input_rows": 56336,
+            "output_rows": 10,
+            "start_ms": 1004.3184009991819,
+            "elapsed_ms": 39.26345199943171,
+            "parallel_group": false
+          }
+        ]
+      },
+      {
+        "engine": "federated",
+        "profile": "parallel",
+        "rows": [
+          {
+            "person_id": "43efb302-50b2-5b80-b970-cae10bc0cfc3",
+            "person_name": "Jack Nicholson",
+            "depth": 2,
+            "movie_count": 31,
+            "review_count": 8647,
+            "avg_score_hundredths": 419,
+            "positive_pct": 79.84
+          },
+          {
+            "person_id": "f75f716f-5faa-5228-b045-bc3266f09b3e",
+            "person_name": "Christopher Plummer",
+            "depth": 2,
+            "movie_count": 37,
+            "review_count": 8243,
+            "avg_score_hundredths": 419,
+            "positive_pct": 78.04
+          },
+          {
+            "person_id": "bb876cc5-0f93-5df8-b6d2-612693d4ae57",
+            "person_name": "Ray Winstone",
+            "depth": 2,
+            "movie_count": 18,
+            "review_count": 7937,
+            "avg_score_hundredths": 381,
+            "positive_pct": 67.47
+          },
+          {
+            "person_id": "f67f1e73-de6c-53c0-b6fe-bf205c16cdd9",
+            "person_name": "Alec Baldwin",
+            "depth": 2,
+            "movie_count": 31,
+            "review_count": 7528,
+            "avg_score_hundredths": 398,
+            "positive_pct": 73.21
+          },
+          {
+            "person_id": "d7a217b5-2a09-5f30-94b9-7e4ba3158028",
+            "person_name": "Johnny Depp",
+            "depth": 2,
+            "movie_count": 22,
+            "review_count": 7071,
+            "avg_score_hundredths": 392,
+            "positive_pct": 70.43
+          },
+          {
+            "person_id": "a17ee26d-fd39-5a83-a228-ec16a9c5c322",
+            "person_name": "Mark Wahlberg",
+            "depth": 2,
+            "movie_count": 16,
+            "review_count": 7054,
+            "avg_score_hundredths": 395,
+            "positive_pct": 72.6
+          },
+          {
+            "person_id": "c3fc9e37-17d8-5132-98ff-a463b304aedc",
+            "person_name": "Owen Wilson",
+            "depth": 2,
+            "movie_count": 25,
+            "review_count": 6856,
+            "avg_score_hundredths": 409,
+            "positive_pct": 75.64
+          },
+          {
+            "person_id": "cd3d1f6f-152c-50c3-bf31-95bda49527be",
+            "person_name": "Brian Cox",
+            "depth": 2,
+            "movie_count": 30,
+            "review_count": 6669,
+            "avg_score_hundredths": 382,
+            "positive_pct": 67.25
+          },
+          {
+            "person_id": "253361f5-37f5-5150-8c74-fc0fca944297",
+            "person_name": "Hugh Jackman",
+            "depth": 2,
+            "movie_count": 12,
+            "review_count": 6555,
+            "avg_score_hundredths": 364,
+            "positive_pct": 61.43
+          },
+          {
+            "person_id": "06c98339-4fdb-5567-a079-df8fea79492f",
+            "person_name": "Kevin Spacey",
+            "depth": 2,
+            "movie_count": 27,
+            "review_count": 6528,
+            "avg_score_hundredths": 385,
+            "positive_pct": 68.31
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 1154.1885840015311,
+        "samples_ms": [
+          1154.1885840015311
+        ],
+        "stages": [
+          {
+            "stage": "按层遍历合作网络",
+            "engine": "neo4j",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 8944,
+            "start_ms": 0.05049299943493679,
+            "elapsed_ms": 171.89681500167353,
+            "parallel_group": false,
+            "payload_bytes": 348817
+          },
+          {
+            "stage": "筛选参演电影",
+            "engine": "postgres",
+            "needs": [
+              "按层遍历合作网络"
+            ],
+            "input_rows": 8944,
+            "output_rows": 45770,
+            "start_ms": 171.99548300050083,
+            "elapsed_ms": 429.6297040018544,
+            "parallel_group": false,
+            "payload_bytes": 6092121
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "筛选参演电影"
+            ],
+            "input_rows": 45770,
+            "output_rows": 10566,
+            "start_ms": 601.6556790018512,
+            "elapsed_ms": 512.5942319973547,
+            "parallel_group": false,
+            "payload_bytes": 1304337
+          },
+          {
+            "stage": "演员排名",
+            "engine": "python",
+            "needs": [
+              "筛选参演电影",
+              "聚合电影评论"
+            ],
+            "input_rows": 56336,
+            "output_rows": 10,
+            "start_ms": 1114.2705630009004,
+            "elapsed_ms": 39.879787000245415,
+            "parallel_group": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "similar-films",
+    "snapshot": "bulk_release_v3",
+    "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+    "query": "recommendation",
+    "parameters": {
+      "seed": "Letters From a Killer",
+      "limit": 10
+    },
+    "repeats": 1,
+    "consistent": true,
+    "complete": true,
+    "results": [
+      {
+        "engine": "federated",
+        "profile": "serial",
+        "rows": [
+          {
+            "movie_id": "9bae6b27-667a-5387-891f-095c3fe21574",
+            "title": "Unstoppable",
+            "release_year": 2004,
+            "shared": 0,
+            "same_director": true,
+            "similarity": 0.2,
+            "review_count": 15,
+            "avg_score_hundredths": 280,
+            "recommendation": 0.381883
+          },
+          {
+            "movie_id": "c2ebe8e2-6342-5130-bb58-cd51991ad2d9",
+            "title": "The Outsiders",
+            "release_year": 1983,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.6667,
+            "review_count": 386,
+            "avg_score_hundredths": 435,
+            "recommendation": 0.378132
+          },
+          {
+            "movie_id": "904e1748-f96e-5da9-8561-db3aeba88a28",
+            "title": "Grand Canyon",
+            "release_year": 1991,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.6667,
+            "review_count": 48,
+            "avg_score_hundredths": 471,
+            "recommendation": 0.362804
+          },
+          {
+            "movie_id": "b569cd5c-c3d7-54e5-9e93-e900629b8195",
+            "title": "Collateral",
+            "release_year": 2004,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.5,
+            "review_count": 441,
+            "avg_score_hundredths": 390,
+            "recommendation": 0.337043
+          },
+          {
+            "movie_id": "cbd7bb21-dfbe-56e5-bab3-08c84d1e1365",
+            "title": "City of Joy",
+            "release_year": 1992,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.6667,
+            "review_count": 24,
+            "avg_score_hundredths": 429,
+            "recommendation": 0.336324
+          },
+          {
+            "movie_id": "ffd30b9d-d28e-588c-844a-444e72042209",
+            "title": "The Mack",
+            "release_year": 1973,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.6667,
+            "review_count": 29,
+            "avg_score_hundredths": 421,
+            "recommendation": 0.335747
+          },
+          {
+            "movie_id": "cc91ed77-a7ec-525a-b368-b8674b1672e1",
+            "title": "Perfect Alibi",
+            "release_year": 1995,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 1.0,
+            "review_count": 3,
+            "avg_score_hundredths": 367,
+            "recommendation": 0.335163
+          },
+          {
+            "movie_id": "18331826-2ecd-5e8d-b04a-8be4ce92130b",
+            "title": "Matchstick Men",
+            "release_year": 2003,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.5,
+            "review_count": 126,
+            "avg_score_hundredths": 417,
+            "recommendation": 0.329904
+          },
+          {
+            "movie_id": "930e2d41-a494-56b9-b35e-d5796a70002d",
+            "title": "11:14",
+            "release_year": 2003,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.5,
+            "review_count": 89,
+            "avg_score_hundredths": 427,
+            "recommendation": 0.32895
+          },
+          {
+            "movie_id": "7ec9c676-637c-5e98-bc4b-27a72ea19412",
+            "title": "Cinderella Man",
+            "release_year": 2005,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.2,
+            "review_count": 1044,
+            "avg_score_hundredths": 451,
+            "recommendation": 0.328821
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 319.50072499967064,
+        "samples_ms": [
+          319.50072499967064
+        ],
+        "stages": [
+          {
+            "stage": "定位电影",
+            "engine": "postgres",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 1,
+            "start_ms": 0.015857000107644126,
+            "elapsed_ms": 5.292507998092333,
+            "parallel_group": false,
+            "payload_bytes": 53
+          },
+          {
+            "stage": "查找共同演职员",
+            "engine": "neo4j",
+            "needs": [
+              "定位电影"
+            ],
+            "input_rows": 1,
+            "output_rows": 78,
+            "start_ms": 5.320334999851184,
+            "elapsed_ms": 9.843623000051593,
+            "parallel_group": false,
+            "payload_bytes": 7098
+          },
+          {
+            "stage": "获取影片及类型",
+            "engine": "postgres",
+            "needs": [
+              "定位电影",
+              "查找共同演职员"
+            ],
+            "input_rows": 79,
+            "output_rows": 199,
+            "start_ms": 15.175139000348281,
+            "elapsed_ms": 4.93688799906522,
+            "parallel_group": false,
+            "payload_bytes": 22479
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "查找共同演职员"
+            ],
+            "input_rows": 78,
+            "output_rows": 78,
+            "start_ms": 20.125496997934533,
+            "elapsed_ms": 299.0788530005375,
+            "parallel_group": false,
+            "payload_bytes": 9734
+          },
+          {
+            "stage": "综合推荐",
+            "engine": "python",
+            "needs": [
+              "定位电影",
+              "查找共同演职员",
+              "获取影片及类型",
+              "聚合电影评论"
+            ],
+            "input_rows": 356,
+            "output_rows": 10,
+            "start_ms": 319.22021499849507,
+            "elapsed_ms": 0.2723120014707092,
+            "parallel_group": false
+          }
+        ]
+      },
+      {
+        "engine": "federated",
+        "profile": "parallel",
+        "rows": [
+          {
+            "movie_id": "9bae6b27-667a-5387-891f-095c3fe21574",
+            "title": "Unstoppable",
+            "release_year": 2004,
+            "shared": 0,
+            "same_director": true,
+            "similarity": 0.2,
+            "review_count": 15,
+            "avg_score_hundredths": 280,
+            "recommendation": 0.381883
+          },
+          {
+            "movie_id": "c2ebe8e2-6342-5130-bb58-cd51991ad2d9",
+            "title": "The Outsiders",
+            "release_year": 1983,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.6667,
+            "review_count": 386,
+            "avg_score_hundredths": 435,
+            "recommendation": 0.378132
+          },
+          {
+            "movie_id": "904e1748-f96e-5da9-8561-db3aeba88a28",
+            "title": "Grand Canyon",
+            "release_year": 1991,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.6667,
+            "review_count": 48,
+            "avg_score_hundredths": 471,
+            "recommendation": 0.362804
+          },
+          {
+            "movie_id": "b569cd5c-c3d7-54e5-9e93-e900629b8195",
+            "title": "Collateral",
+            "release_year": 2004,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.5,
+            "review_count": 441,
+            "avg_score_hundredths": 390,
+            "recommendation": 0.337043
+          },
+          {
+            "movie_id": "cbd7bb21-dfbe-56e5-bab3-08c84d1e1365",
+            "title": "City of Joy",
+            "release_year": 1992,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.6667,
+            "review_count": 24,
+            "avg_score_hundredths": 429,
+            "recommendation": 0.336324
+          },
+          {
+            "movie_id": "ffd30b9d-d28e-588c-844a-444e72042209",
+            "title": "The Mack",
+            "release_year": 1973,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.6667,
+            "review_count": 29,
+            "avg_score_hundredths": 421,
+            "recommendation": 0.335747
+          },
+          {
+            "movie_id": "cc91ed77-a7ec-525a-b368-b8674b1672e1",
+            "title": "Perfect Alibi",
+            "release_year": 1995,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 1.0,
+            "review_count": 3,
+            "avg_score_hundredths": 367,
+            "recommendation": 0.335163
+          },
+          {
+            "movie_id": "18331826-2ecd-5e8d-b04a-8be4ce92130b",
+            "title": "Matchstick Men",
+            "release_year": 2003,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.5,
+            "review_count": 126,
+            "avg_score_hundredths": 417,
+            "recommendation": 0.329904
+          },
+          {
+            "movie_id": "930e2d41-a494-56b9-b35e-d5796a70002d",
+            "title": "11:14",
+            "release_year": 2003,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.5,
+            "review_count": 89,
+            "avg_score_hundredths": 427,
+            "recommendation": 0.32895
+          },
+          {
+            "movie_id": "7ec9c676-637c-5e98-bc4b-27a72ea19412",
+            "title": "Cinderella Man",
+            "release_year": 2005,
+            "shared": 1,
+            "same_director": false,
+            "similarity": 0.2,
+            "review_count": 1044,
+            "avg_score_hundredths": 451,
+            "recommendation": 0.328821
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 273.81417699871236,
+        "samples_ms": [
+          273.81417699871236
+        ],
+        "stages": [
+          {
+            "stage": "定位电影",
+            "engine": "postgres",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 1,
+            "start_ms": 0.01789099769666791,
+            "elapsed_ms": 9.58811400050763,
+            "parallel_group": false,
+            "payload_bytes": 53
+          },
+          {
+            "stage": "查找共同演职员",
+            "engine": "neo4j",
+            "needs": [
+              "定位电影"
+            ],
+            "input_rows": 1,
+            "output_rows": 78,
+            "start_ms": 9.619450000172947,
+            "elapsed_ms": 8.475153998006135,
+            "parallel_group": false,
+            "payload_bytes": 7098
+          },
+          {
+            "stage": "获取影片及类型",
+            "engine": "postgres",
+            "needs": [
+              "定位电影",
+              "查找共同演职员"
+            ],
+            "input_rows": 79,
+            "output_rows": 199,
+            "start_ms": 18.26780199917266,
+            "elapsed_ms": 3.7688410011469387,
+            "parallel_group": true,
+            "payload_bytes": 22479
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "查找共同演职员"
+            ],
+            "input_rows": 78,
+            "output_rows": 78,
+            "start_ms": 18.739905000984436,
+            "elapsed_ms": 254.5595109986607,
+            "parallel_group": true,
+            "payload_bytes": 9734
+          },
+          {
+            "stage": "综合推荐",
+            "engine": "python",
+            "needs": [
+              "定位电影",
+              "查找共同演职员",
+              "获取影片及类型",
+              "聚合电影评论"
+            ],
+            "input_rows": 356,
+            "output_rows": 10,
+            "start_ms": 273.37921100115636,
+            "elapsed_ms": 0.2828539982147049,
+            "parallel_group": false
+          }
+        ],
+        "serial_speedup": 1.1668523832539655
+      }
+    ]
+  },
+  {
+    "id": "annual-trend",
+    "snapshot": "bulk_release_v3",
+    "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+    "query": "director_trend",
+    "parameters": {
+      "director": "Steven Spielberg",
+      "start": null,
+      "end": null,
+      "genre": "",
+      "limit": 10
+    },
+    "repeats": 1,
+    "consistent": true,
+    "complete": true,
+    "results": [
+      {
+        "engine": "federated",
+        "profile": "serial",
+        "rows": [
+          {
+            "person_id": "77bff928-bb16-5809-9496-eb6a5623903d",
+            "person_name": "Harrison Ford",
+            "collaborations": 3,
+            "release_year": 1981,
+            "movie_count": 1,
+            "review_count": 98,
+            "avg_score_hundredths": 486,
+            "positive_pct": 98.98
+          },
+          {
+            "person_id": "77bff928-bb16-5809-9496-eb6a5623903d",
+            "person_name": "Harrison Ford",
+            "collaborations": 3,
+            "release_year": 1989,
+            "movie_count": 1,
+            "review_count": 104,
+            "avg_score_hundredths": 475,
+            "positive_pct": 98.08
+          },
+          {
+            "person_id": "77bff928-bb16-5809-9496-eb6a5623903d",
+            "person_name": "Harrison Ford",
+            "collaborations": 3,
+            "release_year": 2008,
+            "movie_count": 1,
+            "review_count": 822,
+            "avg_score_hundredths": 315,
+            "positive_pct": 47.32
+          },
+          {
+            "person_id": "b89b3fd1-2060-5f95-b266-667a6283d275",
+            "person_name": "Tom Hanks",
+            "collaborations": 3,
+            "release_year": 1998,
+            "movie_count": 1,
+            "review_count": 9,
+            "avg_score_hundredths": 500,
+            "positive_pct": 100.0
+          },
+          {
+            "person_id": "b89b3fd1-2060-5f95-b266-667a6283d275",
+            "person_name": "Tom Hanks",
+            "collaborations": 3,
+            "release_year": 2002,
+            "movie_count": 1,
+            "review_count": 254,
+            "avg_score_hundredths": 423,
+            "positive_pct": 83.86
+          },
+          {
+            "person_id": "b89b3fd1-2060-5f95-b266-667a6283d275",
+            "person_name": "Tom Hanks",
+            "collaborations": 3,
+            "release_year": 2004,
+            "movie_count": 1,
+            "review_count": 275,
+            "avg_score_hundredths": 356,
+            "positive_pct": 59.27
+          },
+          {
+            "person_id": "0fb37b1f-1ce1-5b08-bd18-c15239cf3236",
+            "person_name": "Richard Dreyfuss",
+            "collaborations": 2,
+            "release_year": 1975,
+            "movie_count": 1,
+            "review_count": 463,
+            "avg_score_hundredths": 471,
+            "positive_pct": 93.74
+          },
+          {
+            "person_id": "0fb37b1f-1ce1-5b08-bd18-c15239cf3236",
+            "person_name": "Richard Dreyfuss",
+            "collaborations": 2,
+            "release_year": 1989,
+            "movie_count": 1,
+            "review_count": 63,
+            "avg_score_hundredths": 463,
+            "positive_pct": 95.24
+          },
+          {
+            "person_id": "1c13d9c5-fc81-5526-bab0-fe481922cc63",
+            "person_name": "Denholm Elliott",
+            "collaborations": 2,
+            "release_year": 1981,
+            "movie_count": 1,
+            "review_count": 98,
+            "avg_score_hundredths": 486,
+            "positive_pct": 98.98
+          },
+          {
+            "person_id": "1c13d9c5-fc81-5526-bab0-fe481922cc63",
+            "person_name": "Denholm Elliott",
+            "collaborations": 2,
+            "release_year": 1989,
+            "movie_count": 1,
+            "review_count": 104,
+            "avg_score_hundredths": 475,
+            "positive_pct": 98.08
+          },
+          {
+            "person_id": "3ba65738-a2f7-57d5-9fe6-1bf465990751",
+            "person_name": "Tom Cruise",
+            "collaborations": 2,
+            "release_year": 2002,
+            "movie_count": 1,
+            "review_count": 366,
+            "avg_score_hundredths": 414,
+            "positive_pct": 78.69
+          },
+          {
+            "person_id": "3ba65738-a2f7-57d5-9fe6-1bf465990751",
+            "person_name": "Tom Cruise",
+            "collaborations": 2,
+            "release_year": 2005,
+            "movie_count": 1,
+            "review_count": 50,
+            "avg_score_hundredths": 244,
+            "positive_pct": 30.0
+          },
+          {
+            "person_id": "871e582e-fabc-5fe0-a23c-ca555b4a1f08",
+            "person_name": "Murray Hamilton",
+            "collaborations": 2,
+            "release_year": 1975,
+            "movie_count": 1,
+            "review_count": 463,
+            "avg_score_hundredths": 471,
+            "positive_pct": 93.74
+          },
+          {
+            "person_id": "871e582e-fabc-5fe0-a23c-ca555b4a1f08",
+            "person_name": "Murray Hamilton",
+            "collaborations": 2,
+            "release_year": 1979,
+            "movie_count": 1,
+            "review_count": 44,
+            "avg_score_hundredths": 352,
+            "positive_pct": 54.55
+          },
+          {
+            "person_id": "8ad7e8f2-4fce-5d79-aa3f-f84ecd158ff0",
+            "person_name": "Caroline Goodall",
+            "collaborations": 2,
+            "release_year": 1991,
+            "movie_count": 1,
+            "review_count": 112,
+            "avg_score_hundredths": 434,
+            "positive_pct": 86.61
+          },
+          {
+            "person_id": "8ad7e8f2-4fce-5d79-aa3f-f84ecd158ff0",
+            "person_name": "Caroline Goodall",
+            "collaborations": 2,
+            "release_year": 1993,
+            "movie_count": 1,
+            "review_count": 327,
+            "avg_score_hundredths": 469,
+            "positive_pct": 91.74
+          },
+          {
+            "person_id": "9dcf5223-2d7a-5a85-a0a8-7b47d8e3c7a7",
+            "person_name": "Lorraine Gary",
+            "collaborations": 2,
+            "release_year": 1975,
+            "movie_count": 1,
+            "review_count": 463,
+            "avg_score_hundredths": 471,
+            "positive_pct": 93.74
+          },
+          {
+            "person_id": "9dcf5223-2d7a-5a85-a0a8-7b47d8e3c7a7",
+            "person_name": "Lorraine Gary",
+            "collaborations": 2,
+            "release_year": 1979,
+            "movie_count": 1,
+            "review_count": 44,
+            "avg_score_hundredths": 352,
+            "positive_pct": 54.55
+          },
+          {
+            "person_id": "ab936e7b-1cc6-5901-bfbf-6702217dce31",
+            "person_name": "Karen Allen",
+            "collaborations": 2,
+            "release_year": 1981,
+            "movie_count": 1,
+            "review_count": 98,
+            "avg_score_hundredths": 486,
+            "positive_pct": 98.98
+          },
+          {
+            "person_id": "ab936e7b-1cc6-5901-bfbf-6702217dce31",
+            "person_name": "Karen Allen",
+            "collaborations": 2,
+            "release_year": 2008,
+            "movie_count": 1,
+            "review_count": 822,
+            "avg_score_hundredths": 315,
+            "positive_pct": 47.32
+          },
+          {
+            "person_id": "be5b778a-7763-527f-9399-08b222e6fe09",
+            "person_name": "John Rhys-Davies",
+            "collaborations": 2,
+            "release_year": 1981,
+            "movie_count": 1,
+            "review_count": 98,
+            "avg_score_hundredths": 486,
+            "positive_pct": 98.98
+          },
+          {
+            "person_id": "be5b778a-7763-527f-9399-08b222e6fe09",
+            "person_name": "John Rhys-Davies",
+            "collaborations": 2,
+            "release_year": 1989,
+            "movie_count": 1,
+            "review_count": 104,
+            "avg_score_hundredths": 475,
+            "positive_pct": 98.08
+          }
+        ],
+        "row_count": 22,
+        "median_ms": 277.45114999925136,
+        "samples_ms": [
+          277.45114999925136
+        ],
+        "stages": [
+          {
+            "stage": "查找导演合作演员",
+            "engine": "neo4j",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 200,
+            "start_ms": 0.01999400046770461,
+            "elapsed_ms": 8.314350998261943,
+            "parallel_group": false,
+            "payload_bytes": 36647
+          },
+          {
+            "stage": "筛选上映年份",
+            "engine": "postgres",
+            "needs": [
+              "查找导演合作演员"
+            ],
+            "input_rows": 200,
+            "output_rows": 20,
+            "start_ms": 8.34474300063448,
+            "elapsed_ms": 2.218622998043429,
+            "parallel_group": false,
+            "payload_bytes": 1441
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "筛选上映年份"
+            ],
+            "input_rows": 20,
+            "output_rows": 20,
+            "start_ms": 10.576304001006065,
+            "elapsed_ms": 266.6106180004135,
+            "parallel_group": false,
+            "payload_bytes": 2544
+          },
+          {
+            "stage": "按合作演员及年份汇总",
+            "engine": "python",
+            "needs": [
+              "查找导演合作演员",
+              "筛选上映年份",
+              "聚合电影评论"
+            ],
+            "input_rows": 240,
+            "output_rows": 22,
+            "start_ms": 277.2048500009987,
+            "elapsed_ms": 0.23679699734202586,
+            "parallel_group": false
+          }
+        ]
+      },
+      {
+        "engine": "federated",
+        "profile": "parallel",
+        "rows": [
+          {
+            "person_id": "77bff928-bb16-5809-9496-eb6a5623903d",
+            "person_name": "Harrison Ford",
+            "collaborations": 3,
+            "release_year": 1981,
+            "movie_count": 1,
+            "review_count": 98,
+            "avg_score_hundredths": 486,
+            "positive_pct": 98.98
+          },
+          {
+            "person_id": "77bff928-bb16-5809-9496-eb6a5623903d",
+            "person_name": "Harrison Ford",
+            "collaborations": 3,
+            "release_year": 1989,
+            "movie_count": 1,
+            "review_count": 104,
+            "avg_score_hundredths": 475,
+            "positive_pct": 98.08
+          },
+          {
+            "person_id": "77bff928-bb16-5809-9496-eb6a5623903d",
+            "person_name": "Harrison Ford",
+            "collaborations": 3,
+            "release_year": 2008,
+            "movie_count": 1,
+            "review_count": 822,
+            "avg_score_hundredths": 315,
+            "positive_pct": 47.32
+          },
+          {
+            "person_id": "b89b3fd1-2060-5f95-b266-667a6283d275",
+            "person_name": "Tom Hanks",
+            "collaborations": 3,
+            "release_year": 1998,
+            "movie_count": 1,
+            "review_count": 9,
+            "avg_score_hundredths": 500,
+            "positive_pct": 100.0
+          },
+          {
+            "person_id": "b89b3fd1-2060-5f95-b266-667a6283d275",
+            "person_name": "Tom Hanks",
+            "collaborations": 3,
+            "release_year": 2002,
+            "movie_count": 1,
+            "review_count": 254,
+            "avg_score_hundredths": 423,
+            "positive_pct": 83.86
+          },
+          {
+            "person_id": "b89b3fd1-2060-5f95-b266-667a6283d275",
+            "person_name": "Tom Hanks",
+            "collaborations": 3,
+            "release_year": 2004,
+            "movie_count": 1,
+            "review_count": 275,
+            "avg_score_hundredths": 356,
+            "positive_pct": 59.27
+          },
+          {
+            "person_id": "0fb37b1f-1ce1-5b08-bd18-c15239cf3236",
+            "person_name": "Richard Dreyfuss",
+            "collaborations": 2,
+            "release_year": 1975,
+            "movie_count": 1,
+            "review_count": 463,
+            "avg_score_hundredths": 471,
+            "positive_pct": 93.74
+          },
+          {
+            "person_id": "0fb37b1f-1ce1-5b08-bd18-c15239cf3236",
+            "person_name": "Richard Dreyfuss",
+            "collaborations": 2,
+            "release_year": 1989,
+            "movie_count": 1,
+            "review_count": 63,
+            "avg_score_hundredths": 463,
+            "positive_pct": 95.24
+          },
+          {
+            "person_id": "1c13d9c5-fc81-5526-bab0-fe481922cc63",
+            "person_name": "Denholm Elliott",
+            "collaborations": 2,
+            "release_year": 1981,
+            "movie_count": 1,
+            "review_count": 98,
+            "avg_score_hundredths": 486,
+            "positive_pct": 98.98
+          },
+          {
+            "person_id": "1c13d9c5-fc81-5526-bab0-fe481922cc63",
+            "person_name": "Denholm Elliott",
+            "collaborations": 2,
+            "release_year": 1989,
+            "movie_count": 1,
+            "review_count": 104,
+            "avg_score_hundredths": 475,
+            "positive_pct": 98.08
+          },
+          {
+            "person_id": "3ba65738-a2f7-57d5-9fe6-1bf465990751",
+            "person_name": "Tom Cruise",
+            "collaborations": 2,
+            "release_year": 2002,
+            "movie_count": 1,
+            "review_count": 366,
+            "avg_score_hundredths": 414,
+            "positive_pct": 78.69
+          },
+          {
+            "person_id": "3ba65738-a2f7-57d5-9fe6-1bf465990751",
+            "person_name": "Tom Cruise",
+            "collaborations": 2,
+            "release_year": 2005,
+            "movie_count": 1,
+            "review_count": 50,
+            "avg_score_hundredths": 244,
+            "positive_pct": 30.0
+          },
+          {
+            "person_id": "871e582e-fabc-5fe0-a23c-ca555b4a1f08",
+            "person_name": "Murray Hamilton",
+            "collaborations": 2,
+            "release_year": 1975,
+            "movie_count": 1,
+            "review_count": 463,
+            "avg_score_hundredths": 471,
+            "positive_pct": 93.74
+          },
+          {
+            "person_id": "871e582e-fabc-5fe0-a23c-ca555b4a1f08",
+            "person_name": "Murray Hamilton",
+            "collaborations": 2,
+            "release_year": 1979,
+            "movie_count": 1,
+            "review_count": 44,
+            "avg_score_hundredths": 352,
+            "positive_pct": 54.55
+          },
+          {
+            "person_id": "8ad7e8f2-4fce-5d79-aa3f-f84ecd158ff0",
+            "person_name": "Caroline Goodall",
+            "collaborations": 2,
+            "release_year": 1991,
+            "movie_count": 1,
+            "review_count": 112,
+            "avg_score_hundredths": 434,
+            "positive_pct": 86.61
+          },
+          {
+            "person_id": "8ad7e8f2-4fce-5d79-aa3f-f84ecd158ff0",
+            "person_name": "Caroline Goodall",
+            "collaborations": 2,
+            "release_year": 1993,
+            "movie_count": 1,
+            "review_count": 327,
+            "avg_score_hundredths": 469,
+            "positive_pct": 91.74
+          },
+          {
+            "person_id": "9dcf5223-2d7a-5a85-a0a8-7b47d8e3c7a7",
+            "person_name": "Lorraine Gary",
+            "collaborations": 2,
+            "release_year": 1975,
+            "movie_count": 1,
+            "review_count": 463,
+            "avg_score_hundredths": 471,
+            "positive_pct": 93.74
+          },
+          {
+            "person_id": "9dcf5223-2d7a-5a85-a0a8-7b47d8e3c7a7",
+            "person_name": "Lorraine Gary",
+            "collaborations": 2,
+            "release_year": 1979,
+            "movie_count": 1,
+            "review_count": 44,
+            "avg_score_hundredths": 352,
+            "positive_pct": 54.55
+          },
+          {
+            "person_id": "ab936e7b-1cc6-5901-bfbf-6702217dce31",
+            "person_name": "Karen Allen",
+            "collaborations": 2,
+            "release_year": 1981,
+            "movie_count": 1,
+            "review_count": 98,
+            "avg_score_hundredths": 486,
+            "positive_pct": 98.98
+          },
+          {
+            "person_id": "ab936e7b-1cc6-5901-bfbf-6702217dce31",
+            "person_name": "Karen Allen",
+            "collaborations": 2,
+            "release_year": 2008,
+            "movie_count": 1,
+            "review_count": 822,
+            "avg_score_hundredths": 315,
+            "positive_pct": 47.32
+          },
+          {
+            "person_id": "be5b778a-7763-527f-9399-08b222e6fe09",
+            "person_name": "John Rhys-Davies",
+            "collaborations": 2,
+            "release_year": 1981,
+            "movie_count": 1,
+            "review_count": 98,
+            "avg_score_hundredths": 486,
+            "positive_pct": 98.98
+          },
+          {
+            "person_id": "be5b778a-7763-527f-9399-08b222e6fe09",
+            "person_name": "John Rhys-Davies",
+            "collaborations": 2,
+            "release_year": 1989,
+            "movie_count": 1,
+            "review_count": 104,
+            "avg_score_hundredths": 475,
+            "positive_pct": 98.08
+          }
+        ],
+        "row_count": 22,
+        "median_ms": 282.89300499818637,
+        "samples_ms": [
+          282.89300499818637
+        ],
+        "stages": [
+          {
+            "stage": "查找导演合作演员",
+            "engine": "neo4j",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 200,
+            "start_ms": 0.023854001483414322,
+            "elapsed_ms": 8.401612998568453,
+            "parallel_group": false,
+            "payload_bytes": 36647
+          },
+          {
+            "stage": "筛选上映年份",
+            "engine": "postgres",
+            "needs": [
+              "查找导演合作演员"
+            ],
+            "input_rows": 200,
+            "output_rows": 20,
+            "start_ms": 8.441762998700142,
+            "elapsed_ms": 1.7049119996954687,
+            "parallel_group": false,
+            "payload_bytes": 1441
+          },
+          {
+            "stage": "聚合电影评论",
+            "engine": "spark",
+            "needs": [
+              "筛选上映年份"
+            ],
+            "input_rows": 20,
+            "output_rows": 20,
+            "start_ms": 10.163589999137912,
+            "elapsed_ms": 272.38585600207443,
+            "parallel_group": false,
+            "payload_bytes": 2544
+          },
+          {
+            "stage": "按合作演员及年份汇总",
+            "engine": "python",
+            "needs": [
+              "查找导演合作演员",
+              "筛选上映年份",
+              "聚合电影评论"
+            ],
+            "input_rows": 240,
+            "output_rows": 22,
+            "start_ms": 282.56608299852815,
+            "elapsed_ms": 0.3188350019627251,
+            "parallel_group": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quality-pairs",
+    "snapshot": "bulk_release_v3",
+    "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+    "query": "quality_network",
+    "parameters": {
+      "threshold": 1000,
+      "minimum": 40,
+      "start": null,
+      "end": null,
+      "genre": "",
+      "limit": 10
+    },
+    "repeats": 1,
+    "consistent": true,
+    "complete": true,
+    "results": [
+      {
+        "engine": "federated",
+        "profile": "serial",
+        "rows": [
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_b": "Emma Watson",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "21e54e19-c940-5b66-bf38-e0541f684403",
+            "name_b": "Veronica Clifford",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "3b24c910-801d-5730-aeab-a572882d24cb",
+            "name_b": "Richard Griffiths",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "46e3de29-0cb6-5862-9f55-fd0644cfeea8",
+            "name_b": "Fiona Shaw",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "5f0fe570-cfbc-5a26-b9d5-3c2df0c8ee43",
+            "name_b": "Richard Harris",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "71b30cd5-098b-59e2-bc2d-5a45aeb6fd8b",
+            "name_b": "Jim Norton",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "02f8cf50-3b7c-519d-8a73-0be0fc5e3fa4",
+            "name_a": "Craig Bierko",
+            "films_a": 1,
+            "person_b": "36a28002-878f-5e38-9940-a5948b5a30f9",
+            "name_b": "Connor Price",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 502.1403749997262,
+        "samples_ms": [
+          502.1403749997262
+        ],
+        "stages": [
+          {
+            "stage": "筛选高口碑电影",
+            "engine": "spark",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 17,
+            "start_ms": 0.025176999770337716,
+            "elapsed_ms": 275.3411960002268,
+            "parallel_group": false,
+            "payload_bytes": 885
+          },
+          {
+            "stage": "限定年份与类型",
+            "engine": "postgres",
+            "needs": [
+              "筛选高口碑电影"
+            ],
+            "input_rows": 17,
+            "output_rows": 17,
+            "start_ms": 275.37879699957557,
+            "elapsed_ms": 1.9124089994875249,
+            "parallel_group": false,
+            "payload_bytes": 885
+          },
+          {
+            "stage": "提取去重演员关系",
+            "engine": "neo4j",
+            "needs": [
+              "限定年份与类型"
+            ],
+            "input_rows": 17,
+            "output_rows": 169,
+            "start_ms": 277.30406100090477,
+            "elapsed_ms": 7.234446999063948,
+            "parallel_group": false,
+            "payload_bytes": 22481
+          },
+          {
+            "stage": "合作网络排名",
+            "engine": "spark",
+            "needs": [
+              "限定年份与类型",
+              "提取去重演员关系"
+            ],
+            "input_rows": 186,
+            "output_rows": 10,
+            "start_ms": 284.54964100092184,
+            "elapsed_ms": 217.56995499890763,
+            "parallel_group": false
+          }
+        ]
+      },
+      {
+        "engine": "federated",
+        "profile": "parallel",
+        "rows": [
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "1dba27bf-8259-56a9-b21c-21883c535895",
+            "name_b": "Emma Watson",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "21e54e19-c940-5b66-bf38-e0541f684403",
+            "name_b": "Veronica Clifford",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "3b24c910-801d-5730-aeab-a572882d24cb",
+            "name_b": "Richard Griffiths",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "46e3de29-0cb6-5862-9f55-fd0644cfeea8",
+            "name_b": "Fiona Shaw",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "5f0fe570-cfbc-5a26-b9d5-3c2df0c8ee43",
+            "name_b": "Richard Harris",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "71b30cd5-098b-59e2-bc2d-5a45aeb6fd8b",
+            "name_b": "Jim Norton",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "7e0dfa7d-ac18-571b-929f-21c771c01649",
+            "name_b": "Daniel Radcliffe",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "9656aff4-b837-5cc0-b669-d702eabf6835",
+            "name_b": "Rupert Grint",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "008b05f8-a4bb-59cf-a1fd-32fd29d1bc9b",
+            "name_a": "Toby Jones",
+            "films_a": 1,
+            "person_b": "a5fd1ff3-8ae1-558d-8ee8-a566871e6d44",
+            "name_b": "Harry Melling",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          },
+          {
+            "person_a": "02f8cf50-3b7c-519d-8a73-0be0fc5e3fa4",
+            "name_a": "Craig Bierko",
+            "films_a": 1,
+            "person_b": "36a28002-878f-5e38-9940-a5948b5a30f9",
+            "name_b": "Connor Price",
+            "films_b": 1,
+            "movie_count": 1,
+            "qualified": 17
+          }
+        ],
+        "row_count": 10,
+        "median_ms": 456.2604749989987,
+        "samples_ms": [
+          456.2604749989987
+        ],
+        "stages": [
+          {
+            "stage": "筛选高口碑电影",
+            "engine": "spark",
+            "needs": [],
+            "input_rows": 0,
+            "output_rows": 17,
+            "start_ms": 0.022100000933278352,
+            "elapsed_ms": 244.7530569988885,
+            "parallel_group": false,
+            "payload_bytes": 885
+          },
+          {
+            "stage": "限定年份与类型",
+            "engine": "postgres",
+            "needs": [
+              "筛选高口碑电影"
+            ],
+            "input_rows": 17,
+            "output_rows": 17,
+            "start_ms": 244.7916829987662,
+            "elapsed_ms": 1.7241870009456761,
+            "parallel_group": false,
+            "payload_bytes": 885
+          },
+          {
+            "stage": "提取去重演员关系",
+            "engine": "neo4j",
+            "needs": [
+              "限定年份与类型"
+            ],
+            "input_rows": 17,
+            "output_rows": 169,
+            "start_ms": 246.53331900117337,
+            "elapsed_ms": 13.859798997145845,
+            "parallel_group": false,
+            "payload_bytes": 22481
+          },
+          {
+            "stage": "合作网络排名",
+            "engine": "spark",
+            "needs": [
+              "限定年份与类型",
+              "提取去重演员关系"
+            ],
+            "input_rows": 186,
+            "output_rows": 10,
+            "start_ms": 260.4049359979399,
+            "elapsed_ms": 195.83502800014685,
+            "parallel_group": false
+          }
+        ]
+      }
+    ]
+  }
+]

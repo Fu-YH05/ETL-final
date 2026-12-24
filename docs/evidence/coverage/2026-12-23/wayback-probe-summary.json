@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-23T12:55:57.733114+00:00",
+  "selection": "pending + untitled_not_inspected + no candidate title in UCSD 2014/2018",
+  "requested": 3,
+  "selected": 3,
+  "total_raw_reviews": 2806,
+  "total_valid_reviews": 2806,
+  "wayback": {
+    "available": 0,
+    "no_snapshot": 0,
+    "network_error": 1,
+    "not_requested": 0,
+    "skipped": 2
+  },
+  "wayback_error": "URLError: <urlopen error _ssl.c:1063: The handshake operation timed out>",
+  "samples_per_asin": 3,
+  "output": ".tmp\\pending-pilot\\wayback-test.csv",
+  "note": "Wayback CDX only checks availability; archived page title parsing is a separate step."
+}

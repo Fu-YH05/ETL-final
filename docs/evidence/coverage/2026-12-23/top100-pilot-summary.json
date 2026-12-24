@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-23T14:32:41.302519+00:00",
+  "selection": "pending + untitled_not_inspected + no candidate title in UCSD 2014/2018",
+  "requested": 100,
+  "selected": 100,
+  "total_raw_reviews": 85287,
+  "total_valid_reviews": 85287,
+  "wayback": {
+    "available": 0,
+    "no_snapshot": 0,
+    "network_error": 0,
+    "not_requested": 100,
+    "skipped": 0
+  },
+  "wayback_error": null,
+  "samples_per_asin": 3,
+  "unique_review_sample_combinations": 16,
+  "top20_unique_review_sample_combinations": 5,
+  "sample_independence_note": "三条评论正文组合相同的 ASIN 不是独立样本；15/20 不是独立准确率估计",
+  "output": "top100-pilot.csv",
+  "note": "Wayback CDX only checks availability; archived page title parsing is a separate step."
+}

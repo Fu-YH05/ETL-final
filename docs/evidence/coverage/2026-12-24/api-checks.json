@@ -1,0 +1,181 @@
+{
+  "lineage": [
+    {
+      "kind": "title",
+      "value": "Harry Potter",
+      "summary": {
+        "page_links": 0,
+        "sum_movie_distinct_pages": 0,
+        "distinct_pages": 0,
+        "active_movies": 8,
+        "active_products": 17,
+        "needs_review_movies": 10,
+        "needs_review_products": 10,
+        "merged_movies": 0,
+        "merged_products": 0,
+        "movie_entities": 18,
+        "editions": 27,
+        "confirmed_products": 17,
+        "pending_active_products": 0,
+        "movie_page_links": 0,
+        "movie_distinct_pages": 0,
+        "query_page_links": 0,
+        "query_distinct_pages": 0,
+        "merge_decisions": 0
+      },
+      "title": "Harry Potter"
+    },
+    {
+      "kind": "title",
+      "value": "Letters From a Killer",
+      "summary": {
+        "page_links": 2,
+        "sum_movie_distinct_pages": 2,
+        "distinct_pages": 2,
+        "active_movies": 1,
+        "active_products": 2,
+        "needs_review_movies": 0,
+        "needs_review_products": 0,
+        "merged_movies": 2,
+        "merged_products": 0,
+        "movie_entities": 3,
+        "editions": 2,
+        "confirmed_products": 2,
+        "pending_active_products": 0,
+        "movie_page_links": 2,
+        "movie_distinct_pages": 2,
+        "query_page_links": 2,
+        "query_distinct_pages": 2,
+        "merge_decisions": 3
+      },
+      "title": "Letters From a Killer"
+    },
+    {
+      "kind": "asin",
+      "value": "B00003CXI0",
+      "summary": {
+        "active_movies": 1,
+        "merged_movies": 0,
+        "needs_review_movies": 0,
+        "movie_entities": 1,
+        "editions": 3,
+        "active_products": 3,
+        "confirmed_products": 3,
+        "pending_active_products": 0,
+        "needs_review_products": 0,
+        "merged_products": 0,
+        "movie_page_links": 0,
+        "movie_distinct_pages": 0,
+        "query_page_links": 0,
+        "query_distinct_pages": 0,
+        "merge_decisions": 0
+      },
+      "title": "Harry Potter and the Sorcerer's Stone"
+    },
+    {
+      "kind": "movie_id",
+      "value": "31ea72b5-9342-5d3e-81b2-9c1af8341153",
+      "summary": {
+        "active_movies": 1,
+        "merged_movies": 0,
+        "needs_review_movies": 0,
+        "movie_entities": 1,
+        "editions": 3,
+        "active_products": 3,
+        "confirmed_products": 3,
+        "pending_active_products": 0,
+        "needs_review_products": 0,
+        "merged_products": 0,
+        "movie_page_links": 0,
+        "movie_distinct_pages": 0,
+        "query_page_links": 0,
+        "query_distinct_pages": 0,
+        "merge_decisions": 0
+      },
+      "title": "Harry Potter and the Sorcerer's Stone"
+    },
+    {
+      "kind": "page_url",
+      "value": "https://www.amazon.com/dp/0005445825",
+      "summary": {
+        "active_movies": 0,
+        "merged_movies": 0,
+        "needs_review_movies": 1,
+        "movie_entities": 1,
+        "editions": 1,
+        "active_products": 0,
+        "confirmed_products": 0,
+        "pending_active_products": 0,
+        "needs_review_products": 1,
+        "merged_products": 0,
+        "movie_page_links": 1,
+        "movie_distinct_pages": 1,
+        "query_page_links": 1,
+        "query_distinct_pages": 1,
+        "merge_decisions": 0
+      },
+      "title": "UFOs : The Hidden Truth"
+    },
+    {
+      "kind": "review_id",
+      "value": "00000609-3df8-07cc-334a-de0e903973aa",
+      "summary": {
+        "active_movies": 1,
+        "merged_movies": 0,
+        "needs_review_movies": 0,
+        "movie_entities": 1,
+        "editions": 1,
+        "active_products": 1,
+        "confirmed_products": 1,
+        "pending_active_products": 0,
+        "needs_review_products": 0,
+        "merged_products": 0,
+        "movie_page_links": 0,
+        "movie_distinct_pages": 0,
+        "query_page_links": 0,
+        "query_distinct_pages": 0,
+        "merge_decisions": 0
+      },
+      "title": "The League of Extraordinary Gentlemen"
+    }
+  ],
+  "coverage": {
+    "totals": {
+      "products": 253059,
+      "raw_reviews": 7911684,
+      "valid_reviews": 7911595,
+      "movie_products": 16433,
+      "movie_raw_reviews": 664273,
+      "movie_valid_reviews": 664264,
+      "pending_products": 232336,
+      "pending_raw_reviews": 7102938,
+      "pending_valid_reviews": 7102862,
+      "movie_product_share": 6.49,
+      "movie_valid_review_share": 8.4,
+      "pending_product_share": 91.81,
+      "pending_valid_review_share": 89.78
+    },
+    "v4_candidate": {
+      "products": 231823,
+      "valid_reviews": 7088873,
+      "movie_class_products": 15446,
+      "high_confidence_products": 40,
+      "high_confidence_valid_reviews": 539,
+      "candidate_products": 9766,
+      "candidate_valid_reviews": 143356,
+      "ambiguous_products": 5640,
+      "ambiguous_valid_reviews": 121585,
+      "unresolved_products": 216377,
+      "unresolved_valid_reviews": 6823393
+    },
+    "quality_gate": {
+      "source": "live_read_only",
+      "passed": 17,
+      "total": 17,
+      "failed": 0,
+      "checked_at": "2026-12-24T04:14:11.506528+00:00",
+      "duration_ms": 108380,
+      "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b"
+    }
+  }
+}

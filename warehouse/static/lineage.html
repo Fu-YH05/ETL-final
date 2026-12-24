@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据溯源中心</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/lineage.js" defer></script>
+</head>
+<body>
+  <header><div class="header-inner"><h1>数据溯源中心</h1><nav class="nav"><a href="/">单库分析</a><a href="/federation">多数据库协作</a><a href="/coverage">覆盖率看板</a><a href="/lineage" aria-current="page">数据溯源</a></nav><span id="snapshot"></span></div></header>
+  <main>
+    <section class="panel">
+      <h2>按任意电影、商品、网页或评论追溯</h2>
+      <p class="muted">片名关键词、ASIN、movie_id、Amazon 网页 URL、review_id 均可查询；合并原因来自 ETL 层，网页数、额外网页数和合并决策数分开显示。</p>
+      <form id="lineage-form">
+        <div class="form-grid">
+          <label>查询类型<select id="kind">
+            <option value="title">片名关键词 / 系列</option>
+            <option value="asin">Amazon ASIN</option>
+            <option value="movie_id">movie_id</option>
+            <option value="page_url">网页 URL</option>
+            <option value="review_id">review_id</option>
+          </select></label>
+          <label>查询值<input id="value" maxlength="300" required></label>
+        </div>
+        <button id="run" type="submit">查询血缘</button>
+      </form>
+      <div class="examples">
+        <button type="button" data-kind="title" data-value="Harry Potter">Harry Potter</button>
+        <button type="button" data-kind="title" data-value="Letters From a Killer">Letters From a Killer</button>
+        <button type="button" data-kind="asin" data-value="B00003CXI0">HP 第一部 VHS</button>
+        <button type="button" data-kind="asin" data-value="B00003CXI1">HP 第一部 DVD</button>
+        <button type="button" data-kind="movie_id" data-value="31ea72b5-9342-5d3e-81b2-9c1af8341153">HP 第一部 movie_id</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel" id="summary-panel" hidden>
+      <h2>血缘摘要</h2>
+      <div class="cards" id="summary"></div>
+      <div id="path" class="path"></div>
+      <p class="muted" id="note"></p>
+    </section>
+    <section class="panel" id="movies-panel" hidden>
+      <h2>电影与版本</h2>
+      <div id="movies"></div>
+    </section>
+    <section class="panel" id="products-panel" hidden>
+      <h2>原始商品</h2>
+      <div class="table-scroll" id="products"></div>
+    </section>
+    <section class="panel" id="pages-panel" hidden>
+      <h2>来源网页</h2>
+      <div class="table-scroll" id="pages"></div>
+    </section>
+    <section class="panel" id="merges-panel" hidden>
+      <h2>合并原因与决策</h2>
+      <div class="table-scroll" id="merges"></div>
+    </section>
+    <section class="panel" id="review-panel" hidden>
+      <h2>评论与原始记录</h2>
+      <div class="table-scroll" id="review"></div>
+    </section>
+  </main>
+</body>
+</html>

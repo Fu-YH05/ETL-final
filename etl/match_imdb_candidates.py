@@ -5,14 +5,58 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from uuid import NAMESPACE_URL,uuid5
 from .local_db import dsn
+from .product_movie import PRODUCT_MOVIE_UPSERT
 
 ROOT=Path(__file__).resolve().parents[1]
 RULE='imdb-candidate-v1'
 ALLOWED_TYPES={'movie','short','tvMovie','tvSeries','tvMiniSeries','tvEpisode','video','tvSpecial'}
+
+CANDIDATE_UPSERT = '''INSERT INTO external_work_candidate(product_id,external_source,external_id,
+    source_record_id,work_type,primary_title,original_title,start_year,genres,score,
+    decision_status,evidence,rule_version) VALUES (%s,'imdb',%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    ON CONFLICT(product_id,external_source,external_id) DO UPDATE SET
+    score=GREATEST(external_work_candidate.score, excluded.score),
+    decision_status=CASE
+        WHEN external_work_candidate.score > excluded.score
+          OR (external_work_candidate.score = excluded.score AND external_work_candidate.decision_status='auto_link')
+        THEN external_work_candidate.decision_status ELSE excluded.decision_status END,
+    evidence=CASE
+        WHEN external_work_candidate.score > excluded.score
+          OR (external_work_candidate.score = excluded.score AND external_work_candidate.decision_status='auto_link')
+        THEN external_work_candidate.evidence ELSE excluded.evidence END,
+    rule_version=CASE
+        WHEN external_work_candidate.score > excluded.score
+          OR (external_work_candidate.score = excluded.score AND external_work_candidate.decision_status='auto_link')
+        THEN external_work_candidate.rule_version ELSE excluded.rule_version END,
+    source_record_id=CASE
+        WHEN external_work_candidate.score > excluded.score
+          OR (external_work_candidate.score = excluded.score AND external_work_candidate.decision_status='auto_link')
+        THEN external_work_candidate.source_record_id ELSE excluded.source_record_id END,
+    work_type=CASE
+        WHEN external_work_candidate.score > excluded.score
+          OR (external_work_candidate.score = excluded.score AND external_work_candidate.decision_status='auto_link')
+        THEN external_work_candidate.work_type ELSE excluded.work_type END,
+    primary_title=CASE
+        WHEN external_work_candidate.score > excluded.score
+          OR (external_work_candidate.score = excluded.score AND external_work_candidate.decision_status='auto_link')
+        THEN external_work_candidate.primary_title ELSE excluded.primary_title END,
+    original_title=CASE
+        WHEN external_work_candidate.score > excluded.score
+          OR (external_work_candidate.score = excluded.score AND external_work_candidate.decision_status='auto_link')
+        THEN external_work_candidate.original_title ELSE excluded.original_title END,
+    start_year=CASE
+        WHEN external_work_candidate.score > excluded.score
+          OR (external_work_candidate.score = excluded.score AND external_work_candidate.decision_status='auto_link')
+        THEN external_work_candidate.start_year ELSE excluded.start_year END,
+    genres=CASE
+        WHEN external_work_candidate.score > excluded.score
+          OR (external_work_candidate.score = excluded.score AND external_work_candidate.decision_status='auto_link')
+        THEN external_work_candidate.genres ELSE excluded.genres END
+    RETURNING decision_status, score, evidence, rule_version'''
 
 
 def norm(value):
@@ -149,6 +193,7 @@ def run(import_report='data/pilot/reference/reference_product_import.json'):
     from psycopg.types.json import Jsonb
     migration=(ROOT/'sql/migrations/compact_003_candidates.sql').read_text(encoding='utf-8')
     file_hashes={name:evidence(ROOT/f'data/external/{name}.tsv.gz') for name in ('title.basics','title.crew','title.principals','name.basics')}
+    persisted_rows=[]
     with psycopg.connect(dsn(),autocommit=True) as conn:
         conn.execute(migration)
         with conn.transaction():
@@ -171,21 +216,21 @@ def run(import_report='data/pilot/reference/reference_product_import.json'):
                     sid=source_id('title.basics',row['tconst'],row['line_hash'])
                     ev=dict(bases=row['bases'],contributions=row['contributions'],director_overlap=row['director_overlap'],
                             actor_overlap=row['actor_overlap'],decision=decisions[asin])
-                    conn.execute('''INSERT INTO external_work_candidate(product_id,external_source,external_id,
-                        source_record_id,work_type,primary_title,original_title,start_year,genres,score,
-                        decision_status,evidence,rule_version) VALUES (%s,'imdb',%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                        ON CONFLICT(product_id,external_source,external_id) DO UPDATE SET score=excluded.score,
-                        decision_status=excluded.decision_status,evidence=excluded.evidence,rule_version=excluded.rule_version''',
-                        (asin,row['tconst'],sid,row['work_type'],row['primary_title'],row['original_title'],row['start_year'],
-                         row['genres'],row['score'],row['decision_status'],Jsonb(ev),RULE))
-                    if row['decision_status']=='auto_link':
+                    candidate = conn.execute(CANDIDATE_UPSERT, (
+                        asin, row['tconst'], sid, row['work_type'], row['primary_title'],
+                        row['original_title'], row['start_year'], row['genres'], row['score'],
+                        row['decision_status'], Jsonb(ev), RULE)).fetchone()
+                    persisted_rows.append(dict(
+                        product_id=asin, external_id=row['tconst'],
+                        decision_status=candidate[0], score=str(candidate[1]),
+                        rule_version=candidate[3],
+                    ))
+                    if candidate[0] == 'auto_link':
                         movie_id=uuid5(NAMESPACE_URL,f'imdb:{row["tconst"]}')
                         conn.execute("INSERT INTO movie(movie_id,canonical_title,status) VALUES (%s,%s,'active') ON CONFLICT DO NOTHING",
                                      (movie_id,row['primary_title']))
-                        conn.execute('''INSERT INTO product_movie(product_id,movie_id,relation_type,confidence,evidence,rule_version)
-                            VALUES (%s,%s,'edition_of',%s,%s,%s) ON CONFLICT(product_id,movie_id) DO UPDATE SET
-                            confidence=excluded.confidence,evidence=excluded.evidence,rule_version=excluded.rule_version''',
-                            (asin,movie_id,row['score'],Jsonb(ev),RULE))
+                        conn.execute(PRODUCT_MOVIE_UPSERT,
+                            (asin, movie_id, candidate[1], Jsonb(candidate[2]), candidate[3]))
             for credit in credit_rows:
                 for asin,rows in scored.items():
                     if not any(row['tconst']==credit['tconst'] for row in rows) or credit['nconst'] not in people: continue
@@ -198,8 +243,19 @@ def run(import_report='data/pilot/reference/reference_product_import.json'):
                         external_person_id,category,billing_order,source_record_id,evidence)
                         VALUES (%s,'imdb',%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING''',
                         (asin,credit['tconst'],credit['nconst'],credit['category'],credit['ordering'],sid,Jsonb(dict(rule_version=RULE))))
+    persisted_by_asin=defaultdict(list)
+    for row in persisted_rows:
+        persisted_by_asin[row['product_id']].append(row)
+    persisted_decisions={}
+    for asin, rows in persisted_by_asin.items():
+        top=sorted(rows,key=lambda row:(-float(row['score']),row['external_id']))[0]
+        persisted_decisions[asin]=dict(top=top['external_id'],status=top['decision_status'],
+                                       score=top['score'],rule_version=top['rule_version'])
     report=dict(rule_version=RULE,products=len(products),candidate_works=len(candidates),candidate_people=len(people),
-        status_counts=dict(summary),decisions=decisions,scored=scored)
+        status_counts=dict(summary),decisions=decisions,scored=scored,
+        calculated_status_counts=dict(summary),calculated_decisions=decisions,
+        persisted_status_counts=dict(Counter(row['decision_status'] for row in persisted_rows)),
+        persisted_decisions=persisted_decisions)
     output=ROOT/'data/pilot/reference/imdb_candidate_report.json'
     output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({key:report[key] for key in ('products','candidate_works','candidate_people','status_counts')}))

@@ -20,6 +20,7 @@ def module_env(**extra):
         'PATH': '/usr/local/bin:' + os.environ.get('PATH', ''),
         'PYTHONPATH': PROJECT,
         'ETL_DSN': os.environ.get('ETL_DSN', ''),
+        'ETL_DATABASE_OVERRIDE': os.environ.get('ETL_DATABASE_OVERRIDE', ''),
         'ETL_ORCHESTRATOR_RUN_ID': '{{ dag_run.run_id }}',
         'ETL_REPORT_SUBDIR': '{{ dag_run.run_id }}',
     }

@@ -1,0 +1,23 @@
+[2026-12-23T09:28:12.781+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-23T09:28:12.848+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: amazon_movies_full_replay.dedupe_reviews manual__2026-12-23T09:23:32+00:00 [queued]>
+[2026-12-23T09:28:12.862+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: amazon_movies_full_replay.dedupe_reviews manual__2026-12-23T09:23:32+00:00 [queued]>
+[2026-12-23T09:28:12.863+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-12-23T09:28:12.877+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): dedupe_reviews> on 2026-12-23 09:23:32+00:00
+[2026-12-23T09:28:12.882+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'amazon_movies_full_replay', 'dedupe_reviews', 'manual__2026-12-23T09:23:32+00:00', '--job-id', '98', '--raw', '--subdir', 'DAGS_FOLDER/amazon_movies_full_replay.py', '--cfg-path', '/tmp/tmprwhaz6e2']
+[2026-12-23T09:28:12.884+0000] {standard_task_runner.py:105} INFO - Job 98: Subtask dedupe_reviews
+[2026-12-23T09:28:12.884+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=1199) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-23T09:28:12.884+0000] {standard_task_runner.py:72} INFO - Started process 1200 to run task
+[2026-12-23T09:28:13.052+0000] {task_command.py:467} INFO - Running <TaskInstance: amazon_movies_full_replay.dedupe_reviews manual__2026-12-23T09:23:32+00:00 [running]> on host 1ff8cb3110b5
+[2026-12-23T09:28:13.326+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='etl' AIRFLOW_CTX_DAG_ID='amazon_movies_full_replay' AIRFLOW_CTX_TASK_ID='dedupe_reviews' AIRFLOW_CTX_EXECUTION_DATE='2026-12-23T09:23:32+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-23T09:23:32+00:00'
+[2026-12-23T09:28:13.326+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-23T09:28:13.336+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-23T09:28:13.337+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/etl && python -m etl.dedupe_reviews ']
+[2026-12-23T09:28:13.342+0000] {subprocess.py:99} INFO - Output:
+[2026-12-23T09:54:13.492+0000] {job.py:229} INFO - Heartbeat recovered after 1385.46 seconds
+[2026-12-23T10:08:42.006+0000] {subprocess.py:106} INFO - {"by_reason": {"exact_duplicate": 15860, "primary": 13934, "unique": 7881890}, "database": "etl", "dup_rate": 0.002005, "duplicates": 15860, "example_duplicate_groups": [["3f7680e5-fd5d-47e5-ddb7-1a30fdb4029a", 14, "6301640780"], ["975ff473-22f8-3dc9-0505-1dced594deaa", 14, "6303593992"], ["9f541c61-8baa-1e49-affb-9e4855907d94", 14, "B0002F6BGU"]], "finished_at": "2026-12-23T10:08:42.004751+00:00", "implementation_version": "review-dedup-v2", "logical": 7895824, "mapped": 7911684, "orchestrator_run_id": "manual__2026-12-23T09:23:32+00:00", "raw": 7911684, "run_id": "4a396987-998e-4f8a-964d-9f7685ff92f9", "started_at": "2026-12-23T09:28:14.364886+00:00", "status": "success"}
+[2026-12-23T10:08:42.060+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-23T10:08:42.232+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-23T10:08:42.233+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=amazon_movies_full_replay, task_id=dedupe_reviews, run_id=manual__2026-12-23T09:23:32+00:00, execution_date=20261223T092332, start_date=20261223T092812, end_date=20261223T100842
+[2026-12-23T10:08:42.405+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-23T10:08:42.502+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-23T10:08:42.505+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

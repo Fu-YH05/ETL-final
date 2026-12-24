@@ -1,0 +1,72 @@
+{
+  "production": {
+    "B00005JPS8": [
+      {
+        "product_id": "B00005JPS8",
+        "movie_id": "53b9015c-2c3e-5ee2-a271-ace2d58da700",
+        "relation_type": "edition_of",
+        "confidence": "1",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "canonical_title": "Iron Man",
+        "status": "active"
+      }
+    ],
+    "079283965X": [
+      {
+        "product_id": "079283965X",
+        "movie_id": "57845577-14f7-5bbe-ae7c-c5a24ce4e1b5",
+        "relation_type": "edition_of",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "canonical_title": "Tomorrow Never Dies",
+        "status": "active"
+      }
+    ],
+    "0792842731": [
+      {
+        "product_id": "0792842731",
+        "movie_id": "57845577-14f7-5bbe-ae7c-c5a24ce4e1b5",
+        "relation_type": "edition_of",
+        "confidence": "0.97",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "canonical_title": "Tomorrow Never Dies",
+        "status": "active"
+      }
+    ]
+  },
+  "replay": {
+    "B00005JPS8": [
+      {
+        "product_id": "B00005JPS8",
+        "movie_id": "53b9015c-2c3e-5ee2-a271-ace2d58da700",
+        "relation_type": "edition_of",
+        "confidence": "1",
+        "rule_version": "amazon-catalog-imdb-v1",
+        "canonical_title": "Iron Man",
+        "status": "active"
+      }
+    ],
+    "079283965X": [
+      {
+        "product_id": "079283965X",
+        "movie_id": "57845577-14f7-5bbe-ae7c-c5a24ce4e1b5",
+        "relation_type": "edition_of",
+        "confidence": "0.97",
+        "rule_version": "movie-merge-v2",
+        "canonical_title": "Tomorrow Never Dies",
+        "status": "active"
+      }
+    ],
+    "0792842731": [
+      {
+        "product_id": "0792842731",
+        "movie_id": "57845577-14f7-5bbe-ae7c-c5a24ce4e1b5",
+        "relation_type": "edition_of",
+        "confidence": "0.97",
+        "rule_version": "movie-merge-v2",
+        "canonical_title": "Tomorrow Never Dies",
+        "status": "active"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+﻿rank,asin,raw_reviews,candidate_title,candidate_type,evidence
+1,B007FQDPL8,956,True Blood,TV series,"review text mentions TRUE BLOOD, Sookie Stackhouse, Bill; serialized TV"
+2,B001FD5KJM,925,Iron Man (2008) 2-Disc Ultimate Edition,movie,"review text mentions Tony Stark, Pepper Potts, I Am Iron Man documentary"
+3,B001GAPC1K,925,Iron Man (2008) 2-Disc Ultimate Edition,movie,same review cluster as B001FD5KJM
+4,B001I1NGHY,925,Iron Man (2008) 2-Disc Ultimate Edition,movie,same review cluster as B001FD5KJM
+5,B001FZ9AAU,924,Iron Man (2008) 2-Disc Ultimate Edition,movie,same review cluster as B001FD5KJM
+6,B001HUHBE0,924,Iron Man (2008) 2-Disc Ultimate Edition,movie,same review cluster as B001FD5KJM
+7,B004JMSIRC,924,Iron Man (2008) 2-Disc Ultimate Edition,movie,same review cluster as B001FD5KJM
+8,B000H7I6CU,904,Cars (2006),movie,"review text mentions Cars, Lightning McQueen, Tow Mater"
+9,B000H5U832,902,Cars (2006),movie,same review cluster as B000H7I6CU
+10,B000V1Y43W,902,Cars (2006),movie,same review cluster as B000H7I6CU
+11,B002LW9ITY,902,Cars (2006),movie,same review cluster as B000H7I6CU
+12,B0049J3QF4,902,Cars (2006),movie,same review cluster as B000H7I6CU
+13,B004I654WQ,902,Cars (2006),movie,same review cluster as B000H7I6CU
+14,B004OBQDJ8,902,Cars (2006),movie,same review cluster as B000H7I6CU
+15,B005ZMUQCK,902,Cars (2006),movie,same review cluster as B000H7I6CU
+16,B000W494SI,886,Jeff Dunham: Spark of Insanity,stand-up special (needs movie/TV rule),"review text mentions Spark of Insanity, Jeff Dunham, ventriloquist"
+17,B000W4B0Z8,886,Jeff Dunham: Spark of Insanity,stand-up special (needs movie/TV rule),same review cluster as B000W494SI
+18,B001DWNUE2,886,Jeff Dunham: Spark of Insanity,stand-up special (needs movie/TV rule),same review cluster as B000W494SI
+19,B008UBYTRG,886,Jeff Dunham: Spark of Insanity,stand-up special (needs movie/TV rule),same review cluster as B000W494SI
+20,B002LBKDYE,876,"Food, Inc. (2008)",documentary movie,"review text mentions Food, Inc. and Robert Kenner"

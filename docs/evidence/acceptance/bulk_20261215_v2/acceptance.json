@@ -8,7 +8,7 @@
   "spark_root": "hdfs://namenode:9000/warehouse",
   "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
   "python": "3.10.12",
-  "started_at": "2026-12-17T18:39:07.240837+00:00",
+  "started_at": "2026-12-23T04:33:02.016339+00:00",
   "cases": [
     {
       "id": "release-all",
@@ -16,8 +16,7 @@
       "token": "8966326a-6a99-431c-9a14-4692a219e884",
       "query": "release_year",
       "parameters": {
-        "year": null,
-        "limit": 50
+        "year": null
       },
       "repeats": 1,
       "consistent": true,
@@ -226,13 +225,213 @@
             {
               "release_year": 1962,
               "movie_count": 79
+            },
+            {
+              "release_year": 1963,
+              "movie_count": 75
+            },
+            {
+              "release_year": 1964,
+              "movie_count": 87
+            },
+            {
+              "release_year": 1965,
+              "movie_count": 81
+            },
+            {
+              "release_year": 1966,
+              "movie_count": 115
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 114
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 99
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 106
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 141
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 136
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 143
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 131
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 119
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 122
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 137
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 113
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 127
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 129
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 124
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 155
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 123
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 126
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 153
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 166
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 171
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 194
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 215
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 222
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 185
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 197
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 181
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 216
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 217
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 221
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 257
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 318
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 347
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 411
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 487
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 542
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 584
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 556
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 601
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 613
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 603
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 523
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 526
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 470
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 428
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 425
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 118
             }
           ],
           "samples_ms": [
-            2.819182
+            3.009904
           ],
-          "median_ms": 2.819182,
-          "row_count": 50
+          "median_ms": 3.009904,
+          "row_count": 100
         },
         {
           "engine": "postgres",
@@ -437,13 +636,213 @@
             {
               "release_year": 1962,
               "movie_count": 79
+            },
+            {
+              "release_year": 1963,
+              "movie_count": 75
+            },
+            {
+              "release_year": 1964,
+              "movie_count": 87
+            },
+            {
+              "release_year": 1965,
+              "movie_count": 81
+            },
+            {
+              "release_year": 1966,
+              "movie_count": 115
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 114
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 99
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 106
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 141
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 136
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 143
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 131
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 119
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 122
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 137
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 113
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 127
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 129
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 124
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 155
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 123
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 126
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 153
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 166
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 171
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 194
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 215
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 222
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 185
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 197
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 181
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 216
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 217
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 221
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 257
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 318
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 347
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 411
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 487
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 542
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 584
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 556
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 601
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 613
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 603
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 523
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 526
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 470
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 428
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 425
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 118
             }
           ],
           "samples_ms": [
-            2.930487
+            2.761711
           ],
-          "median_ms": 2.930487,
-          "row_count": 50
+          "median_ms": 2.761711,
+          "row_count": 100
         },
         {
           "engine": "spark",
@@ -648,13 +1047,213 @@
             {
               "release_year": 1962,
               "movie_count": 79
+            },
+            {
+              "release_year": 1963,
+              "movie_count": 75
+            },
+            {
+              "release_year": 1964,
+              "movie_count": 87
+            },
+            {
+              "release_year": 1965,
+              "movie_count": 81
+            },
+            {
+              "release_year": 1966,
+              "movie_count": 115
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 114
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 99
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 106
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 141
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 136
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 143
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 131
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 119
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 122
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 137
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 113
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 127
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 129
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 124
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 155
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 123
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 126
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 153
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 166
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 171
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 194
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 215
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 222
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 185
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 197
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 181
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 216
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 217
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 221
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 257
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 318
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 347
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 411
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 487
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 542
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 584
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 556
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 601
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 613
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 603
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 523
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 526
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 470
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 428
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 425
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 118
             }
           ],
           "samples_ms": [
-            201.523692
+            272.404615
           ],
-          "median_ms": 201.523692,
-          "row_count": 50
+          "median_ms": 272.404615,
+          "row_count": 100
         },
         {
           "engine": "spark",
@@ -859,13 +1458,213 @@
             {
               "release_year": 1962,
               "movie_count": 79
+            },
+            {
+              "release_year": 1963,
+              "movie_count": 75
+            },
+            {
+              "release_year": 1964,
+              "movie_count": 87
+            },
+            {
+              "release_year": 1965,
+              "movie_count": 81
+            },
+            {
+              "release_year": 1966,
+              "movie_count": 115
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 114
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 99
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 106
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 141
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 136
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 143
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 131
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 119
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 122
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 137
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 113
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 127
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 129
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 124
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 155
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 123
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 126
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 153
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 166
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 171
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 194
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 215
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 222
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 185
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 197
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 181
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 216
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 217
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 221
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 257
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 318
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 347
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 411
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 487
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 542
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 584
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 556
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 601
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 613
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 603
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 523
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 526
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 470
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 428
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 425
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 118
             }
           ],
           "samples_ms": [
-            169.665513
+            504.296185
           ],
-          "median_ms": 169.665513,
-          "row_count": 50
+          "median_ms": 504.296185,
+          "row_count": 100
         },
         {
           "engine": "neo4j",
@@ -1070,13 +1869,213 @@
             {
               "release_year": 1962,
               "movie_count": 79
+            },
+            {
+              "release_year": 1963,
+              "movie_count": 75
+            },
+            {
+              "release_year": 1964,
+              "movie_count": 87
+            },
+            {
+              "release_year": 1965,
+              "movie_count": 81
+            },
+            {
+              "release_year": 1966,
+              "movie_count": 115
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 114
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 99
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 106
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 141
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 136
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 143
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 131
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 119
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 122
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 137
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 113
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 127
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 129
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 124
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 155
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 123
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 126
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 153
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 166
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 171
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 194
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 215
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 222
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 185
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 197
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 181
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 216
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 217
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 221
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 257
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 318
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 347
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 411
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 487
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 542
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 584
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 556
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 601
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 613
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 603
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 523
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 526
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 470
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 428
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 425
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 118
             }
           ],
           "samples_ms": [
-            11.698183
+            14.826534
           ],
-          "median_ms": 11.698183,
-          "row_count": 50
+          "median_ms": 14.826534,
+          "row_count": 100
         },
         {
           "engine": "neo4j",
@@ -1281,13 +2280,213 @@
             {
               "release_year": 1962,
               "movie_count": 79
+            },
+            {
+              "release_year": 1963,
+              "movie_count": 75
+            },
+            {
+              "release_year": 1964,
+              "movie_count": 87
+            },
+            {
+              "release_year": 1965,
+              "movie_count": 81
+            },
+            {
+              "release_year": 1966,
+              "movie_count": 115
+            },
+            {
+              "release_year": 1967,
+              "movie_count": 114
+            },
+            {
+              "release_year": 1968,
+              "movie_count": 99
+            },
+            {
+              "release_year": 1969,
+              "movie_count": 106
+            },
+            {
+              "release_year": 1970,
+              "movie_count": 141
+            },
+            {
+              "release_year": 1971,
+              "movie_count": 136
+            },
+            {
+              "release_year": 1972,
+              "movie_count": 143
+            },
+            {
+              "release_year": 1973,
+              "movie_count": 131
+            },
+            {
+              "release_year": 1974,
+              "movie_count": 119
+            },
+            {
+              "release_year": 1975,
+              "movie_count": 122
+            },
+            {
+              "release_year": 1976,
+              "movie_count": 137
+            },
+            {
+              "release_year": 1977,
+              "movie_count": 113
+            },
+            {
+              "release_year": 1978,
+              "movie_count": 127
+            },
+            {
+              "release_year": 1979,
+              "movie_count": 129
+            },
+            {
+              "release_year": 1980,
+              "movie_count": 124
+            },
+            {
+              "release_year": 1981,
+              "movie_count": 155
+            },
+            {
+              "release_year": 1982,
+              "movie_count": 123
+            },
+            {
+              "release_year": 1983,
+              "movie_count": 126
+            },
+            {
+              "release_year": 1984,
+              "movie_count": 153
+            },
+            {
+              "release_year": 1985,
+              "movie_count": 166
+            },
+            {
+              "release_year": 1986,
+              "movie_count": 171
+            },
+            {
+              "release_year": 1987,
+              "movie_count": 194
+            },
+            {
+              "release_year": 1988,
+              "movie_count": 215
+            },
+            {
+              "release_year": 1989,
+              "movie_count": 222
+            },
+            {
+              "release_year": 1990,
+              "movie_count": 185
+            },
+            {
+              "release_year": 1991,
+              "movie_count": 197
+            },
+            {
+              "release_year": 1992,
+              "movie_count": 181
+            },
+            {
+              "release_year": 1993,
+              "movie_count": 216
+            },
+            {
+              "release_year": 1994,
+              "movie_count": 217
+            },
+            {
+              "release_year": 1995,
+              "movie_count": 221
+            },
+            {
+              "release_year": 1996,
+              "movie_count": 257
+            },
+            {
+              "release_year": 1997,
+              "movie_count": 318
+            },
+            {
+              "release_year": 1998,
+              "movie_count": 347
+            },
+            {
+              "release_year": 1999,
+              "movie_count": 411
+            },
+            {
+              "release_year": 2000,
+              "movie_count": 487
+            },
+            {
+              "release_year": 2001,
+              "movie_count": 542
+            },
+            {
+              "release_year": 2002,
+              "movie_count": 584
+            },
+            {
+              "release_year": 2003,
+              "movie_count": 556
+            },
+            {
+              "release_year": 2004,
+              "movie_count": 601
+            },
+            {
+              "release_year": 2005,
+              "movie_count": 613
+            },
+            {
+              "release_year": 2006,
+              "movie_count": 603
+            },
+            {
+              "release_year": 2007,
+              "movie_count": 523
+            },
+            {
+              "release_year": 2008,
+              "movie_count": 526
+            },
+            {
+              "release_year": 2009,
+              "movie_count": 470
+            },
+            {
+              "release_year": 2010,
+              "movie_count": 428
+            },
+            {
+              "release_year": 2011,
+              "movie_count": 425
+            },
+            {
+              "release_year": 2012,
+              "movie_count": 118
             }
           ],
           "samples_ms": [
-            14.705608
+            15.334599
           ],
-          "median_ms": 14.705608,
-          "row_count": 50
+          "median_ms": 15.334599,
+          "row_count": 100
         }
       ]
     },
@@ -1297,8 +2496,7 @@
       "token": "8966326a-6a99-431c-9a14-4692a219e884",
       "query": "release_year",
       "parameters": {
-        "year": 2001,
-        "limit": 50
+        "year": 2001
       },
       "repeats": 1,
       "consistent": true,
@@ -1314,9 +2512,9 @@
             }
           ],
           "samples_ms": [
-            2.023838
+            7.283423
           ],
-          "median_ms": 2.023838,
+          "median_ms": 7.283423,
           "row_count": 1
         },
         {
@@ -1329,9 +2527,9 @@
             }
           ],
           "samples_ms": [
-            1.875366
+            8.677046
           ],
-          "median_ms": 1.875366,
+          "median_ms": 8.677046,
           "row_count": 1
         },
         {
@@ -1344,9 +2542,9 @@
             }
           ],
           "samples_ms": [
-            401.956201
+            126.827463
           ],
-          "median_ms": 401.956201,
+          "median_ms": 126.827463,
           "row_count": 1
         },
         {
@@ -1359,9 +2557,9 @@
             }
           ],
           "samples_ms": [
-            154.941035
+            138.981797
           ],
-          "median_ms": 154.941035,
+          "median_ms": 138.981797,
           "row_count": 1
         },
         {
@@ -1374,9 +2572,9 @@
             }
           ],
           "samples_ms": [
-            11.350658
+            12.853395
           ],
-          "median_ms": 11.350658,
+          "median_ms": 12.853395,
           "row_count": 1
         },
         {
@@ -1389,9 +2587,9 @@
             }
           ],
           "samples_ms": [
-            14.218704
+            12.720652
           ],
-          "median_ms": 14.218704,
+          "median_ms": 12.720652,
           "row_count": 1
         }
       ]
@@ -1421,9 +2619,9 @@
             }
           ],
           "samples_ms": [
-            5.274143
+            4.032623
           ],
-          "median_ms": 5.274143,
+          "median_ms": 4.032623,
           "row_count": 1
         },
         {
@@ -1436,9 +2634,9 @@
             }
           ],
           "samples_ms": [
-            3.083753
+            5.531652
           ],
-          "median_ms": 3.083753,
+          "median_ms": 5.531652,
           "row_count": 1
         },
         {
@@ -1451,9 +2649,9 @@
             }
           ],
           "samples_ms": [
-            254.871431
+            164.434205
           ],
-          "median_ms": 254.871431,
+          "median_ms": 164.434205,
           "row_count": 1
         },
         {
@@ -1466,9 +2664,9 @@
             }
           ],
           "samples_ms": [
-            176.649434
+            180.071969
           ],
-          "median_ms": 176.649434,
+          "median_ms": 180.071969,
           "row_count": 1
         },
         {
@@ -1481,9 +2679,9 @@
             }
           ],
           "samples_ms": [
-            24.636857
+            49.23738
           ],
-          "median_ms": 24.636857,
+          "median_ms": 49.23738,
           "row_count": 1
         },
         {
@@ -1496,9 +2694,9 @@
             }
           ],
           "samples_ms": [
-            24.220888
+            46.059028
           ],
-          "median_ms": 24.220888,
+          "median_ms": 46.059028,
           "row_count": 1
         }
       ]
@@ -1527,9 +2725,9 @@
             }
           ],
           "samples_ms": [
-            9.781408
+            2.075756
           ],
-          "median_ms": 9.781408,
+          "median_ms": 2.075756,
           "row_count": 1
         },
         {
@@ -1541,9 +2739,9 @@
             }
           ],
           "samples_ms": [
-            4.415602
+            3.5501
           ],
-          "median_ms": 4.415602,
+          "median_ms": 3.5501,
           "row_count": 1
         },
         {
@@ -1555,9 +2753,9 @@
             }
           ],
           "samples_ms": [
-            105.017021
+            92.145589
           ],
-          "median_ms": 105.017021,
+          "median_ms": 92.145589,
           "row_count": 1
         },
         {
@@ -1569,9 +2767,9 @@
             }
           ],
           "samples_ms": [
-            103.827893
+            98.014035
           ],
-          "median_ms": 103.827893,
+          "median_ms": 98.014035,
           "row_count": 1
         },
         {
@@ -1583,9 +2781,9 @@
             }
           ],
           "samples_ms": [
-            9.520151
+            12.688808
           ],
-          "median_ms": 9.520151,
+          "median_ms": 12.688808,
           "row_count": 1
         },
         {
@@ -1597,9 +2795,9 @@
             }
           ],
           "samples_ms": [
-            11.202626
+            12.329736
           ],
-          "median_ms": 11.202626,
+          "median_ms": 12.329736,
           "row_count": 1
         }
       ]
@@ -1926,9 +3124,9 @@
             }
           ],
           "samples_ms": [
-            239.867566
+            259.629779
           ],
-          "median_ms": 239.867566,
+          "median_ms": 259.629779,
           "row_count": 50
         },
         {
@@ -2237,9 +3435,9 @@
             }
           ],
           "samples_ms": [
-            240.451213
+            235.050252
           ],
-          "median_ms": 240.451213,
+          "median_ms": 235.050252,
           "row_count": 50
         },
         {
@@ -2548,9 +3746,9 @@
             }
           ],
           "samples_ms": [
-            371.79762
+            328.647286
           ],
-          "median_ms": 371.79762,
+          "median_ms": 328.647286,
           "row_count": 50
         },
         {
@@ -2859,9 +4057,9 @@
             }
           ],
           "samples_ms": [
-            296.602084
+            304.027131
           ],
-          "median_ms": 296.602084,
+          "median_ms": 304.027131,
           "row_count": 50
         },
         {
@@ -3170,9 +4368,9 @@
             }
           ],
           "samples_ms": [
-            706.173101
+            749.238973
           ],
-          "median_ms": 706.173101,
+          "median_ms": 749.238973,
           "row_count": 50
         },
         {
@@ -3481,9 +4679,9 @@
             }
           ],
           "samples_ms": [
-            715.208621
+            714.139007
           ],
-          "median_ms": 715.208621,
+          "median_ms": 714.139007,
           "row_count": 50
         }
       ]
@@ -3527,9 +4725,9 @@
             }
           ],
           "samples_ms": [
-            4.428105
+            4.659163
           ],
-          "median_ms": 4.428105,
+          "median_ms": 4.659163,
           "row_count": 2
         },
         {
@@ -3558,9 +4756,9 @@
             }
           ],
           "samples_ms": [
-            3.862433
+            3.92145
           ],
-          "median_ms": 3.862433,
+          "median_ms": 3.92145,
           "row_count": 2
         },
         {
@@ -3589,9 +4787,9 @@
             }
           ],
           "samples_ms": [
-            188.738347
+            193.301167
           ],
-          "median_ms": 188.738347,
+          "median_ms": 193.301167,
           "row_count": 2
         },
         {
@@ -3620,9 +4818,9 @@
             }
           ],
           "samples_ms": [
-            212.195221
+            260.476673
           ],
-          "median_ms": 212.195221,
+          "median_ms": 260.476673,
           "row_count": 2
         },
         {
@@ -3651,9 +4849,9 @@
             }
           ],
           "samples_ms": [
-            9.903742
+            10.949261
           ],
-          "median_ms": 9.903742,
+          "median_ms": 10.949261,
           "row_count": 2
         },
         {
@@ -3682,9 +4880,9 @@
             }
           ],
           "samples_ms": [
-            8.452962
+            12.90611
           ],
-          "median_ms": 8.452962,
+          "median_ms": 12.90611,
           "row_count": 2
         }
       ]
@@ -4059,9 +5257,9 @@
             }
           ],
           "samples_ms": [
-            72.602461
+            64.665144
           ],
-          "median_ms": 72.602461,
+          "median_ms": 64.665144,
           "row_count": 50
         },
         {
@@ -4420,9 +5618,9 @@
             }
           ],
           "samples_ms": [
-            69.122769
+            68.21165
           ],
-          "median_ms": 69.122769,
+          "median_ms": 68.21165,
           "row_count": 50
         },
         {
@@ -4781,9 +5979,9 @@
             }
           ],
           "samples_ms": [
-            1043.585094
+            724.229716
           ],
-          "median_ms": 1043.585094,
+          "median_ms": 724.229716,
           "row_count": 50
         },
         {
@@ -5142,9 +6340,9 @@
             }
           ],
           "samples_ms": [
-            768.624241
+            1031.730133
           ],
-          "median_ms": 768.624241,
+          "median_ms": 1031.730133,
           "row_count": 50
         },
         {
@@ -5503,9 +6701,9 @@
             }
           ],
           "samples_ms": [
-            450.175847
+            435.677012
           ],
-          "median_ms": 450.175847,
+          "median_ms": 435.677012,
           "row_count": 50
         },
         {
@@ -5864,9 +7062,9 @@
             }
           ],
           "samples_ms": [
-            484.807557
+            397.545001
           ],
-          "median_ms": 484.807557,
+          "median_ms": 397.545001,
           "row_count": 50
         }
       ]
@@ -5990,9 +7188,9 @@
             }
           ],
           "samples_ms": [
-            8.827068
+            5.032632
           ],
-          "median_ms": 8.827068,
+          "median_ms": 5.032632,
           "row_count": 25
         },
         {
@@ -6101,9 +7299,9 @@
             }
           ],
           "samples_ms": [
-            5.713
+            4.800303
           ],
-          "median_ms": 5.713,
+          "median_ms": 4.800303,
           "row_count": 25
         },
         {
@@ -6212,9 +7410,9 @@
             }
           ],
           "samples_ms": [
-            131.315009
+            106.429276
           ],
-          "median_ms": 131.315009,
+          "median_ms": 106.429276,
           "row_count": 25
         },
         {
@@ -6323,9 +7521,9 @@
             }
           ],
           "samples_ms": [
-            91.761195
+            88.323407
           ],
-          "median_ms": 91.761195,
+          "median_ms": 88.323407,
           "row_count": 25
         },
         {
@@ -6434,9 +7632,9 @@
             }
           ],
           "samples_ms": [
-            26.629982
+            35.53779
           ],
-          "median_ms": 26.629982,
+          "median_ms": 35.53779,
           "row_count": 25
         },
         {
@@ -6545,9 +7743,9 @@
             }
           ],
           "samples_ms": [
-            24.995741
+            36.911476
           ],
-          "median_ms": 24.995741,
+          "median_ms": 36.911476,
           "row_count": 25
         }
       ]
@@ -6575,9 +7773,9 @@
             }
           ],
           "samples_ms": [
-            8.711698
+            3.915484
           ],
-          "median_ms": 8.711698,
+          "median_ms": 3.915484,
           "row_count": 1
         },
         {
@@ -6590,9 +7788,9 @@
             }
           ],
           "samples_ms": [
-            8.85543
+            1.066872
           ],
-          "median_ms": 8.85543,
+          "median_ms": 1.066872,
           "row_count": 1
         },
         {
@@ -6605,9 +7803,9 @@
             }
           ],
           "samples_ms": [
-            95.359032
+            118.586727
           ],
-          "median_ms": 95.359032,
+          "median_ms": 118.586727,
           "row_count": 1
         },
         {
@@ -6620,9 +7818,9 @@
             }
           ],
           "samples_ms": [
-            117.024613
+            85.119259
           ],
-          "median_ms": 117.024613,
+          "median_ms": 85.119259,
           "row_count": 1
         },
         {
@@ -6635,9 +7833,9 @@
             }
           ],
           "samples_ms": [
-            2.525123
+            3.346562
           ],
-          "median_ms": 2.525123,
+          "median_ms": 3.346562,
           "row_count": 1
         },
         {
@@ -6650,9 +7848,9 @@
             }
           ],
           "samples_ms": [
-            2.475495
+            2.689635
           ],
-          "median_ms": 2.475495,
+          "median_ms": 2.689635,
           "row_count": 1
         }
       ]
@@ -7027,9 +8225,9 @@
             }
           ],
           "samples_ms": [
-            249.55701
+            236.460231
           ],
-          "median_ms": 249.55701,
+          "median_ms": 236.460231,
           "row_count": 50
         },
         {
@@ -7388,9 +8586,9 @@
             }
           ],
           "samples_ms": [
-            13.835099
+            11.183805
           ],
-          "median_ms": 13.835099,
+          "median_ms": 11.183805,
           "row_count": 50
         },
         {
@@ -7749,9 +8947,9 @@
             }
           ],
           "samples_ms": [
-            782.322216
+            750.107954
           ],
-          "median_ms": 782.322216,
+          "median_ms": 750.107954,
           "row_count": 50
         },
         {
@@ -8110,9 +9308,9 @@
             }
           ],
           "samples_ms": [
-            174.833905
+            184.241624
           ],
-          "median_ms": 174.833905,
+          "median_ms": 184.241624,
           "row_count": 50
         },
         {
@@ -8471,9 +9669,9 @@
             }
           ],
           "samples_ms": [
-            376.885535
+            385.128335
           ],
-          "median_ms": 376.885535,
+          "median_ms": 385.128335,
           "row_count": 50
         },
         {
@@ -8832,9 +10030,9 @@
             }
           ],
           "samples_ms": [
-            23.391575
+            24.97553
           ],
-          "median_ms": 23.391575,
+          "median_ms": 24.97553,
           "row_count": 50
         }
       ]
@@ -9158,9 +10356,9 @@
             }
           ],
           "samples_ms": [
-            229.810113
+            237.160519
           ],
-          "median_ms": 229.810113,
+          "median_ms": 237.160519,
           "row_count": 50
         },
         {
@@ -9469,9 +10667,9 @@
             }
           ],
           "samples_ms": [
-            7.839803
+            7.795215
           ],
-          "median_ms": 7.839803,
+          "median_ms": 7.795215,
           "row_count": 50
         },
         {
@@ -9780,9 +10978,9 @@
             }
           ],
           "samples_ms": [
-            231.401866
+            219.785331
           ],
-          "median_ms": 231.401866,
+          "median_ms": 219.785331,
           "row_count": 50
         },
         {
@@ -10091,9 +11289,9 @@
             }
           ],
           "samples_ms": [
-            166.21528
+            140.070438
           ],
-          "median_ms": 166.21528,
+          "median_ms": 140.070438,
           "row_count": 50
         },
         {
@@ -10402,9 +11600,9 @@
             }
           ],
           "samples_ms": [
-            410.571411
+            360.204354
           ],
-          "median_ms": 410.571411,
+          "median_ms": 360.204354,
           "row_count": 50
         },
         {
@@ -10713,9 +11911,9 @@
             }
           ],
           "samples_ms": [
-            23.706592
+            26.561728
           ],
-          "median_ms": 23.706592,
+          "median_ms": 26.561728,
           "row_count": 50
         }
       ]
@@ -11088,9 +12286,9 @@
             }
           ],
           "samples_ms": [
-            1218.759178
+            1149.848108
           ],
-          "median_ms": 1218.759178,
+          "median_ms": 1149.848108,
           "row_count": 50
         },
         {
@@ -11449,9 +12647,9 @@
             }
           ],
           "samples_ms": [
-            2821.678756
+            1163.232935
           ],
-          "median_ms": 2821.678756,
+          "median_ms": 1163.232935,
           "row_count": 50
         },
         {
@@ -11810,9 +13008,9 @@
             }
           ],
           "samples_ms": [
-            2887.38217
+            2695.387449
           ],
-          "median_ms": 2887.38217,
+          "median_ms": 2695.387449,
           "row_count": 50
         },
         {
@@ -12171,9 +13369,9 @@
             }
           ],
           "samples_ms": [
-            2247.517297
+            2234.216226
           ],
-          "median_ms": 2247.517297,
+          "median_ms": 2234.216226,
           "row_count": 50
         },
         {
@@ -12532,9 +13730,9 @@
             }
           ],
           "samples_ms": [
-            2633.895323
+            2443.979654
           ],
-          "median_ms": 2633.895323,
+          "median_ms": 2443.979654,
           "row_count": 50
         },
         {
@@ -12893,9 +14091,9 @@
             }
           ],
           "samples_ms": [
-            2501.200061
+            2390.741304
           ],
-          "median_ms": 2501.200061,
+          "median_ms": 2390.741304,
           "row_count": 50
         }
       ]
@@ -13268,9 +14466,9 @@
             }
           ],
           "samples_ms": [
-            269.79446
+            243.989949
           ],
-          "median_ms": 269.79446,
+          "median_ms": 243.989949,
           "row_count": 50
         },
         {
@@ -13629,9 +14827,9 @@
             }
           ],
           "samples_ms": [
-            263.080254
+            267.973032
           ],
-          "median_ms": 263.080254,
+          "median_ms": 267.973032,
           "row_count": 50
         },
         {
@@ -13990,9 +15188,9 @@
             }
           ],
           "samples_ms": [
-            974.023379
+            885.96227
           ],
-          "median_ms": 974.023379,
+          "median_ms": 885.96227,
           "row_count": 50
         },
         {
@@ -14351,9 +15549,9 @@
             }
           ],
           "samples_ms": [
-            831.882686
+            895.765484
           ],
-          "median_ms": 831.882686,
+          "median_ms": 895.765484,
           "row_count": 50
         },
         {
@@ -14712,9 +15910,9 @@
             }
           ],
           "samples_ms": [
-            419.666401
+            428.73921
           ],
-          "median_ms": 419.666401,
+          "median_ms": 428.73921,
           "row_count": 50
         },
         {
@@ -15073,9 +16271,9 @@
             }
           ],
           "samples_ms": [
-            451.061042
+            496.253078
           ],
-          "median_ms": 451.061042,
+          "median_ms": 496.253078,
           "row_count": 50
         }
       ]
@@ -15600,9 +16798,9 @@
             }
           ],
           "samples_ms": [
-            3471.744642
+            2033.425079
           ],
-          "median_ms": 3471.744642,
+          "median_ms": 2033.425079,
           "row_count": 50
         },
         {
@@ -16111,9 +17309,9 @@
             }
           ],
           "samples_ms": [
-            4213.352268
+            1804.964684
           ],
-          "median_ms": 4213.352268,
+          "median_ms": 1804.964684,
           "row_count": 50
         },
         {
@@ -16622,9 +17820,9 @@
             }
           ],
           "samples_ms": [
-            3204.616492
+            2264.305988
           ],
-          "median_ms": 3204.616492,
+          "median_ms": 2264.305988,
           "row_count": 50
         },
         {
@@ -17133,9 +18331,9 @@
             }
           ],
           "samples_ms": [
-            1941.4728
+            2025.28875
           ],
-          "median_ms": 1941.4728,
+          "median_ms": 2025.28875,
           "row_count": 50
         },
         {
@@ -17644,9 +18842,9 @@
             }
           ],
           "samples_ms": [
-            2536.954211
+            2606.505968
           ],
-          "median_ms": 2536.954211,
+          "median_ms": 2606.505968,
           "row_count": 50
         },
         {
@@ -18155,9 +19353,9 @@
             }
           ],
           "samples_ms": [
-            2115.050608
+            2141.872767
           ],
-          "median_ms": 2115.050608,
+          "median_ms": 2141.872767,
           "row_count": 50
         }
       ]
@@ -18682,9 +19880,9 @@
             }
           ],
           "samples_ms": [
-            1149.841067
+            1142.447462
           ],
-          "median_ms": 1149.841067,
+          "median_ms": 1142.447462,
           "row_count": 50
         },
         {
@@ -19193,9 +20391,9 @@
             }
           ],
           "samples_ms": [
-            2427.566308
+            963.017273
           ],
-          "median_ms": 2427.566308,
+          "median_ms": 963.017273,
           "row_count": 50
         },
         {
@@ -19704,9 +20902,9 @@
             }
           ],
           "samples_ms": [
-            1758.174596
+            2070.444287
           ],
-          "median_ms": 1758.174596,
+          "median_ms": 2070.444287,
           "row_count": 50
         },
         {
@@ -20215,9 +21413,9 @@
             }
           ],
           "samples_ms": [
-            1386.771844
+            1053.661857
           ],
-          "median_ms": 1386.771844,
+          "median_ms": 1053.661857,
           "row_count": 50
         },
         {
@@ -20726,9 +21924,9 @@
             }
           ],
           "samples_ms": [
-            896.912105
+            908.082053
           ],
-          "median_ms": 896.912105,
+          "median_ms": 908.082053,
           "row_count": 50
         },
         {
@@ -21237,9 +22435,9 @@
             }
           ],
           "samples_ms": [
-            817.016319
+            795.689728
           ],
-          "median_ms": 817.016319,
+          "median_ms": 795.689728,
           "row_count": 50
         }
       ]
@@ -21502,9 +22700,9 @@
             }
           ],
           "samples_ms": [
-            4.874814
+            3.181116
           ],
-          "median_ms": 4.874814,
+          "median_ms": 3.181116,
           "row_count": 47
         },
         {
@@ -21748,9 +22946,9 @@
             }
           ],
           "samples_ms": [
-            3.533541
+            4.767662
           ],
-          "median_ms": 3.533541,
+          "median_ms": 4.767662,
           "row_count": 47
         },
         {
@@ -21994,9 +23192,9 @@
             }
           ],
           "samples_ms": [
-            118.975769
+            135.05617
           ],
-          "median_ms": 118.975769,
+          "median_ms": 135.05617,
           "row_count": 47
         },
         {
@@ -22240,9 +23438,9 @@
             }
           ],
           "samples_ms": [
-            113.81306
+            131.296916
           ],
-          "median_ms": 113.81306,
+          "median_ms": 131.296916,
           "row_count": 47
         },
         {
@@ -22486,9 +23684,9 @@
             }
           ],
           "samples_ms": [
-            17.992611
+            22.358302
           ],
-          "median_ms": 17.992611,
+          "median_ms": 22.358302,
           "row_count": 47
         },
         {
@@ -22732,9 +23930,9 @@
             }
           ],
           "samples_ms": [
-            17.942795
+            21.985613
           ],
-          "median_ms": 17.942795,
+          "median_ms": 21.985613,
           "row_count": 47
         }
       ]
@@ -22761,9 +23959,9 @@
           "profile": "baseline",
           "rows": [],
           "samples_ms": [
-            3.638565
+            6.725144
           ],
-          "median_ms": 3.638565,
+          "median_ms": 6.725144,
           "row_count": 0
         },
         {
@@ -22771,9 +23969,9 @@
           "profile": "optimized",
           "rows": [],
           "samples_ms": [
-            3.395485
+            3.53209
           ],
-          "median_ms": 3.395485,
+          "median_ms": 3.53209,
           "row_count": 0
         },
         {
@@ -22781,9 +23979,9 @@
           "profile": "baseline",
           "rows": [],
           "samples_ms": [
-            138.051395
+            130.408614
           ],
-          "median_ms": 138.051395,
+          "median_ms": 130.408614,
           "row_count": 0
         },
         {
@@ -22791,9 +23989,9 @@
           "profile": "optimized",
           "rows": [],
           "samples_ms": [
-            129.195185
+            135.361022
           ],
-          "median_ms": 129.195185,
+          "median_ms": 135.361022,
           "row_count": 0
         },
         {
@@ -22801,9 +23999,9 @@
           "profile": "baseline",
           "rows": [],
           "samples_ms": [
-            7.178519
+            12.735101
           ],
-          "median_ms": 7.178519,
+          "median_ms": 12.735101,
           "row_count": 0
         },
         {
@@ -22811,9 +24009,9 @@
           "profile": "optimized",
           "rows": [],
           "samples_ms": [
-            10.293014
+            12.883125
           ],
-          "median_ms": 10.293014,
+          "median_ms": 12.883125,
           "row_count": 0
         }
       ]
@@ -22876,9 +24074,9 @@
             }
           ],
           "samples_ms": [
-            6.207277
+            4.727397
           ],
-          "median_ms": 6.207277,
+          "median_ms": 4.727397,
           "row_count": 7
         },
         {
@@ -22922,9 +24120,9 @@
             }
           ],
           "samples_ms": [
-            4.549132
+            4.425114
           ],
-          "median_ms": 4.549132,
+          "median_ms": 4.425114,
           "row_count": 7
         },
         {
@@ -22968,9 +24166,9 @@
             }
           ],
           "samples_ms": [
-            121.130957
+            136.540679
           ],
-          "median_ms": 121.130957,
+          "median_ms": 136.540679,
           "row_count": 7
         },
         {
@@ -23014,9 +24212,9 @@
             }
           ],
           "samples_ms": [
-            144.409108
+            121.85638
           ],
-          "median_ms": 144.409108,
+          "median_ms": 121.85638,
           "row_count": 7
         },
         {
@@ -23060,9 +24258,9 @@
             }
           ],
           "samples_ms": [
-            10.325499
+            14.638156
           ],
-          "median_ms": 10.325499,
+          "median_ms": 14.638156,
           "row_count": 7
         },
         {
@@ -23106,9 +24304,9 @@
             }
           ],
           "samples_ms": [
-            8.564912
+            14.618738
           ],
-          "median_ms": 8.564912,
+          "median_ms": 14.618738,
           "row_count": 7
         }
       ]
@@ -23154,9 +24352,9 @@
             }
           ],
           "samples_ms": [
-            0.670485
+            4.987832
           ],
-          "median_ms": 0.670485,
+          "median_ms": 4.987832,
           "row_count": 5
         },
         {
@@ -23190,9 +24388,9 @@
             }
           ],
           "samples_ms": [
-            0.843541
+            2.378841
           ],
-          "median_ms": 0.843541,
+          "median_ms": 2.378841,
           "row_count": 5
         },
         {
@@ -23226,9 +24424,9 @@
             }
           ],
           "samples_ms": [
-            113.339858
+            94.06347
           ],
-          "median_ms": 113.339858,
+          "median_ms": 94.06347,
           "row_count": 5
         },
         {
@@ -23262,9 +24460,9 @@
             }
           ],
           "samples_ms": [
-            91.6812
+            83.536681
           ],
-          "median_ms": 91.6812,
+          "median_ms": 83.536681,
           "row_count": 5
         },
         {
@@ -23298,9 +24496,9 @@
             }
           ],
           "samples_ms": [
-            2.876009
+            1.541008
           ],
-          "median_ms": 2.876009,
+          "median_ms": 1.541008,
           "row_count": 5
         },
         {
@@ -23334,9 +24532,9 @@
             }
           ],
           "samples_ms": [
-            2.415845
+            1.355375
           ],
-          "median_ms": 2.415845,
+          "median_ms": 1.355375,
           "row_count": 5
         }
       ]
@@ -23364,9 +24562,9 @@
             }
           ],
           "samples_ms": [
-            13.283612
+            13.370458
           ],
-          "median_ms": 13.283612,
+          "median_ms": 13.370458,
           "row_count": 1
         },
         {
@@ -23380,9 +24578,9 @@
             }
           ],
           "samples_ms": [
-            14.019921
+            13.589127
           ],
-          "median_ms": 14.019921,
+          "median_ms": 13.589127,
           "row_count": 1
         },
         {
@@ -23396,9 +24594,9 @@
             }
           ],
           "samples_ms": [
-            193.93782
+            173.168933
           ],
-          "median_ms": 193.93782,
+          "median_ms": 173.168933,
           "row_count": 1
         },
         {
@@ -23412,9 +24610,9 @@
             }
           ],
           "samples_ms": [
-            159.780367
+            203.88569
           ],
-          "median_ms": 159.780367,
+          "median_ms": 203.88569,
           "row_count": 1
         },
         {
@@ -23428,9 +24626,9 @@
             }
           ],
           "samples_ms": [
-            9.229769
+            14.634331
           ],
-          "median_ms": 9.229769,
+          "median_ms": 14.634331,
           "row_count": 1
         },
         {
@@ -23444,9 +24642,9 @@
             }
           ],
           "samples_ms": [
-            8.568831
+            13.522441
           ],
-          "median_ms": 8.568831,
+          "median_ms": 13.522441,
           "row_count": 1
         }
       ]
@@ -23484,9 +24682,9 @@
             }
           ],
           "samples_ms": [
-            40.469179
+            34.593437
           ],
-          "median_ms": 40.469179,
+          "median_ms": 34.593437,
           "row_count": 3
         },
         {
@@ -23510,9 +24708,9 @@
             }
           ],
           "samples_ms": [
-            49.536608
+            33.959291
           ],
-          "median_ms": 49.536608,
+          "median_ms": 33.959291,
           "row_count": 3
         },
         {
@@ -23536,9 +24734,9 @@
             }
           ],
           "samples_ms": [
-            141.3977
+            124.729566
           ],
-          "median_ms": 141.3977,
+          "median_ms": 124.729566,
           "row_count": 3
         },
         {
@@ -23562,9 +24760,9 @@
             }
           ],
           "samples_ms": [
-            112.250032
+            135.493116
           ],
-          "median_ms": 112.250032,
+          "median_ms": 135.493116,
           "row_count": 3
         },
         {
@@ -23588,9 +24786,9 @@
             }
           ],
           "samples_ms": [
-            37.128603
+            75.085773
           ],
-          "median_ms": 37.128603,
+          "median_ms": 75.085773,
           "row_count": 3
         },
         {
@@ -23614,9 +24812,9 @@
             }
           ],
           "samples_ms": [
-            37.187257
+            90.422718
           ],
-          "median_ms": 37.187257,
+          "median_ms": 90.422718,
           "row_count": 3
         }
       ]
@@ -23647,9 +24845,9 @@
             }
           ],
           "samples_ms": [
-            5.88323
+            6.450069
           ],
-          "median_ms": 5.88323,
+          "median_ms": 6.450069,
           "row_count": 1
         },
         {
@@ -23665,9 +24863,9 @@
             }
           ],
           "samples_ms": [
-            5.594092
+            6.486314
           ],
-          "median_ms": 5.594092,
+          "median_ms": 6.486314,
           "row_count": 1
         },
         {
@@ -23683,9 +24881,9 @@
             }
           ],
           "samples_ms": [
-            207.995714
+            176.592557
           ],
-          "median_ms": 207.995714,
+          "median_ms": 176.592557,
           "row_count": 1
         },
         {
@@ -23701,9 +24899,9 @@
             }
           ],
           "samples_ms": [
-            181.385139
+            159.396166
           ],
-          "median_ms": 181.385139,
+          "median_ms": 159.396166,
           "row_count": 1
         },
         {
@@ -23719,9 +24917,9 @@
             }
           ],
           "samples_ms": [
-            9.610549
+            13.126731
           ],
-          "median_ms": 9.610549,
+          "median_ms": 13.126731,
           "row_count": 1
         },
         {
@@ -23737,13 +24935,13 @@
             }
           ],
           "samples_ms": [
-            8.191972
+            12.71677
           ],
-          "median_ms": 8.191972,
+          "median_ms": 12.71677,
           "row_count": 1
         }
       ]
     }
   ],
-  "finished_at": "2026-12-17T18:41:25.585246+00:00"
+  "finished_at": "2026-12-23T04:35:05.193983+00:00"
 }

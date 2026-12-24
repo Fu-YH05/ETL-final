@@ -9,6 +9,7 @@ import pytest
 from psycopg import connect, errors, sql
 
 from etl.local_db import dsn
+from etl.release import load as release_load
 from etl.release.load import DDL, DIMENSION_SQL
 
 COLUMNS = ('release_event_id, movie_id, imdb_id, wikidata_qid, statement_id, date_precision, '
@@ -135,3 +136,13 @@ def test_duplicate_rule_rejected(release_schema):
     with pytest.raises(errors.UniqueViolation):
         conn.execute(f'INSERT INTO movie_release_selection ({SELECTION_COLUMNS}) VALUES ({SELECTION_MARKS})',
                      selection(is_primary=False))
+
+
+def test_v2_baseline_is_optional(monkeypatch):
+    """干净数据库没有 v2 快照时，v3 上映扩展仍可独立构建。"""
+    try:
+        connect(dsn('postgres'), autocommit=True, connect_timeout=5).close()
+    except (errors.OperationalError, OSError, KeyError):
+        pytest.skip('本地 PostgreSQL 未运行或未初始化')
+    monkeypatch.setattr(release_load, 'BASELINE', f'no_such_baseline_{uuid4().hex[:8]}')
+    assert release_load.baseline_token('etl') is None

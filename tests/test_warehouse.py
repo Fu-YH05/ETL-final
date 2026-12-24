@@ -25,7 +25,7 @@ def test_schema_and_query_parameters():
         parameters('publication', {'weekday': '8'})
     with pytest.raises(ValueError):
         parameters('release_year', {'unknown': 'anything'})
-    assert parameters('series_pages', {})['title'] == 'harry potter'
+    assert parameters('series_pages', {})['title'] == ''
     assert parameters('publication', {'weekday': ''})['weekday'] is None
 
 
@@ -85,7 +85,8 @@ def test_warehouse_sql_and_optional_replica_parity(pg_warehouse, tmp_path):
             publish_graph(runner.driver, path, metadata)
             engines.append('neo4j')
         # 上映时间查询需要 bulk_release_v3 才有的三张表，不在本 fixture 快照内。
-        cases = [(query_id, {}) for query_id in QUERIES
+        cases = [(query_id, {'title': 'Harry Potter'} if query_id.startswith('series_') else {})
+                 for query_id in QUERIES
                  if not QUERIES[query_id].title.startswith('时间 · ')]
         cases += [('publication', {'year': 2002, 'month': 5, 'quarter': 2, 'weekday': 2}),
                   ('publication', {'year': 2002, 'month': 5}), ('ratings', {'minimum': 45}),
@@ -124,15 +125,19 @@ def test_warehouse_sql_and_optional_replica_parity(pg_warehouse, tmp_path):
     assert rows_for['publication', (('year', 2002), ('month', 5))] == [dict(edition_count=2, movie_count=1)]
     assert rows_for['ratings', ()][0]['avg_score_hundredths'] == 450
     assert rows_for['ratings', ()][0]['review_count'] == 2
-    assert rows_for['ratings', (('minimum', 45),)] == []
+    assert rows_for['ratings', ()][1]['avg_score_hundredths'] == 300
+    exactly_four_and_a_half = rows_for['ratings', (('minimum', 45),)]
+    assert len(exactly_four_and_a_half) == 1
+    assert exactly_four_and_a_half[0]['avg_score_hundredths'] == 450
     assert rows_for['us_release_calendar', ()] == [dict(movie_count=1)]
     assert rows_for['review_activity', ()] == [
         dict(activity_year=2002, activity_month=8, review_count=3, movie_count=2)]
     assert rows_for['positive_body', ()][0]['body_positive_count'] == 1
     assert rows_for['positive_body', ()][0]['body_scored_count'] == 2
-    assert rows_for['series_pages', ()][0]['extra_pages'] == 1
-    assert len(rows_for['series_pages', ()]) == 2
-    assert [row['evidence_url'] for row in rows_for['series_evidence_sources', ()]] == ['https://example.com/fixture']
+    series_key = (('title', 'Harry Potter'),)
+    assert rows_for['series_pages', series_key][0]['extra_pages'] == 1
+    assert len(rows_for['series_pages', series_key]) == 2
+    assert [row['evidence_url'] for row in rows_for['series_evidence_sources', series_key]] == ['https://example.com/fixture']
     assert rows_for['classification', ()][-2]['classification'] == 'series'
     assert sum(row['raw_review_count'] for row in rows_for['classification', ()]) == 8
     assert len(rows_for['credits', (('actor', 'Alex'),)]) == 2
@@ -148,3 +153,17 @@ def test_series_pages_uses_null_without_page_evidence():
     assert 'ELSE 0' not in query.sql
     assert 'THEN count(DISTINCT p.page_url) - 1 END' in query.sql
     assert 'ELSE null' in query.cypher
+
+
+def test_release_year_returns_all_years():
+    query = QUERIES['release_year']
+    assert query.fields == ('year',)
+    assert 'LIMIT' not in query.sql.upper()
+    assert 'LIMIT' not in query.cypher.upper()
+
+
+def test_ratings_includes_exact_average_boundary():
+    assert 'score_sum >= %(minimum)s * s.scored_count' in statement(
+        'ratings', 'postgres', 'optimized', {'minimum': 30, 'positive': 0, 'limit': 50})
+    assert 'score_sum >= $minimum * scored_count' in statement(
+        'ratings', 'neo4j', 'optimized', {'minimum': 30, 'positive': 0, 'limit': 50})

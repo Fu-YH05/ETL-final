@@ -2,7 +2,9 @@ import argparse
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
+from . import coverage, lineage
 from .benchmark import Benchmark
 from .federation.benchmark import run as run_federation
 from .federation.catalog import catalog
@@ -10,8 +12,13 @@ from .federation.coordinator import StageError
 from .queries import FIELDS, QUERIES
 
 STATIC = Path(__file__).with_name('static')
-ASSETS = {'/federation': ('index.html', 'text/html'), '/': ('index.html', 'text/html'), '/app.css': ('app.css', 'text/css'),
-          '/app.js': ('app.js', 'text/javascript')}
+ASSETS = {'/federation': ('index.html', 'text/html'),
+          '/': ('index.html', 'text/html'), '/app.css': ('app.css', 'text/css'),
+          '/app.js': ('app.js', 'text/javascript'),
+          '/coverage': ('coverage.html', 'text/html'),
+          '/coverage.js': ('coverage.js', 'text/javascript'),
+          '/lineage': ('lineage.html', 'text/html'),
+          '/lineage.js': ('lineage.js', 'text/javascript')}
 
 
 class Dashboard(HTTPServer):
@@ -34,22 +41,43 @@ class Handler(BaseHTTPRequestHandler):
         self.send_body(json.dumps(value, ensure_ascii=False).encode('utf-8'), 'application/json', status)
 
     def do_GET(self):
-        if self.path in ASSETS:
-            file, mime = ASSETS[self.path]
+        parsed = urlparse(self.path)
+        if parsed.path in ASSETS:
+            file, mime = ASSETS[parsed.path]
             self.send_body((STATIC / file).read_bytes(), mime)
-        elif self.path == '/api/federation/catalog':
+        elif parsed.path == '/api/federation/catalog':
             self.send_json(dict(snapshot=self.server.runner.snapshot, queries=catalog()))
-        elif self.path == '/api/catalog':
+        elif parsed.path == '/api/catalog':
             self.send_json(dict(snapshot=self.server.runner.snapshot, queries=[
                 dict(id=key, title=entry.title, note=entry.note, fields=[
                     dict(id=field, label=FIELDS[field][0], min=FIELDS[field][1], max=FIELDS[field][2],
-                         default=('Harry Potter' if field == 'title' and key.startswith('series_') else FIELDS[field][3]))
+                         default=FIELDS[field][3])
                     for field in entry.fields]) for key, entry in QUERIES.items()]))
+        elif parsed.path == '/api/coverage':
+            try:
+                params = parse_qs(parsed.query)
+                refresh = params.get('refresh', ['0'])[0] in ('1', 'true')
+                self.send_json(coverage.summary(self.server.runner.database,
+                                                self.server.runner.snapshot,
+                                                refresh=refresh))
+            except Exception as exc:
+                self.send_json(dict(error=f'覆盖率数据不可用（{type(exc).__name__}）'), 503)
+        elif parsed.path == '/api/lineage':
+            params = parse_qs(parsed.query)
+            try:
+                self.send_json(lineage.search(
+                    params.get('kind', [''])[0], params.get('value', [''])[0],
+                    self.server.runner.database, self.server.runner.snapshot))
+            except ValueError as exc:
+                self.send_json(dict(error=str(exc)), 400)
+            except Exception as exc:
+                self.send_json(dict(error=f'血缘数据不可用（{type(exc).__name__}）'), 503)
         else:
             self.send_error(404)
 
     def do_POST(self):
-        if self.path not in ('/api/run', '/api/federation/run'):
+        path = urlparse(self.path).path
+        if path not in ('/api/run', '/api/federation/run'):
             self.send_error(404)
             return
         if self.headers.get_content_type() != 'application/json':
@@ -64,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
                     or not isinstance(body.get('parameters'), dict)):
                 raise ValueError('查询或参数格式错误')
             args = (body['query'], body['parameters'], body.get('repeats', 3))
-            if self.path == '/api/federation/run':
+            if path == '/api/federation/run':
                 answer = run_federation(self.server.runner, *args, mode=body.get('mode', 'parallel'))
             else:
                 answer = self.server.runner.run(*args)

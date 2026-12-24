@@ -279,6 +279,7 @@ function render(data) {
   const consistency = byId('consistency');
   consistency.textContent = data.consistent === false ? '查询结果不一致，请从下方切换引擎核对结果。'
     : !data.complete ? '部分执行失败，无法完整比对。'
+    : federation && currentResults.every(item => item.row_count === 0) ? '没有匹配结果，请更换条件后再验证。'
     : data.consistent === null ? '仅执行一种策略，未进行跨策略比对。'
     : federation ? `已完成 ${currentResults.length} 组查询，结果及顺序一致。`
     : '三种引擎均已完成，六组结果一致。';
