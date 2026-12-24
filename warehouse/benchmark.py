@@ -35,6 +35,34 @@ class Benchmark:
         if self.spark is not None:
             self.spark.stop()
 
+    def verified_backend(self, stack, postgres, engine, query_id=None):
+        token = postgres.metadata['token']
+        if engine == 'postgres':
+            backend = postgres
+        elif engine == 'spark':
+            if self.spark is None:
+                self.spark = spark_session()
+            backend = Spark(self.spark, self.spark_root, self.snapshot)
+        else:
+            if self.driver is None:
+                self.driver = neo_driver()
+            backend = stack.enter_context(closing(Neo4j(self.driver, self.snapshot)))
+        if (backend.metadata['version'] != postgres.metadata['version'] or backend.metadata['token'] != token):
+            raise ValueError('快照版本或标识与 PostgreSQL 不一致')
+        if query_id in TIME_QUERIES and not getattr(backend, 'release', True):
+            raise ValueError(f'{engine} 缺少上映扩展快照，无法执行时间查询')
+        expected = postgres.metadata.get('counts')
+        if not expected:
+            raise ValueError('PostgreSQL manifest 缺少记录数')
+        if backend.metadata.get('counts') != expected:
+            raise ValueError('快照记录数缺失或与 PostgreSQL 不一致')
+        if self.verified.get(engine) != token:
+            actual = backend.table_counts()
+            if actual != expected:
+                raise ValueError(f'{engine} 实际记录数与 manifest 不一致')
+            self.verified[engine] = token
+        return backend
+
     def run(self, query_id, supplied, repeats=3, engines=ENGINES, profiles=PROFILES):
         if query_id not in QUERIES:
             raise ValueError('请选择已定义的查询')
@@ -48,30 +76,7 @@ class Benchmark:
             token = postgres.metadata['token']
             for engine in engines:
                 try:
-                    if engine == 'postgres':
-                        backend = postgres
-                    elif engine == 'spark':
-                        if self.spark is None:
-                            self.spark = spark_session()
-                        backend = Spark(self.spark, self.spark_root, self.snapshot)
-                    else:
-                        if self.driver is None:
-                            self.driver = neo_driver()
-                        backend = stack.enter_context(closing(Neo4j(self.driver, self.snapshot)))
-                    if (backend.metadata['version'] != postgres.metadata['version'] or backend.metadata['token'] != token):
-                        raise ValueError('快照版本或标识与 PostgreSQL 不一致')
-                    if query_id in TIME_QUERIES and not getattr(backend, 'release', True):
-                        raise ValueError(f'{engine} 缺少上映扩展快照，无法执行时间查询')
-                    expected = postgres.metadata.get('counts')
-                    if not expected:
-                        raise ValueError('PostgreSQL manifest 缺少记录数')
-                    if backend.metadata.get('counts') != expected:
-                        raise ValueError('快照记录数缺失或与 PostgreSQL 不一致')
-                    if self.verified.get(engine) != token:
-                        actual = backend.table_counts()
-                        if actual != expected:
-                            raise ValueError(f'{engine} 实际记录数与 manifest 不一致')
-                        self.verified[engine] = token
+                    backend = self.verified_backend(stack, postgres, engine, query_id)
                 except Exception as exc:
                     LOG.error('%s unavailable (%s: %s)', engine, type(exc).__name__, str(exc)[:500])
                     results.append(dict(engine=engine, error=f'连接或快照校验失败（{type(exc).__name__}: {str(exc)[:300]}）'))
