@@ -111,11 +111,46 @@ function drawTrend(panel, rows) {
   draw();
 }
 
+function drawNetwork(panel, rows) {
+  const people = new Map();
+  for (const row of rows) {
+    people.set(row.person_a, row.name_a);
+    people.set(row.person_b, row.name_b);
+  }
+  const picker = element('select');
+  picker.setAttribute('aria-label', '切换中心演员');
+  for (const [id, name] of people) picker.add(new Option(name, id));
+  const chart = svgNode('svg', {role: 'img', 'aria-label': '演员及合作伙伴'});
+  panel.append(element('h3', '高口碑电影合作网络'), picker,
+    element('p', '展示排名结果中该演员合作最多的 12 位伙伴，连线越粗表示共同作品越多。', 'muted'), chart);
+  function draw() {
+    const key = picker.value;
+    const edges = rows.filter(r => r.person_a === key || r.person_b === key).slice(0, 12);
+    const height = Math.max(155, edges.length * 36 + 30);
+    chart.setAttribute('viewBox', '0 0 820 ' + height);
+    chart.replaceChildren();
+    const center = height / 2;
+    chart.append(svgNode('text', {x: 255, y: center + 4, 'text-anchor': 'end'}, people.get(key)));
+    edges.forEach((r, i) => {
+      const other = r.person_a === key ? r.person_b : r.person_a;
+      const y = (i + 1) * height / (edges.length + 1);
+      chart.append(svgNode('line', {x1: 280, y1: center, x2: 485, y2: y,
+        stroke: '#70afaa', 'stroke-width': 1 + 6 * r.movie_count / edges[0].movie_count}),
+        svgNode('circle', {cx: 485, cy: y, r: 6, fill: '#087769'}),
+        svgNode('text', {x: 502, y: y + 4}, people.get(other) + ' · ' + r.movie_count + ' 部'));
+    });
+    chart.append(svgNode('circle', {cx: 280, cy: center, r: 12, fill: '#132839'}));
+  }
+  picker.onchange = draw;
+  draw();
+}
+
 function renderRows() {
   const result = currentResults[Number(byId('result-source').value)];
   const insight = byId('insight');
   insight.replaceChildren();
   if (federation && result.rows.length && result.rows[0].collaborations != null) drawTrend(insight, result.rows);
+  if (federation && result.rows.length && result.rows[0].qualified != null) drawNetwork(insight, result.rows);
   insight.hidden = !insight.childElementCount;
   if (!result.rows.length) {
     byId('rows').replaceChildren(element('p', '当前条件匹配 0 行。', 'muted'));
