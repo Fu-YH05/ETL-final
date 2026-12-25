@@ -1,0 +1,166 @@
+﻿{
+    "snapshot":  "bulk_release_v3",
+    "query":  "review_activity",
+    "parameters":  {
+                       "year":  null,
+                       "month":  null,
+                       "quarter":  null,
+                       "weekday":  null,
+                       "limit":  50
+                   },
+    "engines":  {
+                    "postgres":  {
+                                     "engine":  "postgres",
+                                     "method":  "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)",
+                                     "text":  "Limit  rows=50  cost=114699.7\n  Aggregate  rows=50  cost=197719.7\n    Gather Merge  rows=265911  cost=190931.0\n      Sort  rows=89143  cost=113518.3\n        Seq Scan review  rows=221005  cost=79414.4\nPlanning: 0.613 ms  Execution: 436.814 ms",
+                                     "operators":  [
+                                                       {
+                                                           "operator":  "Limit",
+                                                           "object":  "",
+                                                           "actual_rows":  50,
+                                                           "plan_rows":  50,
+                                                           "actual_ms":  434.94,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Aggregate",
+                                                           "object":  "",
+                                                           "actual_rows":  50,
+                                                           "plan_rows":  4816,
+                                                           "actual_ms":  434.929,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Gather Merge",
+                                                           "object":  "",
+                                                           "actual_rows":  265911,
+                                                           "plan_rows":  662013,
+                                                           "actual_ms":  414.05,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Sort",
+                                                           "object":  "",
+                                                           "actual_rows":  89143,
+                                                           "plan_rows":  275839,
+                                                           "actual_ms":  337.758,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Seq Scan",
+                                                           "object":  "review",
+                                                           "actual_rows":  221005,
+                                                           "plan_rows":  275839,
+                                                           "actual_ms":  215.095,
+                                                           "scan":  true
+                                                       }
+                                                   ],
+                                     "planning_ms":  0.613,
+                                     "execution_ms":  436.814,
+                                     "seq_scan":  true,
+                                     "index_used":  false
+                                 },
+                    "spark":  {
+                                  "engine":  "spark",
+                                  "method":  "DataFrame.queryExecution().executedPlan()",
+                                  "text":  "AdaptiveSparkPlan isFinalPlan=false\n+- TakeOrderedAndProject(limit=50, orderBy=[activity_year#568 DESC NULLS LAST,activity_month#569 DESC NULLS LAST], output=[activity_year#568,activity_month#569,review_count#570L,movie_count#571L])\n   +- HashAggregate(keys=[_groupingexpression#575, _groupingexpression#576], functions=[count(1), count(distinct movie_id#430)], output=[activity_year#568, activity_month#569, review_count#570L, movie_count#571L])\n      +- Exchange hashpartitioning(_groupingexpression#575, _groupingexpression#576, 200), ENSURE_REQUIREMENTS, [plan_id=1091]\n         +- HashAggregate(keys=[_groupingexpression#575, _groupingexpression#576], functions=[merge_count(1), partial_count(distinct movie_id#430)], output=[_groupingexpression#575, _groupingexpression#576, count#578L, count#581L])\n            +- HashAggregate(keys=[_groupingexpression#575, _groupingexpression#576, movie_id#430], functions=[merge_count(1)], output=[_groupingexpression#575, _groupingexpression#576, movie_id#430, count#578L])\n               +- Exchange hashpartitioning(_groupingexpression#575, _groupingexpression#576, movie_id#430, 200), ENSURE_REQUIREMENTS, [plan_id=1087]\n                  +- HashAggregate(keys=[_groupingexpression#575, _groupingexpression#576, movie_id#430], functions=[partial_count(1)], output=[_groupingexpression#575, _groupingexpression#576, movie_id#430, count#578L])\n                     +- Project [movie_id#430, year(cast(reviewed_at#572 as date)) AS _groupingexpression#575, month(cast(reviewed_at#572 as date)) AS _groupingexpression#576]\n                        +- Project [movie_id#430, timestamp_seconds(review_time_unix#439L) AS reviewed_at#572]\n                           +- Filter isnotnull(review_time_unix#439L)\n                              +- FileScan parquet [movie_id#430,review_time_unix#439L] Batched: true, DataFilters: [isnotnull(review_time_unix#439L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/bulk_release_v3/review], PartitionFilters: [], PushedFilters: [IsNotNull(review_time_unix)], ReadSchema: struct\u003cmovie_id:string,review_time_unix:bigint\u003e\n",
+                                  "operators":  [
+                                                    {
+                                                        "operator":  "AdaptiveSparkPlan"
+                                                    },
+                                                    {
+                                                        "operator":  "TakeOrderedAndProject"
+                                                    },
+                                                    {
+                                                        "operator":  "HashAggregate"
+                                                    },
+                                                    {
+                                                        "operator":  "Exchange"
+                                                    },
+                                                    {
+                                                        "operator":  "Project"
+                                                    },
+                                                    {
+                                                        "operator":  "Filter"
+                                                    },
+                                                    {
+                                                        "operator":  "FileScan"
+                                                    }
+                                                ],
+                                  "shuffle":  true,
+                                  "broadcast_join":  false,
+                                  "pushed_filters":  true,
+                                  "partition_filters":  true,
+                                  "adaptive":  true
+                              },
+                    "neo4j":  {
+                                  "engine":  "neo4j",
+                                  "method":  "EXPLAIN（估算计划，不执行查询）",
+                                  "text":  "ProduceResults  activity_year, activity_month, review_count, movie_count\n  Top  activity_year DESC, activity_month DESC LIMIT $limit\n    EagerAggregation  reviewed_at.year AS activity_year, reviewed_at.month AS activity_month, count(r) AS review_count, count(DISTINCT m) ASC AS movie_count\n      Filter  ($year IS NULL OR reviewed_at.year = $year) AND ($month IS NULL OR reviewed_at.month = $month) AND ($weekday IS NULL OR reviewed_at.dayOfWeek = $weekday) AND ($quarter IS NULL OR (reviewed_at.month - $autoint_0) / $autoint_1 + $autoint_2 = $quarter)\n        Projection  datetime({epochSeconds: cache[r.review_time_unix]}) AS reviewed_at\n          Filter  cache[r.review_time_unix] IS NOT NULL AND r:Review\n            Expand(All)  (m)\u003c-[anon_0:REVIEWS]-(r)\n              Filter  m.snapshot = $snapshot\n                NodeByLabelScan  m:Movie",
+                                  "operators":  [
+                                                    {
+                                                        "operator":  "ProduceResults",
+                                                        "detail":  "activity_year, activity_month, review_count, movie_count",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Top",
+                                                        "detail":  "activity_year DESC, activity_month DESC LIMIT $limit",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "EagerAggregation",
+                                                        "detail":  "reviewed_at.year AS activity_year, reviewed_at.month AS activity_month, count(r)",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Filter",
+                                                        "detail":  "($year IS NULL OR reviewed_at.year = $year) AND ($month IS NULL OR reviewed_at.m",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Projection",
+                                                        "detail":  "datetime({epochSeconds: cache[r.review_time_unix]}) AS reviewed_at",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Filter",
+                                                        "detail":  "cache[r.review_time_unix] IS NOT NULL AND r:Review",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Expand(All)",
+                                                        "detail":  "(m)\u003c-[anon_0:REVIEWS]-(r)",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Filter",
+                                                        "detail":  "m.snapshot = $snapshot",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "NodeByLabelScan",
+                                                        "detail":  "m:Movie",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    }
+                                                ],
+                                  "db_hits_estimated":  0,
+                                  "label_scan":  true,
+                                  "index_seek":  false,
+                                  "expand":  true
+                              }
+                },
+    "errors":  {
+
+               },
+    "summary":  "PostgreSQL 无索引，存在全表扫描；Spark 有 Shuffle，谓词已下推；Neo4j 标签扫描，含多跳扩展"
+}

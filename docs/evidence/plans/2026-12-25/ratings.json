@@ -1,0 +1,172 @@
+﻿{
+    "snapshot":  "bulk_release_v3",
+    "query":  "ratings",
+    "parameters":  {
+                       "minimum":  30,
+                       "positive":  0,
+                       "limit":  50
+                   },
+    "engines":  {
+                    "postgres":  {
+                                     "engine":  "postgres",
+                                     "method":  "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)",
+                                     "text":  "Limit  rows=50  cost=1210.4\n  Sort  rows=50  cost=1222.9\n    Hash Join Inner  rows=13265  cost=1043.5\n      Seq Scan movie  rows=15063  cost=348.6\n      Hash  rows=13265  cost=517.3\n        Seq Scan movie_stats  rows=13265  cost=517.3\nPlanning: 1.33 ms  Execution: 13.662 ms",
+                                     "operators":  [
+                                                       {
+                                                           "operator":  "Limit",
+                                                           "object":  "",
+                                                           "actual_rows":  50,
+                                                           "plan_rows":  50,
+                                                           "actual_ms":  13.5,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Sort",
+                                                           "object":  "",
+                                                           "actual_rows":  50,
+                                                           "plan_rows":  5021,
+                                                           "actual_ms":  13.496,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Hash Join",
+                                                           "object":  "",
+                                                           "actual_rows":  13265,
+                                                           "plan_rows":  5021,
+                                                           "actual_ms":  12.009,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Seq Scan",
+                                                           "object":  "movie",
+                                                           "actual_rows":  15063,
+                                                           "plan_rows":  15063,
+                                                           "actual_ms":  0.856,
+                                                           "scan":  true
+                                                       },
+                                                       {
+                                                           "operator":  "Hash",
+                                                           "object":  "",
+                                                           "actual_rows":  13265,
+                                                           "plan_rows":  5021,
+                                                           "actual_ms":  4.666,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Seq Scan",
+                                                           "object":  "movie_stats",
+                                                           "actual_rows":  13265,
+                                                           "plan_rows":  5021,
+                                                           "actual_ms":  2.708,
+                                                           "scan":  true
+                                                       }
+                                                   ],
+                                     "planning_ms":  1.33,
+                                     "execution_ms":  13.662,
+                                     "seq_scan":  true,
+                                     "index_used":  false
+                                 },
+                    "spark":  {
+                                  "engine":  "spark",
+                                  "method":  "DataFrame.queryExecution().executedPlan()",
+                                  "text":  "AdaptiveSparkPlan isFinalPlan=false\n+- TakeOrderedAndProject(limit=50, orderBy=[review_count#270L DESC NULLS LAST,movie_id#225 ASC NULLS FIRST], output=[movie_id#225,title#226,review_count#270L,positive_count#273L,avg_score_hundredths#394L])\n   +- Project [movie_id#225, title#226, review_count#270L, positive_count#273L, cast(round(((10.0 * cast(score_sum#272L as decimal(20,0))) / cast(scored_count#271L as decimal(20,0))), 0) as bigint) AS avg_score_hundredths#394L]\n      +- BroadcastHashJoin [movie_id#225], [movie_id#269], Inner, BuildLeft, false\n         :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=900]\n         :  +- Filter isnotnull(movie_id#225)\n         :     +- FileScan parquet [movie_id#225,title#226] Batched: true, DataFilters: [isnotnull(movie_id#225)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/bulk_release_v3/movie], PartitionFilters: [], PushedFilters: [IsNotNull(movie_id)], ReadSchema: struct\u003cmovie_id:string,title:string\u003e\n         +- Filter ((((((isnotnull(scored_count#271L) AND isnotnull(score_sum#272L)) AND isnotnull(positive_count#273L)) AND (scored_count#271L \u003e 0)) AND (score_sum#272L \u003e= (scored_count#271L * 30))) AND (positive_count#273L \u003e= 0)) AND isnotnull(movie_id#269))\n            +- FileScan parquet [movie_id#269,review_count#270L,scored_count#271L,score_sum#272L,positive_count#273L] Batched: true, DataFilters: [isnotnull(scored_count#271L), isnotnull(score_sum#272L), isnotnull(positive_count#273L), (scored..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/bulk_release_v3/movie_stats], PartitionFilters: [], PushedFilters: [IsNotNull(scored_count), IsNotNull(score_sum), IsNotNull(positive_count), GreaterThan(scored_cou..., ReadSchema: struct\u003cmovie_id:string,review_count:bigint,scored_count:bigint,score_sum:bigint,positive_count:bi...\n",
+                                  "operators":  [
+                                                    {
+                                                        "operator":  "AdaptiveSparkPlan"
+                                                    },
+                                                    {
+                                                        "operator":  "TakeOrderedAndProject"
+                                                    },
+                                                    {
+                                                        "operator":  "Project"
+                                                    },
+                                                    {
+                                                        "operator":  "BroadcastHashJoin"
+                                                    },
+                                                    {
+                                                        "operator":  "BroadcastExchange"
+                                                    },
+                                                    {
+                                                        "operator":  "Filter"
+                                                    },
+                                                    {
+                                                        "operator":  "FileScan"
+                                                    }
+                                                ],
+                                  "shuffle":  true,
+                                  "broadcast_join":  true,
+                                  "pushed_filters":  true,
+                                  "partition_filters":  true,
+                                  "adaptive":  true
+                              },
+                    "neo4j":  {
+                                  "engine":  "neo4j",
+                                  "method":  "EXPLAIN（估算计划，不执行查询）",
+                                  "text":  "ProduceResults  movie_id, title, review_count, positive_count, avg_score_hundredths\n  Projection  toInteger(round((score_sum * $autodouble_1) / scored_count)) AS avg_score_hundredths, m.title AS title\n    Top  review_count DESC, movie_id ASC LIMIT $limit\n      Projection  m.movie_id AS movie_id\n        Filter  scored_count \u003e $autoint_0 AND score_sum \u003e= $minimum * scored_count AND positive_count \u003e= $positive\n          Projection  cache[m.review_count] AS review_count, cache[m.score_sum] AS score_sum, cache[m.positive_count] AS positive_count, cache[m.scored_count] AS scored_count\n            CacheProperties  cache[m.review_count], cache[m.score_sum], cache[m.positive_count], cache[m.scored_count]\n              Filter  m.snapshot = $snapshot\n                NodeByLabelScan  m:Movie",
+                                  "operators":  [
+                                                    {
+                                                        "operator":  "ProduceResults",
+                                                        "detail":  "movie_id, title, review_count, positive_count, avg_score_hundredths",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Projection",
+                                                        "detail":  "toInteger(round((score_sum * $autodouble_1) / scored_count)) AS avg_score_hundre",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Top",
+                                                        "detail":  "review_count DESC, movie_id ASC LIMIT $limit",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Projection",
+                                                        "detail":  "m.movie_id AS movie_id",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Filter",
+                                                        "detail":  "scored_count \u003e $autoint_0 AND score_sum \u003e= $minimum * scored_count AND positive_",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Projection",
+                                                        "detail":  "cache[m.review_count] AS review_count, cache[m.score_sum] AS score_sum, cache[m.",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "CacheProperties",
+                                                        "detail":  "cache[m.review_count], cache[m.score_sum], cache[m.positive_count], cache[m.scor",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Filter",
+                                                        "detail":  "m.snapshot = $snapshot",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "NodeByLabelScan",
+                                                        "detail":  "m:Movie",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    }
+                                                ],
+                                  "db_hits_estimated":  0,
+                                  "label_scan":  true,
+                                  "index_seek":  false,
+                                  "expand":  false
+                              }
+                },
+    "errors":  {
+
+               },
+    "summary":  "PostgreSQL 无索引，存在全表扫描；Spark 有 Shuffle，广播连接，谓词已下推；Neo4j 标签扫描"
+}

@@ -6,6 +6,7 @@ from statistics import median
 from time import perf_counter_ns
 
 from .backends import Neo4j, Postgres, Spark, neo_driver, spark_session
+from . import plans
 from .queries import QUERIES, TIME_QUERIES, parameters, statement
 from .snapshot import schema_name
 
@@ -104,6 +105,28 @@ class Benchmark:
         complete = len(row_sets) == len(engines) * len(profiles)
         return dict(snapshot=self.snapshot, token=token, query=query_id, parameters=values,
                     repeats=repeats, consistent=consistent, complete=complete, results=results)
+
+    def explain(self, query_id, supplied):
+        """采集三引擎执行计划。与计时分离，结果不参与任何性能结论。"""
+        if query_id not in QUERIES:
+            raise ValueError('请选择已定义的查询')
+        if query_id not in plans.PLAN_QUERIES:
+            raise ValueError('该查询未开放执行计划分析，仅支持：' + '、'.join(plans.PLAN_QUERIES))
+        values = parameters(query_id, supplied)
+        payload = dict(snapshot=self.snapshot, query=query_id, parameters=values,
+                       engines={}, errors={})
+        with ExitStack() as stack:
+            postgres = stack.enter_context(closing(Postgres(self.database, self.snapshot)))
+            for engine in ENGINES:
+                try:
+                    backend = self.verified_backend(stack, postgres, engine, query_id)
+                    query = statement(query_id, engine, 'optimized', values)
+                    payload['engines'][engine] = getattr(plans, engine)(backend, query, values)
+                except Exception as exc:
+                    LOG.error('%s plan failed (%s: %s)', engine, type(exc).__name__, str(exc)[:300])
+                    payload['errors'][engine] = f'执行计划获取失败（{type(exc).__name__}: {str(exc)[:200]}）'
+        payload['summary'] = plans.describe(payload)
+        return payload
 
 
 def main():

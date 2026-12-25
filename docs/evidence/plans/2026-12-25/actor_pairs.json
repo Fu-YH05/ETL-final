@@ -1,0 +1,194 @@
+﻿{
+    "snapshot":  "bulk_release_v3",
+    "query":  "actor_pairs",
+    "parameters":  {
+                       "limit":  50
+                   },
+    "engines":  {
+                    "postgres":  {
+                                     "engine":  "postgres",
+                                     "method":  "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)",
+                                     "text":  "Limit  rows=50  cost=148117.1\n  Sort  rows=50  cost=149286.3\n    Aggregate  rows=620902  cost=132579.2\n      Gather Merge  rows=637033  cost=122055.2\n        Sort  rows=318516  cost=68435.1\n          Hash Join Inner  rows=318516  cost=23138.3\n            Seq Scan credit  rows=71477  cost=3667.9\n            Hash  rows=71477  cost=3667.9\n              Seq Scan credit  rows=71477  cost=3667.9\nPlanning: 1.011 ms  Execution: 860.287 ms",
+                                     "operators":  [
+                                                       {
+                                                           "operator":  "Limit",
+                                                           "object":  "",
+                                                           "actual_rows":  50,
+                                                           "plan_rows":  50,
+                                                           "actual_ms":  855.878,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Sort",
+                                                           "object":  "",
+                                                           "actual_rows":  50,
+                                                           "plan_rows":  467734,
+                                                           "actual_ms":  855.874,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Aggregate",
+                                                           "object":  "",
+                                                           "actual_rows":  620902,
+                                                           "plan_rows":  467734,
+                                                           "actual_ms":  787.419,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Gather Merge",
+                                                           "object":  "",
+                                                           "actual_rows":  637033,
+                                                           "plan_rows":  467734,
+                                                           "actual_ms":  638.602,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Sort",
+                                                           "object":  "",
+                                                           "actual_rows":  318516,
+                                                           "plan_rows":  275138,
+                                                           "actual_ms":  488.633,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Hash Join",
+                                                           "object":  "",
+                                                           "actual_rows":  318516,
+                                                           "plan_rows":  275138,
+                                                           "actual_ms":  167.853,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Seq Scan",
+                                                           "object":  "credit",
+                                                           "actual_rows":  71477,
+                                                           "plan_rows":  84395,
+                                                           "actual_ms":  9.275,
+                                                           "scan":  true
+                                                       },
+                                                       {
+                                                           "operator":  "Hash",
+                                                           "object":  "",
+                                                           "actual_rows":  71477,
+                                                           "plan_rows":  84395,
+                                                           "actual_ms":  38.576,
+                                                           "scan":  false
+                                                       },
+                                                       {
+                                                           "operator":  "Seq Scan",
+                                                           "object":  "credit",
+                                                           "actual_rows":  71477,
+                                                           "plan_rows":  84395,
+                                                           "actual_ms":  19.875,
+                                                           "scan":  true
+                                                       }
+                                                   ],
+                                     "planning_ms":  1.011,
+                                     "execution_ms":  860.287,
+                                     "seq_scan":  true,
+                                     "index_used":  false
+                                 },
+                    "spark":  {
+                                  "engine":  "spark",
+                                  "method":  "DataFrame.queryExecution().executedPlan()",
+                                  "text":  "AdaptiveSparkPlan isFinalPlan=false\n+- TakeOrderedAndProject(limit=50, orderBy=[movie_count#760L DESC NULLS LAST,person_a#756 ASC NULLS FIRST,person_b#758 ASC NULLS FIRST], output=[person_a#756,name_a#757,person_b#758,name_b#759,movie_count#760L])\n   +- HashAggregate(keys=[person_id#612, person_name#613, person_id#762, person_name#763], functions=[count(distinct movie_id#611)], output=[person_a#756, name_a#757, person_b#758, name_b#759, movie_count#760L])\n      +- Exchange hashpartitioning(person_id#612, person_name#613, person_id#762, person_name#763, 200), ENSURE_REQUIREMENTS, [plan_id=1298]\n         +- HashAggregate(keys=[person_id#612, person_name#613, person_id#762, person_name#763], functions=[partial_count(distinct movie_id#611)], output=[person_id#612, person_name#613, person_id#762, person_name#763, count#768L])\n            +- HashAggregate(keys=[person_id#612, person_name#613, person_id#762, person_name#763, movie_id#611], functions=[], output=[person_id#612, person_name#613, person_id#762, person_name#763, movie_id#611])\n               +- Exchange hashpartitioning(person_id#612, person_name#613, person_id#762, person_name#763, movie_id#611, 200), ENSURE_REQUIREMENTS, [plan_id=1294]\n                  +- HashAggregate(keys=[person_id#612, person_name#613, person_id#762, person_name#763, movie_id#611], functions=[], output=[person_id#612, person_name#613, person_id#762, person_name#763, movie_id#611])\n                     +- Project [movie_id#611, person_id#612, person_name#613, person_id#762, person_name#763]\n                        +- BroadcastHashJoin [movie_id#611], [movie_id#761], Inner, BuildRight, ((person_id#612 \u003c person_id#762) AND NOT (person_id#612 = person_id#762)), false\n                           :- Project [movie_id#611, person_id#612, person_name#613]\n                           :  +- Filter ((role#614 IN (cast,starring) AND isnotnull(person_id#612)) AND isnotnull(movie_id#611))\n                           :     +- FileScan parquet [movie_id#611,person_id#612,person_name#613,role#614] Batched: true, DataFilters: [role#614 IN (cast,starring), isnotnull(person_id#612), isnotnull(movie_id#611)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/bulk_release_v3/credit], PartitionFilters: [], PushedFilters: [In(role, [cast,starring]), IsNotNull(person_id), IsNotNull(movie_id)], ReadSchema: struct\u003cmovie_id:string,person_id:string,person_name:string,role:string\u003e\n                           +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=1289]\n                              +- Project [movie_id#761, person_id#762, person_name#763]\n                                 +- Filter ((role#764 IN (cast,starring) AND isnotnull(person_id#762)) AND isnotnull(movie_id#761))\n                                    +- FileScan parquet [movie_id#761,person_id#762,person_name#763,role#764] Batched: true, DataFilters: [role#764 IN (cast,starring), isnotnull(person_id#762), isnotnull(movie_id#761)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:9000/warehouse/bulk_release_v3/credit], PartitionFilters: [], PushedFilters: [In(role, [cast,starring]), IsNotNull(person_id), IsNotNull(movie_id)], ReadSchema: struct\u003cmovie_id:string,person_id:string,person_name:string,role:string\u003e\n",
+                                  "operators":  [
+                                                    {
+                                                        "operator":  "AdaptiveSparkPlan"
+                                                    },
+                                                    {
+                                                        "operator":  "TakeOrderedAndProject"
+                                                    },
+                                                    {
+                                                        "operator":  "HashAggregate"
+                                                    },
+                                                    {
+                                                        "operator":  "Exchange"
+                                                    },
+                                                    {
+                                                        "operator":  "Project"
+                                                    },
+                                                    {
+                                                        "operator":  "BroadcastHashJoin"
+                                                    },
+                                                    {
+                                                        "operator":  "Filter"
+                                                    },
+                                                    {
+                                                        "operator":  "FileScan"
+                                                    },
+                                                    {
+                                                        "operator":  "BroadcastExchange"
+                                                    }
+                                                ],
+                                  "shuffle":  true,
+                                  "broadcast_join":  true,
+                                  "pushed_filters":  true,
+                                  "partition_filters":  true,
+                                  "adaptive":  true
+                              },
+                    "neo4j":  {
+                                  "engine":  "neo4j",
+                                  "method":  "EXPLAIN（估算计划，不执行查询）",
+                                  "text":  "ProduceResults  person_a, name_a, person_b, name_b, movie_count\n  Top  movie_count DESC, person_a ASC, person_b ASC LIMIT $limit\n    EagerAggregation  cache[x.person_id] AS person_a, x.person_name AS name_a, cache[y.person_id] AS person_b, y.person_name AS name_b, count(DISTINCT m) AS movie_count\n      Filter  NOT x = y AND NOT b = a AND cache[x.person_id] \u003c cache[y.person_id] AND b.role IN $autolist_1 AND y:Person\n        Expand(All)  (m)\u003c-[b:CREDIT]-(y)\n          Filter  a.role IN $autolist_0 AND m:Movie\n            Expand(All)  (x)-[a:CREDIT]-\u003e(m)\n              NodeUniqueIndexSeek  UNIQUE x:Person(snapshot, person_id) WHERE snapshot = $snapshot AND person_id IS NOT NULL, cache[x.person_id]",
+                                  "operators":  [
+                                                    {
+                                                        "operator":  "ProduceResults",
+                                                        "detail":  "person_a, name_a, person_b, name_b, movie_count",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Top",
+                                                        "detail":  "movie_count DESC, person_a ASC, person_b ASC LIMIT $limit",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "EagerAggregation",
+                                                        "detail":  "cache[x.person_id] AS person_a, x.person_name AS name_a, cache[y.person_id] AS p",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Filter",
+                                                        "detail":  "NOT x = y AND NOT b = a AND cache[x.person_id] \u003c cache[y.person_id] AND b.role I",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Expand(All)",
+                                                        "detail":  "(m)\u003c-[b:CREDIT]-(y)",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Filter",
+                                                        "detail":  "a.role IN $autolist_0 AND m:Movie",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "Expand(All)",
+                                                        "detail":  "(x)-[a:CREDIT]-\u003e(m)",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    },
+                                                    {
+                                                        "operator":  "NodeUniqueIndexSeek",
+                                                        "detail":  "UNIQUE x:Person(snapshot, person_id) WHERE snapshot = $snapshot AND person_id IS",
+                                                        "db_hits":  null,
+                                                        "rows":  null
+                                                    }
+                                                ],
+                                  "db_hits_estimated":  0,
+                                  "label_scan":  false,
+                                  "index_seek":  true,
+                                  "expand":  true
+                              }
+                },
+    "errors":  {
+
+               },
+    "summary":  "PostgreSQL 无索引，存在全表扫描；Spark 有 Shuffle，广播连接，谓词已下推；Neo4j 索引查找，含多跳扩展"
+}

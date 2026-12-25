@@ -78,7 +78,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path not in ('/api/run', '/api/federation/run'):
+        if path not in ('/api/run', '/api/federation/run', '/api/plan'):
             self.send_error(404)
             return
         if self.headers.get_content_type() != 'application/json':
@@ -93,7 +93,9 @@ class Handler(BaseHTTPRequestHandler):
                     or not isinstance(body.get('parameters'), dict)):
                 raise ValueError('查询或参数格式错误')
             args = (body['query'], body['parameters'], body.get('repeats', 3))
-            if path == '/api/federation/run':
+            if path == '/api/plan':
+                answer = self.server.runner.explain(body['query'], body['parameters'])
+            elif path == '/api/federation/run':
                 answer = run_federation(self.server.runner, *args, mode=body.get('mode', 'parallel'))
             else:
                 answer = self.server.runner.run(*args)

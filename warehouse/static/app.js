@@ -307,6 +307,24 @@ function render(data) {
   }
 }
 
+function renderPlan(payload) {
+  const panel = byId('plan');
+  panel.replaceChildren(element('h2', '执行计划'),
+    element('p', (payload.summary || '') + '　（计划采集会额外执行一次分析查询，不计入上方计时）', 'muted'));
+  for (const [key, label] of Object.entries(engines)) {
+    if (key === 'federated' || key === 'python') continue;
+    panel.append(element('h3', label));
+    const entry = payload.engines?.[key];
+    const error = payload.errors?.[key];
+    if (error || !entry) {
+      panel.append(element('p', error || '未返回执行计划', 'error'));
+      continue;
+    }
+    panel.append(element('p', entry.method, 'muted'), element('pre', entry.text, 'statement'));
+  }
+  panel.hidden = false;
+}
+
 byId('query').addEventListener('change', changeQuery);
 byId('result-source').addEventListener('change', renderRows);
 
@@ -345,6 +363,30 @@ byId('copy-statement').addEventListener('click', async () => {
   setTimeout(() => { button.textContent = '复制语句'; }, 1500);
 });
 byId('export-csv').addEventListener('click', exportCsv);
+if (federation) byId('show-plan').hidden = true;
+byId('show-plan').addEventListener('click', async () => {
+  const button = byId('show-plan');
+  const status = byId('status');
+  const parameters = Object.fromEntries(new FormData(byId('query-form')));
+  button.disabled = true;
+  status.textContent = '正在采集三引擎执行计划，会额外执行一次分析查询…';
+  status.classList.remove('error');
+  try {
+    const response = await fetch(api + '/plan', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({query: byId('query').value, parameters}),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    renderPlan(data);
+    status.textContent = '';
+  } catch (error) {
+    status.textContent = error.message;
+    status.classList.add('error');
+  } finally {
+    button.disabled = false;
+  }
+});
 byId('query-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const status = byId('status');
@@ -353,6 +395,7 @@ byId('query-form').addEventListener('submit', async (event) => {
   byId('stages').hidden = true;
   byId('timing').hidden = true;
   byId('results').hidden = true;
+  byId('plan').hidden = true;
   byId('run').disabled = true;
   byId('query').disabled = byId('mode').disabled = true;
   const parameters = Object.fromEntries(new FormData(event.currentTarget));
