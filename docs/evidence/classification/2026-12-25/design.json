@@ -1,0 +1,35 @@
+{
+  "run": "2026-12-25",
+  "seed": 20261225,
+  "plan": {
+    "confirmed_movie": 80,
+    "confirmed_series": 40,
+    "confirmed_other": 30,
+    "pending_high": 80,
+    "pending_mid": 80,
+    "pending_tail": 80
+  },
+  "population": {
+    "confirmed_movie": 16433,
+    "confirmed_series": 3166,
+    "confirmed_other": 1124,
+    "pending_high": 23244,
+    "pending_mid": 74074,
+    "pending_tail": 135018
+  },
+  "sample_total": 390,
+  "thresholds": {
+    "pending_q60_reviews": 9,
+    "pending_q90_reviews": 82
+  },
+  "snapshot_movies": 15063,
+  "frame_products": 253059,
+  "labels": [
+    "单一电影",
+    "电视剧或剧集",
+    "电影合集",
+    "其他商品",
+    "证据不足"
+  ],
+  "weights": "stratum population size; reviews weighted by sampled movie reviews / sampled reviews"
+}
