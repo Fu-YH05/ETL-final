@@ -49,6 +49,10 @@ LABELS = {
     '证据不足': 'insufficient',
 }
 
+# bulk_release_v3 已发布的待确认口径总量，用作加权估计的控制量。
+PENDING_RAW_REVIEWS = 7_102_938
+PENDING_VALID_REVIEWS = 7_102_862
+
 DECISIVE = {'movie', 'series', 'boxset', 'other'}
 
 
@@ -180,6 +184,8 @@ def draw_sample(frame, rng):
             item['stratum'] = name
             sample.append(item)
     sample.sort(key=lambda r: (r['stratum'], r['asin']))
+    # 分层内排序后再整体打乱，避免同层样本连续出现向标注者泄漏所属分层。
+    rng.shuffle(sample)
     for index, row in enumerate(sample, start=1):
         row['sample_id'] = f'S{index:04d}'
     return sample, {name: len(groups[name]) for name in PLAN}
@@ -295,14 +301,16 @@ def build():
 
 
 def normalize(text):
+    """标注值只接受精确匹配：中文标签或英文代码，避免"也许是电影"被当作电影。"""
     text = (text or '').strip()
+    if not text:
+        return ''
     if text in LABELS:
         return LABELS[text]
     lowered = text.lower()
-    for key, code in LABELS.items():
-        if key in text:
-            return code
-    return '' if not lowered else 'unknown'
+    if lowered in DECISIVE or lowered == 'insufficient':
+        return lowered
+    return ''
 
 
 def cohen_kappa(pairs):
@@ -331,15 +339,25 @@ def analyze(label_path):
     design = json.loads((OUT_DIR / 'design.json').read_text(encoding='utf-8'))
     population = design['population']
 
-    records = []
+    records, seen, problems = [], set(), []
     for row in csv.DictReader(Path(label_path).open(encoding='utf-8-sig')):
-        sid = (row.get('sample_id') or '').strip()
+        # 表头可能带括号说明（如"标注A(单一电影/…)"），统一去掉括号后缀再读取。
+        flat = {(name or '').split('(')[0].strip(): value for name, value in row.items()}
+        sid = (flat.get('sample_id') or '').strip()
         if sid not in key:
+            problems.append(f'未知样本编号 {sid or "(空)"}')
             continue
-        first = normalize(row.get('标注A') or row.get('label') or '')
-        second = normalize(row.get('标注B') or '')
+        if sid in seen:
+            raise ValueError(f'样本编号重复：{sid}')
+        seen.add(sid)
+        raw_first = (flat.get('标注A') or flat.get('label') or '').strip()
+        raw_second = (flat.get('标注B') or '').strip()
+        if not raw_first:
+            continue
+        first = normalize(raw_first)
         if not first:
-            continue
+            raise ValueError(f'{sid} 的标注无法识别：{raw_first}')
+        second = normalize(raw_second) if raw_second else ''
         item = key[sid]
         records.append({
             'sample_id': sid,
@@ -349,6 +367,10 @@ def analyze(label_path):
             'label': first,
             'second': second,
         })
+    if problems:
+        raise ValueError('标注文件与抽样框不匹配：' + '；'.join(problems[:5]))
+    if not records:
+        raise ValueError('未读取到任何有效标注：请确认标注列已填写，且表头未被改动')
 
     rng = random.Random(SEED)
     report = {'run': RUN, 'labeled': len(records), 'strata': {}, 'pending': {}}
@@ -369,6 +391,8 @@ def analyze(label_path):
             'movie_share_upper': ((len(movie) + sum(1 for r in group if r['label'] == 'insufficient')) / len(group)) if group else None,
             'movie_review_rate': (movie_reviews / decisive_reviews) if decisive_reviews else None,
         }
+        if not decisive:
+            entry['not_estimable'] = True
         if decisive:
             low, high = clopper_pearson(len(movie), len(decisive))
             entry['movie_rate_ci95'] = [round(low, 4), round(high, 4)]
@@ -383,21 +407,32 @@ def analyze(label_path):
     weights = {name: population[name] for name in pending}
 
     def point_estimate(draw):
-        products = reviews_est = total_reviews = 0.0
+        total = dict(products=0.0, products_low=0.0, products_high=0.0,
+                     reviews=0.0, reviews_low=0.0, reviews_high=0.0, all_reviews=0.0, estimable=0)
         for name in pending:
             group = [r for r in draw if r['stratum'] == name]
             decisive = [r for r in group if r['label'] in DECISIVE]
-            if not decisive:
+            if not group or not decisive:
                 continue
-            share = sum(1 for r in decisive if r['label'] == 'movie') / len(decisive)
-            products += weights[name] * share
+            total['estimable'] += 1
+            size = len(group)
+            hits = sum(1 for r in decisive if r['label'] == 'movie')
+            unsure = sum(1 for r in group if r['label'] == 'insufficient')
+            share = hits / len(decisive)
+            low = hits / size
+            high = (hits + unsure) / size
             mean_reviews = sum(r['reviews'] for r in decisive) / len(decisive)
-            mean_movie_reviews = sum(r['reviews'] for r in decisive if r['label'] == 'movie') / len(decisive)
-            reviews_est += weights[name] * mean_movie_reviews
-            total_reviews += weights[name] * mean_reviews
-        return products, reviews_est, total_reviews
+            movie_mean = sum(r['reviews'] for r in decisive if r['label'] == 'movie') / len(decisive)
+            total['products'] += weights[name] * share
+            total['products_low'] += weights[name] * low
+            total['products_high'] += weights[name] * high
+            total['reviews'] += weights[name] * movie_mean
+            total['reviews_low'] += weights[name] * low * mean_reviews
+            total['reviews_high'] += weights[name] * high * mean_reviews
+            total['all_reviews'] += weights[name] * mean_reviews
+        return total
 
-    products, movie_reviews_est, all_reviews = point_estimate(records)
+    point = point_estimate(records)
     boots = []
     for _ in range(1000):
         resample = []
@@ -408,18 +443,32 @@ def analyze(label_path):
             resample.extend(rng.choices(group, k=len(group)))
         boots.append(point_estimate(resample))
 
-    def interval(values):
-        values = sorted(values)
+    def interval(key):
+        values = sorted(b[key] for b in boots)
         return [round(values[int(len(values) * 0.025)], 1), round(values[int(len(values) * 0.975)], 1)]
 
+    control = {
+        'pending_raw_reviews_known': PENDING_RAW_REVIEWS,
+        'pending_valid_reviews_known': PENDING_VALID_REVIEWS,
+        'pending_reviews_estimated': round(point['all_reviews'], 1),
+        'estimate_to_known_ratio': (round(point['all_reviews'] / PENDING_RAW_REVIEWS, 4)
+                                    if PENDING_RAW_REVIEWS else None),
+    }
+    estimable = point['estimable'] == len(pending)
     report['pending'] = {
         'stratum_population': weights,
-        'estimated_movie_products': round(products, 1),
-        'estimated_movie_products_ci95': interval([b[0] for b in boots]),
-        'estimated_movie_reviews': round(movie_reviews_est, 1),
-        'estimated_movie_reviews_ci95': interval([b[1] for b in boots]),
-        'pending_total_reviews': round(all_reviews, 1),
-        'movie_review_share': round(movie_reviews_est / all_reviews, 4) if all_reviews else None,
+        'estimable_strata': point['estimable'],
+        'all_strata_estimable': estimable,
+        'note': None if estimable else '部分待确认层没有可判定样本，总体估计仅覆盖可估计层，不能当作全量结论',
+        'estimated_movie_products': round(point['products'], 1),
+        'estimated_movie_products_bounds': [round(point['products_low'], 1), round(point['products_high'], 1)],
+        'estimated_movie_products_ci95': interval('products'),
+        'estimated_movie_reviews': round(point['reviews'], 1),
+        'estimated_movie_reviews_bounds': [round(point['reviews_low'], 1), round(point['reviews_high'], 1)],
+        'estimated_movie_reviews_ci95': interval('reviews'),
+        'pending_total_reviews': round(point['all_reviews'], 1),
+        'control_totals': control,
+        'movie_review_share': round(point['reviews'] / point['all_reviews'], 4) if point['all_reviews'] else None,
     }
 
     pairs = [(r['label'], r['second']) for r in records if r['second'] and r['second'] != 'unknown']

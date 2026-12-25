@@ -148,6 +148,19 @@ function drawNetwork(panel, rows) {
   draw();
 }
 
+function formatted(key, row, empty = '—') {
+  const value = row[key];
+  if (key === 'extra_pages' && value === null) return '暂无有效证据';
+  if (value === null || value === undefined) return empty;
+  if (typeof value === 'boolean') return value ? '是' : '否';
+  if (key === 'avg_score_hundredths') return (value / 100).toFixed(2);
+  if (key === 'publication_date') {
+    if (row.publication_precision === 'year') return String(value).slice(0, 4);
+    if (row.publication_precision === 'month') return String(value).slice(0, 7);
+  }
+  return String(value);
+}
+
 function renderRows() {
   const result = currentResults[Number(byId('result-source').value)];
   const insight = byId('insight');
@@ -173,17 +186,7 @@ function renderRows() {
   const body = table.createTBody();
   for (const row of result.rows) {
     const record = body.insertRow();
-    for (const key of keys) {
-      let value = row[key] ?? '—';
-      if (typeof value === 'boolean') value = value ? '是' : '否';
-      if (key === 'extra_pages' && row[key] === null) value = '暂无有效证据';
-      if (key === 'avg_score_hundredths' && row[key] !== null) value = (row[key] / 100).toFixed(2);
-      if (key === 'publication_date' && row[key] !== null) {
-        if (row.publication_precision === 'year') value = value.slice(0, 4);
-        if (row.publication_precision === 'month') value = value.slice(0, 7);
-      }
-      record.append(element('td', value));
-    }
+    for (const key of keys) record.append(element('td', formatted(key, row)));
   }
   byId('rows').replaceChildren(table);
 }
@@ -313,10 +316,11 @@ function exportCsv() {
   const keys = Object.keys(result.rows[0]);
   const escape = (value) => {
     const text = value === null || value === undefined ? '' : String(value);
-    return /[",\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
+    const safe = /^[=+\-@]/.test(text) ? "'" + text : text;
+    return /[",\n]/.test(safe) ? '"' + safe.replaceAll('"', '""') + '"' : safe;
   };
   const lines = [keys.map((key) => escape(columns[key] ?? key)).join(',')];
-  for (const row of result.rows) lines.push(keys.map((key) => escape(row[key])).join(','));
+  for (const row of result.rows) lines.push(keys.map((key) => escape(formatted(key, row, ''))).join(','));
   const blob = new Blob(['\ufeff' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'});
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
