@@ -431,6 +431,16 @@ async function init() {
     }));
     changeQuery();
     byId('run').disabled = false;
+    const healthNode = document.createElement('span');
+    healthNode.id = 'health';
+    healthNode.className = 'muted';
+    byId('snapshot').after(healthNode);
+    fetch('/api/health').then((response) => response.json()).then((report) => {
+      const broken = Object.entries(report.checks || {}).filter(([, value]) => !value.ok).map(([name]) => name);
+      healthNode.textContent = report.status === 'ok' ? '服务正常' : '部分服务异常';
+      healthNode.title = broken.length ? '异常：' + broken.join('、') : '全部服务可用';
+      if (broken.length) healthNode.classList.add('error');
+    }).catch(() => { healthNode.textContent = '健康检查不可用'; });
   } catch (error) {
     byId('status').textContent = error.message;
   }

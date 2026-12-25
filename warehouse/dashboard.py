@@ -1,10 +1,15 @@
 import argparse
 import json
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
+import socket
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from . import coverage, lineage
+from .backends import Postgres
 from .benchmark import Benchmark
 from .federation.benchmark import run as run_federation
 from .federation.catalog import catalog
@@ -22,10 +27,48 @@ ASSETS = {'/federation': ('index.html', 'text/html'),
           '/lineage.js': ('lineage.js', 'text/javascript')}
 
 
-class Dashboard(HTTPServer):
+def probe(host, port, timeout=0.8):
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return {'ok': True}
+    except OSError as exc:
+        return {'ok': False, 'error': type(exc).__name__}
+
+
+def health(runner, busy):
+    """服务健康检查：只报状态，不回显连接串、账号或密码。"""
+    checks = {}
+    try:
+        backend = Postgres(runner.database, runner.snapshot)
+        try:
+            checks['postgres'] = {'ok': True, 'version': backend.metadata.get('version')}
+        finally:
+            backend.close()
+    except Exception as exc:
+        checks['postgres'] = {'ok': False, 'error': type(exc).__name__}
+    checks['hdfs'] = probe(os.getenv('WAREHOUSE_HDFS_HOST', 'namenode'),
+                           int(os.getenv('WAREHOUSE_HDFS_PORT', '9000')))
+    checks['spark_master'] = probe(os.getenv('WAREHOUSE_SPARK_HOST', 'spark-master'),
+                                   int(os.getenv('WAREHOUSE_SPARK_PORT', '7077')))
+    checks['neo4j'] = probe(os.getenv('WAREHOUSE_NEO4J_HOST', 'neo4j'),
+                            int(os.getenv('WAREHOUSE_NEO4J_PORT', '7687')))
+    return {
+        'status': 'ok' if all(item['ok'] for item in checks.values()) else 'degraded',
+        'snapshot': runner.snapshot,
+        'uptime_s': round(time.time() - getattr(runner, 'started', time.time()), 1),
+        'busy': busy,
+        'checks': checks,
+    }
+
+
+class Dashboard(ThreadingHTTPServer):
+    daemon_threads = True
+
     def __init__(self, port, runner, host='127.0.0.1'):
         super().__init__((host, port), Handler)
         self.runner = runner
+        self.runner.started = time.time()
+        self.lock = threading.Lock()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -46,6 +89,8 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path in ASSETS:
             file, mime = ASSETS[parsed.path]
             self.send_body((STATIC / file).read_bytes(), mime)
+        elif parsed.path == '/api/health':
+            self.send_json(health(self.server.runner, self.server.lock.locked()))
         elif parsed.path == '/api/federation/catalog':
             self.send_json(dict(snapshot=self.server.runner.snapshot, queries=catalog()))
         elif parsed.path == '/api/catalog':
@@ -93,6 +138,15 @@ class Handler(BaseHTTPRequestHandler):
                     or not isinstance(body.get('parameters'), dict)):
                 raise ValueError('查询或参数格式错误')
             args = (body['query'], body['parameters'], body.get('repeats', 3))
+        except ValueError as exc:
+            self.send_json(dict(error=str(exc)), 400)
+            return
+        # 重型查询共用同一个 runner 与 Spark/Neo4j 会话，必须串行执行；
+        # 忙碌时直接返回 409，避免排队把单线程服务拖死。
+        if not self.server.lock.acquire(blocking=False):
+            self.send_json(dict(error='已有查询正在执行，请等待完成后再试'), 409)
+            return
+        try:
             if path == '/api/plan':
                 answer = self.server.runner.explain(body['query'], body['parameters'])
             elif path == '/api/federation/run':
@@ -108,6 +162,8 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:
             self.send_json(dict(error=f'主快照不可用，请检查 PostgreSQL 连接及快照名（{type(exc).__name__}）'), 503)
             return
+        finally:
+            self.server.lock.release()
         self.send_json(answer)
 
 
