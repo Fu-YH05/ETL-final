@@ -24,7 +24,7 @@ data/evaluation/**/.annotation_backups/
 .tmp_*
 # 本地临时目录与工具产物（不随交付）
 /.tmp/
-/tmp*/
+/tmp*
 /pytest-of-lenovo/
 .venv/
 !data/audit/
