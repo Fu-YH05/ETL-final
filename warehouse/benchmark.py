@@ -93,7 +93,8 @@ class Benchmark:
                             if rows_key(rows) != warm:
                                 raise ValueError('重复执行结果发生变化')
                         results.append(dict(engine=engine, profile=profile, rows=rows, samples_ms=samples,
-                                            median_ms=median(samples), row_count=len(rows)))
+                                            median_ms=median(samples), row_count=len(rows),
+                                            statement=query))
                     except Exception as exc:
                         LOG.error('%s %s %s failed (%s: %s)', engine, profile, query_id, type(exc).__name__, str(exc)[:500])
                         LOG.debug('Query failure details', exc_info=True)

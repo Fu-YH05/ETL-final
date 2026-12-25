@@ -40,6 +40,12 @@
       <div class="heading-row"><h2 id="results-title">查询结果</h2><label>结果来源<select id="result-source"></select></label></div>
       <div id="insight" hidden></div>
       <div id="rows" class="table-scroll" tabindex="0"></div>
+      <div class="statement-bar">
+        <button type="button" id="toggle-statement" class="ghost">查看实际执行语句</button>
+        <button type="button" id="copy-statement" class="ghost">复制语句</button>
+        <button type="button" id="export-csv" class="ghost">导出 CSV</button>
+      </div>
+      <pre id="statement" class="statement" hidden></pre>
     </section>
   </main>
 </body>

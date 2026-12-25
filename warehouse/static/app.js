@@ -152,6 +152,9 @@ function renderRows() {
   const result = currentResults[Number(byId('result-source').value)];
   const insight = byId('insight');
   insight.replaceChildren();
+  byId('statement').textContent = result.statement || '当前来源未返回可在界面展示的语句。';
+  byId('statement').hidden = true;
+  byId('toggle-statement').textContent = '查看实际执行语句';
   if (federation && result.rows.length && result.rows[0].collaborations != null) drawTrend(insight, result.rows);
   if (federation && result.rows.length && result.rows[0].qualified != null) drawNetwork(insight, result.rows);
   insight.hidden = !insight.childElementCount;
@@ -303,6 +306,41 @@ function render(data) {
 
 byId('query').addEventListener('change', changeQuery);
 byId('result-source').addEventListener('change', renderRows);
+
+function exportCsv() {
+  const result = currentResults[Number(byId('result-source').value)];
+  if (!result || !result.rows.length) return;
+  const keys = Object.keys(result.rows[0]);
+  const escape = (value) => {
+    const text = value === null || value === undefined ? '' : String(value);
+    return /[",\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
+  };
+  const lines = [keys.map((key) => escape(columns[key] ?? key)).join(',')];
+  for (const row of result.rows) lines.push(keys.map((key) => escape(row[key])).join(','));
+  const blob = new Blob(['\ufeff' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `query-${byId('query').value}-${result.engine}-${result.profile}.csv`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+byId('toggle-statement').addEventListener('click', () => {
+  const statement = byId('statement');
+  statement.hidden = !statement.hidden;
+  byId('toggle-statement').textContent = statement.hidden ? '查看实际执行语句' : '收起实际执行语句';
+});
+byId('copy-statement').addEventListener('click', async () => {
+  const button = byId('copy-statement');
+  try {
+    await navigator.clipboard.writeText(byId('statement').textContent);
+    button.textContent = '已复制';
+  } catch (error) {
+    button.textContent = '复制失败，请手动选择';
+  }
+  setTimeout(() => { button.textContent = '复制语句'; }, 1500);
+});
+byId('export-csv').addEventListener('click', exportCsv);
 byId('query-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const status = byId('status');

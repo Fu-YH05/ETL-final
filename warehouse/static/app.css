@@ -40,6 +40,10 @@ button:disabled { opacity: .6; cursor: default; }
 .bar.optimized { background: #13816a; }
 .time { font-variant-numeric: tabular-nums; text-align: right; }
 .table-scroll { margin-top: 16px; overflow: auto; max-height: 480px; }
+.statement-bar { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+button.ghost { min-height: 32px; padding: 4px 14px; background: #eef5f8; color: #17475a; border-color: #cfe0e8; }
+.statement { margin-top: 10px; padding: 14px; max-height: 320px; overflow: auto; background: #0f2233;
+  color: #d8e6ef; border-radius: 8px; font-size: 13px; line-height: 1.5; white-space: pre; }
 table { border-collapse: collapse; width: 100%; text-align: left; font-size: .9rem; }
 th, td { padding: 10px 12px; border-bottom: 1px solid #dce5ec; overflow-wrap: anywhere; }
 th { background: #eff5f8; position: sticky; top: 0; white-space: nowrap; }
