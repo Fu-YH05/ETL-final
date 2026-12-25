@@ -439,15 +439,77 @@ def analyze(label_path):
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
+def selfcheck():
+    """不依赖人工标注的规则一致性自检。"""
+    patterns = {
+        'tv_series_markers': r'\y(seasons?|episodes?)[[:space:]]*[0-9]*\y|\ycomplete[[:space:]]+series\y',
+        'volume_markers': r'\yvol\.?[[:space:]]*[0-9]+',
+        'multifilm_markers': r'\y(trilogy|quadrilogy|double[[:space:]]+feature|anthology|collection|box[[:space:]]?set)\y',
+    }
+    report = {'run': RUN, 'type': 'rule-consistency-selfcheck',
+              'note': '规则一致性自检，不是人工准确率；仅用于发现明显误分类与规则失效'}
+    with connect(dsn('etl', allow_override=False), autocommit=True) as conn:
+        for name, cond in [('confirmed_movie', "classification='movie'"),
+                           ('confirmed_series', "classification='series'"),
+                           ('confirmed_boxset', "classification='boxset'"),
+                           ('pending', "classification='pending'")]:
+            total = conn.execute(
+                f'SELECT count(*) FROM public.product_edition WHERE {cond}').fetchone()[0]
+            checks = {}
+            for label, pattern in patterns.items():
+                hits = conn.execute(
+                    f'SELECT count(*) FROM public.product_edition WHERE {cond} AND title_raw ~* %s',
+                    (pattern,)).fetchone()[0]
+                examples = [row[0] for row in conn.execute(
+                    f'SELECT title_raw FROM public.product_edition WHERE {cond} AND title_raw ~* %s '
+                    'ORDER BY length(title_raw) DESC LIMIT 4', (pattern,)).fetchall()]
+                checks[label] = {
+                    'count': hits,
+                    'rate': round(hits / total, 4) if total else None,
+                    'examples': examples,
+                }
+            report[name] = {'population': total, 'checks': checks}
+
+        basis = conn.execute('''
+            SELECT coalesce(classification_evidence->>'basis', '(none)'), count(*)
+            FROM public.product_edition WHERE classification='movie'
+            GROUP BY 1 ORDER BY 2 DESC
+        ''').fetchall()
+        report['movie_evidence'] = {
+            'basis': {row[0]: int(row[1]) for row in basis},
+            'with_tconst': conn.execute('''
+                SELECT count(*) FROM public.product_edition
+                WHERE classification='movie' AND classification_evidence ? 'tconst'
+            ''').fetchone()[0],
+        }
+        report['pending_catalog_gap'] = {
+            'pending_total': conn.execute(
+                "SELECT count(*) FROM public.product_edition WHERE classification='pending'").fetchone()[0],
+            'without_candidate_titles': conn.execute('''
+                SELECT count(*) FROM public.product_edition p
+                LEFT JOIN v4_candidate.product_classification v ON v.asin = p.product_id
+                WHERE p.classification='pending' AND (v.candidate_titles IS NULL OR v.candidate_titles='[]')
+            ''').fetchone()[0],
+        }
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    target = OUT_DIR / 'selfcheck.json'
+    target.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description='分类分层抽样与质量评估')
     parser.add_argument('--build', action='store_true', help='生成抽样框与盲标工作簿')
     parser.add_argument('--analyze', metavar='LABELED_CSV', help='使用标注结果计算指标')
+    parser.add_argument('--selfcheck', action='store_true', help='运行规则一致性自检')
     args = parser.parse_args()
     if args.build:
         build()
     elif args.analyze:
         analyze(args.analyze)
+    elif args.selfcheck:
+        selfcheck()
     else:
         parser.print_help()
 
