@@ -12,6 +12,10 @@ docker/.env
 data/audit/
 
 
+# 评审过程日志（本地审核用，不随交付）
+/review-*.log
+/review-*.json
+
 # required submission evidence (whitelisted despite data/ ignore)
 !data/evaluation/
 data/evaluation/.annotation_backups/
