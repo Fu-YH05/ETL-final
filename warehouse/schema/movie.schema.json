@@ -1,0 +1,64 @@
+{
+  "table": "movie",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一部电影作品",
+  "primary_key": [
+    "movie_id"
+  ],
+  "source": "public.movie（IMDb 作品层）",
+  "description": "作品维度，含年份与北美院线上映的月、季度、星期派生列",
+  "row_count": 15063,
+  "columns": [
+    {
+      "name": "movie_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "title_key",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "release_year",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "us_release_year",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "us_release_month",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "us_release_quarter",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "us_release_weekday",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    }
+  ]
+}

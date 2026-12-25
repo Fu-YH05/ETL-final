@@ -1,0 +1,34 @@
+{
+  "table": "classification",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一个商品分类",
+  "primary_key": [
+    "classification"
+  ],
+  "source": "edition 表按 classification 聚合",
+  "description": "分类分布汇总，供覆盖率查询直接读取",
+  "row_count": 5,
+  "columns": [
+    {
+      "name": "classification",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "product_count",
+      "type": "long",
+      "postgres_type": "bigint",
+      "nullable": true
+    },
+    {
+      "name": "raw_review_count",
+      "type": "long",
+      "postgres_type": "bigint",
+      "nullable": true
+    }
+  ]
+}

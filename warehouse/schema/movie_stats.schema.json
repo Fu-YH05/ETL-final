@@ -1,0 +1,58 @@
+{
+  "table": "movie_stats",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一部作品的评论聚合",
+  "primary_key": [
+    "movie_id"
+  ],
+  "source": "review 表按 movie_id 聚合",
+  "description": "预聚合宽表，用于避免大表 Join",
+  "row_count": 15063,
+  "columns": [
+    {
+      "name": "movie_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "review_count",
+      "type": "long",
+      "postgres_type": "bigint",
+      "nullable": true
+    },
+    {
+      "name": "scored_count",
+      "type": "long",
+      "postgres_type": "bigint",
+      "nullable": true
+    },
+    {
+      "name": "score_sum",
+      "type": "long",
+      "postgres_type": "bigint",
+      "nullable": true
+    },
+    {
+      "name": "positive_count",
+      "type": "long",
+      "postgres_type": "bigint",
+      "nullable": true
+    },
+    {
+      "name": "body_scored_count",
+      "type": "long",
+      "postgres_type": "bigint",
+      "nullable": true
+    },
+    {
+      "name": "body_positive_count",
+      "type": "long",
+      "postgres_type": "bigint",
+      "nullable": true
+    }
+  ]
+}

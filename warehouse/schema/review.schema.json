@@ -1,0 +1,100 @@
+{
+  "table": "review",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一条逻辑评论（去重后）",
+  "primary_key": [
+    "review_id"
+  ],
+  "source": "public.raw_review + public.review_mapping",
+  "description": "评论事实表，body_sentiment 为正文情感标签",
+  "row_count": 663016,
+  "columns": [
+    {
+      "name": "review_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "movie_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "product_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "source_file_id",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "record_no",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "reviewer_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "profile_name",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "helpful_votes",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "total_votes",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "score_tenths",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "review_time_unix",
+      "type": "long",
+      "postgres_type": "bigint",
+      "nullable": true
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "review_text",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "body_sentiment",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    }
+  ]
+}

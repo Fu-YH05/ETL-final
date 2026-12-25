@@ -1,0 +1,100 @@
+{
+  "table": "edition",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一个 Amazon 商品版本",
+  "primary_key": [
+    "product_id"
+  ],
+  "source": "public.product_edition",
+  "description": "版本维度，连接作品与评论；classification 为电影/剧集/合集/非电影/待确认",
+  "row_count": 253059,
+  "columns": [
+    {
+      "name": "product_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "movie_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "title_key",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "classification",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "evidence_url",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "media_format",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "publication_date",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "publication_precision",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "publication_year",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "publication_month",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "publication_quarter",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "publication_weekday",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "crawl_status",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    }
+  ]
+}

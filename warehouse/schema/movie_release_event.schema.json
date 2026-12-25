@@ -1,0 +1,154 @@
+{
+  "table": "movie_release_event",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一次上映事件",
+  "primary_key": [
+    "release_event_id"
+  ],
+  "source": "Wikidata（IMDb ID 对齐）+ IMDb 发行信息",
+  "description": "保留地区、精度与冲突证据，不改写为推断日期",
+  "row_count": 31153,
+  "columns": [
+    {
+      "name": "release_event_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "movie_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "imdb_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "wikidata_qid",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "statement_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "date_precision",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "release_decade",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "release_year",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "release_month",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "release_date",
+      "type": "string",
+      "postgres_type": "date",
+      "nullable": true
+    },
+    {
+      "name": "date_key",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "location_entity",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "location_label",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "location_type",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "country_code",
+      "type": "string",
+      "postgres_type": "character",
+      "nullable": true
+    },
+    {
+      "name": "jurisdiction_entity",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "release_type",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "source_name",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "source_url",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "source_batch",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "retrieved_at",
+      "type": "string",
+      "postgres_type": "timestamp with time zone",
+      "nullable": false
+    },
+    {
+      "name": "confidence",
+      "type": "decimal",
+      "postgres_type": "numeric",
+      "nullable": false
+    },
+    {
+      "name": "rule_version",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    }
+  ]
+}

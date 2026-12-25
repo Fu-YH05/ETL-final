@@ -1,0 +1,29 @@
+{
+  "table": "genre",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一个作品—类型",
+  "primary_key": [
+    "movie_id",
+    "genre"
+  ],
+  "source": "public.genre",
+  "description": "作品类型桥表",
+  "row_count": 34507,
+  "columns": [
+    {
+      "name": "movie_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "genre",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    }
+  ]
+}

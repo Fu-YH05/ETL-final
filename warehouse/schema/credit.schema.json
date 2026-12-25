@@ -1,0 +1,42 @@
+{
+  "table": "credit",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一个作品—人员—角色",
+  "primary_key": [
+    "movie_id",
+    "person_id",
+    "role"
+  ],
+  "source": "public.credit",
+  "description": "演职员桥表，role 区分导演与演员",
+  "row_count": 159378,
+  "columns": [
+    {
+      "name": "movie_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "person_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "person_name",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    }
+  ]
+}

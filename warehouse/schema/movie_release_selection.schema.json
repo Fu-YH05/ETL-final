@@ -1,0 +1,71 @@
+{
+  "table": "movie_release_selection",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一个作品的一条口径选择",
+  "primary_key": [
+    "movie_id",
+    "rule"
+  ],
+  "source": "由 movie_release_event 按规则推导",
+  "description": "主口径与非主口径的取值，含 date_precision 与证据引用",
+  "row_count": 20806,
+  "columns": [
+    {
+      "name": "movie_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "rule",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "release_event_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "selected_value",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "date_precision",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": true
+    },
+    {
+      "name": "is_primary",
+      "type": "boolean",
+      "postgres_type": "boolean",
+      "nullable": false
+    },
+    {
+      "name": "year_conflict_type",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "entity_match_status",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "rule_version",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    }
+  ]
+}

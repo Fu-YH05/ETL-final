@@ -1,0 +1,124 @@
+{
+  "table": "dim_date",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一个自然日",
+  "primary_key": [
+    "date_key"
+  ],
+  "source": "由上映日期派生生成",
+  "description": "日期维度，date_key 为 YYYYMMDD 整数",
+  "row_count": 114321,
+  "columns": [
+    {
+      "name": "date_key",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "full_date",
+      "type": "string",
+      "postgres_type": "date",
+      "nullable": false
+    },
+    {
+      "name": "calendar_year",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "calendar_month",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "calendar_quarter",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "half_year",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "day_of_month",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "day_of_year",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "iso_week",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "iso_year",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "iso_weekday",
+      "type": "int",
+      "postgres_type": "integer",
+      "nullable": false
+    },
+    {
+      "name": "weekday_name",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "is_weekend",
+      "type": "boolean",
+      "postgres_type": "boolean",
+      "nullable": false
+    },
+    {
+      "name": "is_leap_year",
+      "type": "boolean",
+      "postgres_type": "boolean",
+      "nullable": false
+    },
+    {
+      "name": "month_start",
+      "type": "string",
+      "postgres_type": "date",
+      "nullable": false
+    },
+    {
+      "name": "month_end",
+      "type": "string",
+      "postgres_type": "date",
+      "nullable": false
+    },
+    {
+      "name": "quarter_start",
+      "type": "string",
+      "postgres_type": "date",
+      "nullable": false
+    },
+    {
+      "name": "quarter_end",
+      "type": "string",
+      "postgres_type": "date",
+      "nullable": false
+    }
+  ]
+}

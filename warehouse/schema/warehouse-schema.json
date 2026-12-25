@@ -1,0 +1,113 @@
+{
+  "snapshot": "bulk_release_v3",
+  "schema": "wh_bulk_release_v3",
+  "version": 2,
+  "token": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "generated_from": "warehouse/snapshot.py + warehouse/release.py + information_schema",
+  "files": [
+    {
+      "table": "movie",
+      "file": "movie.schema.json",
+      "columns": 8,
+      "row_count": 15063,
+      "primary_key": [
+        "movie_id"
+      ]
+    },
+    {
+      "table": "edition",
+      "file": "edition.schema.json",
+      "columns": 14,
+      "row_count": 253059,
+      "primary_key": [
+        "product_id"
+      ]
+    },
+    {
+      "table": "page",
+      "file": "page.schema.json",
+      "columns": 2,
+      "row_count": 623,
+      "primary_key": [
+        "product_id",
+        "page_url"
+      ]
+    },
+    {
+      "table": "credit",
+      "file": "credit.schema.json",
+      "columns": 4,
+      "row_count": 159378,
+      "primary_key": [
+        "movie_id",
+        "person_id",
+        "role"
+      ]
+    },
+    {
+      "table": "genre",
+      "file": "genre.schema.json",
+      "columns": 2,
+      "row_count": 34507,
+      "primary_key": [
+        "movie_id",
+        "genre"
+      ]
+    },
+    {
+      "table": "review",
+      "file": "review.schema.json",
+      "columns": 14,
+      "row_count": 663016,
+      "primary_key": [
+        "review_id"
+      ]
+    },
+    {
+      "table": "movie_stats",
+      "file": "movie_stats.schema.json",
+      "columns": 7,
+      "row_count": 15063,
+      "primary_key": [
+        "movie_id"
+      ]
+    },
+    {
+      "table": "classification",
+      "file": "classification.schema.json",
+      "columns": 3,
+      "row_count": 5,
+      "primary_key": [
+        "classification"
+      ]
+    },
+    {
+      "table": "dim_date",
+      "file": "dim_date.schema.json",
+      "columns": 18,
+      "row_count": 114321,
+      "primary_key": [
+        "date_key"
+      ]
+    },
+    {
+      "table": "movie_release_event",
+      "file": "movie_release_event.schema.json",
+      "columns": 23,
+      "row_count": 31153,
+      "primary_key": [
+        "release_event_id"
+      ]
+    },
+    {
+      "table": "movie_release_selection",
+      "file": "movie_release_selection.schema.json",
+      "columns": 9,
+      "row_count": 20806,
+      "primary_key": [
+        "movie_id",
+        "rule"
+      ]
+    }
+  ]
+}

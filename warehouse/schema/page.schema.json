@@ -1,0 +1,29 @@
+{
+  "table": "page",
+  "schema": "wh_bulk_release_v3",
+  "snapshot": "bulk_release_v3",
+  "version": 2,
+  "format": "parquet",
+  "grain": "一行一条商品—网页关联",
+  "primary_key": [
+    "product_id",
+    "page_url"
+  ],
+  "source": "public.page_evidence",
+  "description": "Amazon 商品网页证据，未采集到的版本不写行",
+  "row_count": 623,
+  "columns": [
+    {
+      "name": "product_id",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    },
+    {
+      "name": "page_url",
+      "type": "string",
+      "postgres_type": "text",
+      "nullable": false
+    }
+  ]
+}
