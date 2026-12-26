@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-27T03:24:12.696168+08:00",
+  "time": "46.653",
+  "tests": "293",
+  "errors": "0",
+  "failures": "0",
+  "skipped": "0",
+  "base_commit": "33222d139abcd3610938e945b8cc2ead15201351",
+  "working_tree_changes": true,
+  "WAREHOUSE_TEST_POSTGRES": 1,
+  "command": "python -B -m pytest -q -p no:cacheprovider --junitxml=.tmp/pr4-recheck/pytest.xml",
+  "passed": 293,
+  "postgres_tests": [
+    "test_sql_identity_on_temporary_rows",
+    "test_warehouse_sql_and_optional_replica_parity"
+  ],
+  "source_sha256_lf": {
+    "experiments/external_catalog_coverage.py": "49f993a0b66a3b7a08676f9ecfd30c93ff1f3e22c7736c72e4dd442da80813a2",
+    "experiments/external_catalog_selfcheck.py": "4ad83b4621b8e54415c8c5637829fefeb1bdab9e8d84606abad4e5c2b409df3b",
+    "experiments/external_catalog_validation.py": "1e72029182c1092bc925dd32fe99d5787dd036995b316bd92f96a8f9436c7790",
+    "tests/test_external_catalog_rules.py": "fe54bf87678b98af325a2d81175af7603ebec2f1d842b89452f75fca6b6f97e1",
+    "tests/test_external_catalog_validation.py": "c0a2298d331cc9a7bf92a22490a7a295fe6f8ba9863b7cb4ff2c88a489dc48bc"
+  }
+}

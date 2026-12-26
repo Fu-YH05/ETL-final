@@ -22,6 +22,7 @@ from etl.enrich_catalog import BASICS
 from etl.local_db import dsn
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_OUT = ROOT / '.tmp/external_catalog_selfcheck_v2'
 EVIDENCE = ROOT / '.tmp/external_catalog_v2'
 PRODUCTS = EVIDENCE / 'new-title-products.csv'
 RULE = 'external-catalog-selfcheck-v2'
@@ -136,7 +137,7 @@ def scan_mentions(conn, targets):
     return hit, seen
 
 
-def run(db='etl', out='F:/ETL/.tmp/external_catalog_selfcheck_v2', products=PRODUCTS):
+def run(db='etl', out=DEFAULT_OUT, products=PRODUCTS):
     out_dir = Path(out)
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = load_products(Path(products))
@@ -198,7 +199,8 @@ def run(db='etl', out='F:/ETL/.tmp/external_catalog_selfcheck_v2', products=PROD
     summary = dict(
         rule_version=RULE,
         scope='只读自检：仅用双源一致性与评论正文演职员姓名佐证，不产生 confirmed，不替代人工查准率测量',
-        source_file='docs/evidence/coverage/2026-12-26/new-title-products.csv',
+        source_file=Path(products).resolve().relative_to(ROOT).as_posix()
+        if Path(products).resolve().is_relative_to(ROOT) else Path(products).name,
         dual_source=consistency,
         credit_check=dict(
             sampled_products=total,
@@ -229,7 +231,7 @@ def run(db='etl', out='F:/ETL/.tmp/external_catalog_selfcheck_v2', products=PROD
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='新标题候选层机器自检')
     parser.add_argument('--db', default='etl')
-    parser.add_argument('--out', default='F:/ETL/.tmp/external_catalog_selfcheck_v2')
+    parser.add_argument('--out', default=DEFAULT_OUT)
     parser.add_argument('--products', type=Path, default=PRODUCTS)
     args = parser.parse_args()
     run(args.db, args.out, args.products)

@@ -29,6 +29,7 @@ from etl.enrich_catalog import BASICS, imdb_candidates, title_parts
 from etl.local_db import dsn
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_OUT = ROOT / '.tmp/external_catalog_v2'
 TITLES = ROOT / 'data/reports/bulk/titles.json'
 CATALOG_2006 = ROOT / 'data/external/amazon2006_meta.txt.gz'
 CATALOG_2023 = ROOT / 'data/external/amazon2023_meta_Movies_and_TV.jsonl'
@@ -47,7 +48,11 @@ GROUP BY pe.product_id
 ORDER BY pe.product_id
 '''
 
-IDENTITY_SQL = "md5(concat_ws('|', reviewer_id, text_norm_hash, review_time_unix::text, score::text))"
+# PostgreSQL diagnostic only. The published increments use offline-python-v1.
+IDENTITY_SQL = """jsonb_build_array(
+    NULLIF(r.reviewer_id, ''), r.text_norm_hash, r.review_time_unix, r.score,
+    CASE WHEN NULLIF(r.reviewer_id, '') IS NULL OR r.text_norm_hash IS NULL
+         THEN jsonb_build_array(r.source_file_id, r.record_no) END)"""
 
 
 def sha256_file(path, block=1024 * 1024):
@@ -143,7 +148,7 @@ def parse_2023(path, wanted):
             categories[row.get('main_category') or ''] += 1
             asin, parent = row.get('asin'), row.get('parent_asin')
             payload = dict(title=title.strip(), group=row.get('main_category') or '',
-                           line_no=line_no, source='amazon2023', parent_asin=parent)
+                           line_no=line_no, source='amazon2023', parent_asin=parent, asin=asin)
             if asin in wanted and asin not in by_asin:
                 by_asin[asin] = dict(payload, match='asin')
             if parent and parent in wanted:
@@ -395,6 +400,8 @@ def write_products(out, detail_rows):
                   'relaxed_status', 'series_like',
                   'candidate_titles', 'keys', 'imdb_tconst', 'imdb_title', 'imdb_kind', 'imdb_year',
                   'candidate_tconsts', 'raw_reviews', 'valid_reviews']
+        if any('parent_conflict_records' in row for row in detail_rows):
+            fields.append('parent_conflict_records')
         fields.extend(f'{field}_{version}' for version in ('2006', '2023')
                       for field in ('status', 'strict_status', 'unique_tconst'))
         writer = csv.DictWriter(stream, fieldnames=fields)
@@ -405,9 +412,17 @@ def write_products(out, detail_rows):
 def match_catalogs(population, no_title, snap_2006, snap_2023, parent_2023):
     # 2023 目录按 parent_asin 匹配，不推断子商品映射
     parent_hits = {}
+    conflicts = {}
     for asin, records in parent_2023.items():
-        record = max(records, key=lambda row: len(row['title']))
-        parent_hits[asin] = dict(record, match='parent_asin')
+        if asin in snap_2023 or not records:
+            continue
+        signatures = {(key, tuple(sorted(years)), bool(SERIES_LIKE.search(row['title'])))
+                      for row in records for _, key, years in [title_parts(row['title'])]}
+        if len(signatures) > 1:
+            conflicts[asin] = records
+            parent_hits[asin] = records
+        else:
+            parent_hits[asin] = records[:1]
 
     def hits_for(asin):
         records = []
@@ -416,7 +431,7 @@ def match_catalogs(population, no_title, snap_2006, snap_2023, parent_2023):
         if asin in snap_2023:
             records.append(dict(snap_2023[asin], version='2023'))
         elif asin in parent_hits:
-            records.append(dict(parent_hits[asin], version='2023'))
+            records.extend(dict(row, version='2023') for row in parent_hits[asin])
         return records
 
     new_title_asins = [a for a in no_title if hits_for(a)]
@@ -449,6 +464,11 @@ def match_catalogs(population, no_title, snap_2006, snap_2023, parent_2023):
     detail_rows = []
     for asin in sorted(matched):
         verdict, sources, relaxed_status = match_product(merged[asin], matches, works)
+        if asin in conflicts:
+            for result in (verdict, sources.get('2023', {})):
+                result.update(status='parent_title_conflict', strict_status='parent_title_conflict',
+                              unique_tconst='')
+            relaxed_status = ''
         source_fields = {}
         for version in ('2006', '2023'):
             source = sources.get(version, {})
@@ -471,12 +491,14 @@ def match_catalogs(population, no_title, snap_2006, snap_2023, parent_2023):
             imdb_year='' if not top else top['year'],
             candidate_tconsts=' '.join(verdict['candidate_tconsts']),
         ))
+        if asin in conflicts:
+            detail_rows[-1]['parent_conflict_records'] = json.dumps(conflicts[asin], ensure_ascii=False)
 
     return detail_rows, len(works)
 
 
 
-def run(db='etl', out_dir='F:/ETL/.tmp/external_catalog_v2'):
+def run(db='etl', out_dir=DEFAULT_OUT):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     produced_at = datetime.now(timezone.utc).isoformat()
@@ -544,7 +566,9 @@ def run(db='etl', out_dir='F:/ETL/.tmp/external_catalog_v2'):
                     series_types=sorted(SERIES_TYPES),
                     tv_evidence_types=sorted(STRICT_TV),
                     tv_evidence_note='TV 证据只取 tvSeries/tvMiniSeries；宽口径忽略单集同名，严格候选排除所有同名作品歧义',
-                    identity_rule='md5(reviewer_id|text_norm_hash|review_time_unix|score)，按有效评论计算',
+                    identity_rule='postgres-probe-v2: reviewer_id, text_norm_hash, review_time_unix, score; '
+                                  'missing reviewer/hash isolated by source_file_id and record_no. '
+                                  'Diagnostic only, separate from offline-python-v1.',
                     title_normalization='etl.enrich_catalog.title_parts + etl.parse_reviews.norm'),
         sources={
             '2014': dict(path='data/external/amazon2014.gz', role='既有候选标题（已入 V3 判定链路）'),
@@ -706,7 +730,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='外部商品目录补全实验（只读）')
     parser.add_argument('--db', default='etl')
     parser.add_argument('--replay', type=Path, help='从旧证据目录离线重算，不连接数据库')
-    parser.add_argument('--out', default='F:/ETL/.tmp/external_catalog_v2')
+    parser.add_argument('--out', default=DEFAULT_OUT)
     args = parser.parse_args(argv)
     if args.replay:
         replay(args.replay, Path(args.out))

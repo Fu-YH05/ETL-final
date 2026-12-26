@@ -1,10 +1,41 @@
 import csv
 import json
+import os
 
 import pytest
 
 from experiments import external_catalog_coverage as probe
 from experiments.external_catalog_selfcheck import dual_source_consistency, load_products
+
+
+def test_parent_conflict_preserves_children_without_promoting_longest(monkeypatch, tmp_path):
+    monkeypatch.setattr(probe, 'imdb_candidates', lambda *args: ({'alpha': ['a']}, {'a': work('a')}))
+    children = [dict(asin='one', title='Alpha', source='fixture', line_no=1),
+                dict(asin='two', title='Beta', source='fixture', line_no=2)]
+    pop = {a: dict(valid_reviews=1, raw_reviews=1) for a in 'xyz'}
+    rows, _ = probe.match_catalogs(pop, pop, {}, {'y': children[0]},
+                                   {'x': children, 'y': children, 'z': [children[0]] * 2})
+    probe.write_products(tmp_path, rows)
+    x, y, z = load_products(tmp_path / 'new-title-products.csv')
+    assert x['strict_status'] == x['status_2023'] == 'parent_title_conflict'
+    assert not x['imdb_tconst'] and not x['unique_tconst_2023']
+    assert json.loads(x['parent_conflict_records']) == children
+    assert y['strict_status'] == z['strict_status'] == 'unique_movie'
+
+
+@pytest.mark.skipif(not os.getenv('WAREHOUSE_TEST_POSTGRES'), reason='Requires PostgreSQL')
+def test_sql_identity_on_temporary_rows():
+    with probe.connect(probe.dsn('etl')) as conn:
+        conn.execute("""CREATE TEMP TABLE raw_review AS
+            SELECT 1 AS source_file_id, n AS record_no, 'x' AS asin, 'hash' AS text_norm_hash,
+                   123 AS review_time_unix, score, reviewer_id, ARRAY[]::text[] AS validation_errors
+            FROM (VALUES (1, 'user', 4), (2, 'user', 4.0), (3, 'user', 3),
+                         (4, '', 4), (5, '', 4), (6, NULL, 4), (7, NULL, 4)) t(n, reviewer_id, score)""")
+        conn.execute("CREATE TEMP TABLE product_edition AS SELECT 'x' AS product_id, 'movie' AS classification")
+        metrics, _ = probe.review_metrics(conn, ['x'], {'x': 'unique_movie'})
+        assert metrics['valid_reviews'] == 7
+        assert metrics['movie_identities'] == metrics['unique_identities'] == 6
+        assert metrics['new_vs_movie_pool'] == metrics['new_vs_classified_pool'] == 0
 
 
 def work(tconst, kind='movie'):

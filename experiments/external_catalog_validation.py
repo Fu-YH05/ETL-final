@@ -2,6 +2,7 @@
 import csv
 import ctypes
 import hashlib
+import io
 import json
 import os
 import re
@@ -75,6 +76,11 @@ def outcome(kind, expected, row):
 
 
 def evaluate():
+    with (OUT / 'reference.csv').open('w', encoding='utf-8-sig', newline='') as fp:
+        save('backtest.json', evaluate_predictions(csv.writer(fp)))
+
+
+def evaluate_predictions(writer):
     ref = reference()
     predictions = {r['asin']: r for r in load_products(OUT / 'new-title-products.csv')}
     bulk = ROOT / 'data/reports/bulk'
@@ -82,26 +88,24 @@ def evaluate():
     with (ROOT / 'config/catalog_reviewed_products.csv').open(encoding='utf-8-sig') as fp:
         reviewed = {r['asin']: movie_id(r['tconst']) for r in csv.DictReader(fp) if r['tconst']}
     counts = defaultdict(Counter)
-    with (OUT / 'reference.csv').open('w', encoding='utf-8-sig', newline='') as fp:
-        writer = csv.writer(fp)
-        writer.writerow(['asin', 'class', 'reference_basis', 'sources', 'prediction', 'outcome'])
-        for a, (kind, expected) in sorted(ref.items()):
-            row = predictions.get(a, {})
-            result = outcome(kind, expected, row)
-            history = labels.get(a)
-            basis = 'other'
-            if kind == 'movie' and reviewed.get(a) == expected and expected:
-                basis = 'reviewed_catalog'
-            elif history and history['decision'] == kind and (
-                    kind == 'series' or movie_id(history['work']['tconst']) == expected):
-                basis = history['basis']
-            for group in (kind, kind + '/' + basis):
-                counts[group][result] += 1
-                if row.get('status') == 'unique_movie':
-                    counts[group]['broad_movie'] += 1
-                if row and tier(row, 0) == 'TV':
-                    counts[group]['tv_candidate'] += 1
-            writer.writerow([a, kind, basis, row.get('sources'), row.get('strict_status'), result])
+    writer.writerow(['asin', 'class', 'reference_basis', 'sources', 'prediction', 'outcome'])
+    for a, (kind, expected) in sorted(ref.items()):
+        row = predictions.get(a, {})
+        result = outcome(kind, expected, row)
+        history = labels.get(a)
+        basis = 'other'
+        if kind == 'movie' and reviewed.get(a) == expected and expected:
+            basis = 'reviewed_catalog'
+        elif history and history['decision'] == kind and (
+                kind == 'series' or movie_id(history['work']['tconst']) == expected):
+            basis = history['basis']
+        for group in (kind, kind + '/' + basis):
+            counts[group][result] += 1
+            if row.get('status') == 'unique_movie':
+                counts[group]['broad_movie'] += 1
+            if row and tier(row, 0) == 'TV':
+                counts[group]['tv_candidate'] += 1
+        writer.writerow([a, kind, basis, row.get('sources'), row.get('strict_status'), result])
     for group, table in counts.items():
         predicted = table['same_id'] + table['different_id'] + table['tv_as_movie']
         total = predicted + table['no_title'] + table['abstained']
@@ -119,7 +123,7 @@ def evaluate():
                    source_sha256(ROOT / 'data/external/title.basics.tsv.gz'),
                    reference='V3 labels share IMDb and some credit evidence. Agreement is not accuracy.',
                    counts=counts)
-    save('backtest.json', summary)
+    return summary
 
 
 def identity(fields, number):
@@ -180,6 +184,7 @@ def reviews():
         baseline.update(ids)
     summary = dict(v3_logical=logical, v3_identities=len(baseline), v3_valid=664264)
     groups = defaultdict(list)
+    flagged = set()
     with (OUT / 'tiers.csv').open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.writer(stream)
         writer.writerow(['asin', 'tier', 'strict_status', 'unique_work_id', 'valid_reviews',
@@ -190,6 +195,8 @@ def reviews():
             groups[label].append(a)
             year = datetime.fromtimestamp(first[a], timezone.utc).year if a in first else None
             late = bool(year and r['imdb_year'] and int(r['imdb_year']) > year + 1)
+            if late:
+                flagged.add(a)
             writer.writerow([a, label, r['strict_status'], r['imdb_tconst'], r['valid_reviews'],
                              len(unique[a]), bool(r['unique_tconst_2006']) and
                              r['unique_tconst_2006'] == r['unique_tconst_2023'],
@@ -198,8 +205,10 @@ def reviews():
         existing = {json.loads(line)['movie_id'] for line in stream}
     for label, parts in [('A+', ['A+']), ('A', ['A']), ('B', ['B']), ('C', ['C']), ('TV', ['TV']),
                          ('A+ and A', ['A+', 'A']), ('strict', ['A+', 'A', 'B']),
+                         ('conservative', ['A+', 'A']), ('strict_conservative', ['A+', 'A', 'B']),
                          ('all', list(groups))]:
-        subset = [a for part in parts for a in groups[part]]
+        subset = [a for part in parts for a in groups[part]
+                  if not (label in ('conservative', 'strict_conservative') and a in flagged)]
         pool = set()
         for a in subset:
             pool.update(unique[a])
@@ -216,7 +225,46 @@ def reviews():
     save('increments.json', summary)
 
 
+def check_increments(summary, tiers, identities, base, existing):
+    """Rebuild unions from per-ASIN sets, never by adding per-tier totals."""
+    baseline = set().union(*(identities[a] for a in base))
+    if (summary['v3_logical'] != sum(len(identities[a]) for a in base)
+            or summary['v3_identities'] != len(baseline) or summary['v3_valid'] != 664264):
+        raise ValueError('V3 baseline mismatch')
+    labels = {'A+', 'A', 'B', 'C', 'TV'}
+    groups = {label: {label} for label in labels}
+    groups.update({'A+ and A': {'A+', 'A'}, 'strict': {'A+', 'A', 'B'},
+                   'conservative': {'A+', 'A'}, 'strict_conservative': {'A+', 'A', 'B'},
+                   'all': labels})
+    for name, allowed in groups.items():
+        selected = [r for r in tiers.values() if r['tier'] in allowed
+                    and not (name.endswith('conservative') and r['release_after_first_plus_one'] == 'True')]
+        works = {r['unique_work_id'] for r in selected if r['unique_work_id']}
+        pool = set().union(*(identities[r['asin']] for r in selected))
+        expected = dict(products=len(selected), unique_work_ids=len(works),
+                        new_movie_ids=len({movie_id(t) for t in works} - existing)
+                        if allowed <= {'A+', 'A', 'B'} else None,
+                        valid=sum(int(r['valid_reviews']) for r in selected),
+                        logical=sum(int(r['logical_reviews']) for r in selected),
+                        identities=len(pool), new_identities=len(pool - baseline),
+                        with_names=sum(r['has_names'] == 'True' for r in selected),
+                        with_mentions=sum(int(r['mention_reviews']) > 0 for r in selected))
+        if summary.get(name) != expected:
+            raise ValueError('Increment mismatch: ' + name)
+
+
+def check_backtest(back):
+    buf = io.StringIO()
+    if evaluate_predictions(csv.writer(buf)) != back:
+        raise ValueError('Backtest mismatch')
+    buf.seek(0)
+    with (OUT / 'reference.csv').open(encoding='utf-8-sig', newline='') as fp:
+        if list(csv.reader(buf)) != list(csv.reader(fp)):
+            raise ValueError('Backtest reference mismatch')
+
+
 def audit():
+    (OUT / 'checks.json').unlink(missing_ok=True)
     manifest = read(V3 / 'manifest.json')
     for table in ('edition', 'movie', 'review'):
         if source_sha256(V3 / (table + '.jsonl')) != manifest['sha256'][table]:
@@ -226,19 +274,37 @@ def audit():
     if (back['snapshot'] != manifest['token'] or summary['v3_logical'] != manifest['counts']['review']
             or summary['v3_identities'] != 527446 or summary['all']['identities'] != 1176087):
         raise ValueError('Unexpected snapshot or review identity count')
+    check_backtest(back)
     with (OUT / 'tiers.csv').open(encoding='utf-8-sig') as stream:
-        tiers = {r['asin']: r for r in csv.DictReader(stream)}
-    products = {r['asin']: r for r in load_products(INPUT)}
+        rows = list(csv.DictReader(stream))
+    tiers = {r['asin']: r for r in rows}
+    candidates = load_products(INPUT)
+    products = {r['asin']: r for r in candidates}
+    if len(tiers) != len(rows) or len(products) != len(candidates) or len(products) != 60944:
+        raise ValueError('Duplicate or missing ASIN')
     with (V3 / 'edition.jsonl').open(encoding='utf8') as stream:
         pending = {r['product_id'] for r in map(json.loads, stream) if r['classification'] == 'pending'}
     if tiers.keys() != products.keys() or not tiers.keys() <= pending:
         raise ValueError('Candidate scope differs from the pending cohort')
+    base = {a for a, (kind, _) in reference().items() if kind == 'movie'}
+    identities, hits, first, patterns = scan(products, base, read(OUT / 'names.json'))
+    for a, r in tiers.items():
+        p = products[a]
+        year = datetime.fromtimestamp(first[a], timezone.utc).year if a in first else None
+        flagged = bool(year and p['imdb_year'] and int(p['imdb_year']) > year + 1)
+        dual = bool(p['unique_tconst_2006']) and p['unique_tconst_2006'] == p['unique_tconst_2023']
+        if (r['tier'] != tier(p, hits[a]) or r['strict_status'] != p['strict_status']
+                or r['unique_work_id'] != p['imdb_tconst'] or int(r['valid_reviews']) != p['valid_reviews']
+                or int(r['logical_reviews']) != len(identities[a]) or int(r['mention_reviews']) != hits[a]
+                or r['has_names'] != str(a in patterns) or r['dual_same'] != str(dual)
+                or r['first_year'] != str(year or '') or r['release_after_first_plus_one'] != str(flagged)):
+            raise ValueError('Tier evidence mismatch: ' + a)
+    with (V3 / 'movie.jsonl').open(encoding='utf8') as stream:
+        existing = {json.loads(line)['movie_id'] for line in stream}
+    check_increments(summary, tiers, identities, base, existing)
     late = []
     for label in ('A+', 'A', 'B', 'C', 'TV'):
         subset = [r for r in tiers.values() if r['tier'] == label]
-        if (len(subset) != summary[label]['products']
-                or sum(int(r['valid_reviews']) for r in subset) != summary[label]['valid']):
-            raise ValueError('Tier reconciliation failed: ' + label)
         for r in subset:
             if r['release_after_first_plus_one'] == 'True' and label in ('A+', 'A', 'B'):
                 candidate = products[r['asin']]
@@ -250,14 +316,15 @@ def audit():
         writer.writerows(late)
     save('checks.json', dict(snapshot=manifest['token'], verified_tables=['edition', 'movie', 'review'],
                              pending_checked=len(tiers), chronology_flags=Counter(r[1] for r in late),
-                             input_sha256=source_sha256(INPUT)))
+                             input_sha256=source_sha256(INPUT), raw_rescan=True, backtest_checked=True,
+                             identity_rule='offline-python-v1', increment_groups_checked=10))
 
 
 if __name__ == '__main__':
     if os.name == 'nt':
         if not ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1), 0x4000):
             raise ctypes.WinError()
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     tasks = (people, backtest, reviews, audit)
     if len(sys.argv) != 2 or sys.argv[1] not in ('all', *(t.__name__ for t in tasks)):
         raise SystemExit('Choose all, people, backtest, reviews or audit')
