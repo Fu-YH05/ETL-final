@@ -10,6 +10,11 @@
 # 这些规则必须放在最后，Git 以最后匹配的规则为准。
 docs/evidence/** binary
 docs/evidence/**/*.json binary
+# GitHub 对 ** 通配支持不完整，大表型证据需逐目录显式声明，否则会被当成代码行统计
+docs/evidence/coverage/2026-12-26/*.csv -diff -merge -text
+docs/evidence/coverage/2026-12-26/*.json -diff -merge -text
+docs/evidence/coverage/2026-12-26/v2/*.csv -diff -merge -text
+docs/evidence/coverage/2026-12-26/v2/*.json -diff -merge -text
 *.gz binary
 *.jsonl binary
 *.png binary

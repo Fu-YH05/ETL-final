@@ -1,0 +1,45 @@
+{
+  "rule_version": "external-catalog-selfcheck-v1",
+  "scope": "只读自检：仅用双源一致性与评论正文演职员姓名佐证，不产生 confirmed，不替代人工查准率测量",
+  "source_file": "docs/evidence/coverage/2026-12-26/new-title-products.csv",
+  "dual_source": {
+    "products_both_sources": 8290,
+    "same_normalized_title": 5706,
+    "different_normalized_title": 2584,
+    "different_title_but_same_work": 821,
+    "same_title_rate": 0.6883,
+    "dual_sources_valid_reviews": 494474
+  },
+  "credit_check": {
+    "sampled_products": 398,
+    "sampling": "unique_movie 中评论量前 150 + 随机 250（seed=20261226），仅保留能取到主创姓名的作品",
+    "truth_hit_products": 351,
+    "control_hit_products": 44,
+    "truth_hit_rate": 0.8819,
+    "control_hit_rate": 0.1106,
+    "lift": 0.7714,
+    "by_stratum": {
+      "reviews_ge_100": {
+        "products": 196,
+        "truth_hit_rate": 0.9949,
+        "control_hit_rate": 0.2194
+      },
+      "reviews_10_99": {
+        "products": 112,
+        "truth_hit_rate": 0.9196,
+        "control_hit_rate": 0.0089
+      },
+      "reviews_lt_10": {
+        "products": 90,
+        "truth_hit_rate": 0.5889,
+        "control_hit_rate": 0.0
+      }
+    },
+    "scanned_reviews": 113663
+  },
+  "caveats": [
+    "姓名出现在评论正文只说明\"评论者提到过这位演职员\"，不等于该商品就是对应作品；这是弱佐证，用于发现问题，不能作为确认依据。",
+    "对照片段用相邻商品的作品姓名，量级反映偶然提及的基线。",
+    "双源一致率衡量的是两个目录互相印证，不是正确性。"
+  ]
+}

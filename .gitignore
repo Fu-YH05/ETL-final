@@ -27,6 +27,7 @@ data/evaluation/**/.annotation_backups/
 /tmp*
 /pytest-of-lenovo/
 .venv/
+/outputs/
 !data/audit/
 _ppt_text.txt
 !data/lineage/

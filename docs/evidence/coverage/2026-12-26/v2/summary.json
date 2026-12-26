@@ -1,0 +1,152 @@
+{
+  "rule_version": "external-catalog-probe-v2",
+  "scope": "离线复算。沿用原始清单商品、评论数和各目录覆盖总数。两新目录全体待确认商品并集未知。没有执行跨 ASIN 去重或修改正式分类。双源同一作品数除以全部双源商品数，不代表查准率。",
+  "per_source": {
+    "2014": {
+      "hits": {
+        "products": 56872,
+        "valid_reviews": 690853,
+        "raw_reviews": 690861
+      },
+      "new_products": 0,
+      "new_valid_reviews": 0
+    },
+    "2018": {
+      "hits": {
+        "products": 61754,
+        "valid_reviews": 695197,
+        "raw_reviews": 695204
+      },
+      "new_products": 0,
+      "new_valid_reviews": 0
+    },
+    "2006": {
+      "hits": {
+        "products": 28887,
+        "valid_reviews": 880699,
+        "raw_reviews": 880707
+      },
+      "new_products": 12120,
+      "new_valid_reviews": 575577,
+      "status_counts": {
+        "zero_match": 4273,
+        "multi_movie_ambiguous": 2056,
+        "unique_tv": 102,
+        "movie_series_conflict": 1450,
+        "unique_movie": 4055,
+        "episode_or_other_only": 176,
+        "multi_tv_ambiguous": 8
+      },
+      "strict_status_counts": {
+        "no_strict_movie": 5502,
+        "ambiguous": 3409,
+        "movie_series_conflict": 1405,
+        "series_marker": 120,
+        "unique_movie": 1666,
+        "year_conflict": 18
+      },
+      "strict_movie_products": 1666,
+      "strict_movie_valid_reviews": 61346,
+      "strict_movie_works": 1403,
+      "new_products_with_normalized_key": 12120,
+      "new_products_with_any_imdb_candidate": 7847,
+      "new_products_unique_movie": 1666
+    },
+    "2023": {
+      "hits": {
+        "products": 128705,
+        "valid_reviews": 4014038,
+        "raw_reviews": 4014072
+      },
+      "new_products": 57114,
+      "new_valid_reviews": 3108459,
+      "status_counts": {
+        "zero_match": 24337,
+        "movie_series_conflict": 5638,
+        "multi_movie_ambiguous": 8359,
+        "unique_movie": 17363,
+        "unique_tv": 672,
+        "episode_or_other_only": 705,
+        "multi_tv_ambiguous": 40
+      },
+      "strict_status_counts": {
+        "series_marker": 2544,
+        "movie_series_conflict": 5411,
+        "ambiguous": 13977,
+        "no_strict_movie": 26894,
+        "year_conflict": 463,
+        "unique_movie": 7825
+      },
+      "strict_movie_products": 7825,
+      "strict_movie_valid_reviews": 281267,
+      "strict_movie_works": 5727,
+      "new_products_with_normalized_key": 57114,
+      "new_products_with_any_imdb_candidate": 32777,
+      "new_products_unique_movie": 7825
+    }
+  },
+  "joint": {
+    "hits_union_all_sources": 149503,
+    "new_products_union": 60944,
+    "new_valid_reviews_union": 3189562,
+    "overlap_2006_2023": 8290,
+    "only_2006": 3830,
+    "only_2023": 48824,
+    "new_products_title_conflict_across_sources": 2584
+  },
+  "dual_source": {
+    "products_both_sources": 8290,
+    "same_normalized_title": 5706,
+    "different_normalized_title": 2584,
+    "same_work": 1294,
+    "same_work_rate": 0.156092,
+    "same_strict_movie": 952,
+    "different_title_but_same_work": 3,
+    "same_title_rate": 0.6883,
+    "dual_sources_valid_reviews": 494474
+  },
+  "imdb_matching": {
+    "products": 60944,
+    "series_like_products": 2582,
+    "relaxed_recovery": {
+      "zero_match": 23630,
+      "multi_movie_ambiguous": 338,
+      "unique_movie": 698,
+      "movie_series_conflict": 266,
+      "episode_or_other_only": 90,
+      "unique_tv": 46,
+      "multi_tv_ambiguous": 1
+    },
+    "unique_work_type_products": {
+      "movie": 8526,
+      "video": 1938,
+      "tvEpisode": 502,
+      "tvSeries": 315,
+      "tvMiniSeries": 243,
+      "tvMovie": 1068,
+      "short": 167,
+      "videoGame": 20
+    },
+    "status_counts": {
+      "zero_match": 25069,
+      "movie_series_conflict": 6177,
+      "multi_movie_ambiguous": 9077,
+      "unique_movie": 19076,
+      "unique_tv": 713,
+      "episode_or_other_only": 786,
+      "multi_tv_ambiguous": 46
+    },
+    "strict_status_counts": {
+      "series_marker": 2582,
+      "movie_series_conflict": 5899,
+      "ambiguous": 15091,
+      "no_strict_movie": 28380,
+      "year_conflict": 480,
+      "unique_movie": 8512
+    },
+    "strict_movie_products": 8512,
+    "strict_movie_valid_reviews": 299958,
+    "strict_movie_works": 6073,
+    "rule": "status 为历史宽口径诊断。电影候选仅取 strict_status=unique_movie，要求唯一作品且类型为 movie，无年份冲突或剧集标志。放宽匹配不参与。"
+  }
+}

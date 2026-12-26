@@ -1,0 +1,93 @@
+{
+  "v3_logical": 663016,
+  "v3_identities": 527446,
+  "v3_valid": 664264,
+  "A+": {
+    "products": 861,
+    "unique_work_ids": 775,
+    "new_movie_ids": 357,
+    "valid": 39836,
+    "logical": 39746,
+    "identities": 33274,
+    "new_identities": 13060,
+    "with_names": 861,
+    "with_mentions": 861
+  },
+  "A": {
+    "products": 6168,
+    "unique_work_ids": 4486,
+    "new_movie_ids": 2447,
+    "valid": 248515,
+    "logical": 247939,
+    "identities": 132277,
+    "new_identities": 60249,
+    "with_names": 6167,
+    "with_mentions": 6077
+  },
+  "B": {
+    "products": 1483,
+    "unique_work_ids": 1355,
+    "new_movie_ids": 1281,
+    "valid": 11607,
+    "logical": 11566,
+    "identities": 9824,
+    "new_identities": 9589,
+    "with_names": 1435,
+    "with_mentions": 0
+  },
+  "C": {
+    "products": 51874,
+    "unique_work_ids": 3076,
+    "new_movie_ids": null,
+    "valid": 2874631,
+    "logical": 2869061,
+    "identities": 1058768,
+    "new_identities": 693789,
+    "with_names": 0,
+    "with_mentions": 0
+  },
+  "TV": {
+    "products": 558,
+    "unique_work_ids": 456,
+    "new_movie_ids": null,
+    "valid": 14973,
+    "logical": 14953,
+    "identities": 10447,
+    "new_identities": 10402,
+    "with_names": 0,
+    "with_mentions": 0
+  },
+  "A+ and A": {
+    "products": 7029,
+    "unique_work_ids": 4783,
+    "new_movie_ids": 2594,
+    "valid": 288351,
+    "logical": 287685,
+    "identities": 140957,
+    "new_identities": 63817,
+    "with_names": 7028,
+    "with_mentions": 6938
+  },
+  "strict": {
+    "products": 8512,
+    "unique_work_ids": 6073,
+    "new_movie_ids": 3835,
+    "valid": 299958,
+    "logical": 299251,
+    "identities": 150309,
+    "new_identities": 73000,
+    "with_names": 8463,
+    "with_mentions": 6938
+  },
+  "all": {
+    "products": 60944,
+    "unique_work_ids": 9605,
+    "new_movie_ids": null,
+    "valid": 3189562,
+    "logical": 3183265,
+    "identities": 1176087,
+    "new_identities": 756406,
+    "with_names": 8463,
+    "with_mentions": 6938
+  }
+}

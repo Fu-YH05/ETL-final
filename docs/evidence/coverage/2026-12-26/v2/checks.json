@@ -1,0 +1,14 @@
+{
+  "snapshot": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "verified_tables": [
+    "edition",
+    "movie",
+    "review"
+  ],
+  "pending_checked": 60944,
+  "chronology_flags": {
+    "A": 5,
+    "B": 19
+  },
+  "input_sha256": "afebf791663c2f378b4578c17399167728b187dcc35460d4f8b7451f2635cd52"
+}
