@@ -1,0 +1,113 @@
+{
+  "snapshot": "4ec836e5-cda4-48a9-ad6f-f6824b35929b",
+  "shared_imdb": true,
+  "reference": "V3 labels share IMDb and some credit evidence. Agreement is not accuracy.",
+  "counts": {
+    "movie": {
+      "same_id": 6662,
+      "broad_movie": 9068,
+      "abstained": 8438,
+      "no_title": 1330,
+      "different_id": 3,
+      "total": 16433,
+      "predicted_movie": 6665,
+      "same_rate_predicted": 0.999549887471868,
+      "different_rate_predicted": 0.000450112528132033,
+      "unmatched_rate": 0.5944136797906652
+    },
+    "movie/unique_title_credit_name": {
+      "same_id": 1740,
+      "broad_movie": 1742,
+      "abstained": 66,
+      "no_title": 290,
+      "different_id": 1,
+      "total": 2097,
+      "predicted_movie": 1741,
+      "same_rate_predicted": 0.9994256174612292,
+      "different_rate_predicted": 0.0005743825387708214,
+      "unmatched_rate": 0.1697663328564616
+    },
+    "movie/title_two_credit_names": {
+      "same_id": 4898,
+      "broad_movie": 7239,
+      "abstained": 8255,
+      "no_title": 1009,
+      "different_id": 2,
+      "total": 14164,
+      "predicted_movie": 4900,
+      "same_rate_predicted": 0.9995918367346939,
+      "different_rate_predicted": 0.00040816326530612246,
+      "unmatched_rate": 0.6540525275345948
+    },
+    "series": {
+      "abstained": 3001,
+      "no_title": 165,
+      "broad_movie": 6,
+      "tv_candidate": 2,
+      "total": 3166,
+      "predicted_movie": 0,
+      "tv_as_movie_rate": 0.0,
+      "tv_as_movie_rate_covered": 0.0
+    },
+    "series/explicit_tv_season": {
+      "abstained": 2958,
+      "no_title": 163,
+      "broad_movie": 5,
+      "tv_candidate": 2,
+      "total": 3121,
+      "predicted_movie": 0,
+      "tv_as_movie_rate": 0.0,
+      "tv_as_movie_rate_covered": 0.0
+    },
+    "movie/exact_imdb_title_and_explicit_year": {
+      "abstained": 76,
+      "broad_movie": 59,
+      "no_title": 16,
+      "same_id": 17,
+      "total": 109,
+      "predicted_movie": 17,
+      "same_rate_predicted": 1.0,
+      "different_rate_predicted": 0.0,
+      "unmatched_rate": 0.8440366972477065
+    },
+    "series/other": {
+      "abstained": 43,
+      "broad_movie": 1,
+      "no_title": 2,
+      "total": 45,
+      "predicted_movie": 0,
+      "tv_as_movie_rate": 0.0,
+      "tv_as_movie_rate_covered": 0.0
+    },
+    "movie/other": {
+      "no_title": 14,
+      "same_id": 7,
+      "broad_movie": 21,
+      "abstained": 26,
+      "total": 47,
+      "predicted_movie": 7,
+      "same_rate_predicted": 1.0,
+      "different_rate_predicted": 0.0,
+      "unmatched_rate": 0.851063829787234
+    },
+    "movie/verified_harry_potter_installment": {
+      "abstained": 4,
+      "broad_movie": 2,
+      "total": 4,
+      "predicted_movie": 0,
+      "same_rate_predicted": null,
+      "different_rate_predicted": null,
+      "unmatched_rate": 1.0
+    },
+    "movie/reviewed_catalog": {
+      "abstained": 11,
+      "broad_movie": 5,
+      "no_title": 1,
+      "total": 12,
+      "predicted_movie": 0,
+      "same_rate_predicted": null,
+      "different_rate_predicted": null,
+      "unmatched_rate": 1.0
+    }
+  }
+}

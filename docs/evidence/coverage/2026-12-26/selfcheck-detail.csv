@@ -1,0 +1,399 @@
+﻿asin,tconst,imdb_title,valid_reviews,scanned_reviews,stratum,truth_hit,control_hit,truth_mentions,control_mentions,candidate_titles
+0767816048,tt0116141,Dream for an Insomniac,15,15,reviews_10_99,True,False,7,0,Dream for an Insomniac
+0767824016,tt0113187,Godzilla vs. Destoroyah,29,29,reviews_10_99,True,False,2,0,Godzilla vs. Destoroyah | Godzilla Vs. Destroyah VHS
+0780023617,tt0060802,Closely Watched Trains,20,20,reviews_10_99,True,False,1,0,Closely Watched Trains
+0780620844,tt0119555,Living in Peril,4,4,reviews_lt_10,True,False,4,0,Living in Peril
+0780683048,tt0033467,Citizen Kane,381,381,reviews_ge_100,True,True,129,1,Citizen Kane (70th Anniversary Blu-ray Book) [Blu-ray]
+0792838335,tt0070849,Last Tango in Paris,58,58,reviews_10_99,True,False,34,0,Last Tango in Paris | Last Tango in Paris VHS
+0792846850,tt0090927,The Delta Force,26,26,reviews_10_99,True,False,16,0,The Delta Force | The Delta Force
+0800116453,tt0090583,About Last Night,62,62,reviews_10_99,True,False,41,0,About Last Night...
+0974957534,tt0431765,The Fourteenth Victim: Eliot Ness and the Torso Murders,6,6,reviews_lt_10,True,False,1,0,The Fourteenth Victim - Eliot Ness and the Torso Murders
+1568327625,tt0177396,You're Invited to Mary-Kate & Ashley's Birthday Party,4,4,reviews_lt_10,False,False,0,0,You're Invited to Mary-Kate & Ashley's Birthday Party | You're Invited to Mary-Kate and Ashley's Birthday Party [VHS]
+6300182509,tt0072926,The Eiger Sanction,44,44,reviews_10_99,True,False,25,0,The Eiger Sanction | The Eiger Sanction VHS
+6300214494,tt0087968,Racing with the Moon,10,10,reviews_10_99,True,False,8,0,Racing With the Moon
+6300270866,tt0088707,American Flyers,27,27,reviews_10_99,True,False,10,0,American Flyers | American Flyers [VHS]
+6301903226,tt0036152,The Memphis Belle: A Story of a Flying Fortress,8,8,reviews_lt_10,True,False,3,0,The Memphis Belle - A Story of a Flying Fortress | The Memphis Belle VHS
+6302325803,tt0089643,Murphy's Romance,83,83,reviews_10_99,True,False,50,0,Murphy's Romance | Murphy's Romance
+6302729998,tt0104627,Knight Moves,4,4,reviews_lt_10,True,False,3,0,Knight Moves [VHS]
+6302804817,tt0106387,Benny & Joon,147,147,reviews_ge_100,True,False,88,0,Benny & Joon
+6302936462,tt0097668,King of the Wind,16,16,reviews_10_99,False,False,0,0,King of the Wind [VHS]
+630301318X,tt0094033,Steel Dawn,12,12,reviews_10_99,True,False,3,0,Steel Dawn | Steel Dawn [VHS]
+6303020089,tt0106977,The Fugitive,171,171,reviews_ge_100,True,False,115,0,The Fugitive (1993) [VHS]
+6303082807,tt0066740,The Abominable Dr. Phibes,22,22,reviews_10_99,True,False,18,0,The Abominable Dr. Phibes [VHS]
+6303144535,tt44862029,There Goes a Police Car,1,1,reviews_lt_10,False,False,0,0,There Goes a Police Car | There Goes a Police Car [VHS]
+6303854559,tt0124770,Patlabor 2: The Movie,16,16,reviews_10_99,True,False,3,0,Patlabor 2: The Movie | Patlabor 2
+6304428952,tt0095953,Rain Man,99,99,reviews_10_99,True,False,61,0,Rain Man (Widescreen Edition) [VHS]
+630471548X,tt0391365,No Doubt: Live in the Tragic Kingdom,3,3,reviews_lt_10,False,False,0,0,No Doubt: Live in the Tragic Kingdom
+6304747209,tt0091229,Royal Warriors,9,9,reviews_lt_10,True,False,4,0,Royal Warriors | Royal Warriors
+6305505071,tt0074575,God's Gun,16,16,reviews_10_99,True,False,12,0,God's Gun
+6305582394,tt0120370,Trekkies,58,58,reviews_10_99,True,False,2,0,Trekkies | Trekkies VHS
+6305701296,tt0240527,The Gadd Gang: Live,3,3,reviews_lt_10,False,False,0,0,The Gadd Gang Live
+7883704141,tt0363771,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",610,610,reviews_ge_100,True,False,109,0,"The Chronicles of Narnia - The Lion, the Witch and the Wardrobe (Mandarin Chinese Edition)"
+B00000I1KE,tt0104926,Mr. Baseball,53,53,reviews_10_99,True,False,25,0,Mr. Baseball | Mr Baseball
+B00000I1KL,tt0165494,Ringmaster,14,14,reviews_10_99,True,False,9,0,Ringmaster | Ringmaster
+B00000ICEU,tt0068370,Children Shouldn't Play with Dead Things,60,60,reviews_10_99,True,False,18,0,Children Shouldn't Play With Dead Things | Children Shouldn't Play With Dead Things VHS
+B00000ILE7,tt30749937,Alien 3,408,408,reviews_ge_100,True,False,4,0,Alien 3 | Alien 3 VHS
+B00000JLX2,tt0243658,The White Seal,2,2,reviews_lt_10,False,False,0,0,The White Seal | The White Seal VHS
+B00000JWYJ,tt0117450,Rebound: The Legend of Earl 'The Goat' Manigault,17,17,reviews_10_99,True,False,6,0,"Rebound: The Legend of Earl ""The Goat"" Manigault [VHS]"
+B00001PE5T,tt0114015,Nueba Yol,1,1,reviews_lt_10,False,False,0,0,Nueba Yol
+B00001U0DR,tt0120623,A Bug's Life,174,174,reviews_ge_100,True,False,23,0,A Bug's Life (Collector's Edition) | A Bug's Life
+B00003BE3B,tt0250700,Ricky Martin: One Night Only,8,8,reviews_lt_10,False,False,0,0,Ricky Martin - One Night Only
+B00004CRD6,tt0109425,A Christmas Romance,63,63,reviews_10_99,True,False,4,0,A Christmas Romance [VHS]
+B00004CXX8,tt0099685,GoodFellas,447,447,reviews_ge_100,True,False,183,0,GoodFellas [Region 2]
+B00004I9PL,tt0072253,The Tamarind Seed,2,2,reviews_lt_10,True,False,2,0,The Tamarind Seed [Region 2]
+B00004R99Z,tt0057546,The Sword in the Stone,139,139,reviews_ge_100,True,False,2,0,The Sword in the Stone | The Sword in the Stone (Walt Disney Gold Classic Collection) [VHS]
+B00004RL2T,tt0081633,Time Bandits,79,79,reviews_10_99,True,False,24,0,Time Bandits [VHS]
+B00004TT5A,tt0273956,Phil Collins: Live and Loose in Paris,14,14,reviews_10_99,False,False,0,0,Phil Collins - Live & Loose in Paris | Phil Collins - Live & Loose in Paris
+B00004UE5T,tt0103850,Bob Roberts,17,17,reviews_10_99,True,False,12,0,Bob Roberts | Bob Roberts [DVD]
+B00004W4A5,tt0120630,Chicken Run,108,108,reviews_ge_100,True,False,26,0,Chicken Run
+B00004WZR1,tt0065051,Support Your Local Sheriff!,37,37,reviews_10_99,True,False,27,0,Support Your Local Sheriff | Support Your Local Sheriff VHS
+B00004XPPZ,tt0204731,The Waiting Time,2,2,reviews_lt_10,True,False,2,0,The Waiting Time | The Waiting Time VHS
+B00004XPQ2,tt0050212,The Bridge on the River Kwai,185,185,reviews_ge_100,True,False,107,0,The Bridge on the River Kwai | The Bridge on the River Kwai VHS
+B00004Y55Y,tt1096940,Sailing the World Alone,4,4,reviews_lt_10,False,False,0,0,Sailing The World Alone
+B000054OU8,tt0041098,Africa Screams,7,7,reviews_lt_10,True,False,1,0,Africa Screams
+B000055ZFD,tt0116240,The Evening Star,15,15,reviews_10_99,True,False,6,0,The Evening Star | The Evening Star [DVD]
+B00005AGH3,tt0190138,The Whole Nine Yards,113,113,reviews_ge_100,True,False,86,0,The Whole Nine Yards [VHS]
+B00005ALNG,tt0101516,Bugsy,39,39,reviews_10_99,True,False,25,0,Bugsy
+B00005ATQF,tt0093058,Full Metal Jacket,315,315,reviews_ge_100,True,True,105,1,Full Metal Jacket | Full Metal Jacket
+B00005AUJL,tt0097123,Crimes and Misdemeanors,51,51,reviews_10_99,True,False,38,0,Crimes and Misdemeanors | Crimes and Misdemeanors VHS
+B00005JKG5,tt0085549,Flashdance,79,79,reviews_10_99,True,False,29,0,Flashdance | Flashdance
+B00005JN4W,tt0317705,The Incredibles,559,559,reviews_ge_100,True,False,122,0,The Incredibles (Widescreen Two-Disc Collector's Edition)
+B00005JO1X,tt0363771,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",610,610,reviews_ge_100,True,False,109,0,"The Chronicles of Narnia - The Lion, the Witch and the Wardrobe (Full Screen Edition)"
+B00005K3BM,tt0244173,The King Is Dancing,14,14,reviews_10_99,True,False,2,0,Le Roi danse
+B00005O5LG,tt0221069,Chasing Sleep,9,9,reviews_lt_10,True,False,6,0,Chasing Sleep [VHS]
+B00005R2DV,tt0110990,Ride with the Wind,6,6,reviews_lt_10,True,False,2,0,Ride With the Wind | Ride With the Wind [VHS]
+B00005S8LE,tt0311706,Reflex Action,1,1,reviews_lt_10,False,False,0,0,Reflex Action
+B00005UW9R,tt0108395,A Troll in Central Park,14,14,reviews_10_99,True,False,2,0,A Troll in Central Park | A Troll in Central Park
+B00005V0XF,tt0076723,Slap Shot,66,66,reviews_10_99,True,False,25,0,Slap Shot (25th Anniversary Special Edition) | Slap Shot
+B00005V9JK,tt0200027,Riding in Cars with Boys,80,80,reviews_10_99,True,False,53,0,Riding in Cars With Boys | Riding in Cars With Boys
+B00005Y7NG,tt0076327,Looking for Mr. Goodbar,31,31,reviews_10_99,True,False,21,0,Looking for Mr Goodbar [VHS]
+B00005YURI,tt0934529,The New Ballet Workout,4,4,reviews_lt_10,False,False,0,0,The New Ballet Workout
+B0000639LE,tt0288415,Air Bud: Seventh Inning Fetch,5,5,reviews_lt_10,False,False,0,0,Air Bud - Seventh Inning Fetch | Air Bud Seventh Inning Fetch VHS
+B00006674X,tt0065537,Change of Habit,22,22,reviews_10_99,True,False,14,0,Change of Habit | Change of Habit [DVD]
+B00006679Q,tt0250224,Crazy/Beautiful,55,55,reviews_10_99,True,False,30,0,Crazy/ Beautiful | Crazy/ Beautiful [VHS]
+B000067J4G,tt0284611,"VeggieTales: Lyle, the Kindly Viking",14,14,reviews_10_99,False,False,0,0,VeggieTales - Lyle the Kindly Viking
+B00006FDAK,tt0118541,8 Heads in a Duffel Bag,30,30,reviews_10_99,True,False,17,0,8 Heads in a Duffel Bag | 8 Heads in a Duffel Bag
+B00006L95J,tt0268690,13 Conversations About One Thing,36,36,reviews_10_99,True,False,22,0,13 Conversations About One Thing
+B00007ELFB,tt0057083,Fun in Acapulco,19,19,reviews_10_99,True,False,4,0,Fun in Acapulco | Fun in Acapulco
+B00007J6J9,tt0257044,Road to Perdition,227,227,reviews_ge_100,True,False,179,0,Road to Perdition (Full Screen Edition) | Road to Perdition (Full Screen Edition)
+B00007KI0S,tt0265298,Big Fat Liar,32,32,reviews_10_99,True,False,19,0,Big Fat Liar
+B00007L4OB,tt0113677,Living in Oblivion,9,9,reviews_lt_10,True,False,4,0,Living in Oblivion | Living in Oblivion [DVD]
+B00007LZ4D,tt0272360,Winning London,9,9,reviews_lt_10,True,False,1,0,Winning London
+B00007M5I5,tt0074356,Creature from Black Lake,20,20,reviews_10_99,True,False,10,0,Creature From Black Lake | Creature from Black Lake
+B000089738,tt0086946,Beat Street,74,74,reviews_10_99,True,False,8,0,Beat Street | Beat Street [DVD]
+B00008AOV3,tt0043360,Bride of the Gorilla,11,11,reviews_10_99,True,False,8,0,Bride of The Gorilla
+B00008EY8G,tt0068456,Dear Dead Delilah,4,4,reviews_lt_10,True,False,4,0,Dear Dead Delilah
+B00008G97S,tt0094061,Stripped to Kill,4,4,reviews_lt_10,True,False,2,0,Stripped to Kill
+B000092T3V,tt0118789,Buffalo '66,66,66,reviews_10_99,True,False,42,0,Buffalo '66 [VHS]
+B000092W9I,tt0276276,Lawless Heart,7,7,reviews_lt_10,True,False,2,0,Lawless Heart
+B000094J5R,tt0289054,Warm Water Under a Red Bridge,16,16,reviews_10_99,True,False,3,0,Warm Water Under a Red Bridge [VHS]
+B000094J6Z,tt0167031,Beatles Diary,6,6,reviews_lt_10,False,False,0,0,Beatles Diary [DVD]
+B00009LHYI,tt0068655,The Tall Blond Man with One Black Shoe,4,4,reviews_lt_10,False,False,0,0,The Tall Blond Man With One Black Shoe [VHS]
+B0000AZKJS,tt0441706,Video X: Evidence,13,13,reviews_10_99,False,False,0,0,Video X: Evidence
+B000190780,tt0095882,Police Academy 5: Assignment: Miami Beach,5,5,reviews_lt_10,False,False,0,0,Police Academy 5 - Assignment Miami Beach [DVD]
+B000212HD0,tt1353127,Rocky Mountain National Park: Park BasiX,3,3,reviews_lt_10,False,False,0,0,Rocky Mountain National Park - Park BasiX
+B000228SG4,tt0272440,According to Spencer,4,4,reviews_lt_10,True,False,1,0,According to Spencer
+B00022XPHG,tt0878102,Barney: Now I Know My ABC's,17,17,reviews_10_99,False,False,0,0,Barney - Now I Know My ABC's [VHS]
+B0002DB54A,tt0164181,Stir of Echoes,151,151,reviews_ge_100,True,False,91,0,Stir of Echoes (Special Edition)
+B0002G2B2M,tt0338013,Eternal Sunshine of the Spotless Mind,615,615,reviews_ge_100,True,True,349,349,Eternal Sunshine Of The Spotless Mind (Full Screen Edition)
+B0002G2B2W,tt0338013,Eternal Sunshine of the Spotless Mind,615,615,reviews_ge_100,True,True,349,349,Eternal Sunshine of the Spotless Mind [VHS]
+B0002P18GI,tt0338013,Eternal Sunshine of the Spotless Mind,615,615,reviews_ge_100,True,True,349,349,Eternal Sunshine of the Spotless Mind
+B0002RGNRU,tt0338013,Eternal Sunshine of the Spotless Mind,615,615,reviews_ge_100,True,False,349,0,Eternal Sunshine of the Spotless Mind [Region 2]
+B0002TT0L4,tt0389011,A Hot Dog Program,15,15,reviews_10_99,True,False,4,0,A Hot Dog Program
+B0002U4A9K,tt0338526,Van Helsing,543,543,reviews_ge_100,True,False,252,0,Van Helsing
+B0002V7ODI,tt0167190,Hellboy,365,365,reviews_ge_100,True,False,151,0,Hellboy (Director's Cut)
+B0002W4SV8,tt0047878,The Big Combo,13,13,reviews_10_99,True,False,7,0,The Big Combo
+B00061QK1G,tt0357413,Anchorman: The Legend of Ron Burgundy,362,362,reviews_ge_100,True,False,193,0,Anchorman - The Legend of Ron Burgundy (Extended Edition) [VHS]
+B00062J10C,tt0332452,Troy,655,655,reviews_ge_100,True,False,423,0,Troy [VHS]
+B000683VI4,tt0332280,The Notebook,777,777,reviews_ge_100,True,False,218,0,The Notebook (2004)
+B0006B2A2E,tt0338013,Eternal Sunshine of the Spotless Mind,615,615,reviews_ge_100,True,False,349,0,Eternal Sunshine of the Spotless Mind
+B0007A2GSM,tt0317705,The Incredibles,559,559,reviews_ge_100,True,True,122,122,The Incredibles [VHS]
+B0007A2GSW,tt0317705,The Incredibles,559,559,reviews_ge_100,True,False,122,0,The Incredibles (Full Screen Two-Disc Collector's Edition) [DVD]
+B0007GHGKO,tt0153922,Woody Woodpecker,9,9,reviews_lt_10,False,False,0,0,Woody Woodpecker
+B0007P0XCS,tt0048593,The Sea Chase,23,23,reviews_10_99,True,False,20,0,The Sea Chase
+B0007YXPKQ,tt0045537,The Band Wagon,347,347,reviews_ge_100,True,False,77,0,The Band Wagon (Two-Disc Special Edition)
+B00080ZGR4,tt0067204,The Hired Hand,21,21,reviews_10_99,True,False,13,0,The Hired Hand (Collector's Edition)
+B0009NJFPE,tt0338526,Van Helsing,543,543,reviews_ge_100,True,False,252,0,Van Helsing
+B0009S4IP6,tt0471164,Eminem Presents: The Anger Management Tour,4,4,reviews_lt_10,False,False,0,0,Eminem Presents: The Anger Management Tour [DVD]
+B000AARKOY,tt0320661,Kingdom of Heaven,620,620,reviews_ge_100,True,True,279,279,Kingdom of Heaven
+B000AM6MM8,tt0320661,Kingdom of Heaven,620,620,reviews_ge_100,True,True,279,279,Kingdom Of Heaven
+B000B8X346,tt0320661,Kingdom of Heaven,620,620,reviews_ge_100,True,False,279,0,Kingdom of Heaven
+B000BBOUCW,tt0385700,Final Fantasy VII: Advent Children,681,681,reviews_ge_100,True,False,9,0,Final Fantasy VII: Advent Children
+B000BMCY24,tt0072615,Against a Crooked Sky,4,4,reviews_lt_10,True,False,1,0,Against a Crooked Sky
+B000BOH8ZA,tt0218112,American Women,6,6,reviews_lt_10,True,False,2,0,American Women [DVD]
+B000E1ZK50,tt0338526,Van Helsing,543,543,reviews_ge_100,True,True,252,2,Van Helsing
+B000E5KJHA,tt0367594,Charlie and the Chocolate Factory,461,461,reviews_ge_100,True,True,331,1,Charlie and the Chocolate Factory
+B000E5KJI4,tt0332452,Troy,655,655,reviews_ge_100,True,False,423,0,Troy
+B000E6EK2Y,tt0330373,Harry Potter and the Goblet of Fire,558,558,reviews_ge_100,True,False,69,0,Harry Potter and the Goblet of Fire (Single-Disc Widescreen Edition)
+B000E8M0VA,tt0363771,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",610,610,reviews_ge_100,True,True,109,109,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe (Widescreen Edition)"
+B000E8M0WO,tt0363771,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",610,610,reviews_ge_100,True,False,109,0,"The Chronicles of Narnia - The Lion, the Witch and the Wardrobe (Two-Disc Collector's Edition)"
+B000E8QVWY,tt0358273,Walk the Line,523,523,reviews_ge_100,True,False,291,0,Walk the Line (Widescreen Edition)
+B000EBIP1G,tt0363771,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",610,610,reviews_ge_100,True,True,109,1,"The Chronicles Of Narnia: The Lion, The Witch And The Wardrobe"
+B000EGF0B4,tt0388795,Brokeback Mountain,709,709,reviews_ge_100,True,False,229,0,Brokeback Mountain (Full Screen Edition)
+B000EHSVQ4,tt0320661,Kingdom of Heaven,620,620,reviews_ge_100,True,False,279,0,Kingdom of Heaven
+B000ENC67S,tt0388795,Brokeback Mountain,709,709,reviews_ge_100,True,False,229,0,Brokeback Mountain (Widescreen)
+B000ENC6XM,tt0360486,Constantine,650,650,reviews_ge_100,True,False,407,0,Constantine
+B000EXDRMQ,tt0113318,Hologram Man,3,3,reviews_lt_10,True,False,2,0,Hologram Man [DVD]
+B000F1IQN2,tt0408306,Munich,294,294,reviews_ge_100,True,False,146,0,Munich (Widescreen Edition)
+B000FS9FC6,tt0434409,V for Vendetta,815,815,reviews_ge_100,True,True,252,252,V for Vendetta (Full Screen Edition)
+B000FS9FCG,tt0434409,V for Vendetta,815,815,reviews_ge_100,True,True,252,252,V for Vendetta (Widescreen Edition)
+B000FS9FCQ,tt0434409,V for Vendetta,815,815,reviews_ge_100,True,False,252,0,V for Vendetta (Two-Disc Special Edition)
+B000GGSMB2,tt0086250,Scarface,395,395,reviews_ge_100,True,False,179,0,Scarface (1983)
+B000HC2LVM,tt0363771,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",610,610,reviews_ge_100,True,False,109,0,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe (Four-Disc Extended Edition) [DVD]"
+B000HVHM5S,tt0434409,V for Vendetta,815,815,reviews_ge_100,True,False,252,0,V for Vendetta
+B000I0RQVI,tt0383574,Pirates of the Caribbean: Dead Man's Chest,601,601,reviews_ge_100,True,False,209,0,Pirates of the Caribbean: Dead Man's Chest
+B000I2J2WC,tt0382625,The Da Vinci Code,615,615,reviews_ge_100,True,True,287,287,The Da Vinci Code (Full Screen Two-Disc Special Edition)
+B000I2J2XG,tt0382625,The Da Vinci Code,615,615,reviews_ge_100,True,False,287,0,The Da Vinci Code (Two-Disc Extended Edition + BD Live) [Blu-ray]
+B000I2JKFG,tt0434409,V for Vendetta,815,815,reviews_ge_100,True,True,252,1,V for Vendetta
+B000I2KJR4,tt0382625,The Da Vinci Code,615,615,reviews_ge_100,True,False,287,0,The Da Vinci Code (Special Edition Giftset)
+B000I9TXK6,tt0388795,Brokeback Mountain,709,709,reviews_ge_100,True,False,229,0,Brokeback Mountain
+B000ICLRIE,tt0320661,Kingdom of Heaven,610,610,reviews_ge_100,True,False,275,0,Kingdom of Heaven (Director's Cut) [Blu-ray]
+B000IZJR6A,tt0222024,Hum Tumhare Hain Sanam,7,7,reviews_lt_10,True,False,5,0,Hum Tumhare Hain Sanam
+B000JJSJRS,tt0277296,The Scorpion King,409,409,reviews_ge_100,True,False,55,0,The Scorpion King
+B000JSI7AI,tt0388795,Brokeback Mountain,709,709,reviews_ge_100,True,False,229,0,Brokeback Mountain
+B000JVT09C,tt0348150,Superman Returns,731,731,reviews_ge_100,True,False,420,0,Superman Returns
+B000K4WLXA,tt0385700,Final Fantasy VII: Advent Children,681,681,reviews_ge_100,True,False,9,0,Final Fantasy VII: Advent Children (Limited Edition Collector's Set) [DVD]
+B000K7VHQE,tt0449059,Little Miss Sunshine,545,545,reviews_ge_100,True,True,176,1,Little Miss Sunshine
+B000K7VHSM,tt0388795,Brokeback Mountain,709,709,reviews_ge_100,True,False,229,0,Brokeback Mountain
+B000KC86F4,tt0376994,X-Men: The Last Stand,555,555,reviews_ge_100,True,False,154,0,X-Men: The Last Stand
+B000KLQUS0,tt0805526,Facing the Giants,702,702,reviews_ge_100,True,False,14,0,Facing the Giants
+B000M7FOOI,tt0800328,The Dukes of Hazzard: The Beginning,24,24,reviews_10_99,True,False,5,0,The Dukes of Hazzard: The Beginning (Unrated Full Screen Edition)
+B000MMMTAK,tt0443453,Borat,629,629,reviews_ge_100,True,False,108,0,Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan
+B000MQ54OO,tt0366548,Happy Feet,573,573,reviews_ge_100,True,True,78,78,Happy Feet (HD DVD/DVD Combo)
+B000MQ54OY,tt0366548,Happy Feet,573,573,reviews_ge_100,True,False,78,0,Happy Feet [Blu-ray]
+B000MQRE4C,tt0072684,Barry Lyndon,184,184,reviews_ge_100,True,False,89,0,Barry Lyndon
+B000MRA75E,tt4055578,Spongebob Squarepants: The Seascape Capers,2,2,reviews_lt_10,False,False,0,0,SpongeBob SquarePants: The Seascape Capers
+B000MRNWJC,tt0091934,Shanghai Surprise,12,12,reviews_10_99,True,False,8,0,Shanghai Surprise (Special Edition)
+B000MV9026,tt0366548,Happy Feet,573,573,reviews_ge_100,True,False,78,0,Happy Feet (Full Screen Edition)
+B000N2KM4O,tt0805526,Facing the Giants,702,702,reviews_ge_100,True,False,14,0,Facing the Giants
+B000N3SSBM,tt0338013,Eternal Sunshine of the Spotless Mind,615,615,reviews_ge_100,True,True,349,3,Eternal Sunshine of the Spotless Mind
+B000N6UERU,tt0383574,Pirates of the Caribbean: Dead Man's Chest,601,601,reviews_ge_100,True,False,209,0,Pirates of the Caribbean: Dead Man's Chest [Blu-ray]
+B000NQQ4ME,tt0472043,Apocalypto,589,589,reviews_ge_100,True,False,269,0,Apocalypto [Blu-ray]
+B000NTMA24,tt0315788,Art of Revenge,4,4,reviews_lt_10,True,False,4,0,Art of Revenge [DVD]
+B000O76T6S,tt3635434,The Baby Whisperer,3,3,reviews_lt_10,False,False,0,0,The Baby Whisperer [DVD]
+B000O76TPE,tt2718880,Back to the Roots,1,1,reviews_lt_10,False,False,0,0,Back To The Roots
+B000O8MYFW,tt0287147,World Without Waves,3,3,reviews_lt_10,True,False,1,0,World Without Waves
+B000OPOAJS,tt0122690,Ronin,152,152,reviews_ge_100,True,False,74,0,Ronin [Blu-ray]
+B000OVLC0W,tt0089015,Desert Hearts,39,39,reviews_10_99,True,False,16,0,Desert Hearts
+B000P0J05G,tt0106308,Army of Darkness,327,327,reviews_ge_100,True,False,156,0,Army of Darkness
+B000P2A5JE,tt0039035,Till the Clouds Roll By,34,34,reviews_10_99,True,False,18,0,Till The Clouds Roll By (1946)
+B000PZYI9Y,tt0190861,Vatel,37,37,reviews_10_99,True,False,20,0,Vatel
+B000Q7ZND6,tt0360486,Constantine,650,650,reviews_ge_100,True,False,407,0,Constantine [Blu-ray]
+B000QFBZCG,tt0758794,We Are Marshall,136,136,reviews_ge_100,True,False,41,0,We Are Marshall [Blu-ray]
+B000QFCCR8,tt0490204,Reign Over Me,137,137,reviews_ge_100,True,False,101,0,Reign Over Me (Widescreen Edition)
+B000QRIK6S,tt0032312,The Carson City Kid,2,2,reviews_lt_10,True,False,1,0,The Carson City Kid (1940)
+B000QVFMUQ,tt0457430,Pan's Labyrinth,783,783,reviews_ge_100,True,False,158,0,Pan's Labyrinth (Two-Disc w/16-Page Behind-the-Scenes Booklet)
+B000QXDEEA,tt0059224,Girl Happy,94,94,reviews_10_99,True,True,24,24,Girl Happy (DVD)
+B000R3PDIY,tt0061015,Spinout,12,12,reviews_10_99,True,False,9,0,Spinout
+B000RO6K8K,tt0486822,Disturbia,203,203,reviews_ge_100,True,False,97,0,Disturbia (Full Screen Edition)
+B000RPCK24,tt0090264,A View to a Kill,64,64,reviews_10_99,True,False,50,0,A View to a Kill
+B000RZJB62,tt0054321,La sombra del Caudillo,1,1,reviews_lt_10,True,False,1,0,La Sombra Del Caudillo
+B000S2B27A,tt0436200,Creatures from the Pink Lagoon,5,5,reviews_lt_10,True,False,2,0,Creatures from the Pink Lagoon [DVD]
+B000TGGJKK,tt0332452,Troy,655,655,reviews_ge_100,True,False,423,0,Troy (Director's Cut)
+B000UYBP0K,tt0457430,Pan's Labyrinth,783,783,reviews_ge_100,True,False,158,0,Pan's Labyrinth [Blu-ray]
+B000V28DZ6,tt0372526,Sinatra: An Unauthorized Biography of the Legend,1,1,reviews_lt_10,False,False,0,0,"SINATRA, AN UNAUTHORIZED BIOGRAPHY OF THE LEGEND"
+B000V7O0H6,tt0348150,Superman Returns,731,731,reviews_ge_100,True,False,420,0,Superman Returns
+B000VY1F1S,tt0243991,Intimate Affairs,10,10,reviews_10_99,True,False,3,0,Intimate Affairs
+B000VZC4XA,tt0784984,The Deepening,4,4,reviews_lt_10,True,False,2,0,The Deepening
+B000W7F5SS,tt0373889,Harry Potter and the Order of the Phoenix,826,826,reviews_ge_100,True,True,105,105,Harry Potter and the Order of the Phoenix (Widescreen Edition)
+B000W7GFG4,tt0373889,Harry Potter and the Order of the Phoenix,826,826,reviews_ge_100,True,True,105,105,Harry Potter and the Order of the Phoenix [Blu-ray]
+B000W7GKWI,tt0373889,Harry Potter and the Order of the Phoenix,826,826,reviews_ge_100,True,False,105,0,Harry Potter and the Order of the Phoenix (Full-Screen Edition)
+B000WSLAUO,tt0457430,Pan's Labyrinth,774,774,reviews_ge_100,True,True,158,158,Pan's Labyrinth [Blu-ray]
+B000WSLCAC,tt0457430,Pan's Labyrinth,783,783,reviews_ge_100,True,True,158,1,Pan's Labyrinth
+B000XA1GHI,tt0113845,Money Train,6,6,reviews_lt_10,True,False,6,0,Money Train
+B000Y7U94Q,tt1269703,Remember the Alamo Concert,3,3,reviews_lt_10,True,False,2,0,Remember the Alamo Concert
+B000ZBEOF6,tt0445922,Across the Universe,591,591,reviews_ge_100,True,False,128,0,Across the Universe
+B000ZELISO,tt0417741,Harry Potter and the Half-Blood Prince,742,742,reviews_ge_100,True,False,62,0,Harry Potter and the Half-Blood Prince [Blu-ray]
+B000ZLFALI,tt0445922,Across the Universe,591,591,reviews_ge_100,True,True,128,128,Across the Universe (Two-Disc Special Edition)
+B000ZLFALS,tt0445922,Across the Universe,591,591,reviews_ge_100,True,False,128,0,Across the Universe [Blu-ray]
+B0010DM3RY,tt0425027,Flywheel,316,316,reviews_ge_100,True,False,16,0,Flywheel [DVD]
+B0010HOZX0,tt0481141,No Reservations,126,126,reviews_ge_100,True,False,41,0,No Reservations (Combo HD DVD and Standard DVD)
+B0010IF6NC,tt0805526,Facing the Giants,702,702,reviews_ge_100,True,False,14,0,Facing the Giants [DVD]
+B00111YM60,tt0389722,30 Days of Night,291,291,reviews_ge_100,True,False,93,0,30 Days Of Night
+B00112S8S2,tt0292963,Before the Devil Knows You're Dead,151,151,reviews_ge_100,True,False,93,0,Before the Devil Knows You're Dead [Blu-ray]
+B0012YN50A,tt0366551,Harold & Kumar Go to White Castle,273,273,reviews_ge_100,True,False,56,0,Harold and Kumar Go to White Castle (Extreme Unrated Remastered Edition)
+B0013NAMGU,tt0077413,Death on the Nile,2,2,reviews_lt_10,True,False,2,0,Death on the Nile [DVD]
+B0014DC8VQ,tt0800022,Electroma,14,14,reviews_10_99,False,False,0,0,Electroma [DVD]
+B0015U0R0W,tt0345950,The SpongeBob SquarePants Movie,86,86,reviews_10_99,True,False,3,0,The Spongebob Squarepants Movie
+B00170M29Y,tt0265029,America's Sweethearts,75,75,reviews_10_99,True,False,57,0,America's Sweethearts
+B0018CWESK,tt0338526,Van Helsing,543,543,reviews_ge_100,True,False,252,0,Van Helsing
+B00198X0XQ,tt0083717,Cannery Row,80,80,reviews_10_99,True,False,29,0,Cannery Row
+B001B1T7C4,tt0211181,102 Dalmatians,24,24,reviews_10_99,True,False,10,0,102 Dalmatians
+B001B73Q34,tt0075347,Treasure of Matecumbe,17,17,reviews_10_99,True,False,10,0,Treasure Of Matecumbe
+B001BSBBMG,tt0054768,Creature from the Haunted Sea,22,22,reviews_10_99,True,False,12,0,Creature from the Haunted Sea
+B001C0NMXE,tt1267379,Dead Space: Downfall,92,92,reviews_10_99,True,False,5,0,Dead Space: Downfall [Blu-ray]
+B001CQONPE,tt0065488,The Boys in the Band,59,59,reviews_10_99,True,False,13,0,The Boys in the Band
+B001DTPZNY,tt0367882,Indiana Jones and the Kingdom of the Crystal Skull,823,823,reviews_ge_100,True,True,375,375,Indiana Jones and the Kingdom of the Crystal Skull (Single-Disc Edition)
+B001E75QGG,tt0367882,Indiana Jones and the Kingdom of the Crystal Skull,823,823,reviews_ge_100,True,False,375,0,Indiana Jones and the Kingdom of the Crystal Skull [Blu-ray]
+B001EMYRIO,tt0120841,Species II,22,22,reviews_10_99,True,False,7,0,Species II
+B001EOQWEO,tt0910970,WALL·E,10,10,reviews_10_99,True,False,5,0,Wall-E (Three-Disc Special Edition)
+B001F04Z7I,tt0403237,Love Surreal,15,15,reviews_10_99,False,False,0,0,Everything You Want!
+B001IA2PTK,tt0367882,Indiana Jones and the Kingdom of the Crystal Skull,823,823,reviews_ge_100,True,False,375,0,Indiana Jones and the Kingdom of the Crystal Skull (2-Disc Widescreen Special Edition w/Limited Edition Packaging and 80 Page Behind-The-Scenes Photo Book) (2008) (DVD)
+B001J2XRLC,tt0344236,Profoundly Normal,16,16,reviews_10_99,True,False,4,0,Profoundly Normal
+B001J4E19M,tt0860462,Mercury Man,4,4,reviews_lt_10,False,False,0,0,Mercury Man
+B001JL43Q6,tt0453047,Elsa & Fred,21,21,reviews_10_99,True,False,6,0,Elsa & Fred
+B001JNNDDI,tt0449059,Little Miss Sunshine,545,545,reviews_ge_100,True,False,176,0,Little Miss Sunshine [Blu-ray]
+B001JP650O,tt0035587,Youth on Parade,1,1,reviews_lt_10,False,False,0,0,Youth on Parade (1942)
+B001K2KM8W,tt0457430,Pan's Labyrinth,782,782,reviews_ge_100,True,True,157,1,Pan's Labyrinth
+B001M55MG4,tt0486583,Fred Claus,118,118,reviews_ge_100,True,False,49,0,Fred Claus
+B001MFNB5I,tt0815241,Religulous,580,580,reviews_ge_100,True,False,14,0,Religulous
+B001MW3NLS,tt0095889,Poltergeist III,1,1,reviews_lt_10,False,False,0,0,Poltergeist III
+B001MZ5W3W,tt0482572,Pride and Glory,75,75,reviews_10_99,True,False,33,0,Pride and Glory (Two-Disc Special Edition)
+B001NFNFMQ,tt4294108,Jillian Michaels: No More Trouble Zones,648,648,reviews_ge_100,False,False,0,0,Jillian Michaels: No More Trouble Zones
+B001NJ19HU,tt1046947,Last Chance Harvey,139,139,reviews_ge_100,True,False,95,0,Last Chance Harvey [Blu-ray]
+B001NRPR8O,tt0244965,The American Civil War,9,9,reviews_lt_10,False,False,0,0,The American Civil War
+B001NY42KQ,tt0962726,High School Musical 3: Senior Year,113,113,reviews_ge_100,True,False,15,0,High School Musical 3: Senior Year (Extended Edition)
+B001PCNZHC,tt0070130,The Big Feast,9,9,reviews_lt_10,True,False,3,0,La Grande Bouffe
+B001PPGAK8,tt0376994,X-Men: The Last Stand,555,555,reviews_ge_100,True,False,154,0,X-Men: The Last Stand
+B001QWEE4E,tt0388795,Brokeback Mountain,709,709,reviews_ge_100,True,False,229,0,Brokeback Mountain [Blu-ray]
+B001S86J5S,tt0097815,Major League,90,90,reviews_10_99,True,False,23,0,Major League (Wild Thing Edition) [Blu-ray]
+B001UV4XFG,tt1325004,The Twilight Saga: Eclipse,604,604,reviews_ge_100,True,False,70,0,The Twilight Saga: Eclipse (Two-Disc Special Edition)
+B001UV4XGU,tt0862846,Sunshine Cleaning,135,135,reviews_ge_100,True,False,97,0,Sunshine Cleaning
+B0020TS5LA,tt0338013,Eternal Sunshine of the Spotless Mind,615,615,reviews_ge_100,True,False,349,0,Eternal Sunshine of the Spotless Mind
+B0024NSG3O,tt0330373,Harry Potter and the Goblet of Fire,558,558,reviews_ge_100,True,True,69,62,Harry Potter and the Goblet of Fire
+B0024NSG48,tt0373889,Harry Potter and the Order of the Phoenix,826,826,reviews_ge_100,True,False,105,0,Harry Potter and the Order of the Phoenix
+B00275EHJQ,tt0435761,Toy Story 3,618,618,reviews_ge_100,True,False,40,0,Toy Story 3 [Blu-ray]
+B002C39T1Y,tt0479341,Adam Resurrected,18,18,reviews_10_99,True,False,10,0,Adam Resurrected
+B002EYLOE6,tt0805526,Facing the Giants,702,702,reviews_ge_100,True,False,14,0,Facing the Giants
+B002FOFXOM,tt0023604,Tombstone Canyon,1,1,reviews_lt_10,True,False,1,0,Tombstone Canyon
+B002G1K82Q,tt0445922,Across the Universe,591,591,reviews_ge_100,True,False,128,0,Across the Universe
+B002GLSAOO,tt3113378,Codex Alimentarius: The UN Plan to Eradicate Organic Farming and Destroy the Natural Health Industry,3,3,reviews_lt_10,False,False,0,0,Codex Alimentarius: The UN Plan to Eradicate Organic Farming and Destroy the Natural Health Industry
+B002HML6Y8,tt0338526,Van Helsing,543,543,reviews_ge_100,True,False,252,0,Van Helsing [Blu-ray]
+B002HRF7AW,tt1286130,Battlestar Galactica: The Plan,272,272,reviews_ge_100,True,False,44,0,Battlestar Galactica: The Plan [Blu-ray]
+B002IPFWTE,tt1055369,Transformers: Revenge of the Fallen,630,630,reviews_ge_100,True,False,208,0,Transformers: Revenge of the Fallen (Single-Disc Edition)
+B002J6ZJKE,tt0481222,Running the Sahara,23,23,reviews_10_99,True,False,3,0,Running The Sahara
+B002LBKDYE,tt1286537,"Food, Inc.",876,876,reviews_ge_100,True,False,12,0,"Food, Inc."
+B002M4CEZG,tt0443453,Borat,629,629,reviews_ge_100,True,False,108,0,Borat [Blu-ray]
+B002NXSRVG,tt1046173,G.I. Joe: The Rise of Cobra,338,338,reviews_ge_100,True,False,68,0,G.I. Joe: The Rise of Cobra
+B002OT735K,tt1578124,Metallica: Français pour une nuit,1,1,reviews_lt_10,False,False,0,0,Metallica - Francais Pour Une Nuit
+B002PMV9FG,tt0417741,Harry Potter and the Half-Blood Prince,742,742,reviews_ge_100,True,True,61,61,Harry Potter and the Half-Blood Prince (Widescreen Edition)
+B002PMV9K6,tt0417741,Harry Potter and the Half-Blood Prince,742,742,reviews_ge_100,True,True,61,1,Harry Potter and the Half-Blood Prince (Single-Disc Full Screen Edition)
+B002PV0BOW,tt0094317,White Mischief,9,9,reviews_lt_10,True,False,5,0,White Mischief
+B002SAMMBA,tt0493425,Hiding Victoria,6,6,reviews_lt_10,True,False,2,0,Hiding Victoria [DVD]
+B002STN6DO,tt0275309,Dogtown and Z-Boys,77,77,reviews_10_99,True,False,23,0,Dogtown and Z-Boys [Blu-ray]
+B002T9H2L0,tt0361748,Inglourious Basterds,564,564,reviews_ge_100,True,True,263,263,Inglourious Basterds [Blu-ray]
+B002T9H2LA,tt0361748,Inglourious Basterds,564,564,reviews_ge_100,True,True,263,263,Inglourious Basterds (Single-Disc Edition)
+B002T9H2LK,tt0361748,Inglourious Basterds,564,564,reviews_ge_100,True,False,263,0,Inglourious Basterds
+B002TM55UC,tt1055369,Transformers: Revenge of the Fallen,630,630,reviews_ge_100,True,False,208,0,Transformers: Revenge of the Fallen (Two-Disc Big Screen Edition) [Blu-ray]
+B002TOL4CS,tt0044852,Love Is Better Than Ever,5,5,reviews_lt_10,True,False,2,0,Love is Better Than Ever
+B002TYZKIM,tt1477715,This Is It,669,669,reviews_ge_100,True,False,50,0,Michael Jackson's This Is It
+B002VKB0KG,tt1278340,Dead Snow,110,110,reviews_ge_100,True,False,10,0,Dead Snow
+B002VL2PTU,tt1477715,This Is It,669,669,reviews_ge_100,True,False,50,0,Michael Jackson's This Is It
+B002VRNIL8,tt1479183,Boobs: An American Obsession,6,6,reviews_lt_10,True,False,1,0,Boobs: An American Obsession
+B002VWOMT0,tt0457430,Pan's Labyrinth,783,783,reviews_ge_100,True,False,158,0,Pan's Labyrinth
+B002ZG97E2,tt1323594,Despicable Me,674,674,reviews_ge_100,True,False,66,0,Despicable Me
+B002ZG97YM,tt0892769,How to Train Your Dragon,666,666,reviews_ge_100,True,False,43,0,How to Train Your Dragon
+B002ZG980A,tt1045772,I Love You Phillip Morris,79,79,reviews_10_99,True,False,40,0,I Love You Phillip Morris [Blu-ray]
+B002ZMZBIM,tt0207645,Painters Painting,10,10,reviews_10_99,True,False,2,0,Painters Painting
+B002ZPIBOU,tt0114733,Tromeo and Juliet,28,28,reviews_10_99,True,False,8,0,Tromeo and Juliet
+B002ZZYY3W,tt0079979,Hospital of the Transfiguration,1,1,reviews_lt_10,True,False,1,0,Szpital przemienienia
+B0030KANBS,tt26548829,Bohemia: The Life of a New York City Poet,2,2,reviews_lt_10,False,False,0,0,"Bohemia: ""The Life of a New York City Poet"""
+B0030VWR8Y,tt0417741,Harry Potter and the Half-Blood Prince,742,742,reviews_ge_100,True,False,61,0,Harry Potter and the Half-Blood Prince
+B0030Y0I28,tt0450405,Cirque du Freak: The Vampire's Assistant,80,80,reviews_10_99,True,False,28,0,Cirque Du Freak: The Vampire's Assistant [Blu-ray]
+B0032AJVE6,tt1024876,Amar a morir,1,1,reviews_lt_10,True,False,1,0,Amar a Morir
+B0032W5Z8K,tt1596782,At Jesus' Side,11,11,reviews_10_99,True,False,1,0,At Jesus' Side
+B0033HKDXG,tt0416499,Fighter in the Wind,8,8,reviews_lt_10,True,False,1,0,Fighter in the Wind
+B0034G4ORM,tt1217613,Battle Los Angeles,462,462,reviews_ge_100,True,False,71,0,Battle: Los Angeles (Two-Disc Blu-ray/DVD Combo)
+B0037FFBCM,tt0938341,Tokyo Sonata,13,13,reviews_10_99,True,False,5,0,Tokyo Sonata
+B003A59BZC,tt1345777,Ishqiya,2,2,reviews_lt_10,True,False,2,0,Ishqiya
+B003ABZGDC,tt1075746,I Am Omega,27,27,reviews_10_99,True,False,10,0,I Am Omega
+B003DBCRXQ,tt1259571,The Twilight Saga: New Moon,626,626,reviews_ge_100,True,True,87,87,The Twilight Saga: New Moon (Ultimate Fan Edition DVD with Bonus Footage)
+B003DBIQQ8,tt1259571,The Twilight Saga: New Moon,626,626,reviews_ge_100,True,True,87,87,The Twilight Saga: New Moon (Two-Disc Deluxe Edition) [Blu-ray]
+B003DBKQR0,tt1259571,The Twilight Saga: New Moon,626,626,reviews_ge_100,True,True,87,87,The Twilight Saga: New Moon
+B003DL6T4E,tt1259571,The Twilight Saga: New Moon,626,626,reviews_ge_100,True,True,87,1,The Twilight Saga: New Moon (Single-Disc Edition)
+B003EYVY0Y,tt0330373,Harry Potter and the Goblet of Fire,558,558,reviews_ge_100,True,False,69,0,Harry Potter and the Goblet of Fire (Three-Disc Ultimate Edition)
+B003GW94EM,tt0048364,The McConnell Story,16,16,reviews_10_99,True,False,7,0,The McConnell Story
+B003HKN51Q,tt0068537,Elvis on Tour,50,50,reviews_10_99,True,False,1,0,Elvis on Tour (Blu-ray Book)
+B003IVXRA8,tt0085995,National Lampoon's Vacation,115,115,reviews_ge_100,True,False,61,0,National Lampoon's Vacation [Blu-ray]
+B003PTP4Y0,tt0815241,Religulous,580,580,reviews_ge_100,True,False,14,0,Religulous
+B003QTBSTO,tt6490652,Eric Sardinas and Big Motor Live,4,4,reviews_lt_10,True,False,3,0,Eric Sardinas and Big Motor - Live
+B003R9K08I,tt1014809,Until the Light Takes Us,29,29,reviews_10_99,True,False,3,0,Until the Light Takes Us
+B003TO62G0,tt0892769,How to Train Your Dragon,666,666,reviews_ge_100,True,False,43,0,How to Train Your Dragon (Double DVD Pack)
+B003UESJH4,tt1504320,The King's Speech,580,580,reviews_ge_100,True,False,267,0,The King's Speech
+B003UMW63Y,tt0363771,"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",610,610,reviews_ge_100,True,False,109,0,"The Chronicles Of Narnia: The Lion, The Witch And The Wardrobe [Blu-ray]"
+B003VMFWTI,tt1770689,Inside the State Department,1,1,reviews_lt_10,False,False,0,0,Inside the State Department
+B003XKNGNM,tt0115818,Cannes Man,1,1,reviews_lt_10,False,False,0,0,Cannes Man
+B003XKPPOU,tt0435761,Toy Story 3,618,618,reviews_ge_100,True,False,40,0,Toy Story 3 (Four-Disc Blu-ray/DVD Combo + Digital Copy)
+B003XKQ60C,tt1525876,Over America,1,1,reviews_lt_10,False,False,0,0,Over America
+B003ZHR6SY,tt0435761,Toy Story 3,618,618,reviews_ge_100,True,False,40,0,Toy Story 3 (Spanish Edition)
+B003ZJ950Y,tt0327733,The Fishmen and Their Queen,1,1,reviews_lt_10,True,False,1,0,The Fishmen and Their Queen
+B003ZK99NQ,tt1259571,The Twilight Saga: New Moon,626,626,reviews_ge_100,True,True,87,2,The Twilight Saga: New Moon (Single-Disc Edition)
+B0041D857C,tt0938283,The Last Airbender,552,552,reviews_ge_100,True,False,98,0,The Last Airbender (Single Disc) [Blu-ray]
+B0042AGN82,tt0382625,The Da Vinci Code,615,615,reviews_ge_100,True,False,287,0,The Da Vinci Code [Blu-ray]
+B0042AHOPI,tt3514804,Tupac Uncensored and Uncut: The Lost Prison Tapes,10,10,reviews_10_99,True,False,1,0,Tupac Uncensored and Uncut: The Lost Prison Tapes
+B0042EJDCQ,tt1073510,Prayers for Bobby,62,62,reviews_10_99,True,False,19,0,Prayers for Bobby
+B0042FUHSY,tt1488163,Trash Humpers,11,11,reviews_10_99,True,False,4,0,Trash Humpers
+B0042MDAL8,tt1325004,The Twilight Saga: Eclipse,604,604,reviews_ge_100,True,True,70,70,The Twilight Saga: Eclipse [Blu-ray]
+B0042MEQVG,tt1325004,The Twilight Saga: Eclipse,604,604,reviews_ge_100,True,False,70,0,The Twilight Saga: Eclipse (Single-Disc Edition)
+B0042U94UQ,tt1323594,Despicable Me,674,674,reviews_ge_100,True,False,66,0,Despicable Me
+B00430ENRO,tt1587431,Ticked-Off Trannies with Knives,19,19,reviews_10_99,True,False,7,0,Ticked-Off Trannies with Knives
+B0043X1FOK,tt0096101,Short Circuit 2,47,47,reviews_10_99,True,False,6,0,Short Circuit 2
+B0045IV2IC,tt1192613,Onechanbara: Bikini Samurai Squad,15,15,reviews_10_99,True,False,1,0,Onechanbara: Bikini Samurai Squad [Blu-ray + DVD]
+B00463GPHY,tt0938283,The Last Airbender,552,552,reviews_ge_100,True,False,98,0,The Last Airbender
+B00466H3DG,tt0338013,Eternal Sunshine of the Spotless Mind,615,615,reviews_ge_100,True,False,349,0,Eternal Sunshine of the Spotless Mind [Blu-ray]
+B0046BAAQ8,tt3235506,Korea: The Forgotten War 1950-1953,2,2,reviews_lt_10,False,False,0,0,Korea: The Forgotten War 1950-1953
+B0047Q8Y0G,tt0892769,How to Train Your Dragon,666,666,reviews_ge_100,True,False,43,0,How to Train Your Dragon (Single Disc Edition) [Blu-ray]
+B004AFQZFA,tt0457430,Pan's Labyrinth,783,783,reviews_ge_100,True,False,158,0,Pan's Labyrinth (Special Edition Steelbook Case) (Blu-ray)
+B004ALIG2O,tt0089838,A Private Function,13,13,reviews_10_99,True,False,12,0,A Private Function
+B004BJMEO6,tt1575539,Elena Undone,129,129,reviews_ge_100,True,False,48,0,Elena Undone
+B004CRR9EW,tt0495596,Tales from Earthsea,67,67,reviews_10_99,True,False,1,0,Tales from Earthsea [DVD]
+B004DTLK7G,tt0383574,Pirates of the Caribbean: Dead Man's Chest,624,624,reviews_ge_100,True,True,219,215,Pirates of the Caribbean: Dead Man's Chest [Blu-ray]
+B004DTLK80,tt0449088,Pirates of the Caribbean: At World's End,549,549,reviews_ge_100,True,False,141,0,Pirates of the Caribbean: At World's End [Blu-ray]
+B004EI2NP4,tt1270835,Hatchet II,51,51,reviews_10_99,True,False,30,0,Hatchet II (Unrated Director's Cut)
+B004EPZ07U,tt1133985,Green Lantern,582,582,reviews_ge_100,True,False,149,0,Green Lantern [Blu-ray]
+B004F77SHC,tt1325004,The Twilight Saga: Eclipse,604,604,reviews_ge_100,True,False,70,0,The Twilight Saga: Eclipse
+B004GYKNIU,tt6473362,Jonas Brothers: The Journey Unauthorized,3,3,reviews_lt_10,False,False,0,0,Jonas Brothers - The Journey Unauthorized
+B004IF4EW8,tt1853732,WWE: DX: One Last Stand,16,16,reviews_10_99,False,False,0,0,WWE: DX - One Last Stand [Blu-ray]
+B004KZH5F4,tt0032338,Christmas in July,14,14,reviews_10_99,True,False,10,0,Christmas in July [DVD]
+B004MJYXPS,tt1731767,Scooby-Doo! Camp Scare,37,37,reviews_10_99,True,False,3,0,Scooby-Doo! Camp Scare
+B004MUHOSU,tt1533784,Alex and Leo,4,4,reviews_lt_10,True,False,1,0,Alex & Leo
+B004NBHVG8,tt1193507,My Own Love Song,7,7,reviews_lt_10,True,False,3,0,My Own Love Song
+B004P9FAJS,tt0373889,Harry Potter and the Order of the Phoenix,826,826,reviews_ge_100,True,True,105,105,Harry Potter and the Order of the Phoenix (Three-Disc Ultimate Edition)
+B004P9FAKW,tt0373889,Harry Potter and the Order of the Phoenix,826,826,reviews_ge_100,True,True,105,107,Harry Potter and the Order of the Phoenix (Two-Disc Ultimate Edition) [Blu-ray]
+B004P9FAL6,tt0417741,Harry Potter and the Half-Blood Prince,742,742,reviews_ge_100,True,False,61,0,Harry Potter and the Half-Blood Prince (Three-Disc Ultimate Edition)
+B004P9FALQ,tt1023346,True Adolescents,3,3,reviews_lt_10,True,False,2,0,True Adolescents
+B004Q9TCTG,tt0449088,Pirates of the Caribbean: At World's End,549,549,reviews_ge_100,True,False,141,0,Pirates Of The Caribbean: At World's End (Three-Disc Blu-ray / DVD Combo in DVD Packaging)
+B004R2521E,tt1108831,Chhodon Naa Yaar,1,1,reviews_lt_10,True,False,1,0,Chhodon Naa Yaar (2007) (Hindi Thriller Film / Bollywood Movie / Indian Cinema DVD)
+B004R36QUE,tt1504320,The King's Speech,580,580,reviews_ge_100,True,False,267,0,The King's Speech
+B004RKXW0E,tt0435761,Toy Story 3,618,618,reviews_ge_100,True,False,40,0,Toy Story 3 (Two-Disc Blu-ray / DVD Combo)
+B004SEUJ0K,tt0376994,X-Men: The Last Stand,555,555,reviews_ge_100,True,False,154,0,X-Men: The Last Stand
+B004SF68KE,tt0120601,Being John Malkovich,278,278,reviews_ge_100,True,False,188,0,Being John Malkovich [Blu-ray]
+B004SUDPX2,tt0097668,King of the Wind,16,16,reviews_10_99,False,False,0,0,King of the Wind
+B004U7MR4G,tt0120879,Velvet Goldmine,78,78,reviews_10_99,True,False,45,0,Velvet Goldmine
+B004WX8HFG,tt0926084,Harry Potter and the Deathly Hallows: Part 1,832,832,reviews_ge_100,True,False,59,0,Harry Potter & The Deathly Hallows: Part 1
+B004ZMBKNU,tt0056583,Tiara Tahiti,3,3,reviews_lt_10,True,False,3,0,Tiara Tahiti
+B0050VG6RA,tt0142196,Country School,2,2,reviews_lt_10,False,False,0,0,Country School
+B0054OGQS2,tt0361748,Inglourious Basterds,564,564,reviews_ge_100,True,False,263,0,Inglourious Basterds [Blu-ray]
+B005ETAM4Q,tt0104697,Leaving Normal,16,16,reviews_10_99,True,False,8,0,Leaving Normal
+B005G4TJUC,tt1399103,Transformers: Dark of the Moon,575,575,reviews_ge_100,True,False,114,0,Transformers: Dark of the Moon
+B005GSVFAK,tt0435761,Toy Story 3,618,618,reviews_ge_100,True,False,40,0,Toy Story 3 (Five-Disc Combo: Blu-ray 3D/Blu-ray/DVD + Digital Copy) [3D Blu-ray]
+B005I64U34,tt1133985,Green Lantern,582,582,reviews_ge_100,True,True,149,149,Green Lantern
+B005I64U5C,tt1133985,Green Lantern,582,582,reviews_ge_100,True,False,149,0,Green Lantern
+B005KBM93K,tt1806984,Off on a Comet,2,2,reviews_lt_10,False,False,0,0,Off on a Comet
+B005LAIHE0,tt1195478,The Five-Year Engagement,144,144,reviews_ge_100,True,False,41,0,The Five-Year Engagement
+B005VQE2LQ,tt1133985,Green Lantern,582,582,reviews_ge_100,True,False,149,0,Green Lantern
+B0065GBP2K,tt0074119,All the President's Men,134,134,reviews_ge_100,True,False,65,0,All The President's Men (Blu-ray)
+B0068FYZ3Y,tt0361748,Inglourious Basterds,564,564,reviews_ge_100,True,True,263,2,Inglourious Basterds [Blu-ray]
+B0068FZ0YM,tt0388795,Brokeback Mountain,709,709,reviews_ge_100,True,False,229,0,Brokeback Mountain [Blu-ray]
+B0068MNO2U,tt0961108,Fireflies in the Garden,26,26,reviews_10_99,True,False,15,0,Fireflies in the Garden
+B006IY4RTW,tt2355813,Richard Thompson: Live at Celtic Connection,9,9,reviews_lt_10,True,False,4,0,Richard Thompson-Live at Celtic Connection [Blu-ray]
+B006TTC57C,tt1323594,Despicable Me,674,674,reviews_ge_100,True,True,66,66,Despicable Me
+B006TTC5QS,tt1323594,Despicable Me,674,674,reviews_ge_100,True,False,66,0,Despicable Me [Blu-ray]
+B007NU54DS,tt0030368,"Listen, Darling",1,1,reviews_lt_10,False,False,0,0,"Listen, Darling"
+B007NYZ9U2,tt0118158,White Squall,39,39,reviews_10_99,True,False,14,0,White Squall
+B007P6IWAC,tt0105346,Seduction: Three Tales from the 'Inner Sanctum',3,3,reviews_lt_10,True,False,3,0,Seduction: Three Tales From the Inner Sanctum
+B007PKBTY4,tt0105470,Stepfather 3,15,15,reviews_10_99,True,False,2,0,Stepfather 3
+B007S0DD36,tt1810858,Wind Blast,6,6,reviews_lt_10,False,False,0,0,Wind Blast
+B007TGOIG0,tt0070770,Tales That Witness Madness,12,12,reviews_10_99,True,False,7,0,Tales That Witness Madness
+B007V4QLXI,tt1844770,Sand Sharks,5,5,reviews_lt_10,True,False,4,0,Sand Sharks
+B0086IMNY4,tt0042310,"Captain Carey, U.S.A.",5,5,reviews_lt_10,True,False,2,0,"Captain Carey, U.S.A."
+B0087ZG7GQ,tt0338013,Eternal Sunshine of the Spotless Mind,615,615,reviews_ge_100,True,False,349,0,Eternal Sunshine of the Spotless Mind [Blu-ray]
+B0089J25RU,tt0089003,Death Wish 3,30,30,reviews_10_99,True,False,16,0,Death Wish 3 [Blu-ray]
+B008A1TUW0,tt0071717,Killdozer,18,18,reviews_10_99,True,False,4,0,Killdozer
+B008ASG1Q6,tt1776252,Nate & Margaret,6,6,reviews_lt_10,True,False,3,0,Nate & Margaret
+B008M4HANQ,tt1735898,Snow White and the Huntsman,811,811,reviews_ge_100,True,False,322,0,Snow White and the Huntsman [Blu-ray]
+B008P0B99S,tt1663625,Bloody Bloody Bible Camp,7,7,reviews_lt_10,True,False,4,0,Bloody Bloody Bible Camp
+B008UZ7MUI,tt0926084,Harry Potter and the Deathly Hallows: Part 1,832,832,reviews_ge_100,True,False,59,0,Harry Potter & The Deathly Hallows: Part 1
+B009369YR2,tt0075391,Victory at Entebbe,4,4,reviews_lt_10,True,False,3,0,Victory at Entebbe
+B0094V8OXG,tt2247692,2016: Obama's America,561,561,reviews_ge_100,True,False,66,0,2016: Obama’s America
+B009CPN42K,tt1259521,The Cabin in the Woods,437,437,reviews_ge_100,True,False,34,0,The Cabin in the Woods
