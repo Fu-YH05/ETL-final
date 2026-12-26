@@ -1,0 +1,11 @@
+{
+  "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/meta_categories/meta_Movies_and_TV.jsonl",
+  "etag": "\"b4d83201308484607ae5ab7c22edb3077752d4968cda7fd6c366ed419652502b\"",
+  "last_modified": null,
+  "expected_bytes": 1285744674,
+  "started_at": "2026-12-25T18:35:22.088015+00:00",
+  "downloaded_at": "2026-12-25T18:42:23.664129+00:00",
+  "size_bytes": 1285744674,
+  "sha256": "beb82feef266bfa6d2e279903fd823a8b3b9c065059e1048226d0b74dc16b47d",
+  "attempts_this_run": 1
+}

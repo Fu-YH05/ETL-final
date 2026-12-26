@@ -1,0 +1,288 @@
+{
+  "generated_at": "2026-12-25T18:49:51.800754+00:00",
+  "rule_version": "external-catalog-probe-v1",
+  "scope": "只读实验：pending + untitled_not_inspected；未修改 public / bulk_release_v3；不写入 confirmed",
+  "params": {
+    "max_year": 2013,
+    "movie_types": [
+      "movie",
+      "short",
+      "tvMovie",
+      "tvSpecial",
+      "video"
+    ],
+    "series_types": [
+      "tvEpisode",
+      "tvMiniSeries",
+      "tvSeries"
+    ],
+    "tv_evidence_types": [
+      "tvMiniSeries",
+      "tvSeries"
+    ],
+    "tv_evidence_note": "TV 证据只取 tvSeries/tvMiniSeries；tvEpisode 单集名与片名大量同名，不参与冲突判定",
+    "identity_rule": "md5(reviewer_id|text_norm_hash|review_time_unix|score)，按有效评论计算",
+    "title_normalization": "etl.enrich_catalog.title_parts + etl.parse_reviews.norm"
+  },
+  "sources": {
+    "2014": {
+      "path": "data/external/amazon2014.gz",
+      "role": "既有候选标题（已入 V3 判定链路）"
+    },
+    "2018": {
+      "path": "data/external/ucsd2018_movies_metadata.json.gz",
+      "role": "既有候选标题（已入 V3 判定链路）"
+    },
+    "2006": {
+      "path": "data/external/amazon2006_meta.txt.gz",
+      "size_bytes": 210807517,
+      "sha256": "c3f21ed369cf859c8f97c9249532a957a52e00101339077dd564eca51483c232",
+      "url": "https://snap.stanford.edu/data/bigdata/amazon/amazon-meta.txt.gz",
+      "last_modified": "Sun, 11 Sep 2005 05:48:20 GMT",
+      "role": "本轮新增：历史 DVD/VHS 标题补充"
+    },
+    "2023": {
+      "path": "data/external/amazon2023_meta_Movies_and_TV.jsonl",
+      "size_bytes": 1285744674,
+      "sha256": "beb82feef266bfa6d2e279903fd823a8b3b9c065059e1048226d0b74dc16b47d",
+      "url": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/meta_categories/meta_Movies_and_TV.jsonl",
+      "container": "plain JSONL（非 gzip；HTTP Range 可独立取用）",
+      "role": "本轮新增：asin/parent_asin → title"
+    }
+  },
+  "population": {
+    "pending_untitled_products": 231823,
+    "pending_untitled_valid_reviews": 7088873,
+    "with_old_catalog_title": 88559,
+    "no_old_catalog_title": 143264,
+    "no_old_catalog_title_valid_reviews": 6075015
+  },
+  "catalog_stats": {
+    "snap2006": {
+      "items": 548552,
+      "items_with_title": 542684,
+      "target_asin_hits": 28887
+    },
+    "amazon2023": {
+      "items": 748224,
+      "items_with_title": 434222,
+      "items_without_title": 314002,
+      "invalid_json": 0,
+      "main_category_top": [
+        [
+          "Movies & TV",
+          359939
+        ],
+        [
+          "",
+          36338
+        ],
+        [
+          "Prime Video",
+          35130
+        ],
+        [
+          "Sports & Outdoors",
+          1146
+        ],
+        [
+          "Books",
+          508
+        ],
+        [
+          "AMAZON FASHION",
+          214
+        ],
+        [
+          "Entertainment",
+          209
+        ],
+        [
+          "Digital Music",
+          154
+        ]
+      ],
+      "target_asin_hits": 0,
+      "target_parent_asin_hits": 128705
+    }
+  },
+  "per_source": {
+    "2014": {
+      "hits": {
+        "products": 56872,
+        "valid_reviews": 690853,
+        "raw_reviews": 690861
+      },
+      "new_products": 0,
+      "new_valid_reviews": 0
+    },
+    "2018": {
+      "hits": {
+        "products": 61754,
+        "valid_reviews": 695197,
+        "raw_reviews": 695204
+      },
+      "new_products": 0,
+      "new_valid_reviews": 0
+    },
+    "2006": {
+      "hits": {
+        "products": 28887,
+        "valid_reviews": 880699,
+        "raw_reviews": 880707
+      },
+      "new_products": 12120,
+      "new_valid_reviews": 575577,
+      "new_products_with_normalized_key": 12120,
+      "new_products_with_any_imdb_candidate": 8076,
+      "new_products_unique_movie": 4150,
+      "new_group_top": [
+        [
+          "Video",
+          6662
+        ],
+        [
+          "DVD",
+          5452
+        ],
+        [
+          "Book",
+          4
+        ],
+        [
+          "Music",
+          1
+        ],
+        [
+          "CE",
+          1
+        ]
+      ]
+    },
+    "2023": {
+      "hits": {
+        "products": 128705,
+        "valid_reviews": 4014038,
+        "raw_reviews": 4014072
+      },
+      "new_products": 57114,
+      "new_valid_reviews": 3108459,
+      "new_via_parent_asin": 57114,
+      "new_products_with_normalized_key": 57114,
+      "new_products_with_any_imdb_candidate": 34082,
+      "new_products_unique_movie": 17973,
+      "new_group_top": [
+        [
+          "Movies & TV",
+          50342
+        ],
+        [
+          "",
+          3860
+        ],
+        [
+          "Prime Video",
+          2645
+        ],
+        [
+          "Sports & Outdoors",
+          224
+        ],
+        [
+          "Books",
+          21
+        ],
+        [
+          "Health & Personal Care",
+          4
+        ],
+        [
+          "Digital Music",
+          3
+        ],
+        [
+          "All Electronics",
+          3
+        ]
+      ]
+    }
+  },
+  "joint": {
+    "new_products_union": 60944,
+    "new_valid_reviews_union": 3189562,
+    "overlap_2006_2023": 8290,
+    "only_2006": 3830,
+    "only_2023": 48824,
+    "new_products_unique_title": 60944,
+    "new_products_title_conflict_across_sources": 2584,
+    "hits_union_all_sources": 149503
+  },
+  "imdb_matching": {
+    "products": 60944,
+    "status_counts": {
+      "movie_series_conflict": 6177,
+      "unique_movie": 19076,
+      "multi_movie_ambiguous": 9077,
+      "zero_match": 25069,
+      "episode_or_other_only": 786,
+      "multi_tv_ambiguous": 46,
+      "unique_tv": 713
+    },
+    "status_valid_reviews": {
+      "movie_series_conflict": 499027,
+      "unique_movie": 1118972,
+      "multi_movie_ambiguous": 709673,
+      "zero_match": 801111,
+      "episode_or_other_only": 36942,
+      "multi_tv_ambiguous": 864,
+      "unique_tv": 22973
+    },
+    "works_considered": 155876,
+    "strict_movie_products": 20919,
+    "unique_movie_works": 12483,
+    "unique_movie_works_in_snapshot": 3771,
+    "unique_movie_works_new": 8712,
+    "series_like_products": 1825,
+    "relaxed_recovery": {
+      "zero_match": 23630,
+      "movie_series_conflict": 266,
+      "multi_movie_ambiguous": 338,
+      "unique_movie": 698,
+      "unique_tv": 46,
+      "episode_or_other_only": 90,
+      "multi_tv_ambiguous": 1
+    },
+    "relaxed_note": "仅用于估计\"零匹配中因版本后缀未剥离而可回收的量\"，不进入主状态，不作为确认依据"
+  },
+  "review_metrics": {
+    "valid_reviews": 3189562,
+    "movie_candidate_reviews": 1118972,
+    "unique_identities": 1176087,
+    "movie_unique_identities": 455375,
+    "movie_identities": 455375,
+    "new_vs_movie_pool": 238471,
+    "classified_identities": 455375,
+    "new_vs_classified_pool": 237686
+  },
+  "conversion_rate_reference": {
+    "note": "历史 T1 主标题口径：9,806 / 88,559 = 11.07%；含 title.akas：10,806 / 88,559 = 12.20%",
+    "source": "docs/evidence/analysis/classification-coverage-analysis.json + v4-candidate-summary.json",
+    "denominator": 88559,
+    "t1_primary_products": 9806,
+    "t1_akas_products": 10806,
+    "t1_primary_rate": 0.1107,
+    "t1_akas_rate": 0.122
+  },
+  "sql": [
+    "\nSELECT pe.product_id::text,\n       count(r.record_no)::bigint AS raw_reviews,\n       count(r.record_no) FILTER (WHERE cardinality(r.validation_errors)=0)::bigint AS valid_reviews\nFROM product_edition pe\nLEFT JOIN raw_review r ON r.asin=pe.product_id::char(10)\nWHERE pe.classification='pending'\n  AND coalesce(pe.classification_evidence->>'basis','')='untitled_not_inspected'\nGROUP BY pe.product_id\nORDER BY pe.product_id\n",
+    "\nSELECT count(*) AS valid_reviews,\n       count(*) FILTER (WHERE p.status = ANY(%s)) AS movie_candidate_reviews,\n       count(DISTINCT md5(concat_ws('|', reviewer_id, text_norm_hash, review_time_unix::text, score::text))) AS unique_identities,\n       count(DISTINCT md5(concat_ws('|', reviewer_id, text_norm_hash, review_time_unix::text, score::text))) FILTER (WHERE p.status = ANY(%s)) AS movie_unique_identities\nFROM raw_review r\nJOIN probe_asin p ON p.asin = r.asin::text\nWHERE cardinality(r.validation_errors)=0\n",
+    "\nWITH pool AS (\n    SELECT DISTINCT md5(concat_ws('|', reviewer_id, text_norm_hash, review_time_unix::text, score::text)) AS identity\n    FROM raw_review r JOIN product_edition pe ON pe.product_id::text = r.asin::text\n    WHERE pe.classification = %s AND cardinality(r.validation_errors)=0\n), target AS (\n    SELECT DISTINCT md5(concat_ws('|', reviewer_id, text_norm_hash, review_time_unix::text, score::text)) AS identity\n    FROM raw_review r JOIN probe_asin p ON p.asin = r.asin::text\n    WHERE cardinality(r.validation_errors)=0 AND p.status = ANY(%s)\n)\nSELECT count(*) AS identities,\n       count(*) FILTER (WHERE t.identity NOT IN (SELECT identity FROM pool)) AS new_identities\nFROM target t\n",
+    "\nWITH pool AS (\n    SELECT DISTINCT md5(concat_ws('|', reviewer_id, text_norm_hash, review_time_unix::text, score::text)) AS identity\n    FROM raw_review r JOIN product_edition pe ON pe.product_id::text = r.asin::text\n    WHERE pe.classification IN ('movie','series','boxset') AND cardinality(r.validation_errors)=0\n), target AS (\n    SELECT DISTINCT md5(concat_ws('|', reviewer_id, text_norm_hash, review_time_unix::text, score::text)) AS identity\n    FROM raw_review r JOIN probe_asin p ON p.asin = r.asin::text\n    WHERE cardinality(r.validation_errors)=0 AND p.status = ANY(%s)\n)\nSELECT count(*) AS identities,\n       count(*) FILTER (WHERE t.identity NOT IN (SELECT identity FROM pool)) AS new_identities\nFROM target t\n"
+  ],
+  "caveats": [
+    "新增标题仅是候选证据，不构成 confirmed；status=unique_movie 仍需人工复核才能写入正式分类。",
+    "2006 目录无 IMDb 类型信息，TV 过滤完全依赖 IMDb titleType 与年份约束。",
+    "2023 元数据含 Prime Video 数字商品，物理 DVD ASIN 覆盖率需按实测结果解读。",
+    "同 ASIN 多来源标题冲突时保留全部候选，不做择优覆盖。"
+  ]
+}
