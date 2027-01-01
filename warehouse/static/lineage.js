@@ -31,6 +31,19 @@ function card(value, label) {
   return node;
 }
 
+function titleSource(edition) {
+  const labels = {
+    ucsd_amazon_2014_catalogue: 'UCSD Amazon 2014 商品目录',
+    ucsd_amazon_2018_catalogue: 'UCSD Amazon 2018 商品目录',
+    reference_product_page: 'Amazon 商品参考页',
+    reviewed_product_reference: '人工核验资料',
+  };
+  return (edition.title_sources || []).map((source) => {
+    const name = labels[source.source_type] || source.source_type;
+    return source.line_no ? `${name} · 第 ${source.line_no} 行` : `${name} · ${source.source_record_id}`;
+  }).join(' / ') || '未关联标题来源记录';
+}
+
 function movieCard(movie) {
   const node = element('div', '', 'movie-card');
   const title = element('h3', movie.title || '(无标题)');
@@ -38,20 +51,23 @@ function movieCard(movie) {
   title.append(' ', status);
   node.append(title);
   node.append(element('p',
-    `movie_id: ${movie.movie_id} · 版本 ${movie.edition_count ?? (movie.editions || []).length} · 去重网页 ${movie.distinct_pages ?? 0} · 合并决策 ${(movie.merge_decisions || []).length}`,
+    `movie_id: ${movie.movie_id} · 版本 ${movie.edition_count ?? (movie.editions || []).length} · ${movie.distinct_pages ? `Amazon 网页 ${movie.distinct_pages} 个` : '暂无 Amazon 网页证据'} · 合并决策 ${(movie.merge_decisions || []).length}`,
     'muted'));
   if (movie.genres && movie.genres.length) node.append(element('p', `类型：${movie.genres.join(' / ')}`));
   if (movie.credits && movie.credits.length) {
     node.append(element('p', `演职员（前 30）：${movie.credits.map((c) => `${c.person_name}(${c.role})`).join(' / ')}`));
   }
   const editions = movie.editions || [];
-  node.append(table(
-    ['ASIN', '载体', '分类', '采集状态', '关联类型', '置信度', '规则', '网页数'],
+  const scroll = element('div', '', 'table-scroll');
+  scroll.append(table(
+    ['ASIN', '商品标题来源', 'Amazon 网页数', '载体', '分类', '抓取状态', '关联类型', '置信度', '规则'],
     editions.map((e) => [
-      e.product_id, e.media_format, e.classification, e.crawl_status,
-      e.relation_type, e.confidence, e.rule_version, e.distinct_pages,
+      e.product_id, titleSource(e), e.distinct_pages || '0（暂无网页证据）', e.media_format, e.classification,
+      e.crawl_status === 'pending' ? '待抓取' : e.crawl_status,
+      e.relation_type, e.confidence, e.rule_version,
     ])
   ));
+  node.append(scroll);
   return node;
 }
 
@@ -73,8 +89,10 @@ function render(data) {
     card(needsReviewProducts, '待审核商品'),
     card(mergedProducts, '历史合并关联'),
     card(editions, '全部命中商品'),
-    card(summary.query_distinct_pages ?? 0, '查询范围去重网页'),
-    card(pages, '电影去重网页'),
+    card(summary.products_with_title_source ?? '—', '有标题来源的商品'),
+    ...(data.kind === 'title' || data.kind === 'movie_id' ? [] :
+      [card(summary.query_distinct_pages ?? 0, '查询范围去重网页')]),
+    card(pages, '关联作品的 Amazon 去重网页'),
     card(summary.merged_movies ?? 0, '历史合并实体'),
     card(summary.merge_decisions ?? merges.length, '合并决策'),
   );
@@ -94,7 +112,7 @@ function render(data) {
   } else {
     path.replaceChildren(element('span', `片名关键词：${data.value}`, 'node'), element('span', '→', 'arrow'), element('span', `${summary.active_movies ?? 0} 部有效作品 / ${activeProducts} 个已确认版本`, 'node'));
   }
-  byId('note').textContent = '已确认电影版本同时要求 movie.status=active、商品分类=movie、relation_type=edition_of，并按唯一 ASIN 去重；pending+active 单独显示为已关联候选电影（商品待确认）。电影去重网页跨所有商品版本按规范化 URL 去重；查询范围去重网页只统计当前 ASIN、网页或评论所在范围。合并决策、置信度和规则来自 ETL 层。';
+  byId('note').textContent = '网页数只统计有证据的 Amazon 商品页，同一网址去重。0 表示未关联网页证据，商品标题仍可能来自数据集。请查看下方每个版本的“商品标题来源”。已确认版本按有效作品下的电影商品及版本关系筛选，按 ASIN 去重。';
 
   byId('movies').replaceChildren(...(movies.length ? movies.map(movieCard) : [element('p', '没有匹配的电影。', 'muted')]));
   byId('movies-panel').hidden = movies.length === 0;
@@ -106,7 +124,19 @@ function render(data) {
   byId('products-panel').hidden = products.length === 0;
 
   const pageRows = data.pages || [];
-  byId('pages').replaceChildren(table(['ASIN', '网页 URL'], pageRows.map((p) => [p.product_id, p.page_url])));
+  const titles = new Map(movies.flatMap(m => (m.editions || []).map(e => [e.product_id, e.title_raw])));
+  const evidence = table(['ASIN', '商品原始标题', 'Amazon 来源网页'], pageRows.map(p =>
+    [p.product_id, titles.get(p.product_id), p.page_url]));
+  for (const row of evidence.tBodies?.[0]?.rows || []) {
+    const cell = row.cells[2];
+    if (!/^https?:\/\/www\.amazon\.com\//.test(cell.textContent)) continue;
+    const link = element('a', cell.textContent);
+    link.href = cell.textContent;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    cell.replaceChildren(link);
+  }
+  byId('pages').replaceChildren(evidence);
   byId('pages-panel').hidden = pageRows.length === 0;
 
   const mergeKeys = ['decision', 'confidence', 'rule_version', 'decided_at', 'title_a', 'status_a', 'title_b', 'status_b', 'asin', 'shared_imdb_tconsts'];
@@ -130,7 +160,7 @@ function render(data) {
   } else {
     byId('review-panel').hidden = true;
   }
-  byId('status').textContent = '';
+  byId('status').textContent = movies.length || products.length || data.review || data.raw_record ? '' : '未找到匹配记录。';
 }
 
 async function runQuery(kind, value) {

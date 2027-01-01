@@ -152,7 +152,17 @@ class Handler(BaseHTTPRequestHandler):
             elif path == '/api/federation/run':
                 answer = run_federation(self.server.runner, *args, mode=body.get('mode', 'parallel'))
             else:
-                answer = self.server.runner.run(*args)
+                runner = self.server.runner
+                if body.get('verify_counts') is True:
+                    if body.get('snapshot') != runner.snapshot:
+                        raise ValueError('查询服务与待核验快照不一致')
+                    # Force verified_backend to recount every table under the same lock.
+                    runner.verified.clear()
+                answer = runner.run(*args)
+                if body.get('verify_counts') is True:
+                    answer['counts_verified'] = answer['complete'] and all(
+                        runner.verified.get(engine) == answer['token']
+                        for engine in ('postgres', 'spark', 'neo4j'))
         except StageError as exc:
             self.send_json(dict(error=str(exc)), 503)
             return

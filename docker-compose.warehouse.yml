@@ -53,6 +53,8 @@ services:
       - spark-master
 
   spark-worker-2:
+    deploy:
+      replicas: 0  # Opt in with start_warehouse.ps1 -Workers 2
     image: spark:4.0.1-scala2.13-java17-python3-ubuntu
     command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
     environment:

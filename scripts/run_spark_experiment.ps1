@@ -115,7 +115,7 @@ function Set-SingleWorker {
 
 function Set-DualWorker {
     docker rm -f etl-worker-4c 2>&1 | Out-Null
-    docker start etl-spark-worker-1 etl-spark-worker-2-1 2>&1 | Out-Null
+    docker compose -f $compose up -d --scale spark-worker-2=1 spark-worker spark-worker-2
     Wait-Workers 2 4
 }
 
@@ -126,6 +126,7 @@ try {
         Remove-Item (Join-Path $evidence 'comparison.md') -ErrorAction SilentlyContinue
     }
 
+    $hadSecondWorker = @(docker ps --format '{{.Names}}') -contains 'etl-spark-worker-2-1'
     Stop-Dashboard
     Wait-SparkIdle
 
@@ -149,6 +150,10 @@ try {
     Write-Output ("Spark experiment failed: {0}" -f $_.Exception.Message)
 } finally {
     Set-DualWorker
+    if (-not $hadSecondWorker) {
+        docker compose -f $compose up -d --scale spark-worker-2=0 spark-worker-2
+        Wait-Workers 1 2
+    }
     Start-Dashboard
     & (Join-Path $PSScriptRoot 'check_warehouse.ps1')
     if ($LASTEXITCODE -ne 0) {

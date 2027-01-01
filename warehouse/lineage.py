@@ -10,7 +10,7 @@ from psycopg.rows import dict_row
 
 from etl.local_db import dsn
 from etl.lineage_report import (
-    EDITION_LINEAGE, GLOBAL_PAGE_TOTAL, MERGE_LINEAGE, MOVIE_PAGE_TOTALS,
+    EDITION_LINEAGE, MERGE_LINEAGE,
     QUERY2, build_payload, rows,
 )
 from etl.page_evidence import PAGE_SQL, normalize
@@ -107,10 +107,22 @@ def _title_lineage(conn, title):
     pattern = f'%{title}%'
     page_sql = _page_sql()
     editions = rows(conn, EDITION_LINEAGE.format(PAGE_SQL=page_sql), (pattern,))
-    totals = rows(conn, MOVIE_PAGE_TOTALS.format(PAGE_SQL=page_sql), (pattern,))
-    global_totals = rows(conn, GLOBAL_PAGE_TOTAL.format(PAGE_SQL=page_sql), (pattern,))[0]
+    # Keep the ASIN-to-URL evidence and derive both scopes from the same read.
+    links = set()
+    by_movie = {}
+    for row in editions:
+        pairs = {(row['product_id'], url) for url in row['page_urls'] or ()}
+        by_movie.setdefault(row['movie_id'], set()).update(pairs)
+        links.update(pairs)
+
+    def counts(pairs):
+        return dict(page_links=len(pairs), distinct_pages=len({url for _, url in pairs}))
+
+    totals = [dict(movie_id=key, **counts(pairs)) for key, pairs in by_movie.items()]
+    global_totals = counts(links)
     merges = rows(conn, MERGE_LINEAGE, (pattern, pattern))
     payload = build_payload(title, editions, totals, merges, global_totals=global_totals)
+    payload['pages'] = [dict(product_id=asin, page_url=url) for asin, url in sorted(links)]
     return payload
 
 
@@ -274,6 +286,26 @@ def _dedupe_page_entities(movies, products, pages, merges):
         list(pages_by_url.values()), list(merges_by_key.values())
 
 
+def _attach_title_sources(conn, result):
+    editions = [e for movie in result['movies'] for e in movie['editions'] if e.get('product_id')]
+    ids = sorted({e['product_id'] for e in editions})
+    sources = {}
+    if ids:
+        records = rows(conn, """
+            SELECT DISTINCT a.entity_id AS product_id, s.source_record_id, s.source_type,
+                   s.locator->>'line_no' AS line_no
+            FROM field_assertion a JOIN source_record s USING (source_record_id)
+            WHERE a.entity_type='product' AND a.field_name='title'
+              AND a.entity_id = ANY(%s::text[])
+            ORDER BY 1, 2
+        """, (ids,))
+        for record in records:
+            sources.setdefault(record['product_id'], []).append(record)
+    for edition in editions:
+        edition['title_sources'] = sources.get(edition['product_id'], [])
+    result['summary']['products_with_title_source'] = len(sources)
+
+
 def search(kind, value, database='etl', snapshot='bulk_release_v3'):
     kind = (kind or '').strip().lower()
     value = (value or '').strip()
@@ -303,7 +335,7 @@ def search(kind, value, database='etl', snapshot='bulk_release_v3'):
                 merge_decisions=len(merge_decisions),
             )
             result = dict(kind=kind, value=value, title=value, movies=movies,
-                          merge_decisions=merge_decisions, products=[], pages=[],
+                          merge_decisions=merge_decisions, products=[], pages=payload['pages'],
                           summary=summary)
         elif kind == 'asin':
             payload = _asin_lineage(conn, snapshot, value)
@@ -342,4 +374,5 @@ def search(kind, value, database='etl', snapshot='bulk_release_v3'):
                           review=payload['review'], raw_record=payload['raw_record'],
                           review_counts=payload.get('review_counts'),
                           summary=_summary(movies, payload['page_stats'], payload['merge_decisions']))
+        _attach_title_sources(conn, result)
     return json.loads(json.dumps(result, ensure_ascii=False, default=str))

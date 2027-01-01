@@ -6,6 +6,12 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <title>数据溯源中心</title>
   <link rel="stylesheet" href="/app.css">
+  <style>
+    main { grid-template-columns: minmax(0, 1fr); }
+    #movies td { overflow-wrap: normal; }
+    #movies td:nth-child(2), #movies td:last-child { overflow-wrap: anywhere; }
+    #movies td:first-child, #movies td:nth-child(3) { white-space: nowrap; }
+  </style>
   <script src="/lineage.js" defer></script>
 </head>
 <body>
@@ -13,7 +19,7 @@
   <main>
     <section class="panel">
       <h2>按任意电影、商品、网页或评论追溯</h2>
-      <p class="muted">片名关键词、ASIN、movie_id、Amazon 网页 URL、review_id 均可查询；合并原因来自 ETL 层，网页数、额外网页数和合并决策数分开显示。</p>
+      <p class="muted">片名关键词、ASIN、movie_id、Amazon 网页 URL、review_id 均可查询；可查看商品标题来源、Amazon 网页证据和合并决策。</p>
       <form id="lineage-form">
         <div class="form-grid">
           <label>查询类型<select id="kind">
@@ -28,6 +34,7 @@
         <button id="run" type="submit">查询血缘</button>
       </form>
       <div class="examples">
+        <button type="button" data-kind="title" data-value="black">black</button>
         <button type="button" data-kind="title" data-value="Harry Potter">Harry Potter</button>
         <button type="button" data-kind="title" data-value="Letters From a Killer">Letters From a Killer</button>
         <button type="button" data-kind="asin" data-value="B00003CXI0">HP 第一部 VHS</button>
@@ -42,6 +49,10 @@
       <div id="path" class="path"></div>
       <p class="muted" id="note"></p>
     </section>
+    <section class="panel" id="pages-panel" hidden>
+      <h2>来源网页</h2>
+      <div class="table-scroll" id="pages"></div>
+    </section>
     <section class="panel" id="movies-panel" hidden>
       <h2>电影与版本</h2>
       <div id="movies"></div>
@@ -49,10 +60,6 @@
     <section class="panel" id="products-panel" hidden>
       <h2>原始商品</h2>
       <div class="table-scroll" id="products"></div>
-    </section>
-    <section class="panel" id="pages-panel" hidden>
-      <h2>来源网页</h2>
-      <div class="table-scroll" id="pages"></div>
     </section>
     <section class="panel" id="merges-panel" hidden>
       <h2>合并原因与决策</h2>
