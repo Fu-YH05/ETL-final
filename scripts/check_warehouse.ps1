@@ -1,8 +1,7 @@
 ﻿# Warehouse health check: services, storage, snapshot counts, dashboard API.
 # 默认检查 v3（含上映时间扩展），-Snapshot bulk_20261215_v2 可回到历史基线。
 param(
-    [string]$Snapshot = 'bulk_release_v3',
-    [ValidateSet(1,2)][int]$Workers = 1
+    [string]$Snapshot = 'bulk_release_v3'
 )
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot
@@ -18,8 +17,7 @@ function Report($name, $ok, $detail) {
 Report 'docker' ($LASTEXITCODE -eq 0) 'daemon reachable'
 
 $expected = @('etl-namenode-1', 'etl-datanode-1', 'etl-spark-master-1',
-              'etl-spark-worker-1', 'etl-neo4j-1', 'etl-client-1')
-if ($Workers -eq 2) { $expected += 'etl-spark-worker-2-1' }
+              'etl-spark-worker-1', 'etl-spark-worker-2-1', 'etl-neo4j-1', 'etl-client-1')
 $running = @(docker ps --format '{{.Names}}')
 foreach ($name in $expected) {
     Report $name ($running -contains $name) 'container running'
@@ -27,7 +25,7 @@ foreach ($name in $expected) {
 
 try {
     $spark = Invoke-RestMethod -Uri 'http://127.0.0.1:8081/json/' -TimeoutSec 10
-    Report 'spark' ($spark.status -eq 'ALIVE' -and $spark.aliveworkers -ge $Workers) `
+    Report 'spark' ($spark.status -eq 'ALIVE' -and $spark.aliveworkers -ge 2) `
         ("status={0} workers={1} cores={2}" -f $spark.status, $spark.aliveworkers, $spark.cores)
 } catch {
     Report 'spark' $false $_.Exception.Message
@@ -62,7 +60,7 @@ if ($LASTEXITCODE -eq 0) {
     Report 'postgres-snapshot' $ok "movie=$detail"
 }
 
-$body = @{query='release_year'; parameters=@{year=2001}; repeats=1; verify_counts=$true; snapshot=$Snapshot} | ConvertTo-Json -Compress
+$body = '{"query":"release_year","parameters":{"year":2001},"repeats":1}'
 try {
     $page = Invoke-WebRequest -Uri 'http://127.0.0.1:8086/' -UseBasicParsing -TimeoutSec 10
     Report 'dashboard-page' ($page.StatusCode -eq 200) 'http://127.0.0.1:8086'
@@ -83,6 +81,9 @@ try {
     Report 'dashboard-page' $false $_.Exception.Message
 }
 
-Report 'three-engine-counts' ($answer.counts_verified -eq $true) 'manifest and table counts via dashboard'
+if ($running -contains 'etl-client-1') {
+    cmd /c "docker exec etl-client-1 python3 -m warehouse.health $snapshot --spark-root hdfs://namenode:9000/warehouse --local-spark 2>&1" | Out-Null
+    Report 'three-engine-counts' ($LASTEXITCODE -eq 0) 'manifest and table counts'
+}
 
 if ($fail -gt 0) { throw "health check failed: $fail item(s)" } else { Write-Output 'All checks passed' }

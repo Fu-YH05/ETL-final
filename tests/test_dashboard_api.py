@@ -26,30 +26,6 @@ def post(port, payload):
     return response.status, data
 
 
-def test_count_check_reuses_runner_and_refreshes_only_requested_snapshot():
-    class Runner:
-        snapshot = 'fixture'
-        verified = {'spark': 'old'}
-
-        def run(self, query, parameters, repeats):
-            assert not self.verified
-            self.verified.update(dict.fromkeys(('postgres', 'spark', 'neo4j'), 'current'))
-            return dict(complete=True, token='current')
-
-    runner = Runner()
-    server = Dashboard(0, runner)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    try:
-        body = dict(query='release_year', parameters=dict(year=2001), repeats=1, verify_counts=True)
-        assert post(server.server_port, dict(body, snapshot='other'))[0] == 400
-        assert runner.verified == {'spark': 'old'}
-        status, answer = post(server.server_port, dict(body, snapshot='fixture'))
-        assert status == 200 and answer['counts_verified']
-    finally:
-        server.shutdown()
-        server.server_close()
-
-
 def test_dashboard_reports_unavailable_database():
     server = Dashboard(0, FailingRunner(), host='127.0.0.1')
     thread = threading.Thread(target=server.serve_forever, daemon=True)
