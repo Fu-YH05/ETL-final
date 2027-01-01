@@ -65,7 +65,8 @@ EDITION_LINEAGE = '''WITH evidence AS ({PAGE_SQL}), pages AS (
 SELECT m.movie_id, m.canonical_title, m.status,
        pm.product_id, pm.relation_type, pm.confidence, pm.rule_version,
        pe.media_format, pe.classification, pe.title_raw, cm.status AS crawl_status,
-       count(pages.page_url) AS page_links, count(DISTINCT pages.page_url) AS distinct_pages
+       count(pages.page_url) AS page_links, count(DISTINCT pages.page_url) AS distinct_pages,
+       array_agg(DISTINCT pages.page_url) FILTER (WHERE pages.page_url IS NOT NULL) AS page_urls
 FROM movie m
 LEFT JOIN product_movie pm ON pm.movie_id = m.movie_id
 LEFT JOIN product_edition pe ON pe.product_id = pm.product_id

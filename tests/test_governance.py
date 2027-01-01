@@ -61,6 +61,18 @@ def test_lineage_search_is_generic_for_any_title():
     assert len(result['merge_decisions']) == 3
 
 
+def test_lineage_black_catalogue_sources_are_separate_from_page_evidence():
+    _require_database()
+    result = lineage.search('title', 'black')
+    editions = [e for m in result['movies'] for e in m['editions']]
+    assert result['summary']['products_with_title_source'] == 139
+    assert result['summary']['query_distinct_pages'] == len({p['page_url'] for p in result['pages']}) == 2
+    example = next(e for e in editions if e['product_id'] == 'B000056BRV')
+    assert example['distinct_pages'] == 0
+    assert example['title_sources'][0]['source_type'] == 'ucsd_amazon_2014_catalogue'
+    assert example['title_sources'][0]['line_no'] == '40828'
+
+
 def test_lineage_harry_potter_separates_confirmed_and_all_products():
     _require_database()
     result = lineage.search('title', 'Harry Potter')
